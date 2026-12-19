@@ -26,8 +26,8 @@ const cues = {
     [7.5, 'WORLD', 'US starts sending AI aid abroad'],
     [9, 'JOBS', 'Fewer than half of US adults now work'],
     [10, 'BREAKING', 'AI paused at top-expert level'],
-    [10.5, 'ECONOMY', 'Dividend nears $1M a year'],
-    [11, 'ECONOMY', 'Dividends hit 90% of US GDP'],
+    [10.5, 'ECONOMY', 'State checks now 90% of typical income'],
+    [11, 'ECONOMY', 'State now pays out 90% of US GDP'],
     [12, 'JOBS', 'One in five US adults still works'],
     [13, 'SCIENCE', 'AI alignment is now a science'],
     [14.5, 'JOBS', 'One in eight US adults still works'],
@@ -142,7 +142,9 @@ export function dashboard(c, data, econ, site) {
       text('$'+amount(value)+'T',left+185,y,17,color,'right',false,66)
     }
     // Aid is paid from US and Chinese output, so it is not a share of RoW GDP.
-    if(cut==='R')text('+ $'+amount(metric('aid_total'))+'T aid from US + China',left,574,14,transfer,'left',false,185)
+    if(cut==='R')text('+ $'+amount(metric('aid_total'))+'T aid from US + China',left,584,14,transfer,'left',false,185)
+    // Wages per adult hide how few adults still earn them.
+    if(!race)text(metric('participation').toFixed(1)+'% of adults have a job',left,566,15,grey,'left',false,185)
   }
   function graph(values, n, span, dashed=false, fixedColor=null) {
     const X = i => 52+440*i/span
