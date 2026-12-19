@@ -154,39 +154,37 @@ def make_small_multiples_figure(
     loss_s = np.interp(yrs_s, [2025, 2029, 2035], [0.0, 22.5, 22.5])
     nonhum_s = 100.0 - np.interp(yrs_s, [2025, 2029, 2035], [54.4, 51.2, 45.5])
 
-    # Panel 1: Turchin PSI
+    # Panel 1: Turchin PSI (LINEAR scale 0x-6.5x to match linear Panels 2 & 3; US no dividend climbs off-top to 21x)
     ax0 = axes[0]
     _style_axis(ax0)
     ax0.axhline(1.0, color="#d0d0d0", lw=0.8, zorder=1)
-    for yr_h, lbl in [(2020, "US 2020"), (2010, "US 2010")]:
-        ax0.axhline(us_era_x[yr_h], color="#dcdcdc", ls=":", lw=0.9, zorder=1)
-        ax0.text(2025.15, us_era_x[yr_h] * 0.87, lbl, color="#737373", fontsize=8.0, va="top")
+    ax0.axhline(us_era_x[2020], color="#dcdcdc", ls=":", lw=0.9, zorder=1)
+    ax0.text(2025.15, us_era_x[2020] - 0.14, "US 2020", color="#737373", fontsize=8.0, va="top")
 
     for key, col, lw, ls, alpha_band in [
         ("baseline_no_ai", C_GREY, 1.6, "--", 0.0),
-        ("plan_a_resource_exporter", C_AUS, 2.0, (0, (5, 2)), 0.08),
-        ("plan_a_us_no_reform", C_NORF, 2.2, "-", 0.09),
+        ("plan_a_resource_exporter", C_AUS, 2.0, (0, (3.5, 1.8)), 0.08),
+        ("plan_a_us_no_reform", C_NORF, 2.2, "-", 0.08),
         ("plan_a_row_aid_only", C_ROW, 2.2, "-", 0.10),
         ("plan_d_race_us", C_RACE, 2.1, "-", 0.11),
         ("plan_a_us_total", C_PLANA, 2.5, "-", 0.12),
     ]:
         yr, c, lo, hi = _full_range_ratio(runs_exact, sens, key)
         if alpha_band > 0:
-            ax0.fill_between(yr, lo, hi, color=col, alpha=alpha_band, lw=0, zorder=2)
+            ax0.fill_between(yr, lo, np.minimum(hi, 6.6), color=col, alpha=alpha_band, lw=0, zorder=2)
         ax0.plot(yr, c, color=col, lw=lw, ls=ls, zorder=4)
         if key == "plan_d_race_us":
             ax0.scatter([yr[-1]], [c[-1]], facecolor="#ffffff", edgecolor=col, s=36, lw=1.8, zorder=6)
-        else:
+        elif key != "plan_a_us_no_reform":
             ax0.scatter([yr[-1]], [c[-1]], color=col, s=20, zorder=5)
 
-    ax0.set_yscale("log")
-    ax0.set_ylim(0.04, 38)
-    ax0.set_yticks([0.1, 1, 10])
-    ax0.set_yticklabels(["0.1x", "1x", "10x"])
-    ax0.minorticks_off()
-    ax0.spines["left"].set_bounds(0.05, 30)
+    ax0.text(2033.75, 6.25, "↑ 21x", color=C_NORF, fontsize=8.6, fontweight="bold", ha="left", va="top")
+    ax0.set_ylim(-0.2, 6.6)
+    ax0.set_yticks([0, 2, 4, 6])
+    ax0.set_yticklabels(["0x", "2x", "4x", "6x"])
+    ax0.spines["left"].set_bounds(0, 6)
     ax0.set_title("1. Turchin unrest", loc="left", fontsize=10.6, fontweight="bold", pad=8)
-    ax0.set_ylabel("Multiple of 2025 (log, up = worse)", fontsize=9.0, color="#333333")
+    ax0.set_ylabel("Multiple of 2025 (up = worse)", fontsize=9.0, color="#333333")
 
     # Panel 2: Campante & Chor educated wage-advantage loss
     ax1 = axes[1]
@@ -286,43 +284,60 @@ def make_instability_figure(
     out_png: Path,
     thumb_png: Path,
 ) -> None:
+    """Model 1 detail on linear 0x-6.5x scale (matching Models 2 & 3); US no dividend rises off-top to 21x."""
     fig, ax = plt.subplots(figsize=(9.8, 5.2), dpi=200)
     fig.patch.set_facecolor("#ffffff")
     _style_axis(ax)
 
-    # Minimal 1-2 word historical US era landmarks
+    # Minimal 1-2 word historical US era landmarks (linear scale)
     ax.axhline(1.0, color="#d0d0d0", lw=0.8, zorder=1)
-    for yr_h, lbl in [(2020, "US 2020"), (2010, "US 2010"), (2000, "US 2000")]:
-        ax.axhline(us_era_x[yr_h], color="#dcdcdc", ls=":", lw=0.9, zorder=1)
-        ax.text(2025.15, us_era_x[yr_h] * 0.89, lbl, color="#737373", fontsize=8.5, va="top")
+    ax.axhline(us_era_x[2020], color="#dcdcdc", ls=":", lw=0.9, zorder=1)
+    ax.text(2025.15, us_era_x[2020] - 0.12, "US 2020 (0.67x)", color="#737373", fontsize=8.4, va="top")
+    ax.axhline(us_era_x[2010], color="#dcdcdc", ls=":", lw=0.9, zorder=1)
+    ax.text(2025.15, us_era_x[2010] - 0.10, "US 2010 (0.28x)", color="#737373", fontsize=8.4, va="top")
 
-    ax.plot([2032, 2032], [0.05, 30], color="#e5e5e5", ls=":", lw=1.0, zorder=1)
-    ax.text(2032.12, 28.5, "2032 permits", color="#737373", fontsize=8.3, va="top")
+    ax.plot([2032, 2032], [0, 6.2], color="#e5e5e5", ls=":", lw=1.0, zorder=1)
+    ax.text(2031.85, 6.15, "2032 permits", color="#737373", fontsize=8.3, va="top", ha="right")
 
     # Series with crisp 2-3 word direct labels
     specs = [
-        ("baseline_no_ai", C_GREY, 1.8, "--", 0.0, "Plan S pause", 1.07, False),
-        ("plan_a_resource_exporter", C_AUS, 2.2, (0, (5, 2)), 0.10, "Non-US (resources)", 0.85, True),
-        ("plan_a_us_no_reform", C_NORF, 2.4, "-", 0.10, "US no dividend", 1.0, True),
-        ("plan_a_row_aid_only", C_ROW, 2.5, "-", 0.12, "Non-US (services)", 1.05, True),
-        ("plan_a_us_total", C_PLANA, 2.6, "-", 0.14, "US Plan A", 1.0, True),
+        ("baseline_no_ai", C_GREY, 1.8, "--", 0.0, "Plan S pause", 0.06, False),
+        ("plan_a_resource_exporter", C_AUS, 2.2, (0, (3.5, 1.8)), 0.09, "Non-US (resources)", -0.08, True),
+        ("plan_a_row_aid_only", C_ROW, 2.5, "-", 0.11, "Non-US (services)", 0.0, True),
+        ("plan_a_us_total", C_PLANA, 2.6, "-", 0.13, "US Plan A", 0.02, True),
     ]
-    for key, col, lw, ls, alpha_b, lbl, ymult, bold in specs:
+    for key, col, lw, ls, alpha_b, lbl, yoff, bold in specs:
         yr, c, lo, hi = _full_range_ratio(runs_exact, sens, key)
         if alpha_b > 0:
-            ax.fill_between(yr, lo, hi, color=col, alpha=alpha_b, lw=0, zorder=2)
+            ax.fill_between(yr, lo, np.minimum(hi, 6.5), color=col, alpha=alpha_b, lw=0, zorder=2)
         ax.plot(yr, c, color=col, lw=lw, ls=ls, zorder=4)
         ax.scatter([yr[-1]], [c[-1]], color=col, s=26, zorder=5)
-        val_s = f"{c[-1]:.2f}x" if c[-1] < 1 else f"{c[-1]:.1f}x" if c[-1] < 10 else f"{c[-1]:.0f}x"
+        val_s = f"{c[-1]:.2f}x" if c[-1] < 1 else f"{c[-1]:.1f}x"
         ax.text(
             2035.3,
-            c[-1] * ymult,
+            c[-1] + yoff,
             f"{lbl} · {val_s}",
             color=col,
             fontsize=9.8,
             fontweight="bold" if bold else "normal",
             va="center",
         )
+
+    # US no dividend climbs cleanly off the linear 6.5x cap to 21x in 2035
+    y_nr, c_nr, lo_nr, hi_nr = _full_range_ratio(runs_exact, sens, "plan_a_us_no_reform")
+    ax.fill_between(y_nr, lo_nr, np.minimum(hi_nr, 6.5), color=C_NORF, alpha=0.09, lw=0, zorder=2)
+    ax.plot(y_nr, c_nr, color=C_NORF, lw=2.4, zorder=4)
+    ax.annotate(
+        "US no dividend · ↑ 21x\n(climbs off scale after 2033)",
+        xy=(2033.6, 6.35),
+        xytext=(2035.3, 6.1),
+        color=C_NORF,
+        fontsize=9.6,
+        fontweight="bold",
+        va="center",
+        ha="left",
+        arrowprops={"arrowstyle": "->", "color": C_NORF, "lw": 1.3},
+    )
 
     # US Race (ends 2031 before 2032 model break)
     y_d, c_d, lo_d, hi_d = _full_range_ratio(runs_exact, sens, "plan_d_race_us")
@@ -331,8 +346,8 @@ def make_instability_figure(
     ax.scatter([y_d[-1]], [c_d[-1]], facecolor="#ffffff", edgecolor=C_RACE, s=48, lw=2.0, zorder=6)
     ax.annotate(
         f"US Race · {c_d[-1]:.1f}x\n(breaks 2032)",
-        xy=(2030.9, c_d[-1] * 1.08),
-        xytext=(2029.2, 13.0),
+        xy=(2030.88, c_d[-1] + 0.14),
+        xytext=(2028.7, 5.15),
         color="#b45309",
         fontsize=9.6,
         fontweight="bold",
@@ -341,18 +356,16 @@ def make_instability_figure(
         arrowprops={"arrowstyle": "->", "color": C_RACE, "lw": 1.3, "connectionstyle": "arc3,rad=-0.12"},
     )
 
-    ax.set_yscale("log")
-    ax.set_xlim(2024.7, 2039.8)
-    ax.set_ylim(0.04, 38)
+    ax.set_xlim(2024.7, 2040.2)
+    ax.set_ylim(-0.25, 6.65)
     ax.set_xticks([2025, 2027, 2029, 2031, 2033, 2035])
-    ax.set_yticks([0.1, 0.5, 1, 5, 20])
-    ax.set_yticklabels(["0.1x", "0.5x", "1x", "5x", "20x"])
-    ax.minorticks_off()
-    ax.spines["left"].set_bounds(0.05, 30)
+    ax.set_yticks([0, 1, 2, 3, 4, 5, 6])
+    ax.set_yticklabels(["0x", "1x", "2x", "3x", "4x", "5x", "6x"])
+    ax.spines["left"].set_bounds(0, 6)
     ax.spines["bottom"].set_bounds(2025, 2035)
 
-    ax.set_ylabel("Multiple of 2025 PSI (log, up = worse)", fontsize=10.0, color="#222222", labelpad=8)
-    ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2039.8 - 2024.7))
+    ax.set_ylabel("Multiple of 2025 PSI (linear, up = worse)", fontsize=10.0, color="#222222", labelpad=8)
+    ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2040.2 - 2024.7))
     ax.set_title("1. Turchin: structural unrest pressure", loc="left", fontsize=12.4, fontweight="bold", color="#111111", pad=12)
 
     fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)

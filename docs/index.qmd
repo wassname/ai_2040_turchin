@@ -98,20 +98,20 @@ The models split sharply on **US Plan A** (blue): Turchin's model drops downward
 >
 > Source: Peter Turchin and Andrey Korotayev [@turchin2020].
 
-Turchin and Korotayev multiply declining worker pay, rising competition among elite aspirants, and rising government debt paired with public distrust [@turchin2020]. Because it was fitted on United States history from 1945 to 2020 (`PSI2020.R`), applying it to *AI 2040* requires explicit debt and distrust guesses (shaded bands). Dotted lines anchor the log scale to past United States turmoil eras: 2020 sat at 80.6 (about 31x calmer 1980 levels), so a further 2x to 5x jump above 2025 is a huge structural shift, while **US Race** breaks the model once human wages near zero in 2032.
+Turchin and Korotayev multiply declining worker pay, rising competition among elite aspirants, and rising government debt paired with public distrust [@turchin2020]. Because it was fitted on United States history from 1945 to 2020 (`PSI2020.R`), applying it to *AI 2040* requires explicit debt and distrust guesses (shaded bands). Dotted lines anchor the linear scale to past United States turmoil eras: 2020 sat at 80.6 (about 31x calmer 1980 levels), so a further 2x to 5x jump above 2025 is a huge structural shift, while **US no dividend** climbs off the top of the 6x cap to 21x and **US Race** breaks the model once human wages near zero in 2032.
 
 <!-- provenance: exact PSI2020.R reproduction + forward runs via src/ai_2040_turchin/turchin.py & scenarios.py -->
 ::: {.content-visible when-format="html"}
 ::: {.chart-card}
 <div id="chart-turchin" class="plotly-host">
-<img class="chart-fallback" src="./figures/psi_instability.png" alt="Turchin PSI unrest pressure from 2025 to 2035 (log scale, up = worse), anchored to US 2000, 2010, and 2020." />
+<img class="chart-fallback" src="./figures/psi_instability.png" alt="Turchin PSI unrest pressure from 2025 to 2035 (linear scale, up = worse), anchored to US 2010 and 2020." />
 </div>
 <div class="chart-caption">Shaded bands span Low to High debt and distrust guesses plus fixed-debt and per-worker wage checks. Calm 1980 US sits at 0.02x.</div>
 :::
 :::
 
 ::: {.content-visible when-format="gfm"}
-![Turchin structural unrest pressure from 2025 to 2035 relative to 2025, anchored to US 2000, 2010, and 2020.](figures/psi_instability.png){fig-alt="Log-scale line chart of Turchin PSI from 2025 to 2035 (up = worse). US no dividend reaches 21x, Non-US (services) 5.3x, US Race 3.8x in 2031 before breaking in 2032, Plan S pause 2.5x, Non-US (resources) 1.9x, and US Plan A 0.13x if debt drops."}
+![Turchin structural unrest pressure from 2025 to 2035 relative to 2025 (linear scale), anchored to US 2010 and 2020.](figures/psi_instability.png){fig-alt="Linear-scale line chart of Turchin PSI from 2025 to 2035 (up = worse, capped at 6x). US no dividend climbs off scale to 21x, Non-US (services) reaches 5.3x, US Race hits 3.8x in 2031 before breaking in 2032, Plan S pause 2.5x, Non-US (resources) 1.9x, and US Plan A drops to 0.13x if debt drops."}
 :::
 
 ## 2. Educated workers losing out (Campante & Chor)
