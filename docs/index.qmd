@@ -132,23 +132,23 @@ Technical details and code: plots `100% - (human_cog_share + human_phys_share)` 
 ![Non-human share of GDP from 2025 to 2035 anchored to ILOSTAT data for Australia, Norway, UAE, Qatar, and Venezuela.](figures/citizen_leverage.png){fig-alt="Line chart of non-human share of GDP from 2025 to 2035 (up = worse). Plan S pause stays near Norway at 54%, Non-US reaches 77% past UAE and Qatar, US Plan A reaches 92% past Venezuela, and US Race hits 100% in 2032."}
 :::
 
-## 3. State dependence (Selectorate theory, Bueno de Mesquita 2010)
+## 3. Who controls the pie (Selectorate theory, Bueno de Mesquita 2010)
 
 <!-- provenance: selectorate theory (Bueno de Mesquita & Smith 2010; Morrison 2009) evaluated directly on data/interim/econ_explorer_outputs.json -->
-Selectorate theory [@bdm2010; @morrison2009] tracks how much of citizen livelihoods and public revenue comes from concentrated non-tax rents rather than earned wages. It separates the two `P(Orwell)` failure modes cleanly: in **US Plan A**, adult dependence on state dividend checks climbs from 0% in 2031 to **91%** in 2035 (while federal AI permits reach 76% of GDP), whereas **US Race** sits at **0%** state dividends because private AI capital captures 100% of output directly. Note that household wealth Gini (`gini_wealth`) in the *AI 2040* Explorer actually falls in Plan A (from 0.80 in 2025 to 0.66 in 2035 and 0.54 by 2040, while uncomputed in Race) because Explorer assumes households save dividends, showing why state dependence flags Plan A's leverage risk where private Gini does not (details in [RESEARCH_JOURNAL.md](https://github.com/wassname/instability-2040/blob/main/RESEARCH_JOURNAL.md)).
+Selectorate theory [@bdm2010; @morrison2009] asks whether rulers still depend on working taxpayers for revenue. Splitting every dollar of GDP into **earned human wages**, **state or aid handouts**, and **unshared AI and capital rents** separates both `P(Orwell)` traps at once: **US Plan A** shifts from taxpayer democracy to **85% state handouts** (state rentierism), while **US no dividend** (91.5%) and **US Race** (100%) concentrate output in **private AI and capital** (techno-oligarchy). Private household wealth Gini actually falls under Plan A (0.80 to 0.66 by 2035) because *AI 2040*'s Explorer assumes households save dividends, yet control over the underlying AI-producing economy still concentrates (logged in [RESEARCH_JOURNAL.md](https://github.com/wassname/instability-2040/blob/main/RESEARCH_JOURNAL.md)).
 
 <!-- provenance: data/interim/econ_explorer_outputs.json via scripts/plot_psi.py -->
 ::: {.content-visible when-format="html"}
 ::: {.chart-card}
 <div id="chart-statedep" class="plotly-host">
-<img class="chart-fallback" src="./figures/state_dependence.png" alt="State transfer share of adult wages plus dividend from 2025 to 2035: US Plan A reaches 91%, Non-US resources 40%, Non-US services aid 32%, while US Race and Plan S stay at 0%." />
+<img class="chart-fallback" src="./figures/state_dependence.png" alt="Horizontal stacked bar chart splitting 100% of GDP into Earned human wages, State/aid handouts, and Unshared AI & capital rents: US today 54%/0%/46%, Plan S 46%/0%/54%, US Plan A 8.5%/85%/6.4%, US no dividend 8.5%/0%/91.5%, US Race 0%/0%/100%." />
 </div>
-<div class="chart-caption">Share of adult wage-plus-dividend income funded by state or foreign-aid transfers (excluding capital/land income). High values mark state rentier dependence (Plan A); 0% in Race marks private capital capture without redistribution.</div>
+<div class="chart-caption">Each bar sums to 100% of GDP at the evaluation year (2035; 2032 for US Race). Earned wages represent independent citizen leverage; handouts represent state or foreign-aid patronage; unshared capital represents private AI and asset concentration.</div>
 :::
 :::
 
 ::: {.content-visible when-format="gfm"}
-![State transfer share of adult wages plus dividend from 2025 to 2035: US Plan A reaches 91% state dependence while US Race stays at 0% (private capital capture).](figures/state_dependence.png){fig-alt="Line chart of state transfer share of adult wage plus dividend income from 2025 to 2035. US Plan A jumps from 0% in 2031 to 91% in 2035, Non-US resources reaches 40%, Non-US services aid reaches 32%, and US Race, US no dividend, and Plan S stay at 0%."}
+![Three-bucket GDP split into earned human wages, state/aid handouts, and unshared AI & capital rents: US Plan A flips to 85% state handouts while US Race hits 100% private capture.](figures/state_dependence.png){fig-alt="Horizontal stacked bar chart splitting 100% of GDP into Earned human wages, State/aid handouts, and Unshared AI & capital rents across US today, Plan S pause, Non-US resources, Non-US services, US Plan A, US no dividend, and US Race."}
 :::
 
 *AI 2040* flags this exact citizen-leverage danger on page 28 (citing *The Intelligence Curse* [@drago2025]):
