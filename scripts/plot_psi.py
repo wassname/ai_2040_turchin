@@ -120,10 +120,12 @@ def make_instability_figure(
     ax.spines["right"].set_visible(False)
     ax.grid(axis="y", color="#f0f0f0", linewidth=0.7, zorder=0)
 
-    # Reference baselines
+    # Reference baselines and 2032 inflection line
     ax.axhline(1.0, color="#cccccc", linestyle="-", linewidth=0.9, zorder=1)
-    ax.axhline(us_2020_x, color="#d4d4d4", linestyle=":", linewidth=1.0, zorder=1)
-    ax.text(2025.15, us_2020_x * 0.86, "US 2020 crisis peak (0.67x of 2025)", color="#666666", fontsize=9.0, va="top")
+    ax.axhline(us_2020_x, color="#d4d4d4", linestyle=":", linewidth=1.1, zorder=1)
+    ax.text(2025.15, us_2020_x * 0.86, "US 2020 crisis level (0.67x)", color="#666666", fontsize=9.0, va="top")
+    ax.plot([2032, 2032], [0.05, 30], color="#e5e5e5", linestyle=":", linewidth=1.1, zorder=1)
+    ax.text(2032.15, 29.0, "2032: AI permits start\n(Race breaks model)", color="#777777", fontsize=8.6, va="top", ha="left")
 
     # 1. Grey control: No-AI fitted trend / Plan S pause
     y_b, c_b, _, _ = _full_range_ratio(runs_exact, sens, "baseline_no_ai")
@@ -216,9 +218,9 @@ def make_instability_figure(
         color="#111111",
     )
     ax.set_title(
-        "Political Stress Indicator (exact PSI2020.R) on AI 2040 Economic Growth Explorer series; bands span fixed $37T debt to deficit priors",
+        "Turchin instability score vs 2025 (shaded bands show debt assumptions)",
         loc="left",
-        fontsize=9.2,
+        fontsize=9.6,
         color="#555555",
         pad=10,
     )
@@ -331,9 +333,9 @@ def make_leverage_figure(
         color="#111111",
     )
     ax.set_title(
-        "Published AI 2040 Economic Growth Explorer human labor share; US federal permit share from AI 2040 p. 18",
+        "Share of GDP earned by human workers (AI 2040)",
         loc="left",
-        fontsize=9.2,
+        fontsize=9.6,
         color="#555555",
         pad=10,
     )
@@ -369,7 +371,7 @@ def make_cognitive_premium_figure(
 
     # Horizontal parity reference: cognitive wage = physical wage (1.0x)
     ax.axhline(1.0, color="#cccccc", linestyle=":", linewidth=1.1, zorder=1)
-    ax.text(2025.15, 0.92, "Parity (1.0x: cognitive = physical)", color="#666666", fontsize=9.0, va="top")
+    ax.text(2025.15, 0.92, "1.0x breaking point:\neducated = manual pay", color="#666666", fontsize=9.0, va="top")
 
     # 1. Grey control: No-AI trend / Plan S 2029 pause (stays near pre-AI ~1.8x -> ~1.4x)
     yrs_s = np.arange(2025, 2036)
@@ -453,9 +455,9 @@ def make_cognitive_premium_figure(
         color="#111111",
     )
     ax.set_title(
-        "Cognitive-to-physical wage ratio (wc / wp) from AI 2040 Economic Growth Explorer; tests Campante & Chor (2012, 2014)",
+        "Educated cognitive wage divided by physical labor wage (AI 2040)",
         loc="left",
-        fontsize=9.2,
+        fontsize=9.6,
         color="#555555",
         pad=10,
     )
