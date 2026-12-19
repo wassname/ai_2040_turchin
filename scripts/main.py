@@ -97,7 +97,9 @@ def main() -> None:
         {"exact": runs_exact, "damped": runs_damped, "frozen": runs_frozen},
     )
 
-    md = build_results_markdown(hist, scenarios, runs_exact, runs_damped, runs_frozen, sens_struct)
+    md = build_results_markdown(
+        hist, scenarios, runs_exact, runs_damped, runs_frozen, sens_struct, args.interim_econ
+    )
     args.results_md.write_text(md, encoding="utf-8")
     print(md)
     print(f"\nWrote {traj_path} and {args.results_md}")

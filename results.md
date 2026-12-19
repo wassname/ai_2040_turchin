@@ -40,6 +40,16 @@
 
 <sub>Table: `2025 fiscal` holds Debt/GDP at 1.22 and Distrust at 0.78 (isolating pure wage/transfer effects). `$37T real debt` holds 2025 US real debt stock ($37.3T) fixed while Explorer GDP grows (`Debt/GDP = $37.3T / Y_t`). `Per-worker w` uses `HumShr / LFP` rebased to 2025, matching `PSI2020.R`'s per-worker wage-rate numerator. `Damped e` caps `|de/dt| <= 0.15/yr`. `Frozen e` holds `e` fixed at 2025 (`epsilon = (1 - 0.5*w)/e` still varies with `w`).</sub>
 
+## Debt-free companion indicators (Campante & Chor; Rentier / Selectorate)
+
+*Cognitive-to-physical wage ratio (`wc / wp`) and cognitive labor share (`human_cog_share`) computed directly from `data/interim/econ_explorer_outputs.json` with zero debt or distrust priors, alongside US federal permit-revenue share from AI 2040 p. 18 (0% in 2030, 80% in 2032, ~100% in 2034).*
+
+| AI 2040 trajectory      |   2025 cog/phys wage |   Trough cog/phys wage |   2025 cog share |   End cog share |
+|:------------------------|---------------------:|-----------------------:|-----------------:|----------------:|
+| US Plan A               |                1.81x |           0.71x (2032) |            39.2% |     4.4% (2035) |
+| US Race / Default World |                1.81x |           0.06x (2031) |            39.2% |     0.9% (2031) |
+| Rest of World (Plan A)  |                1.04x |           0.09x (2035) |            36.6% |     1.8% (2035) |
+
 ## Historical US PSI reproduction (`PSI2020.R`)
 
 *Exact reproduction of Turchin & Korotayev (2020, PLoS ONE, Fig. 2) from `data/raw/turchin2020/PSImodel2020.xlsx`. Note that in upstream `PSI2020.R`, wages after 2011 and debt/distrust after 2012 are linear extrapolations rather than observations.*
