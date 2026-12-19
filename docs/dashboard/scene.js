@@ -14,42 +14,43 @@ const months = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ')
 const clamp = x => Math.max(0, Math.min(1, x))
 const amount = x => x >= 1000 ? Math.round(x).toLocaleString('en-US') : x.toFixed(x >= 100 ? 0 : 1)
 const multiple = x => x.toFixed(x >= 5 ? 1 : 2) + '×'
-// BREAKING headlines: AI 2040 chapter events and milestones in the Explorer data, keyed by years after 2025.
+// News chyrons keyed by years after 2025: AI 2040 chapter events (BREAKING) and Explorer statistics (data releases).
 const cues = {
   A: [
-    [0, 'Workers still earn over half of US GDP'],
-    [2, 'Congress asks who will control the AIs'],
-    [3, 'AI tops the ballot in the 2028 election'],
-    [4, 'US and China sign slowdown agreement'],
-    [5, 'Plan A is established'],
-    [7, 'First Citizen’s Dividend: $44,600 per adult'],
-    [7.5, 'US starts sending AI aid abroad'],
-    [9, 'Fewer than half of US adults now work'],
-    [10, 'AI paused at top-expert level; dividend nears $1M'],
-    [11, 'Life after work: dividends hit 90% of GDP'],
-    [12, 'One in five US adults still works'],
-    [13, 'AI alignment is now a science'],
-    [14.5, 'One in eight US adults still works'],
-    [15, 'Passing the torch to AIs'],
+    [1, 'TECH', 'AI agents upend software jobs'],
+    [2, 'BREAKING', 'Congress passes AI Transparency Act'],
+    [3, 'POLITICS', 'AI tops the ballot in the 2028 election'],
+    [4, 'BREAKING', 'US and China sign slowdown agreement'],
+    [5, 'BREAKING', 'Plan A is established'],
+    [7, 'BREAKING', 'First Citizen’s Dividend: $44,600 per adult'],
+    [7.5, 'WORLD', 'US starts sending AI aid abroad'],
+    [9, 'JOBS', 'Fewer than half of US adults now work'],
+    [10, 'BREAKING', 'AI paused at top-expert level'],
+    [10.5, 'ECONOMY', 'Dividend nears $1M a year'],
+    [11, 'ECONOMY', 'Dividends hit 90% of US GDP'],
+    [12, 'JOBS', 'One in five US adults still works'],
+    [13, 'SCIENCE', 'AI alignment is now a science'],
+    [14.5, 'JOBS', 'One in eight US adults still works'],
+    [15, 'BREAKING', 'Pause ends: torch passes to AIs'],
   ],
   R: [
-    [0, 'Outside the US and China, workers earn 60% of GDP'],
-    [3, 'World fears AI power concentrating in the US'],
-    [4, 'US and China sign slowdown agreement'],
-    [7, 'Smaller nations win bigger shares of robots and chips'],
-    [7.5, 'First US aid payments reach adults abroad'],
-    [10, 'Fewer than half of adults abroad now work'],
-    [11, 'US and Chinese aid passes $40,000 per adult'],
-    [12, 'Wages fall to 4% of GDP outside the US and China'],
-    [14.6, 'Aid passes $500,000 per adult'],
-    [15, 'Passing the torch to AIs'],
+    [1, 'TECH', 'AI agents upend software jobs'],
+    [3, 'WORLD', 'Allies fear AI power concentrating in the US'],
+    [4, 'BREAKING', 'US and China sign slowdown agreement'],
+    [7, 'WORLD', 'Smaller nations win bigger shares of robots and chips'],
+    [7.5, 'BREAKING', 'First US aid payments reach adults abroad'],
+    [10, 'JOBS', 'Fewer than half of adults abroad now work'],
+    [11, 'ECONOMY', 'US and Chinese aid passes $40,000 per adult'],
+    [12, 'ECONOMY', 'Wages fall to 4% of GDP outside the US and China'],
+    [14.6, 'ECONOMY', 'Aid passes $500,000 per adult'],
+    [15, 'BREAKING', 'Pause ends: torch passes to AIs'],
   ],
   D: [
-    [0, 'Workers still earn over half of US GDP'],
-    [3, 'AI tops the ballot in the 2028 election'],
-    [4, 'No deal: US and China race to superintelligence'],
-    [5, 'AI research is now fully automated'],
-    [6, 'Superintelligence arrives; US GDP quadruples'],
+    [1, 'TECH', 'AI agents upend software jobs'],
+    [3, 'POLITICS', 'AI tops the ballot in the 2028 election'],
+    [4, 'BREAKING', 'No deal: US and China race to superintelligence'],
+    [5, 'BREAKING', 'AI research is now fully automated'],
+    [6, 'BREAKING', 'Superintelligence arrives; US GDP quadruples'],
   ],
 }
 
@@ -302,10 +303,13 @@ export function dashboard(c, data, econ, site) {
       text('⚠ OUTSIDE MODEL RANGE  /  PSI = NaN',365,330,25,flash?warning:paper,'center',true,690)
     } else {
       const cueTime = !race && year>6 && year<7 ? 7 : year
-      const [,caption] = cues[cut].findLast(([i]) => cueTime>=i)
-      rect(14,306,126,31,red)
-      text('BREAKING',77,330,21,paper,'center',true,116)
-      text(caption,154,331,25,paper,'left',false,562)
+      const cue = cues[cut].findLast(([i]) => cueTime>=i)
+      if (cue) {
+        const [,tag,caption]=cue
+        rect(14,306,126,31,tag==='BREAKING'?red:'#3d4654')
+        text(tag,77,330,21,paper,'center',true,116)
+        text(caption,154,331,25,paper,'left',false,562)
+      }
     }
     // Move meters out of the dancer's path without stretching their scales.
     const left=25-19*clamp((-shift-35)/60)
