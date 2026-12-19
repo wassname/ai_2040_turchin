@@ -129,47 +129,47 @@ def make_figure(hist_csv: Path, traj_csv: Path, out_png: Path, thumb_png: Path) 
             )
         return int(yrs[-1]), float(c["psi"][valid][-1])
 
-    # 1. Recessive grey control: No-AI continuation & Plan S (2029 pause = 298 vs 299)
+    # 1. Recessive grey control: No-AI fitted-slope continuation
     y_end_base, p_end_base = plot_series("baseline_no_ai", "#888888", lw=1.7, ls="--", band_alpha=0.0, zorder=3)
     ax.scatter([y_end_base], [p_end_base], color="#888888", s=20, zorder=4)
     ax.text(
         2036.5,
         p_end_base * 1.02,
-        f"No-AI trend & Plan S pause ({p_end_base:.0f})",
+        f"No-AI fitted trend ({p_end_base:.0f})",
         color="#555555",
         fontsize=9.8,
         va="center",
     )
 
-    # 2. Plan A without permit tax reform (p. 17 warning)
+    # 2. Plan A without permit tax reform (p. 17 warning, deficit-spiral debt prior)
     y_end_nr, p_end_nr = plot_series("plan_a_us_no_reform", "#b91c1c", lw=2.5, band_alpha=0.22, zorder=5)
     ax.scatter([y_end_nr], [p_end_nr], color="#b91c1c", s=26, zorder=6)
     ax.text(
         2036.5,
         p_end_nr,
-        f"Plan A without tax reform ({p_end_nr:,.0f})",
+        f"Plan A without tax reform ({p_end_nr:,.0f})\ndeficit-spiral prior; 143 at fixed $37T debt",
         color="#991b1b",
-        fontsize=10.2,
+        fontsize=9.8,
         fontweight="bold",
         va="center",
     )
 
-    # 3. Plan D: Race / AI 2027 Default World (breaks domain in 2032)
+    # 3. Plan D: Race / AI 2040 Default World (cutoff w < 0.05 hit in 2032)
     y_end_d, p_end_d = plot_series("plan_d_race_us", "#d97706", lw=2.4, band_alpha=0.15, zorder=5)
     ax.scatter([y_end_d], [p_end_d], facecolor="#ffffff", edgecolor="#d97706", s=46, linewidth=2.0, zorder=6)
     ax.annotate(
-        f"Plan D Race / AI 2027 ({p_end_d:.0f} in 2031;\nmodel breaks in 2032 at 0.01% wage share)",
+        f"Plan D Race / Default World ({p_end_d:.0f} in 2031;\nHumShr hits 0.01% in 2032; 84 at fixed $37T debt)",
         xy=(y_end_d - 0.3, p_end_d * 1.05),
         xytext=(2022.0, 1250),
         color="#b45309",
-        fontsize=9.6,
+        fontsize=9.3,
         fontweight="bold",
         ha="right",
         va="center",
         arrowprops={"arrowstyle": "->", "color": "#d97706", "lw": 1.4, "connectionstyle": "arc3,rad=-0.18"},
     )
 
-    # 4. Plan A with Citizen's Dividend + companion dashed line for earned wage share only
+    # 4. Plan A with Citizen's Dividend + companion dotted line for earned wage share only
     y_end_w, p_end_w = plot_series("plan_a_us_wage_only", "#1d4ed8", lw=1.7, ls=":", band_alpha=0.0, zorder=4)
     ax.scatter([y_end_w], [p_end_w], color="#1d4ed8", s=20, zorder=5)
     ax.text(
@@ -186,15 +186,15 @@ def make_figure(hist_csv: Path, traj_csv: Path, out_png: Path, thumb_png: Path) 
     ax.text(
         2036.5,
         p_end_tot,
-        f"Plan A + Dividend ({p_end_tot:.0f})\n91% of adult income is state transfer",
+        f"Plan A + Dividend ({p_end_tot:.0f}; 156 at 2025 debt)\n91% of wages + dividend is state transfer",
         color="#1e3a8a",
-        fontsize=10.2,
+        fontsize=9.8,
         fontweight="bold",
         va="center",
     )
 
     ax.set_yscale("log")
-    ax.set_xlim(1959, 2070)
+    ax.set_xlim(1959, 2076)
     ax.set_ylim(1.1, 5500)
     ax.set_xticks([1960, 1970, 1980, 1990, 2000, 2010, 2020, 2030, 2035])
     ax.set_yticks([2, 10, 100, 1000])
@@ -208,21 +208,21 @@ def make_figure(hist_csv: Path, traj_csv: Path, out_png: Path, thumb_png: Path) 
     ax.grid(axis="y", color="#f0f0f0", linewidth=0.7, zorder=0)
 
     ax.set_ylabel("Political Stress Indicator (PSI, log scale)", fontsize=10.8, color="#222222", labelpad=8)
-    ax.set_xlabel("Year", fontsize=10.5, color="#222222", labelpad=6, x=(1997.5 - 1959) / (2070 - 1959))
+    ax.set_xlabel("Year", fontsize=10.5, color="#222222", labelpad=6, x=(1997.5 - 1959) / (2076 - 1959))
 
     fig.suptitle(
-        "AI displacement drives Turchin stress up; Plan A cuts it only via 91% state transfers",
+        "Turchin stress depends heavily on debt assumptions; Plan A calms it via debt drop & transfers",
         x=0.09,
         y=0.955,
         ha="left",
-        fontsize=12.6,
+        fontsize=11.9,
         fontweight="bold",
         color="#111111",
     )
     ax.set_title(
-        "US Political Stress Indicator (exact PSI2020.R equations) on AI 2040 Economic Growth Explorer trajectories; bands show debt and distrust priors",
+        "US Political Stress Indicator (exact PSI2020.R equations) on AI 2040 Economic Growth Explorer trajectories; bands show low–high fiscal/trust priors",
         loc="left",
-        fontsize=9.4,
+        fontsize=9.2,
         color="#555555",
         pad=10,
     )

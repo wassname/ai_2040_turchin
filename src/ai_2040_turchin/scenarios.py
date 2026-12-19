@@ -3,11 +3,15 @@
 Sources:
   - data/interim/econ_explorer_outputs.json (exported from ai-2040.com/econ-explorer)
   - data/raw/ai2040/ai-2040-plan-a.md (Plan A pp. 17-28; Plans B, C, D, S pp. 78-89)
-  - data/raw/ai2040/plans_comparison.xlsx (author P(extreme COP | alignment) estimates)
+  - data/raw/ai2040/plans_comparison.xlsx (author P(extreme COP | alignment) & P(great | alignment))
   - data/raw/ai2027/ai-2027-{main,race,slowdown}.md (OpenBrain net approval -35%, power concentration)
 
 Every unpublished input (Debt/GDP, Distrust, and wage share in prose-only branches B and S)
 carries explicit Low-stress / Central / High-stress uncertainty paths.
+Sensitivity helpers also expose:
+  - per-employed-worker wage (HumShr / LFP, matching PSI2020.R wage-rate numerator)
+  - constant real 2025 US debt stock ($37.3T / Y_t, testing GDP-growth dilution vs deficit spiral)
+  - constant 2025 Debt/GDP (1.22) and Distrust (0.78) to isolate pure wage/transfer effects
 """
 from __future__ import annotations
 
@@ -22,12 +26,13 @@ from .turchin import EliteMode, simulate_psi
 YEARS_2020_2035 = np.arange(2020, 2036, dtype=int)
 
 # 2020->2025 US macro bridge anchored to Turchin 2020 endpoints and 2025 actuals:
-#   w[2025] = 0.585 (US labor share ~54.4% in PARAMS_US vs 56% in 2020; Turchin linear trend gives 0.548)
-#   Debt/GDP[2025] = 1.22 (FRED GFDEGDQ188S federal debt/GDP ~122%)
+#   w[2025] = 0.585 (US labor share ~54.4% in PARAMS_US vs 56% in 2020)
+#   Debt/GDP[2025] = 1.22 (FRED GFDEGDQ188S federal debt/GDP ~122%; ~$37.3T on $30.6T GDP)
 #   Distrust[2025] = 0.78 (Pew Research US government distrust ~78%)
 US_W_2025 = 0.585
 US_DEBT_2025 = 1.22
 US_DIST_2025 = 0.78
+US_REAL_DEBT_2025_USD = US_DEBT_2025 * 30.6e12  # $37.33T in 2025 dollars
 
 
 @dataclass(frozen=True)
@@ -36,15 +41,19 @@ class ScenarioSpec:
     label: str
     group: str  # "econ_explorer", "prose_branch", "control"
     region: str  # "US" or "RoW"
-    eval_year: int  # 2035 for most; 2031 for Plan D (domain breaks in 2032)
+    eval_year: int  # 2035 for most; 2031 for Plan D (cutoff w < 0.05 hit in 2032)
     is_subrow: bool
     is_control: bool
-    p_cop_given_align: str  # Author estimate from plans_comparison.xlsx where published
-    transfer_share_eval: float  # Share of adult income from state transfers at eval_year
+    author_cop_note: str  # Published plans_comparison.xlsx estimate (metric named explicitly)
+    transfer_share_eval: float  # UBI / (wage + UBI) at eval_year (excludes capital/land income)
     provenance: str
     assumption_note: str
-    # Uncertainty bands: keys "low", "central", "high" (low = lower PSI stress, high = higher PSI stress)
     bands: dict[str, dict[str, np.ndarray]]
+    # Optional sensitivity paths (central Debt/Distrust, alternative wage or debt assumptions)
+    worker_rel_wage: np.ndarray | None = None
+    const_real_debt: np.ndarray | None = None
+    const_2025_debt: np.ndarray | None = None
+    const_2025_distrust: np.ndarray | None = None
 
 
 def _interp(years: np.ndarray, anchors: dict[int, float]) -> np.ndarray:
@@ -100,6 +109,23 @@ def _us_rel_wage_from_econ(
     return out, xfer_share_2035
 
 
+def _us_const_real_debt_ratio(years: np.ndarray, d_2020: float, econ_rows: dict[int, dict]) -> np.ndarray:
+    """Debt/GDP if US real debt stays fixed at 2025 stock ($37.3T) while Explorer GDP grows."""
+    out = np.zeros(len(years), dtype=float)
+    last_valid = US_DEBT_2025
+    for i, yr in enumerate(years):
+        y = int(yr)
+        if y < 2025:
+            t = (y - 2020) / 5.0
+            out[i] = d_2020 + t * (US_DEBT_2025 - d_2020)
+        elif y in econ_rows and float(econ_rows[y]["Y"]) > 0:
+            last_valid = US_REAL_DEBT_2025_USD / float(econ_rows[y]["Y"])
+            out[i] = last_valid
+        else:
+            out[i] = last_valid
+    return out
+
+
 def _row_rel_wage_from_econ(
     years: np.ndarray,
     econ_rows: dict[int, dict],
@@ -137,7 +163,7 @@ def _row_rel_wage_from_econ(
 
 
 def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -> list[ScenarioSpec]:
-    """Construct all published AI 2040 / AI 2027 scenarios plus control baseline."""
+    """Construct all published AI 2040 / AI 2027 scenarios plus fitted-slope control baseline."""
     econ = json.loads(econ_json_path.read_text(encoding="utf-8"))
     plan_a_us = _econ_year_map(econ, "plan_a_us")
     plan_a_row = _econ_year_map(econ, "plan_a_row")
@@ -154,7 +180,13 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
     us_urb = _interp(years, {2020: u_2020, 2025: 0.836, 2035: 0.840})
     us_a20 = _interp(years, {2020: a_2020, 2025: 12.8 / 60.0, 2035: 12.5 / 60.0})
 
-    # Shared RoW demographic paths (non-hub developing/middle-income baseline; UN WPP 2025-2035)
+    # Fixed-2025 US fiscal/trust paths for isolating pure wage/transfer effects
+    us_const_debt = _interp(years, {2020: d_2020, 2025: US_DEBT_2025, 2035: US_DEBT_2025})
+    us_const_dist = _interp(years, {2020: t_2020, 2025: US_DIST_2025, 2035: US_DIST_2025})
+    pa_real_debt = _us_const_real_debt_ratio(years, d_2020, plan_a_us)
+    def_real_debt = _us_const_real_debt_ratio(years, d_2020, default_us)
+
+    # Shared RoW demographic paths (single RoW aggregate; UN WPP 2025-2035)
     row_urb = _interp(years, {2020: 0.56, 2025: 0.58, 2035: 0.62})
     row_a20 = _interp(years, {2020: 16.5 / 60.0, 2025: 16.0 / 60.0, 2035: 15.2 / 60.0})
 
@@ -181,6 +213,7 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
 
     # 1. Plan A (US, Total Income = Wages + Citizen's Dividend)
     rw_pa_tot, xfer_pa = _us_rel_wage_from_econ(years, w_2020, plan_a_us, include_ubi=True)
+    rw_pa_tot_w, _ = _us_rel_wage_from_econ(years, w_2020, plan_a_us, include_ubi=True, worker_only=True)
     scenarios.append(
         ScenarioSpec(
             key="plan_a_us_total",
@@ -190,10 +223,10 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
             eval_year=2035,
             is_subrow=False,
             is_control=False,
-            p_cop_given_align="38% non-great|align",
+            author_cop_note="38% non-great given align (not COP alone)",
             transfer_share_eval=xfer_pa,
             provenance="econ-explorer plan_a_us (HumShr + UBI/GDP)",
-            assumption_note="Published permit tax ($52T in 2032, $390T in 2035) cuts Debt/GDP to 0.15 [0.08-0.35]; Distrust prior 0.65 [0.50-0.82].",
+            assumption_note="Assumes permit revenue ($390T in 2035) or GDP growth cuts Debt/GDP to 0.15 [0.08-0.35], Distrust 0.65 [0.50-0.82]; at fixed 2025 Debt/Distrust, PSI is 156.",
             bands=make_us_bands(
                 rw_pa_tot,
                 rw_pa_tot,
@@ -209,11 +242,16 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
                     "high": {2031: 0.84, 2035: 0.82},
                 },
             ),
+            worker_rel_wage=None,
+            const_real_debt=pa_real_debt,
+            const_2025_debt=us_const_debt,
+            const_2025_distrust=us_const_dist,
         )
     )
 
-    # 2. Sub-row: Plan A (US, Earned Wage Share Only — isolating citizen economic leverage)
+    # 2. Sub-row: Plan A (US, Earned Wage Share Only — same Plan A macro, excluding dividend from metric)
     rw_pa_wage, _ = _us_rel_wage_from_econ(years, w_2020, plan_a_us, include_ubi=False)
+    rw_pa_wage_w, _ = _us_rel_wage_from_econ(years, w_2020, plan_a_us, include_ubi=False, worker_only=True)
     scenarios.append(
         ScenarioSpec(
             key="plan_a_us_wage_only",
@@ -223,10 +261,10 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
             eval_year=2035,
             is_subrow=True,
             is_control=False,
-            p_cop_given_align="38% non-great|align",
+            author_cop_note="38% non-great given align",
             transfer_share_eval=0.0,
             provenance="econ-explorer plan_a_us (HumShr only; 54.4%->8.5%)",
-            assumption_note="Holds Plan A Debt/GDP and Distrust fixed; removes Citizen's Dividend from RelWage to isolate earned bargaining power (91% transfer-dependent in 2035).",
+            assumption_note="Same Plan A macro and Debt/Distrust, omitting dividend from RelWage (91% of wages+dividend is state transfer; excludes asset income). Per-worker wage gives 68.",
             bands=make_us_bands(
                 rw_pa_wage,
                 rw_pa_wage,
@@ -242,23 +280,27 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
                     "high": {2031: 0.84, 2035: 0.82},
                 },
             ),
+            worker_rel_wage=rw_pa_wage_w,
+            const_real_debt=pa_real_debt,
+            const_2025_debt=us_const_debt,
+            const_2025_distrust=us_const_dist,
         )
     )
 
-    # 3. Sub-row: Plan A (US, No Permit Tax / No Dividend — p. 17 tax-base collapse warning)
+    # 3. Sub-row: Plan A (US, No Permit Tax / No Dividend — p. 17 tax-base warning, deficit-spiral debt prior)
     scenarios.append(
         ScenarioSpec(
             key="plan_a_us_no_reform",
-            label="Plan A: US (no permit tax / no dividend, p. 17)",
+            label="Plan A: US (no permit tax, deficit-spiral debt, p. 17)",
             group="econ_explorer",
             region="US",
             eval_year=2035,
             is_subrow=True,
             is_control=False,
-            p_cop_given_align="n/a",
+            author_cop_note="n/a",
             transfer_share_eval=0.0,
-            provenance="econ-explorer plan_a_us HumShr + AI 2040 p. 17 tax warning",
-            assumption_note="Same HumShr collapse (54.4%->8.5%) without permit tax reform; Debt/GDP rises to 1.95 [1.60-2.40], Distrust to 0.90 [0.82-0.96].",
+            provenance="econ-explorer plan_a_us HumShr (holds Plan A LFP fixed) + p. 17 tax-base warning",
+            assumption_note="Deficit-spiral prior Debt/GDP 1.95 [1.60-2.40], Distrust 0.90 [0.82-0.96]. If real debt stays fixed at $37.3T as GDP grows 11x, Debt/GDP=0.11 and PSI=143.",
             bands=make_us_bands(
                 rw_pa_wage,
                 rw_pa_wage,
@@ -274,24 +316,68 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
                     "high": {2030: 0.85, 2035: 0.96},
                 },
             ),
+            worker_rel_wage=rw_pa_wage_w,
+            const_real_debt=pa_real_debt,
+            const_2025_debt=us_const_debt,
+            const_2025_distrust=us_const_dist,
         )
     )
 
-    # 4. Plan A (Rest of World — non-hub nations receiving foreign aid only)
+    # 4. Plan D: Race / AI 2040 Default World (US) — exact econ-explorer default_world_us
+    rw_def_us, _ = _us_rel_wage_from_econ(years, w_2020, default_us, include_ubi=False)
+    rw_def_us_w, _ = _us_rel_wage_from_econ(years, w_2020, default_us, include_ubi=False, worker_only=True)
+    rw_def_us = np.where(np.isnan(rw_def_us), rw_def_us[years == 2034][0], rw_def_us)
+    rw_def_us_w = np.where(np.isnan(rw_def_us_w), rw_def_us_w[years == 2034][0], rw_def_us_w)
+    scenarios.append(
+        ScenarioSpec(
+            key="plan_d_race_us",
+            label="Plan D: Race / AI 2040 Default World (US)",
+            group="econ_explorer",
+            region="US",
+            eval_year=2031,
+            is_subrow=False,
+            is_control=False,
+            author_cop_note="35% extreme COP given align",
+            transfer_share_eval=0.0,
+            provenance="econ-explorer default_world_us (AI 2040 p. 85 shifts AI 2027 takeoff to 2030)",
+            assumption_note="Evaluated 2031 (same-year control=203; HumShr hits 0.01% in 2032, below w=0.05 cutoff). Deficit prior Debt/GDP=1.45; fixed $37.3T real debt on $139.5T Y gives PSI=84.",
+            bands=make_us_bands(
+                rw_def_us,
+                rw_def_us,
+                rw_def_us,
+                debt_anchors={
+                    "low": {2030: 1.28, 2031: 1.30, 2035: 1.55},
+                    "central": {2030: 1.32, 2031: 1.45, 2035: 1.90},
+                    "high": {2030: 1.38, 2031: 1.65, 2035: 2.40},
+                },
+                dist_anchors={
+                    "low": {2030: 0.78, 2031: 0.78, 2035: 0.85},
+                    "central": {2030: 0.82, 2031: 0.85, 2035: 0.92},
+                    "high": {2030: 0.86, 2031: 0.92, 2035: 0.96},
+                },
+            ),
+            worker_rel_wage=rw_def_us_w,
+            const_real_debt=def_real_debt,
+            const_2025_debt=us_const_debt,
+            const_2025_distrust=us_const_dist,
+        )
+    )
+
+    # 5. Plan A (Rest of World — counterfactual foreign-aid-only allocation on RoW aggregate)
     rw_row_aid, xfer_row_aid = _row_rel_wage_from_econ(years, plan_a_row, mode="aid_only")
     scenarios.append(
         ScenarioSpec(
             key="plan_a_row_aid_only",
-            label="Plan A: Rest of World (non-hub, foreign aid only)",
+            label="Plan A: RoW aggregate (counterfactual: foreign aid only)",
             group="econ_explorer",
             region="RoW",
             eval_year=2035,
             is_subrow=False,
             is_control=False,
-            p_cop_given_align="n/a",
+            author_cop_note="n/a",
             transfer_share_eval=xfer_row_aid,
-            provenance="econ-explorer plan_a_row (HumShr + US/CN aid; no domestic permits)",
-            assumption_note="US+CN aid is $14.5K/adult (10.5% of RoW GDP) in 2035 while HumShr drops 59.9%->22.8% (4.4% by 2037); Debt/GDP prior 0.65->1.05 [0.80-1.35].",
+            provenance="econ-explorer plan_a_row (HumShr + US/CN aid; excludes domestic permit UBI)",
+            assumption_note="Not US-calibrated; ratio is vs own 2025 baseline (5.33x). Single RoW aggregate with US+CN aid ($14.5K/adult, 10.5% of Y) and Debt/GDP prior 0.65->1.05 [0.80-1.35].",
             bands={
                 b: {
                     "rel_wage": rw_row_aid,
@@ -309,21 +395,21 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
         )
     )
 
-    # 5. Sub-row: Plan A (Rest of World — permit-holding treaty hubs with full domestic UBI)
+    # 6. Sub-row: Plan A (Rest of World — full RoW aggregate including domestic treaty permit UBI)
     rw_row_full, xfer_row_full = _row_rel_wage_from_econ(years, plan_a_row, mode="full_treaty")
     scenarios.append(
         ScenarioSpec(
             key="plan_a_row_full_treaty",
-            label="Plan A: Rest of World (treaty hubs w/ domestic permits)",
+            label="Plan A: RoW aggregate (with domestic permit UBI)",
             group="econ_explorer",
             region="RoW",
             eval_year=2035,
             is_subrow=True,
             is_control=False,
-            p_cop_given_align="n/a",
+            author_cop_note="n/a",
             transfer_share_eval=xfer_row_full,
             provenance="econ-explorer plan_a_row (HumShr + full domestic permit UBI)",
-            assumption_note="Assumes domestic 45% treaty permit revenue ($103.6K/adult UBI in 2035) is collected and redistributed; Debt/GDP falls to 0.25 [0.15-0.45].",
+            assumption_note="Ratio is vs own 2025 baseline (0.52x). Counterfactual assuming full 45% RoW permit pool ($103.6K/adult UBI) is redistributed and Debt/GDP falls to 0.25 [0.15-0.45].",
             bands={
                 b: {
                     "rel_wage": rw_row_full,
@@ -341,93 +427,23 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
         )
     )
 
-    # 6. Plan D: Race / AI 2027 Default World (US) — exact econ-explorer default_world_us
-    rw_def_us, _ = _us_rel_wage_from_econ(years, w_2020, default_us, include_ubi=False)
-    # Fill 2035 with 2034 singularity value (0.0001) so arrays have uniform length; eval_year=2031
-    rw_def_us = np.where(np.isnan(rw_def_us), rw_def_us[years == 2034][0], rw_def_us)
-    scenarios.append(
-        ScenarioSpec(
-            key="plan_d_race_us",
-            label="Plan D: Race / AI 2027 Default World (US)",
-            group="econ_explorer",
-            region="US",
-            eval_year=2031,
-            is_subrow=False,
-            is_control=False,
-            p_cop_given_align="35%",
-            transfer_share_eval=0.0,
-            provenance="econ-explorer default_world_us (HumShr 54.4%->21.2% in 2031, 0.01% in 2032)",
-            assumption_note="Evaluated at 2031 (last valid year before HumShr hits 0.01% in 2032 and breaks PSI domain); no UBI, Debt/GDP 1.45 [1.30-1.65], Distrust 0.85 [0.78-0.92].",
-            bands=make_us_bands(
-                rw_def_us,
-                rw_def_us,
-                rw_def_us,
-                debt_anchors={
-                    "low": {2030: 1.28, 2031: 1.30, 2035: 1.55},
-                    "central": {2030: 1.32, 2031: 1.45, 2035: 1.90},
-                    "high": {2030: 1.38, 2031: 1.65, 2035: 2.40},
-                },
-                dist_anchors={
-                    "low": {2030: 0.78, 2031: 0.78, 2035: 0.85},
-                    "central": {2030: 0.82, 2031: 0.85, 2035: 0.92},
-                    "high": {2030: 0.86, 2031: 0.92, 2035: 0.96},
-                },
-            ),
-        )
-    )
-
-    # 7. Plan B: Sabotage / Nationalized US Project (prose branch, pp. 78-80)
-    rw_b_low = _interp(years, {2020: w_2020, 2025: US_W_2025, 2030: 0.547, 2035: 0.40})
-    rw_b_cen = _interp(years, {2020: w_2020, 2025: US_W_2025, 2030: 0.547, 2035: 0.30})
-    rw_b_high = _interp(years, {2020: w_2020, 2025: US_W_2025, 2030: 0.547, 2035: 0.18})
-    scenarios.append(
-        ScenarioSpec(
-            key="plan_b_sabotage_us",
-            label="Plan B: Sabotage / Nationalized Project (US, prose branch)",
-            group="prose_branch",
-            region="US",
-            eval_year=2035,
-            is_subrow=False,
-            is_control=False,
-            p_cop_given_align="35%",
-            transfer_share_eval=0.0,
-            provenance="AI 2040 pp. 78-80 + plans_comparison.xlsx (not in econ-explorer)",
-            assumption_note="Prose-mapped prior: military/R&D priority slows civilian automation vs Plan D (w 0.30 [0.40-0.18]) with no permit dividend; war/subsidy Debt/GDP 1.85 [1.55-2.25], secrecy Distrust 0.88 [0.80-0.95].",
-            bands=make_us_bands(
-                rw_b_low,
-                rw_b_cen,
-                rw_b_high,
-                debt_anchors={
-                    "low": {2030: 1.32, 2035: 1.55},
-                    "central": {2030: 1.38, 2035: 1.85},
-                    "high": {2030: 1.45, 2035: 2.25},
-                },
-                dist_anchors={
-                    "low": {2030: 0.79, 2035: 0.80},
-                    "central": {2030: 0.83, 2035: 0.88},
-                    "high": {2030: 0.88, 2035: 0.95},
-                },
-            ),
-        )
-    )
-
-    # 8. Plan S: Shutdown / 2029 Global Moratorium (prose branch, pp. 86-89)
+    # 7. Plan S: Shutdown / 2029 Global Moratorium (prose branch, pp. 86-89)
     rw_s_low = _interp(years, {2020: w_2020, 2025: US_W_2025, 2029: 0.550, 2035: 0.53})
     rw_s_cen = _interp(years, {2020: w_2020, 2025: US_W_2025, 2029: 0.550, 2035: 0.49})
     rw_s_high = _interp(years, {2020: w_2020, 2025: US_W_2025, 2029: 0.550, 2035: 0.43})
     scenarios.append(
         ScenarioSpec(
             key="plan_s_shutdown_us",
-            label="Plan S: 2029 Global Moratorium (US, prose branch)",
+            label="Plan S: 2029 Global Moratorium (US, prose prior)",
             group="prose_branch",
             region="US",
             eval_year=2035,
             is_subrow=False,
             is_control=False,
-            p_cop_given_align="low (near-term); deal collapse risk",
+            author_cop_note="qualitative: lower near-term, deal-collapse risk",
             transfer_share_eval=0.0,
-            provenance="AI 2040 pp. 86-89 (automation frontier frozen at 2029 20% level)",
-            assumption_note="Prose-mapped prior: scaffolding gently lowers w to 0.49 [0.53-0.43] preserving human labor share; baseline Debt/GDP 1.45 [1.30-1.60], Distrust 0.80 [0.72-0.88].",
+            provenance="AI 2040 pp. 86-89 (unquantified pause + scaffolding branch)",
+            assumption_note="Prose prior (not in Explorer): RelWage 0.49 [0.53-0.43] (~45.5% implied HumShr), Debt/GDP 1.45 [1.30-1.60], Distrust 0.80 [0.72-0.88].",
             bands=make_us_bands(
                 rw_s_low,
                 rw_s_cen,
@@ -443,45 +459,102 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
                     "high": {2030: 0.83, 2035: 0.88},
                 },
             ),
+            const_2025_debt=us_const_debt,
+            const_2025_distrust=us_const_dist,
         )
     )
 
-    # 9. Control: US Baseline Continuation (No AI Shock — Turchin PSI2020.R linear trends)
-    rw_base_low = _interp(years, {2020: w_2020, 2025: US_W_2025, 2035: 0.54})
-    rw_base_cen = _interp(years, {2020: w_2020, 2025: US_W_2025, 2035: 0.50})
-    rw_base_high = _interp(years, {2020: w_2020, 2025: US_W_2025, 2035: 0.46})
+    # 8. Plan B: Sabotage / Nationalized US Project (prose branch, pp. 78-80; forks to handoff/war in 2031)
+    rw_b_low = _interp(years, {2020: w_2020, 2025: US_W_2025, 2030: 0.547, 2035: 0.40})
+    rw_b_cen = _interp(years, {2020: w_2020, 2025: US_W_2025, 2030: 0.547, 2035: 0.30})
+    rw_b_high = _interp(years, {2020: w_2020, 2025: US_W_2025, 2030: 0.547, 2035: 0.18})
+    scenarios.append(
+        ScenarioSpec(
+            key="plan_b_sabotage_us",
+            label="Plan B: Sabotage / Nationalized Project (US, prose prior)",
+            group="prose_branch",
+            region="US",
+            eval_year=2035,
+            is_subrow=False,
+            is_control=False,
+            author_cop_note="35% extreme COP given align",
+            transfer_share_eval=0.0,
+            provenance="AI 2040 pp. 78-80 (forks to handoff/war in 2031; 2035 conditional)",
+            assumption_note="Conditional prose prior (not in Explorer): RelWage 0.30 [0.40-0.18] with no permit dividend; war/subsidy Debt/GDP 1.85 [1.55-2.25], secrecy Distrust 0.88 [0.80-0.95].",
+            bands=make_us_bands(
+                rw_b_low,
+                rw_b_cen,
+                rw_b_high,
+                debt_anchors={
+                    "low": {2030: 1.32, 2035: 1.55},
+                    "central": {2030: 1.38, 2035: 1.85},
+                    "high": {2030: 1.45, 2035: 2.25},
+                },
+                dist_anchors={
+                    "low": {2030: 0.79, 2035: 0.80},
+                    "central": {2030: 0.83, 2035: 0.88},
+                    "high": {2030: 0.88, 2035: 0.95},
+                },
+            ),
+            const_2025_debt=us_const_debt,
+            const_2025_distrust=us_const_dist,
+        )
+    )
+
+    # 9. Control: US Baseline Continuation using EXACT fitted PSI2020.R linear slopes from 2025
+    rw_slope = float(hist["rw_slope"])       # -0.01070 / yr
+    debt_slope = float(hist["debt_slope"])   # +0.01424 / yr
+    dist_slope = float(hist["dist_slope"])   # +0.00371 / yr
+    w_base_35 = US_W_2025 + 10.0 * rw_slope       # 0.478
+    d_base_35 = US_DEBT_2025 + 10.0 * debt_slope  # 1.362
+    t_base_35 = US_DIST_2025 + 10.0 * dist_slope  # 0.817
+
+    rw_base_low = _interp(years, {2020: w_2020, 2025: US_W_2025, 2035: w_base_35 + 0.04})
+    rw_base_cen = _interp(years, {2020: w_2020, 2025: US_W_2025, 2035: w_base_35})
+    rw_base_high = _interp(years, {2020: w_2020, 2025: US_W_2025, 2035: w_base_35 - 0.04})
     scenarios.append(
         ScenarioSpec(
             key="baseline_no_ai",
-            label="US Baseline Continuation (no AI shock, control)",
+            label="US Baseline Continuation (fitted PSI2020.R slopes, control)",
             group="control",
             region="US",
             eval_year=2035,
             is_subrow=False,
             is_control=True,
-            p_cop_given_align="n/a",
+            author_cop_note="n/a",
             transfer_share_eval=0.0,
-            provenance="Turchin PSI2020.R 1960-2011 / 1980-2012 linear slopes",
-            assumption_note="Control trajectory without AI displacement or permit taxes: w drifts to 0.50 [0.54-0.46], Debt/GDP to 1.45 [1.35-1.55], Distrust to 0.82 [0.76-0.86].",
+            provenance="Exact PSI2020.R fitted slopes (1960-2011 w, 1980-2012 debt & distrust)",
+            assumption_note=f"Control using fitted linear slopes from 2025: RelWage {w_base_35:.3f} (+/-0.04), Debt/GDP {d_base_35:.2f} (+/-0.10), Distrust {t_base_35:.2f} (+/-0.05).",
             bands=make_us_bands(
                 rw_base_low,
                 rw_base_cen,
                 rw_base_high,
                 debt_anchors={
-                    "low": {2030: 1.28, 2035: 1.35},
-                    "central": {2030: 1.33, 2035: 1.45},
-                    "high": {2030: 1.38, 2035: 1.55},
+                    "low": {2035: d_base_35 - 0.10},
+                    "central": {2035: d_base_35},
+                    "high": {2035: d_base_35 + 0.10},
                 },
                 dist_anchors={
-                    "low": {2030: 0.77, 2035: 0.76},
-                    "central": {2030: 0.80, 2035: 0.82},
-                    "high": {2030: 0.82, 2035: 0.86},
+                    "low": {2035: t_base_35 - 0.05},
+                    "central": {2035: t_base_35},
+                    "high": {2035: t_base_35 + 0.05},
                 },
             ),
+            const_2025_debt=us_const_debt,
+            const_2025_distrust=us_const_dist,
         )
     )
 
     return scenarios
+
+
+def _region_inits(hist: dict[str, np.ndarray | float], region: str) -> tuple[float, float]:
+    if region == "US":
+        return float(hist["elite"][-1]), float(hist["eps0"])
+    # For RoW (not calibrated on 1945 US): normalize epsilon[2020] = 1.0 exactly
+    e_2020_row = 1.50
+    eps0_row = (1.0 - 0.5 * 0.65) / e_2020_row
+    return e_2020_row, eps0_row
 
 
 def evaluate_all(
@@ -491,16 +564,9 @@ def evaluate_all(
     elite_mode: EliteMode = "exact",
 ) -> dict[str, dict[str, dict[str, np.ndarray]]]:
     """Run Turchin's PSI forward for every scenario across low / central / high bands."""
-    e_2020_us = float(hist["elite"][-1])
-    eps0_us = float(hist["eps0"])
-    # For RoW (not calibrated on 1945 US), anchor e[2020]=1.50 and eps0=0.675 (1 - 0.5*0.65)
-    e_2020_row = 1.50
-    eps0_row = 1.0 - 0.5 * 0.65
-
     out: dict[str, dict[str, dict[str, np.ndarray]]] = {}
     for sc in scenarios:
-        e_init = e_2020_us if sc.region == "US" else e_2020_row
-        eps0 = eps0_us if sc.region == "US" else eps0_row
+        e_init, eps0 = _region_inits(hist, sc.region)
         out[sc.key] = {}
         for band_name in ("low", "central", "high"):
             b = sc.bands[band_name]
@@ -515,4 +581,62 @@ def evaluate_all(
                 eps0=eps0,
                 elite_mode=elite_mode,
             )
+    return out
+
+
+def evaluate_structural_sensitivities(
+    hist: dict[str, np.ndarray | float],
+    scenarios: list[ScenarioSpec],
+) -> dict[str, dict[str, dict[str, np.ndarray] | None]]:
+    """Run targeted structural sensitivity checks on central paths:
+      - worker_wage: per-employed-worker wage (HumShr / LFP) instead of per-adult HumShr
+      - const_real_debt: fixed 2025 real US debt ($37.3T) diluted by Explorer GDP growth
+      - fixed_2025_fiscal: fixed 2025 Debt/GDP (1.22) and Distrust (0.78)
+    """
+    out: dict[str, dict[str, dict[str, np.ndarray] | None]] = {}
+    for sc in scenarios:
+        e_init, eps0 = _region_inits(hist, sc.region)
+        c = sc.bands["central"]
+        res: dict[str, dict[str, np.ndarray] | None] = {
+            "worker_wage": None,
+            "const_real_debt": None,
+            "fixed_2025_fiscal": None,
+        }
+        if sc.worker_rel_wage is not None:
+            res["worker_wage"] = simulate_psi(
+                YEARS_2020_2035,
+                sc.worker_rel_wage,
+                c["debt"],
+                c["distrust"],
+                c["urb"],
+                c["a20"],
+                e_init=e_init,
+                eps0=eps0,
+                elite_mode="exact",
+            )
+        if sc.const_real_debt is not None:
+            res["const_real_debt"] = simulate_psi(
+                YEARS_2020_2035,
+                c["rel_wage"],
+                sc.const_real_debt,
+                c["distrust"],
+                c["urb"],
+                c["a20"],
+                e_init=e_init,
+                eps0=eps0,
+                elite_mode="exact",
+            )
+        if sc.const_2025_debt is not None and sc.const_2025_distrust is not None:
+            res["fixed_2025_fiscal"] = simulate_psi(
+                YEARS_2020_2035,
+                c["rel_wage"],
+                sc.const_2025_debt,
+                sc.const_2025_distrust,
+                c["urb"],
+                c["a20"],
+                e_init=e_init,
+                eps0=eps0,
+                elite_mode="exact",
+            )
+        out[sc.key] = res
     return out

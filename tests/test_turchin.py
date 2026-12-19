@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from ai_2040_turchin.scenarios import build_scenarios, evaluate_all
+from ai_2040_turchin.scenarios import build_scenarios, evaluate_all, evaluate_structural_sensitivities
 from ai_2040_turchin.turchin import load_turchin_historical
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,3 +60,25 @@ def test_ode_damping_preserves_qualitative_signal():
     idx_2031 = int(np.where(runs_damped["plan_d_race_us"]["central"]["year"] == 2031)[0][0])
     assert runs_damped["plan_a_us_no_reform"]["central"]["psi"][idx_2035] > runs_damped["baseline_no_ai"]["central"]["psi"][idx_2035] * 3
     assert runs_damped["plan_d_race_us"]["central"]["psi"][idx_2031] > runs_damped["plan_a_us_total"]["central"]["psi"][idx_2035] * 10
+
+
+def test_row_normalization_and_structural_sensitivities():
+    """Verify RoW epsilon[2020] == 1.0 and debt/worker-wage structural sensitivities."""
+    hist = load_turchin_historical(RAW_XLSX)
+    scenarios = build_scenarios(hist, INTERIM_ECON)
+    runs = evaluate_all(hist, scenarios, elite_mode="exact")
+    sens = evaluate_structural_sensitivities(hist, scenarios)
+
+    # RoW epsilon must start at exactly 1.0 in 2020
+    assert abs(float(runs["plan_a_row_aid_only"]["central"]["epsilon"][0]) - 1.0) < 1e-12
+
+    # At fixed 2025 Debt/GDP (1.22) and Distrust (0.78), Plan A + Dividend PSI is much higher than 16
+    idx_2035 = int(np.where(runs["plan_a_us_total"]["central"]["year"] == 2035)[0][0])
+    psi_pa_fixed_fiscal = float(sens["plan_a_us_total"]["fixed_2025_fiscal"]["psi"][idx_2035])
+    assert 140 < psi_pa_fixed_fiscal < 170
+
+    # At fixed $37.3T real debt diluted by Explorer GDP growth, Race (2031) drops sharply vs deficit prior
+    idx_2031 = int(np.where(runs["plan_d_race_us"]["central"]["year"] == 2031)[0][0])
+    psi_race_diluted = float(sens["plan_d_race_us"]["const_real_debt"]["psi"][idx_2031])
+    assert 70 < psi_race_diluted < 100
+

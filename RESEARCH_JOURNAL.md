@@ -22,3 +22,18 @@
 1. The instability spike under unmanaged displacement (Plan D, Plan A without tax reform, Plan B) is **not** an artifact of Turchin's `de/dt` ODE blowup: it persists strongly under damped and frozen-elite sensitivity checks.
 2. Under Plan A, Turchin's PSI actually **falls** after 2032 once permit dividends start, after a 6-year pre-dividend peak (`120 -> 199` in 2025–2031). That sharpens the `P(doom)` vs `P(Orwell)` thesis: state transfers can suppress structural unrest while leaving citizens 91% financially dependent on the state (*AI 2040* p. 28, *The Intelligence Curse*).
 3. Major omissions outside PSI: AI-driven price deflation in physical/cognitive goods (partially offset by land/positional inflation noted in *AI 2040* fn. 43), aging demographics, entertainment pacification, and the fact that PSI measures structural stress rather than calibrated coup or revolution probability.
+
+## 2026-12-19 — Independent oracle (`anthropic/claude-opus-5.5`) and peer audit (`pi/gpt-6.3-astra`)
+
+**Consultations:**
+- `moa` oracle (`anthropic/claude-opus-5.5`): `slop/reviews/2026-12-19_claude-opus-5.5_slop/reviews/20261219_oracle_claude.answer.md`
+- Read-only code & source audit (`pi/gpt-6.3-astra`, Herdr `w77:p2`) on commit `971406b`.
+
+**Accepted changes (parent judgment):**
+1. **Debt/GDP hypergrowth dilution sensitivity (both reviewers):** PSI is linear in `Debt/GDP`, while Explorer GDP jumps 3.8x in 2030–2031 (`default_world_us`) and 11.2x by 2035 (`plan_a_us`). Added explicit `2025 fiscal` (`Debt/GDP=1.22, Distrust=0.78`) and `$37T real debt` (`$37.3T / Y_t`) sensitivity columns to `results.md`: Plan A + Dividend jumps from `16` to `156` at fixed 2025 fiscal ratios (showing debt paydown drives most of the headline drop), while constant real debt cuts Race (2031) from `453` to `84` and no-reform (2035) from `2,569` to `143`.
+2. **Per-employed-worker wage sensitivity (`pi/gpt-6.3-astra`):** Added `Per-worker w` (`HumShr / LFP`) sensitivity column matching `PSI2020.R`'s wage-rate numerator: earned-only Plan A drops `143 -> 68`, no-reform `2,569 -> 1,225`, and Race (2031) rises `453 -> 554`.
+3. **RoW `epsilon[2020]` normalization bug (`pi/gpt-6.3-astra`):** Fixed `eps0_row = (1 - 0.5*0.65) / e_2020_row` so `epsilon[2020] = 1.0` exactly (`186 -> 124`, `18 -> 12`) and switched RoW comparisons to own-2025 ratios (`5.33x` aid-only, `0.52x` full-treaty) rather than US 2020.
+4. **Precision & provenance fixes (`pi/gpt-6.3-astra` + Claude):** Fixed baseline control to use exact fitted `PSI2020.R` slopes (`w=0.478, Debt=1.36, Distrust=0.82` in 2035; `2031 control = 206`), clarified `91%` is of wages+dividend (excluding capital/land income), disclosed `PSI2020.R` (`/60`, 2020=80.6) vs workbook (`/50`, 2020=96.7), escaped pipe characters in `tables.py`, separated `1 - P(great|align)` (Plan A) from `P(extreme COP|align)` (Plans B/D), and added Claude's rentier-state pacification framing.
+
+**Rejected suggestions (keeping project scope):**
+- Rejected replacing `PSI2020.R`'s `1/w` functional form or re-calibrating `e` on degree holders / Gulf rentier panels (Claude #2/#3): our objective is testing Turchin's exact published model with minimum ad-libbing, not inventing a new cliodynamics index.

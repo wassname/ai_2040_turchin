@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from ai_2040_turchin.scenarios import build_scenarios, evaluate_all
+from ai_2040_turchin.scenarios import build_scenarios, evaluate_all, evaluate_structural_sensitivities
 from ai_2040_turchin.tables import build_results_markdown
 from ai_2040_turchin.turchin import load_turchin_historical
 
@@ -88,6 +88,7 @@ def main() -> None:
     runs_exact = evaluate_all(hist, scenarios, elite_mode="exact")
     runs_damped = evaluate_all(hist, scenarios, elite_mode="damped")
     runs_frozen = evaluate_all(hist, scenarios, elite_mode="frozen")
+    sens_struct = evaluate_structural_sensitivities(hist, scenarios)
 
     traj_path = args.out_dir / "psi_trajectories.csv"
     write_trajectories_csv(
@@ -96,7 +97,7 @@ def main() -> None:
         {"exact": runs_exact, "damped": runs_damped, "frozen": runs_frozen},
     )
 
-    md = build_results_markdown(hist, scenarios, runs_exact, runs_damped, runs_frozen)
+    md = build_results_markdown(hist, scenarios, runs_exact, runs_damped, runs_frozen, sens_struct)
     args.results_md.write_text(md, encoding="utf-8")
     print(md)
     print(f"\nWrote {traj_path} and {args.results_md}")
