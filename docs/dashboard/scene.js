@@ -59,7 +59,7 @@ export function dashboard(c, data, econ, site) {
   const outside = series('turchin', 'non_us_services')
   const rowCases = [
     ['Aid only',outside.central,red,true],
-    ['Royalties (example)',series('turchin','non_us_resources').central,'#91520b',false],
+    ['Resource exporter',series('turchin','non_us_resources').central,'#91520b',false],
     ['Full dividend',Object.values(econ.A).map(r=>r.row_full_psi),'#006f68',false],
   ]
   const pressureColor = v => v.toFixed(2)==='1.00' ? ink : v>1 ? red : '#007353'
