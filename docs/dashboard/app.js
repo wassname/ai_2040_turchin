@@ -11,7 +11,7 @@ if (params.has('hd')) {
   ctx.scale(2,2)
 }
 const cuts = ['A','R','D']
-let cut = cuts.includes(params.get('cut')) ? params.get('cut') : 'A'
+let cut = cuts.includes(params.get('cut')) ? params.get('cut') : 'R'
 let frame = 0, playing = false, music = true
 const musicKey = 'instability-2040.music'
 function showMusic() {
@@ -51,8 +51,8 @@ if (localDance) {
   cast.add(new Option('Chika', 'chika'))
 }
 if (localRig) cast.add(new Option('Claudia 3D + Hermes', 'vrm'), 0)
-cast.value = params.get('dancer') || (localRig ? 'vrm' : 'claudia')
-if (!cast.value) cast.value = 'claudia'
+cast.value = params.get('dancer') || ''
+if (!cast.value) cast.value = localRig ? 'vrm' : 'claudia'
 async function loadCast() {
   if (cast.value === 'vrm' && !renderRig) {
     const status = $('#status')

@@ -5,7 +5,6 @@ const ink = '#151b24', grey = '#505861', paper = '#fffdf2', red = '#ac0924'
 const icons = {
   person: 'M6.5 6.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0 M1 23Q1 14 12 14Q23 14 23 23Z',
   capital: 'M2 22V10H9V2H22V22Z M12 5H19V9H12Z M12 12H19V16H12Z',
-  cash: 'M2 5H22V19H2Z M8 12A4 4 0 1 0 16 12A4 4 0 1 0 8 12 M5 12H5.1 M19 12H19.1',
   work: 'M2 8H22V20H2Z M8 8V4H16V8 M2 12Q12 17 22 12 M12 13V16',
   robot: 'M10 1H14V6H23V21H1V6H10Z M5 11H10V16H5Z M14 11H19V16H14Z',
 }
@@ -23,11 +22,12 @@ const cues = {
     [7, 'Dividends begin. US pressure falls.'],
     [8, 'With aid alone, pressure abroad keeps rising.'],
     [9, 'US wages rise, but workers’ share shrinks.'],
-    [10, 'US unrest pressure falls. So does workers’ share.'],
+    [10, 'A dividend can replace pay, not bargaining power.'],
   ],
   R: [
     [0, 'Who gets the AI dividend outside the US and China?'],
     [2, 'What if resource exporters share mining royalties?'],
+    [3.5, 'A dividend can replace pay, not bargaining power.'],
     [4.5, 'All three cases use the same wage forecast.'],
     [7, 'The full dividend includes foreign aid.'],
     [8.5, 'Debt and trust also differ across these cases.'],
@@ -47,7 +47,7 @@ export function dashboard(c, data, econ, site) {
   const outside = series('turchin', 'non_us_services')
   const rowCases = [
     ['Aid only',outside.central,red,true],
-    ['Resource exporter',series('turchin','non_us_resources').central,'#91520b',false],
+    ['Royalties (example)',series('turchin','non_us_resources').central,'#91520b',false],
     ['Full dividend',Object.values(econ.A).map(r=>r.row_full_psi),'#006f68',false],
   ]
   const pressureColor = v => v.toFixed(2)==='1.00' ? ink : v>1 ? red : '#007353'
@@ -69,11 +69,23 @@ export function dashboard(c, data, econ, site) {
     c.strokeStyle=paper;c.lineWidth=2.1;c.stroke(icons[icon]);c.restore()
     text(label,x+27,y,17,ink,'left',false,width-27)
   }
-  function meter(x,y,fraction,color,width=185,n=20) {
-    const step=(width+2)/n
-    for(let i=0;i<n;i++){
-      rect(x+i*step,y,step-2,10,'#d5d4cb')
-      rect(x+i*step,y,(step-2)*clamp(n*fraction-i),10,color)
+  function incomeMix(left,abroad,metric) {
+    const transfer='#78389b'
+    const cash=v=>v<1000?'$'+Math.round(v):'$'+(v/1000).toFixed(v<20000?1:0)+'k'
+    text('Adult / yr',left,601,15,grey,'left',false,54)
+    text('Wages',left+109,601,15,ink,'right',false,48)
+    text('Transfer',left+185,601,16,transfer,'right')
+    const cases=abroad ? [['Full','row_pay_per_adult','row_dividend'],['Aid only','row_pay_per_adult','row_aid']]
+                       : [['US','pay_per_adult','dividend'],['RoW aid','row_pay_per_adult','row_aid']]
+    for(const [i,[name,payKey,cashKey]] of cases.entries()){
+      const y=623+i*29, pay=metric(payKey), payout=metric(cashKey)
+      text(name,left,y,15,grey,'left',false,52)
+      text(cash(pay),left+109,y,17,ink,'right',false,49)
+      text(cash(payout),left+185,y,17,transfer,'right')
+      // The denominator here is pay plus transfers, never GDP.
+      const earned=185*pay/(pay+payout)
+      rect(left,y+4,earned,8,ink)
+      rect(left+earned,y+4,185-earned,8,transfer)
     }
   }
   function participationIcons(pct,color) {
@@ -95,7 +107,7 @@ export function dashboard(c, data, econ, site) {
     const race=cut==='D', unit={A:10,R:20,D:40}[cut], columns=race?10:8, pitch=186/columns
     const base=race?585:517, height=race?19:22, gdp=metric('trillion')
     const groups=[
-      ['person','Total wages',ink,metric('wages')],
+      ['person','Wages',ink,metric('wages')],
       ['capital','Other capital','#62695f',metric('capital')],
       ['robot','AI + robots','#155caa',metric('automation')],
     ]
@@ -274,18 +286,7 @@ export function dashboard(c, data, econ, site) {
     const prefix=abroad?'row_':''
     const local=key=>metric(prefix+key)
     outputStack(left,cut,local,local('trillion')/rows[0][prefix+'trillion'])
-    if (!race) {
-      heading('cash',abroad?'RoW / adult / year':'Per adult / year',left,601)
-      const payouts=abroad ? [['Full dividend','row_dividend','#006f68'],['Aid only','row_aid',red]]
-                           : [['US dividend','dividend',ink],['RoW aid','row_aid',grey]]
-      for(const [i,[label,key,color]] of payouts.entries()){
-        const cash=metric(key), y=623+i*29
-        const value=cash>=1000 ? '$'+(cash/1000).toFixed(cash<20000?1:0)+'k' : '$'+Math.round(cash)
-        text(label,left,y,16,color)
-        text(value,left+185,y,18,color,'right')
-        meter(left,y+3,cash/(abroad?110000:1e6),color)
-      }
-    }
+    if (!race) incomeMix(left,abroad,metric)
     const regions=[['US',pct,'us'],['RoW',rowPct,'row']]
     if(abroad)regions.reverse()
     for(const [i,[name,share,cue]] of regions.entries()){
@@ -308,7 +309,7 @@ export function dashboard(c, data, econ, site) {
     rect(0,670,730,50,accent)
     if (dancer === 'chika' || dancer === 'vrm') overlay()
     else if (dancer !== 'none') dance(c,beat,progress,point,broken,dancer === 'claudia' ? hermes : null)
-    const end = broken ? `${date} / NO NEW DATA` : abroad ? 'RoW / ILLUSTRATIVE' : 'AI 2040 / US CENTRAL'
+    const end = broken ? `${date} / NO NEW DATA` : abroad ? 'REST OF WORLD' : 'AI 2040 / US CENTRAL'
     // Keep lettering in front of the dancers as they step onto the bar.
     c.strokeStyle=accent; c.lineWidth=5
     c.font='bold 20px monospace'; c.textAlign='left'; c.strokeText(site,25,705,421)

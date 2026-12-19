@@ -6,6 +6,7 @@
 
 `just run` refreshes the tracked dashboard data with --data-only.
 Use --vrm, --claudia or --original for separate cuts in outputs/dashboard/watch.
+Claudia 3D is the default when installed locally. Use --chika for the keyed overlay.
 Run --bake-vrm after changing the local 3D costume or choreography.
 Chrome and FFmpeg render all three views by default. An optional 22 s local track at
 outputs/dashboard/dance.wav replaces the built-in loop for preview and export.
@@ -164,6 +165,8 @@ def export_economy():
             if cut == 'A':
                 aid = abroad['foreign_aid_in_us'] + abroad['foreign_aid_in_china']
                 values.update(
+                    # Explorer divides the wage bill by all working-age adults, including non-workers.
+                    pay_per_adult=r['wage_per_worker'], row_pay_per_adult=abroad['wage_per_worker'],
                     dividend=r['ubi_per_person'], row_aid=aid / abroad['WorkingAgePop'],
                     row_dividend=abroad['ubi_per_person'],
                     row_automation=values['row_trillion'] * (abroad['ai_share'] + abroad['robot_share']),
@@ -180,7 +183,7 @@ def render(browser, url, cut, dancer):
     page = browser.new_page(viewport={'width': 730, 'height': 720})
     page.on('pageerror', lambda error: print(error, flush=True))
     if not dancer:
-        dancer = 'chika' if INDEX.exists() and SHEET.exists() else 'claudia'
+        dancer = 'vrm' if VRM_READY else 'claudia'
     hd = '&hd' if dancer in ('claudia', 'vrm') else ''
     page.goto(f'{url}/dashboard/?cut={cut}&paused&dancer={dancer}{hd}')
     page.wait_for_function('window.movie !== undefined', timeout=8000)
@@ -226,7 +229,7 @@ if __name__ == '__main__':
     mode.add_argument('--serve', type=int, metavar='PORT')
     mode.add_argument('--key', type=Path, metavar='GREEN_SCREEN')
     cast = parser.add_mutually_exclusive_group()
-    for name in ['original', 'claudia', 'vrm']:
+    for name in ['original', 'claudia', 'vrm', 'chika']:
         cast.add_argument(f'--{name}', dest='dancer', action='store_const', const=name)
     args = parser.parse_args()
     if args.data_only:
