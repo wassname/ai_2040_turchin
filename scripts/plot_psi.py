@@ -1,16 +1,18 @@
-"""Generate three standalone, matching Tufte figures from the AI 2040 / Turchin pipeline.
+"""Generate four standalone, matching Tufte figures (all UP / RIGHT = WORSE, identical 2025-2035 x-axis).
 
-Figure 1 (docs/figures/psi_instability.png):
-  Modeled political instability (Turchin PSI relative to each region's 2025 baseline, log scale),
-  with full assumption ranges (fixed $37T real debt to deficit-spiral and per-worker wage priors).
+Figure 1 (docs/figures/model_agreement.png):
+  Meta-uncertainty across all three models (3 aligned columns x 5 scenarios, RIGHT = WORSE):
+  shows where all models agree (US Race, US no dividend, Non-hub countries, Plan S pause)
+  vs where models disagree (US Plan A + Dividend: calm streets in Turchin, high risk in Campante & Chor and Rentier).
 
-Figure 2 (docs/figures/cognitive_premium.png):
-  Educated cognitive-to-physical wage ratio (wc / wp) directly from ai-2040.com/econ-explorer,
-  testing Campante & Chor's (2012, 2014) collapsing returns-to-education mechanism with zero debt priors.
+Figure 2 (docs/figures/psi_instability.png):
+  Turchin PSI instability (UP = more unrest pressure, multiple of 2025, full debt-assumption ranges).
 
-Figure 3 (docs/figures/citizen_leverage.png):
-  Citizen economic leverage (human earned wage share of GDP, %) from ai-2040.com/econ-explorer,
-  plus US federal permit-revenue shift from AI 2040 p. 18 (Ross / Selectorate rentier-state metric).
+Figure 3 (docs/figures/cognitive_premium.png):
+  Campante & Chor educated wage-premium loss (UP = bigger % drop from 2025 cognitive/physical wage ratio).
+
+Figure 4 (docs/figures/citizen_leverage.png):
+  Rentier-state loss of citizen economic share (UP = higher non-human share of GDP = less taxpayer leverage).
 """
 from __future__ import annotations
 
@@ -36,11 +38,11 @@ DEFAULT_ECON_CSV = ROOT / "data" / "processed" / "econ_explorer_series.csv"
 DEFAULT_FIG_DIR = ROOT / "docs" / "figures"
 DEFAULT_THUMB_DIR = ROOT / "outputs"
 
-# Shared colourblind-safe palette consistent across both standalone figures
-C_NORF = "#b91c1c"   # crimson: US no dividend
+# Shared colourblind-safe palette consistent across all four standalone figures
+C_NORF = "#b91c1c"   # crimson: US without dividend
 C_ROW = "#7c3aed"    # purple: Non-hub countries (foreign aid only)
 C_RACE = "#d97706"   # amber: US Race / Default World
-C_PLANA = "#1d4ed8"  # blue: US Plan A
+C_PLANA = "#1d4ed8"  # blue: US Plan A + Dividend
 C_GREY = "#737373"   # grey: No-AI trend / Plan S pause
 
 
@@ -92,6 +94,21 @@ def _full_range_ratio(
     return yrs[mask], c["psi"][mask] / base_2025, stack.min(axis=0), stack.max(axis=0)
 
 
+def _cog_loss_series(econ: dict, key: str, max_yr: int = 2035) -> tuple[np.ndarray, np.ndarray]:
+    """Return (years, % drop in cognitive/physical wage ratio from 2025). UP = WORSE."""
+    yrs, rats = [], []
+    for r in econ[key]["rows"]:
+        yr = int(r["year"])
+        if 2025 <= yr <= max_yr:
+            wc = float(r.get("wc") or 0.0)
+            wp = float(r.get("wp") or 1.0)
+            yrs.append(yr)
+            rats.append(wc / wp)
+    rats_arr = np.array(rats)
+    loss_pct = (1.0 - rats_arr / rats_arr[0]) * 100.0
+    return np.array(yrs), loss_pct
+
+
 def _save_with_thumb(fig: plt.Figure, out_png: Path, thumb_png: Path) -> None:
     assert_no_clip(fig)
     out_png.parent.mkdir(parents=True, exist_ok=True)
@@ -133,7 +150,7 @@ def make_instability_figure(
     ax.scatter([y_b[-1]], [c_b[-1]], color=C_GREY, s=22, zorder=4)
     ax.text(2035.35, c_b[-1], f"No-AI trend / Plan S pause ({c_b[-1]:.1f}x)", color="#555555", fontsize=9.8, va="center")
 
-    # 2. US without permit dividend (full range: $37T real debt -> deficit spiral)
+    # 2. US without dividend
     y_nr, c_nr, lo_nr, hi_nr = _full_range_ratio(runs_exact, sens, "plan_a_us_no_reform")
     ax.fill_between(y_nr, lo_nr, hi_nr, color=C_NORF, alpha=0.11, lw=0, zorder=2)
     ax.plot(y_nr, c_nr, color=C_NORF, lw=2.5, zorder=5)
@@ -141,14 +158,14 @@ def make_instability_figure(
     ax.text(
         2035.35,
         c_nr[-1],
-        f"US without dividend ({c_nr[-1]:.0f}x)\nrange {lo_nr[-1]:.1f}x–{hi_nr[-1]:.0f}x across debt priors",
+        f"US without dividend ({c_nr[-1]:.0f}x)\nrange {lo_nr[-1]:.1f}x–{hi_nr[-1]:.0f}x across debt guesses",
         color="#991b1b",
         fontsize=10.0,
         fontweight="bold",
         va="center",
     )
 
-    # 3. Non-datacenter Rest of World (foreign aid only)
+    # 3. Non-hub countries (foreign aid only)
     y_rw, c_rw, lo_rw, hi_rw = _full_range_ratio(runs_exact, sens, "plan_a_row_aid_only")
     ax.fill_between(y_rw, lo_rw, hi_rw, color=C_ROW, alpha=0.14, lw=0, zorder=3)
     ax.plot(y_rw, c_rw, color=C_ROW, lw=2.6, zorder=5)
@@ -163,15 +180,15 @@ def make_instability_figure(
         va="center",
     )
 
-    # 4. US Race / Default World (breaks domain in 2032)
+    # 4. US Race / Default World
     y_d, c_d, lo_d, hi_d = _full_range_ratio(runs_exact, sens, "plan_d_race_us")
     ax.fill_between(y_d, lo_d, hi_d, color=C_RACE, alpha=0.15, lw=0, zorder=3)
     ax.plot(y_d, c_d, color=C_RACE, lw=2.5, zorder=5)
     ax.scatter([y_d[-1]], [c_d[-1]], facecolor="#ffffff", edgecolor=C_RACE, s=50, lw=2.1, zorder=6)
     ax.annotate(
-        f"US Race / Default World\n({c_d[-1]:.1f}x in 2031; model breaks in 2032)",
+        f"US Race / Default World\n({c_d[-1]:.1f}x in 2031; breaks in 2032)",
         xy=(y_d[-1] - 0.1, c_d[-1] * 1.06),
-        xytext=(2029.1, 14.5),
+        xytext=(2029.0, 14.5),
         color="#b45309",
         fontsize=9.8,
         fontweight="bold",
@@ -180,7 +197,7 @@ def make_instability_figure(
         arrowprops={"arrowstyle": "->", "color": C_RACE, "lw": 1.4, "connectionstyle": "arc3,rad=-0.12"},
     )
 
-    # 5. US Plan A + Citizen's Dividend (0.05x to 1.3x across debt assumptions)
+    # 5. US Plan A + Citizen's Dividend
     y_pa, c_pa, lo_pa, hi_pa = _full_range_ratio(runs_exact, sens, "plan_a_us_total")
     ax.fill_between(y_pa, lo_pa, hi_pa, color=C_PLANA, alpha=0.16, lw=0, zorder=3)
     ax.plot(y_pa, c_pa, color=C_PLANA, lw=2.7, zorder=5)
@@ -205,11 +222,11 @@ def make_instability_figure(
     ax.spines["left"].set_bounds(0.05, 30)
     ax.spines["bottom"].set_bounds(2025, 2035)
 
-    ax.set_ylabel("Modeled instability (multiple of 2025 PSI, log)", fontsize=10.8, color="#222222", labelpad=8)
+    ax.set_ylabel("Unrest pressure (multiple of 2025, log; up = worse)", fontsize=10.4, color="#222222", labelpad=8)
     ax.set_xlabel("Year", fontsize=10.5, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2042.2 - 2024.7))
 
     fig.suptitle(
-        "AI displacement raises Turchin instability in non-hub countries and unmanaged US paths",
+        "Model 1 (Turchin): Unrest climbs in non-hub countries and unmanaged US paths",
         x=0.09,
         y=0.955,
         ha="left",
@@ -218,122 +235,7 @@ def make_instability_figure(
         color="#111111",
     )
     ax.set_title(
-        "Turchin instability score vs 2025 (shaded bands show debt assumptions)",
-        loc="left",
-        fontsize=9.6,
-        color="#555555",
-        pad=10,
-    )
-
-    fig.subplots_adjust(left=0.09, right=0.985, top=0.84, bottom=0.12)
-    _save_with_thumb(fig, out_png, thumb_png)
-
-
-def make_leverage_figure(
-    hum: dict[str, tuple[np.ndarray, np.ndarray]],
-    out_png: Path,
-    thumb_png: Path,
-) -> None:
-    fig, ax = plt.subplots(figsize=(10.2, 5.6), dpi=200)
-    fig.patch.set_facecolor("#ffffff")
-    ax.set_facecolor("#ffffff")
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    ax.grid(axis="y", color="#f0f0f0", linewidth=0.7, zorder=0)
-
-    # 1. Plan S 2029 pause / No-AI baseline
-    yrs_s = np.arange(2025, 2036)
-    hum_s = np.interp(yrs_s, [2025, 2029, 2035], [54.4, 51.2, 45.5])
-    ax.plot(yrs_s, hum_s, color=C_GREY, lw=1.9, ls="--", zorder=3)
-    ax.scatter([2035], [hum_s[-1]], color=C_GREY, s=22, zorder=4)
-    ax.text(
-        2035.35,
-        hum_s[-1],
-        "No-AI trend / Plan S 2029 pause (~46%)\ncitizens stay the main tax base",
-        color="#555555",
-        fontsize=9.8,
-        va="center",
-    )
-
-    # 2. Non-hub countries (Rest of World human earned wage share)
-    yr_hrw, val_hrw = hum["plan_a_row"]
-    ax.plot(yr_hrw, val_hrw, color=C_ROW, lw=2.6, zorder=5)
-    ax.scatter([yr_hrw[-1]], [val_hrw[-1]], color=C_ROW, s=28, zorder=6)
-    ax.text(
-        2035.35,
-        val_hrw[-1],
-        f"Non-hub countries ({val_hrw[-1]:.0f}% in 2035)\nfalls to 4% by 2037 without compute hubs",
-        color="#5b21b6",
-        fontsize=10.0,
-        fontweight="bold",
-        va="center",
-    )
-
-    # 3. US Plan A (earned wage share collapses even with Citizen's Dividend!)
-    yr_hus, val_hus = hum["plan_a_us"]
-    ax.plot(yr_hus, val_hus, color=C_PLANA, lw=2.7, zorder=5)
-    ax.scatter([yr_hus[-1]], [val_hus[-1]], color=C_PLANA, s=28, zorder=6)
-    ax.text(
-        2035.35,
-        val_hus[-1] + 0.5,
-        f"US Plan A ({val_hus[-1]:.1f}%, with or without dividend)\n91% of wages + dividend is state transfer",
-        color="#1e3a8a",
-        fontsize=10.0,
-        fontweight="bold",
-        va="center",
-    )
-
-    # 4. US Race / Default World (stops cleanly at 2032 open circle)
-    yr_hd, val_hd = hum["default_world_us"]
-    m_d = yr_hd <= 2032
-    ax.plot(yr_hd[m_d], val_hd[m_d], color=C_RACE, lw=2.5, zorder=5)
-    ax.scatter([2032], [val_hd[yr_hd == 2032][0]], facecolor="#ffffff", edgecolor=C_RACE, s=50, lw=2.1, zorder=6)
-    ax.annotate(
-        "US Race / Default World\n(collapses to 0.01% in 2032)",
-        xy=(2031.9, 1.5),
-        xytext=(2027.7, 17.5),
-        color="#b45309",
-        fontsize=9.8,
-        fontweight="bold",
-        ha="center",
-        va="center",
-        arrowprops={"arrowstyle": "->", "color": C_RACE, "lw": 1.4, "connectionstyle": "arc3,rad=0.14"},
-    )
-
-    # Subtle marker of AI 2040 p. 18 rentier transition (US federal revenue: 87% income tax 2030 -> ~100% permits 2034)
-    ax.axvline(2032, color="#e5e5e5", linestyle=":", linewidth=1.1, zorder=1)
-    ax.text(
-        2032.15,
-        59.5,
-        "2032: US federal revenue crosses\n80% compute/robot permits (~100% by 2034)",
-        color="#666666",
-        fontsize=8.8,
-        va="top",
-        ha="left",
-    )
-
-    ax.set_xlim(2024.7, 2042.2)
-    ax.set_ylim(-2.5, 65)
-    ax.set_xticks([2025, 2027, 2029, 2031, 2033, 2035])
-    ax.set_yticks([0, 20, 40, 60])
-    ax.set_yticklabels(["0%", "20%", "40%", "60%"])
-    ax.spines["left"].set_bounds(0, 60)
-    ax.spines["bottom"].set_bounds(2025, 2035)
-
-    ax.set_ylabel("Human earned wage share of GDP (%)", fontsize=10.8, color="#222222", labelpad=8)
-    ax.set_xlabel("Year", fontsize=10.5, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2042.2 - 2024.7))
-
-    fig.suptitle(
-        "Even under Plan A, citizens shift from tax contributors to state-transfer dependents",
-        x=0.09,
-        y=0.955,
-        ha="left",
-        fontsize=12.4,
-        fontweight="bold",
-        color="#111111",
-    )
-    ax.set_title(
-        "Share of GDP earned by human workers (AI 2040)",
+        "Up = higher unrest pressure vs 2025 (shaded bands show debt assumptions)",
         loc="left",
         fontsize=9.6,
         color="#555555",
@@ -349,18 +251,8 @@ def make_cognitive_premium_figure(
     out_png: Path,
     thumb_png: Path,
 ) -> None:
+    """Plot educated wage-premium LOSS (% drop from 2025 wc/wp). UP = WORSE."""
     econ = json.loads(interim_econ.read_text(encoding="utf-8"))
-
-    def series_ratio(key: str, max_yr: int = 2035) -> tuple[np.ndarray, np.ndarray]:
-        yrs, rats = [], []
-        for r in econ[key]["rows"]:
-            yr = int(r["year"])
-            if 2025 <= yr <= max_yr:
-                wc = float(r.get("wc") or 0.0)
-                wp = float(r.get("wp") or 1.0)
-                yrs.append(yr)
-                rats.append(wc / wp)
-        return np.array(yrs), np.array(rats)
 
     fig, ax = plt.subplots(figsize=(10.2, 5.6), dpi=200)
     fig.patch.set_facecolor("#ffffff")
@@ -369,84 +261,90 @@ def make_cognitive_premium_figure(
     ax.spines["right"].set_visible(False)
     ax.grid(axis="y", color="#f0f0f0", linewidth=0.7, zorder=0)
 
-    # Horizontal parity reference: cognitive wage = physical wage (1.0x)
-    ax.axhline(1.0, color="#cccccc", linestyle=":", linewidth=1.1, zorder=1)
-    ax.text(2025.15, 0.92, "1.0x breaking point:\neducated = manual pay", color="#666666", fontsize=9.0, va="top")
+    # US parity breaking point: 1 - (1.0 / 1.807) = 44.7% loss => educated pay falls below manual pay
+    us_parity_loss = (1.0 - 1.0 / (120.9 / 66.9)) * 100.0
+    ax.axhline(us_parity_loss, color="#cccccc", linestyle=":", linewidth=1.1, zorder=1)
+    ax.text(
+        2025.15,
+        us_parity_loss + 2.0,
+        "US breaking point (45%):\neducated pay < manual pay",
+        color="#666666",
+        fontsize=8.8,
+        va="bottom",
+    )
 
-    # 1. Grey control: No-AI trend / Plan S 2029 pause (stays near pre-AI ~1.8x -> ~1.4x)
+    # 1. US Plan S 2029 pause (stays ~22% loss; educated premium survives)
     yrs_s = np.arange(2025, 2036)
-    rat_s = np.interp(yrs_s, [2025, 2029, 2035], [1.81, 1.40, 1.40])
-    ax.plot(yrs_s, rat_s, color=C_GREY, lw=1.9, ls="--", zorder=3)
-    ax.scatter([2035], [rat_s[-1]], color=C_GREY, s=22, zorder=4)
+    loss_s = np.interp(yrs_s, [2025, 2029, 2035], [0.0, 22.5, 22.5])
+    ax.plot(yrs_s, loss_s, color=C_GREY, lw=1.9, ls="--", zorder=3)
+    ax.scatter([2035], [loss_s[-1]], color=C_GREY, s=22, zorder=4)
     ax.text(
         2035.35,
-        rat_s[-1],
-        "Plan S 2029 pause (~1.4x)\neducated wage premium survives",
+        loss_s[-1],
+        "US Plan S 2029 pause (~22% loss)\neducated wage premium survives",
         color="#555555",
         fontsize=9.8,
         va="center",
     )
 
-    # 2. US Plan A (inverts to 0.71x in 2032, ends 0.88x in 2035)
-    yr_pa, rat_pa = series_ratio("plan_a_us", 2035)
-    ax.plot(yr_pa, rat_pa, color=C_PLANA, lw=2.7, zorder=5)
-    ax.scatter([2035], [rat_pa[-1]], color=C_PLANA, s=28, zorder=6)
-    ax.scatter([2032], [rat_pa[yr_pa == 2032][0]], color=C_PLANA, s=20, zorder=6)
+    # 2. US Plan A (wider trunk underneath so shared 2025-2029 path with Race stays visible)
+    yr_pa, loss_pa = _cog_loss_series(econ, "plan_a_us", 2035)
+    ax.plot(yr_pa, loss_pa, color=C_PLANA, lw=3.6, zorder=4)
+    ax.scatter([2035], [loss_pa[-1]], color=C_PLANA, s=30, zorder=6)
+    ax.scatter([2032], [loss_pa[yr_pa == 2032][0]], color=C_PLANA, s=22, zorder=6)
     ax.text(
         2035.35,
-        rat_pa[-1],
-        "US Plan A (0.88x in 2035)\ninverts to 0.71x in 2032",
+        loss_pa[-1] + 2.0,
+        f"US Plan A ({loss_pa[-1]:.0f}% loss; 61% in 2032)\neducated pay falls below manual pay",
         color="#1e3a8a",
         fontsize=10.0,
         fontweight="bold",
         va="center",
     )
 
-    # 3. Rest of World / Non-hub countries (Plan A: drops 1.04x -> 0.09x by 2035)
-    yr_rw, rat_rw = series_ratio("plan_a_row", 2035)
-    ax.plot(yr_rw, rat_rw, color=C_ROW, lw=2.6, zorder=5)
-    ax.scatter([2035], [rat_rw[-1]], color=C_ROW, s=28, zorder=6)
+    # 3. Rest of World Plan A (climbs to 91% loss by 2035)
+    yr_rw, loss_rw = _cog_loss_series(econ, "plan_a_row", 2035)
+    ax.plot(yr_rw, np.maximum(0.0, loss_rw), color=C_ROW, lw=2.6, zorder=5)
+    ax.scatter([2035], [loss_rw[-1]], color=C_ROW, s=28, zorder=6)
     ax.text(
         2035.35,
-        rat_rw[-1],
-        "Rest of World Plan A (0.09x in 2035)\ncognitive share falls 37% to 1.8%",
+        loss_rw[-1] - 1.5,
+        f"Non-hub / RoW Plan A ({loss_rw[-1]:.0f}% loss)\ncognitive share drops 37% to 1.8%",
         color="#5b21b6",
         fontsize=10.0,
         fontweight="bold",
         va="center",
     )
 
-    # 4. US Race / Default World (crashes to 0.06x in 2031 before 2032 full labor collapse)
-    yr_d, rat_d = series_ratio("default_world_us", 2031)
-    ax.plot(yr_d, rat_d, color=C_RACE, lw=2.5, zorder=5)
-    ax.scatter([2031], [rat_d[-1]], facecolor="#ffffff", edgecolor=C_RACE, s=50, lw=2.1, zorder=6)
+    # 4. US Race / Default World (thinner line inside shared 2025-2029 trunk; ends 2031 before 2032 collapse)
+    yr_d, loss_d = _cog_loss_series(econ, "default_world_us", 2031)
+    ax.plot(yr_d, loss_d, color=C_RACE, lw=1.9, zorder=6)
+    ax.scatter([2031], [loss_d[-1]], facecolor="#ffffff", edgecolor=C_RACE, s=50, lw=2.1, zorder=7)
     ax.annotate(
-        "US Race / Default World\n(0.06x in 2031; physical wages\ncollapse next in 2032)",
-        xy=(2030.88, 0.063),
-        xytext=(2027.7, 0.22),
+        f"US Race / Default World\n({loss_d[-1]:.0f}% loss in 2031;\nseries ends as manual pay collapses)",
+        xy=(2030.86, loss_d[-1] - 1.2),
+        xytext=(2027.7, 79.0),
         color="#b45309",
         fontsize=9.6,
         fontweight="bold",
         ha="center",
         va="center",
-        arrowprops={"arrowstyle": "->", "color": C_RACE, "lw": 1.4, "connectionstyle": "arc3,rad=0.16"},
+        arrowprops={"arrowstyle": "->", "color": C_RACE, "lw": 1.4, "connectionstyle": "arc3,rad=-0.16"},
     )
 
-    ax.set_yscale("log")
     ax.set_xlim(2024.7, 2042.2)
-    ax.set_ylim(0.04, 2.7)
+    ax.set_ylim(-4, 105)
     ax.set_xticks([2025, 2027, 2029, 2031, 2033, 2035])
-    ax.set_yticks([0.05, 0.1, 0.25, 0.5, 1.0, 2.0])
-    ax.set_yticklabels(["0.05x", "0.1x", "0.25x", "0.5x", "1x", "2x"])
-    ax.minorticks_off()
-    ax.spines["left"].set_bounds(0.05, 2.0)
+    ax.set_yticks([0, 25, 50, 75, 100])
+    ax.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
+    ax.spines["left"].set_bounds(0, 100)
     ax.spines["bottom"].set_bounds(2025, 2035)
 
-    ax.set_ylabel("Cognitive / physical wage ratio (log scale)", fontsize=10.8, color="#222222", labelpad=8)
+    ax.set_ylabel("Loss of educated wage advantage (%; up = worse)", fontsize=10.4, color="#222222", labelpad=8)
     ax.set_xlabel("Year", fontsize=10.5, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2042.2 - 2024.7))
 
     fig.suptitle(
-        "Educated cognitive wages fall below physical wages with zero debt assumptions",
+        "Model 2 (Campante & Chor): Educated wage advantage collapses with no debt guesses",
         x=0.09,
         y=0.955,
         ha="left",
@@ -455,7 +353,7 @@ def make_cognitive_premium_figure(
         color="#111111",
     )
     ax.set_title(
-        "Educated cognitive wage divided by physical labor wage (AI 2040)",
+        "Up = bigger % drop in cognitive-to-physical wage ratio from 2025 (AI 2040)",
         loc="left",
         fontsize=9.6,
         color="#555555",
@@ -463,6 +361,326 @@ def make_cognitive_premium_figure(
     )
 
     fig.subplots_adjust(left=0.09, right=0.985, top=0.84, bottom=0.12)
+    _save_with_thumb(fig, out_png, thumb_png)
+
+
+def make_leverage_figure(
+    hum: dict[str, tuple[np.ndarray, np.ndarray]],
+    out_png: Path,
+    thumb_png: Path,
+) -> None:
+    """Plot NON-HUMAN share of GDP (100% - human earned wage share). UP = WORSE (less citizen taxpayer power)."""
+    fig, ax = plt.subplots(figsize=(10.2, 5.6), dpi=200)
+    fig.patch.set_facecolor("#ffffff")
+    ax.set_facecolor("#ffffff")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(axis="y", color="#f0f0f0", linewidth=0.7, zorder=0)
+
+    # 2032 vertical breaking point in Plan A: US federal revenue crosses 80% AI permits (~100% by 2034)
+    ax.plot([2032, 2032], [35, 100], color="#e5e5e5", linestyle=":", linewidth=1.1, zorder=1)
+    ax.text(
+        2032.15,
+        36.5,
+        "2032 (Plan A): US federal tax\nbase shifts to 80% AI permits\n(~100% by 2034)",
+        color="#666666",
+        fontsize=8.6,
+        va="bottom",
+        ha="left",
+    )
+
+    # 1. No-AI trend / Plan S 2029 pause (~46% -> ~54% non-human; citizens stay main tax base)
+    yrs_s = np.arange(2025, 2036)
+    nonhum_s = 100.0 - np.interp(yrs_s, [2025, 2029, 2035], [54.4, 51.2, 45.5])
+    ax.plot(yrs_s, nonhum_s, color=C_GREY, lw=1.9, ls="--", zorder=3)
+    ax.scatter([2035], [nonhum_s[-1]], color=C_GREY, s=22, zorder=4)
+    ax.text(
+        2035.35,
+        nonhum_s[-1],
+        f"US Plan S pause ({nonhum_s[-1]:.0f}%)\ncitizens stay the main tax base",
+        color="#555555",
+        fontsize=9.8,
+        va="center",
+    )
+
+    # 2. Non-hub countries (Rest of World non-human share: 40% -> 77% in 2035)
+    yr_hrw, val_hrw = hum["plan_a_row"]
+    nonhum_rw = 100.0 - val_hrw
+    ax.plot(yr_hrw, nonhum_rw, color=C_ROW, lw=2.6, zorder=5)
+    ax.scatter([yr_hrw[-1]], [nonhum_rw[-1]], color=C_ROW, s=28, zorder=6)
+    ax.text(
+        2035.35,
+        nonhum_rw[-1],
+        f"Non-hub countries ({nonhum_rw[-1]:.0f}% in 2035)\nAI and capital take over output",
+        color="#5b21b6",
+        fontsize=10.0,
+        fontweight="bold",
+        va="center",
+    )
+
+    # 3. US Plan A (wider trunk underneath so shared 2025-2029 path with Race stays visible)
+    yr_hus, val_hus = hum["plan_a_us"]
+    nonhum_us = 100.0 - val_hus
+    ax.plot(yr_hus, nonhum_us, color=C_PLANA, lw=3.6, zorder=4)
+    ax.scatter([yr_hus[-1]], [nonhum_us[-1]], color=C_PLANA, s=30, zorder=6)
+    ax.text(
+        2035.35,
+        nonhum_us[-1] - 0.5,
+        f"US Plan A ({nonhum_us[-1]:.1f}% non-human)\nsame with or without dividend",
+        color="#1e3a8a",
+        fontsize=10.0,
+        fontweight="bold",
+        va="center",
+    )
+
+    # 4. US Race / Default World (thinner line inside shared 2025-2029 trunk; ends 2032 at 99.99%)
+    yr_hd, val_hd = hum["default_world_us"]
+    m_d = yr_hd <= 2032
+    nonhum_d = 100.0 - val_hd[m_d]
+    ax.plot(yr_hd[m_d], nonhum_d, color=C_RACE, lw=1.9, zorder=6)
+    ax.scatter([2032], [nonhum_d[-1]], facecolor="#ffffff", edgecolor=C_RACE, s=50, lw=2.1, zorder=7)
+    ax.annotate(
+        "US Race / Default World\n(hits 99.99% in 2032; series ends)",
+        xy=(2031.85, 98.8),
+        xytext=(2027.7, 83.0),
+        color="#b45309",
+        fontsize=9.8,
+        fontweight="bold",
+        ha="center",
+        va="center",
+        arrowprops={"arrowstyle": "->", "color": C_RACE, "lw": 1.4, "connectionstyle": "arc3,rad=-0.14"},
+    )
+
+    ax.set_xlim(2024.7, 2042.2)
+    ax.set_ylim(34, 105)
+    ax.set_xticks([2025, 2027, 2029, 2031, 2033, 2035])
+    ax.set_yticks([40, 60, 80, 100])
+    ax.set_yticklabels(["40%", "60%", "80%", "100%"])
+    ax.spines["left"].set_bounds(40, 100)
+    ax.spines["bottom"].set_bounds(2025, 2035)
+
+    ax.set_ylabel("Non-human share of GDP (%; up = less citizen leverage)", fontsize=10.3, color="#222222", labelpad=8)
+    ax.set_xlabel("Year", fontsize=10.5, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2042.2 - 2024.7))
+
+    fig.suptitle(
+        "Model 3 (Rentier State): Citizens lose earned economic leverage even in Plan A",
+        x=0.09,
+        y=0.955,
+        ha="left",
+        fontsize=12.4,
+        fontweight="bold",
+        color="#111111",
+    )
+    ax.set_title(
+        "Up = higher AI, robot, and capital share of GDP (less citizen taxpayer power)",
+        loc="left",
+        fontsize=9.6,
+        color="#555555",
+        pad=10,
+    )
+
+    fig.subplots_adjust(left=0.09, right=0.985, top=0.84, bottom=0.12)
+    _save_with_thumb(fig, out_png, thumb_png)
+
+
+def make_model_agreement_figure(
+    runs_exact: dict,
+    sens: dict,
+    interim_econ: Path,
+    hum: dict[str, tuple[np.ndarray, np.ndarray]],
+    out_png: Path,
+    thumb_png: Path,
+) -> None:
+    """Three-column aligned comparison showing meta-uncertainty across all three models (RIGHT = WORSE)."""
+    econ = json.loads(interim_econ.read_text(encoding="utf-8"))
+
+    # Compute exact endpoint metrics for the 5 core scenarios (ordered worst consensus -> lowest)
+    def psi_stats(key: str) -> tuple[float, float, float]:
+        _, c, lo, hi = _full_range_ratio(runs_exact, sens, key)
+        return float(c[-1]), float(lo[-1]), float(hi[-1])
+
+    def peak_cog_loss(key: str, max_yr: int) -> float:
+        _, loss = _cog_loss_series(econ, key, max_yr)
+        return float(np.max(loss))
+
+    rows = [
+        {
+            "label": "US Race / Default World\n(2031–32)",
+            "color": C_RACE,
+            "psi": psi_stats("plan_d_race_us"),
+            "cog": peak_cog_loss("default_world_us", 2031),
+            "nonhum": 99.99,
+            "tag": "All 3 agree",
+        },
+        {
+            "label": "US without dividend\n(2035)",
+            "color": C_NORF,
+            "psi": psi_stats("plan_a_us_no_reform"),
+            "cog": peak_cog_loss("plan_a_us", 2035),
+            "nonhum": 100.0 - float(hum["plan_a_us"][1][-1]),
+            "tag": "All 3 agree",
+        },
+        {
+            "label": "Non-hub countries\n(foreign aid only, 2035)",
+            "color": C_ROW,
+            "psi": psi_stats("plan_a_row_aid_only"),
+            "cog": peak_cog_loss("plan_a_row", 2035),
+            "nonhum": 100.0 - float(hum["plan_a_row"][1][-1]),
+            "tag": "All 3 agree",
+        },
+        {
+            "label": "US Plan A + Dividend\n(2035)",
+            "color": C_PLANA,
+            "psi": psi_stats("plan_a_us_total"),
+            "cog": peak_cog_loss("plan_a_us", 2035),
+            "nonhum": 100.0 - float(hum["plan_a_us"][1][-1]),
+            "tag": "Models split",
+        },
+        {
+            "label": "No-AI / Plan S pause\n(2035)",
+            "color": C_GREY,
+            "psi": psi_stats("baseline_no_ai"),
+            "cog": 22.5,
+            "nonhum": 54.5,
+            "tag": "Lowest shock",
+        },
+    ]
+
+    fig, axes = plt.subplots(1, 3, figsize=(12.2, 5.4), dpi=200, sharey=True)
+    fig.patch.set_facecolor("#ffffff")
+    y_pos = np.arange(len(rows))[::-1]
+
+    for ax in axes:
+        ax.set_facecolor("none")
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.grid(axis="x", color="#f0f0f0", linewidth=0.7, zorder=0)
+
+    # Column 1: Turchin PSI (whisker = full debt-assumption range; dot = central; RIGHT = WORSE)
+    ax0 = axes[0]
+    ax0.axvline(1.0, color="#c8c8c8", linestyle=":", linewidth=1.0, zorder=1)
+    ax0.text(1.0, len(rows) - 0.35, "2025 level", color="#555555", fontsize=8.3, ha="center", va="bottom")
+    for yp, r in zip(y_pos, rows):
+        c, lo, hi = r["psi"]
+        ax0.plot([lo, hi], [yp, yp], color=r["color"], lw=2.4, alpha=0.45, solid_capstyle="butt", zorder=3)
+        ax0.plot([lo, lo], [yp - 0.10, yp + 0.10], color=r["color"], lw=1.4, alpha=0.65, zorder=3)
+        ax0.plot([hi, hi], [yp - 0.10, yp + 0.10], color=r["color"], lw=1.4, alpha=0.65, zorder=3)
+        ax0.scatter([c], [yp], color=r["color"], s=65, zorder=5)
+        txt = f"{c:.2f}x" if c < 1 else f"{c:.1f}x" if c < 10 else f"{c:.0f}x"
+        ax0.annotate(
+            txt,
+            xy=(hi, yp),
+            xytext=(7, 0),
+            textcoords="offset points",
+            color=r["color"],
+            fontsize=9.2,
+            fontweight="bold",
+            va="center",
+            ha="left",
+        )
+    ax0.set_xscale("log")
+    ax0.set_xlim(0.04, 140)
+    ax0.set_ylim(-0.55, len(rows) - 0.05)
+    ax0.set_xticks([0.1, 1, 10])
+    ax0.set_xticklabels(["0.1x", "1x", "10x"])
+    ax0.minorticks_off()
+    ax0.spines["bottom"].set_bounds(0.05, 30)
+    ax0.set_yticks(y_pos)
+    ax0.set_yticklabels([r["label"] for r in rows], fontsize=9.6, color="#222222")
+    ax0.set_xlabel("Multiple of 2025 PSI (log; right = worse)", fontsize=9.1, color="#333333", labelpad=8)
+    ax0.set_title("1. Turchin unrest\n(bars = debt-guess range)", loc="left", fontsize=10.1, fontweight="bold", color="#111111", pad=8)
+
+    # Column 2: Campante & Chor (thin neutral stem + dot; zero debt guesses; RIGHT = WORSE)
+    ax1 = axes[1]
+    ax1.axvline(44.7, color="#c8c8c8", linestyle=":", linewidth=1.0, zorder=1)
+    ax1.text(44.7, len(rows) - 0.35, "US parity", color="#555555", fontsize=8.3, ha="center", va="bottom")
+    for yp, r in zip(y_pos, rows):
+        v = r["cog"]
+        ax1.plot([0, v], [yp, yp], color="#dddddd", lw=1.3, zorder=2)
+        ax1.scatter([v], [yp], color=r["color"], s=65, zorder=5)
+        ax1.annotate(
+            f"{v:.0f}%",
+            xy=(v, yp),
+            xytext=(7, 0),
+            textcoords="offset points",
+            color=r["color"],
+            fontsize=9.2,
+            fontweight="bold",
+            va="center",
+            ha="left",
+        )
+    ax1.set_xlim(0, 122)
+    ax1.set_xticks([0, 25, 50, 75, 100])
+    ax1.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
+    ax1.spines["bottom"].set_bounds(0, 100)
+    ax1.set_xlabel("Peak loss of educated premium (right = worse)", fontsize=9.1, color="#333333", labelpad=8)
+    ax1.set_title("2. Campante & Chor\n(no debt guesses)", loc="left", fontsize=10.1, fontweight="bold", color="#111111", pad=8)
+
+    # Column 3: Rentier-State non-human GDP share (thin neutral stem + dot; zero debt guesses; RIGHT = WORSE)
+    ax2 = axes[2]
+    ax2.axvline(50.0, color="#c8c8c8", linestyle=":", linewidth=1.0, zorder=1)
+    ax2.text(50.0, len(rows) - 0.35, "50% share", color="#555555", fontsize=8.3, ha="center", va="bottom")
+    for yp, r in zip(y_pos, rows):
+        v = r["nonhum"]
+        ax2.plot([40, v], [yp, yp], color="#dddddd", lw=1.3, zorder=2)
+        ax2.scatter([v], [yp], color=r["color"], s=65, zorder=5)
+        label_v = "100%" if v > 99.5 else f"{v:.0f}%"
+        ax2.annotate(
+            f"{label_v} ({r['tag']})",
+            xy=(v, yp),
+            xytext=(7, 0),
+            textcoords="offset points",
+            color=r["color"],
+            fontsize=8.9,
+            fontweight="bold",
+            va="center",
+            ha="left",
+        )
+    ax2.set_xlim(40, 155)
+    ax2.set_xticks([40, 60, 80, 100])
+    ax2.set_xticklabels(["40%", "60%", "80%", "100%"])
+    ax2.spines["bottom"].set_bounds(40, 100)
+    ax2.set_xlabel("Non-human share of GDP (right = worse)", fontsize=9.1, color="#333333", labelpad=8)
+    ax2.set_title("3. Rentier state\n(no debt guesses)", loc="left", fontsize=10.1, fontweight="bold", color="#111111", pad=8)
+
+    for ax in axes:
+        ax.spines["left"].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+
+    fig.suptitle(
+        "Where the three models agree (high risk) vs split (Plan A calms streets, erodes leverage)",
+        x=0.04,
+        y=0.955,
+        ha="left",
+        fontsize=12.4,
+        fontweight="bold",
+        color="#111111",
+    )
+    fig.text(
+        0.04,
+        0.895,
+        "Right = worse in all three columns; shaded blue row highlights where the models disagree",
+        fontsize=9.5,
+        color="#555555",
+    )
+
+    fig.subplots_adjust(left=0.19, right=0.985, top=0.77, bottom=0.16, wspace=0.14)
+
+    # Draw one continuous figure-level highlight behind the "US Plan A + Dividend" row (no gutter breaks)
+    fig.canvas.draw()
+    y_lo_fig = fig.transFigure.inverted().transform(ax0.transData.transform((1.0, y_pos[3] - 0.42)))[1]
+    y_hi_fig = fig.transFigure.inverted().transform(ax0.transData.transform((1.0, y_pos[3] + 0.42)))[1]
+    band = matplotlib.patches.Rectangle(
+        (0.025, y_lo_fig),
+        0.96,
+        y_hi_fig - y_lo_fig,
+        transform=fig.transFigure,
+        facecolor="#eff6ff",
+        edgecolor="none",
+        zorder=-1,
+    )
+    fig.patches.append(band)
+
     _save_with_thumb(fig, out_png, thumb_png)
 
 
@@ -498,6 +716,14 @@ def main() -> None:
     )
     us_2020_x = psi_2020_us / us_2025_psi
 
+    make_model_agreement_figure(
+        runs_exact,
+        sens,
+        args.interim_econ,
+        hum,
+        args.fig_dir / "model_agreement.png",
+        args.thumb_dir / "model_agreement.thumb.png",
+    )
     make_instability_figure(
         runs_exact,
         sens,
