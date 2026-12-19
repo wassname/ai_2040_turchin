@@ -326,8 +326,7 @@ def make_instability_figure(
         ("plan_a_us_total", C_PLANA, 2.6, "-", "US Plan A", 0.02, True),
     ]
     for key, col, lw, ls, lbl, yoff, bold in specs:
-        yr, c, lo, hi = _full_range_ratio(runs_exact, sens, key)
-        ax.fill_between(yr, lo, hi, color=col, alpha=0.05, lw=0, zorder=2)
+        yr, c, _, _ = _full_range_ratio(runs_exact, sens, key)
         ax.plot(yr, c, color=col, lw=lw, ls=ls, zorder=4)
         ax.scatter([yr[-1]], [c[-1]], marker="D" if col == C_AUS else "o", color=col, s=26, zorder=5)
         val_s = f"{c[-1]:.2f}x" if c[-1] < 1 else f"{c[-1]:.1f}x"
@@ -342,8 +341,7 @@ def make_instability_figure(
         )
 
     # US no dividend climbs cleanly off the linear 6.5x cap to 21x in 2035
-    y_nr, c_nr, lo_nr, hi_nr = _full_range_ratio(runs_exact, sens, "plan_a_us_no_reform")
-    ax.fill_between(y_nr, lo_nr, hi_nr, color=C_NORF, alpha=0.05, lw=0, zorder=2)
+    y_nr, c_nr, _, _ = _full_range_ratio(runs_exact, sens, "plan_a_us_no_reform")
     ax.plot(y_nr, c_nr, color=C_NORF, lw=2.4, zorder=4)
     ax.annotate(
         "US no dividend · ↑ 21x\n(climbs off scale after 2033)",
@@ -358,8 +356,7 @@ def make_instability_figure(
     )
 
     # US Race (ends 2031 before 2032 model break)
-    y_d, c_d, lo_d, hi_d = _full_range_ratio(runs_exact, sens, "plan_d_race_us")
-    ax.fill_between(y_d, lo_d, hi_d, color=C_RACE, alpha=0.05, lw=0, zorder=2)
+    y_d, c_d, _, _ = _full_range_ratio(runs_exact, sens, "plan_d_race_us")
     ax.plot(y_d, c_d, color=C_RACE, lw=2.4, zorder=5)
     ax.scatter([y_d[-1]], [c_d[-1]], facecolor="#ffffff", edgecolor=C_RACE, s=48, lw=2.0, zorder=6)
     ax.annotate(
@@ -411,8 +408,6 @@ def make_cognitive_premium_figure(
     yr_pa, loss_pa = _cog_loss_series(econ, "plan_a_us", 2035)
     yr_rw, loss_rw = _cog_loss_series(econ, "plan_a_row", 2035)
     yr_d, loss_d = _cog_loss_series(econ, "default_world_us", 2031)
-    _timing_bands(ax, [(yrs_s, loss_s, C_GREY), (yr_pa, loss_pa, C_PLANA),
-                       (yr_rw, loss_rw, C_ROW), (yr_d, loss_d, C_RACE)])
 
     ax.plot(yrs_s, loss_s, color=C_GREY, lw=1.8, ls="--", zorder=3)
     ax.scatter([2035], [loss_s[-1]], color=C_GREY, s=22, zorder=4)
@@ -453,7 +448,7 @@ def make_cognitive_premium_figure(
     ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2039.8 - 2024.7))
     ax.set_title("2. Educated pay loss: Campante & Chor (2014)", loc="left", fontsize=12.2, fontweight="bold", color="#111111", pad=12)
 
-    fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.18)
+    fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
     _save_with_thumb(fig, out_png, thumb_png)
 
 
@@ -492,8 +487,6 @@ def make_leverage_figure(
     ax.text(2035.3, nonhum_s[-1], f"Plan S pause · {nonhum_s[-1]:.0f}%", color=C_GREY, fontsize=9.8, va="center")
 
     nonhum_rw = 100.0 - val_hrw
-    _timing_bands(ax, [(yrs_s, nonhum_s, C_GREY), (yr_hus, 100 - val_hus, C_PLANA),
-                       (yr_hrw, nonhum_rw, C_ROW), (yr_hd[m_d], 100 - val_hd[m_d], C_RACE)])
     ax.plot(yr_hrw, nonhum_rw, color=C_ROW, lw=2.8, zorder=5)
     ax.scatter([2035], [nonhum_rw[-1]], color=C_ROW, s=28, zorder=7)
     ax.text(2035.3, nonhum_rw[-1], f"Non-US · {nonhum_rw[-1]:.0f}%\n(services & resources)",
@@ -531,7 +524,7 @@ def make_leverage_figure(
     ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2039.8 - 2024.7))
     ax.set_title("3. Rentier GDP share: Ross (2001)", loc="left", fontsize=12.2, fontweight="bold", color="#111111", pad=12)
 
-    fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.18)
+    fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
     _save_with_thumb(fig, out_png, thumb_png)
 
 

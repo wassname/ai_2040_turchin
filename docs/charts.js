@@ -51,14 +51,7 @@
     const psi = metric === "central";
     const unit = psi ? "x" : "%";
     const sensitivity = psi ? "Fiscal & wage checks" : "Adoption ±1 year";
-    const bands = series.filter((s) => isFocused(s.id)).map((s) => ({
-      type: "scatter", mode: "lines", fill: "toself", legendgroup: s.id,
-      x: s.years.concat(s.years.slice().reverse()),
-      y: s.high.concat(s.low.slice().reverse()),
-      fillcolor: hexToRgba(s.color, ACTIVE_ID === "all" ? 0.05 : 0.12),
-      line: { width: 0 }, showlegend: false, hoverinfo: "skip",
-    }));
-    const lines = series.map((s) => ({
+    return series.map((s) => ({
       type: "scatter", mode: "lines+markers", name: s.name, legendgroup: s.id,
       x: s.years, y: s[metric], opacity: lineOpacity(s.id),
       line: { color: s.color, width: lineWidth(s.id, 2.5), dash: dashStyle(s.dash) },
@@ -67,7 +60,6 @@
       hovertemplate: `<b>${s.name}</b><br>${label}: <b>%{y:.2f}${unit}</b>` +
         `<br>${sensitivity}: %{customdata[0]:.2f}${unit}–%{customdata[1]:.2f}${unit}<extra></extra>`,
     }));
-    return bands.concat(lines);
   }
 
   function lineWidth(sid, baseWidth) {
