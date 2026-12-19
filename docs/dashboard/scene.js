@@ -84,11 +84,11 @@ export function dashboard(c, data, econ, site) {
   }
   function incomeMix(left,abroad,metric) {
     const cash=v=>v<1000?'$'+Math.round(v):v<1e6?'$'+(v/1000).toFixed(v<20000?1:0)+'k':'$'+(v/1e6).toFixed(1)+'M'
-    text('Per adult',left,601,15,grey,'left',false,54)
+    text('Median',left,601,15,grey,'left',false,54)
     text('Earned',left+109,601,15,ink,'right',false,48)
     text('From state',left+185,601,16,transfer,'right',false,72)
-    const cases=abroad ? [['Full','row_typical_pay','row_dividend'],['Aid only','row_typical_pay','row_aid']]
-                       : [['US','typical_pay','dividend'],['Non-US aid','row_typical_pay','row_aid']]
+    const cases=abroad ? [['Full','row_median_pay','row_dividend'],['Aid only','row_median_pay','row_aid']]
+                       : [['US','median_pay','dividend'],['Non-US aid','row_median_pay','row_aid']]
     for(const [i,[name,payKey,cashKey]] of cases.entries()){
       const y=623+i*29, pay=metric(payKey), payout=metric(cashKey)
       text(name,left,y,15,grey,'left',false,52)

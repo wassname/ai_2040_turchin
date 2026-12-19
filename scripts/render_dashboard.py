@@ -167,6 +167,9 @@ def export_economy():
                 values.update(
                     # A typical adult: the share in work times a physical worker's wage, as in the PSI runs.
                     typical_pay=r['wp'] * r['participation_rate'], row_typical_pay=abroad['wp'] * abroad['participation_rate'],
+                    # The median adult earns a physical worker's wage while most adults work, then nothing.
+                    median_pay=r['wp'] if r['participation_rate'] >= 0.5 else 0.0,
+                    row_median_pay=abroad['wp'] if abroad['participation_rate'] >= 0.5 else 0.0,
                     dividend=r['ubi_per_person'], row_aid=aid / abroad['WorkingAgePop'],
                     row_dividend=abroad['ubi_per_person'],
                     row_automation=values['row_trillion'] * (abroad['ai_share'] + abroad['robot_share']),
@@ -188,7 +191,7 @@ def export_economy():
     (DOCS / 'dashboard/economy.json').write_text(json.dumps(cuts, indent=2, allow_nan=False) + '\n')
 
 
-def render(browser, url, cut, dancer):
+def render(browser, url, cut, dancer, track=None):
     page = browser.new_page(viewport={'width': 730, 'height': 720})
     page.on('pageerror', lambda error: print(error, flush=True))
     if not dancer:
@@ -199,9 +202,13 @@ def render(browser, url, cut, dancer):
     if page.locator('#dance').input_value() != dancer:
         raise RuntimeError(f'Could not load {dancer}: {page.locator("#status").text_content()}')
     frames, fps = page.evaluate('[movie.frames, movie.fps]')
-    audio = OUT / 'dance.f32'
-    audio.write_bytes(base64.b64decode(page.evaluate('movie.audio()')))
-    audio_args = ['-f', 'f32le', '-ar', '44100', '-ac', '1', '-i', str(audio)]
+    if track:
+        # Videos for posting may use a local song; the site itself only ships the built-in loop.
+        audio_args = ['-i', str(track)]
+    else:
+        audio = OUT / 'dance.f32'
+        audio.write_bytes(base64.b64decode(page.evaluate('movie.audio()')))
+        audio_args = ['-f', 'f32le', '-ar', '44100', '-ac', '1', '-i', str(audio)]
     target = OUT / f'instability-2040-{cut}.mp4'
     if dancer != 'chika':
         target = OUT / 'watch' / f'{dancer}-{cut.lower()}.mp4'
@@ -234,6 +241,7 @@ if __name__ == '__main__':
     mode.add_argument('--cut', choices=['A', 'R', 'D'])
     mode.add_argument('--serve', type=int, metavar='PORT')
     mode.add_argument('--key', type=Path, metavar='GREEN_SCREEN')
+    parser.add_argument('--track', type=Path, help='local audio for exported videos only')
     cast = parser.add_mutually_exclusive_group()
     for name in ['original', 'claudia', 'vrm', 'chika']:
         cast.add_argument(f'--{name}', dest='dancer', action='store_const', const=name)
@@ -261,6 +269,6 @@ if __name__ == '__main__':
                 bake_vrm(browser, url)
             else:
                 for cut in args.cut or 'ARD':
-                    render(browser, url, cut, args.dancer)
+                    render(browser, url, cut, args.dancer, args.track)
             browser.close()
             server.shutdown()
