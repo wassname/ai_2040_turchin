@@ -109,9 +109,9 @@ function perform(c,b,count,claudia,first=0,second=0,heart=0) {
     c.save();c.translate(x,y);c.rotate(r);c.scale(sx,sy);fn();c.restore()
   }
   const star = 'M0 -10 L2.8 -3 10 -3 4 1 6 9 0 5 -6 9 -4 1 -10 -3 -2.8 -3Z'
-  const clay = '#d97757', lipstick = '#ff7025', bob = '#101116', gloss = '#393b47'
+  const streak = '#329dff', lipstick = '#ff7025', bob = '#0a1740', gloss = '#254fa3'
   const shirt = claudia ? '#c4d9f4' : black
-  const satin = '#ff7900', light = '#ffb300', seam = '#a54400'
+  const satin = '#1465ff', light = '#31baff', seam = '#193695', trim = '#a2f5ff'
   function fabric(d) {
     shape(d,shirt)
     if (!claudia) return
@@ -123,7 +123,7 @@ function perform(c,b,count,claudia,first=0,second=0,heart=0) {
     c.restore(); shape(d,null)
   }
   function clipStar() {
-    shape('M0 -11 L3 -7 8 -8 7 -3 11 0 7 3 8 8 3 7 0 11 -3 7 -8 8 -7 3 -11 0 -7 -3 -8 -8 -3 -7Z',clay,bob,1.3)
+    shape('M0 -11 L3 -7 8 -8 7 -3 11 0 7 3 8 8 3 7 0 11 -3 7 -8 8 -7 3 -11 0 -7 -3 -8 -8 -3 -7Z','#5edfff',bob,1.3)
   }
   const sparkle = 'M0 -13 Q1 -1 10 0 Q1 1 0 13 Q-1 1 -10 0 Q-1 -1 0 -13'
   const jump = Math.max(0,-beat)**2 * (move===5 ? 21 : 8)
@@ -145,6 +145,8 @@ function perform(c,b,count,claudia,first=0,second=0,heart=0) {
       c.fillStyle=bob; c.fill()
       c.beginPath(); c.moveTo(41,-6); c.quadraticCurveTo(41,12,42+x,26+y)
       c.strokeStyle=gloss; c.lineWidth=2; c.stroke()
+      c.beginPath(); c.moveTo(38,5); c.quadraticCurveTo(38,18,37+x,30+y)
+      c.strokeStyle=streak; c.lineWidth=.9; c.stroke()
     },s)
   }
   const facing = lateral>0 ? 1 : -1
@@ -161,7 +163,7 @@ function perform(c,b,count,claudia,first=0,second=0,heart=0) {
         shape('M-9 -9 H9 V-5 H-9Z',satin,navy,1.6)
         shape('M-10 -4 Q0 3 9 -3 C24 -3 27 4 23 10 H-10Z',satin)
         shape('M-10 6 H24 L23 11 H-10Z',cream,navy,1.8)
-        shape('M9 1 L16 2',null,'#fff087',1.8)
+        shape('M9 1 L16 2',null,trim,1.8)
         return
       }
       shape('M-10 -9 L9 -9 10 -4 Q27 1 24 10 L-11 10Z',black)
@@ -197,13 +199,13 @@ function perform(c,b,count,claudia,first=0,second=0,heart=0) {
     ellipse(23,6,7,11,navy);ellipse(24,10,5,5,claudia ? '#7294a5' : teal);ellipse(25,2,2.6,3,cream)
     shape('M15 1 Q22 -9 30 -2 L34 -5',null,navy,3)
     if (claudia) {
-      shape('M24 22 Q29 24 36 21 Q32 32 24 22Z',lipstick,'#aa402a',1)
+      shape('M25 22 L31 22 33 21 36 21 Q32 28 25 22Z',lipstick,'#aa402a',.8)
       shape('M-38 32 C-61 -8 -42 -49 -7 -49 Q32 -52 43 -11 L30 -10 27 -17 27 -10 11 -10 Q10 13 3 35 Q-23 40 -38 32Z',bob)
       shape('M-39 -16 Q-25 -41 16 -36 L-10 -29 -8 -33Z',gloss,null)
       if (facing>0) {
         at(-6,-13,.1,clipStar)
         shape('M-4 8 Q2 25 20 25',null,bob,2);ellipse(20,25,4,2.4,bob)
-      } else shape('M-3 -47 Q21 -38 19 -10 H9 Q12 -38 -3 -47',clay,null)
+      } else shape('M-3 -47 Q21 -38 19 -10 H9 Q12 -38 -3 -47',streak,null)
       return
     }
     shape('M26 23 Q31 26 35 22',null,rust,2)
@@ -265,14 +267,16 @@ function perform(c,b,count,claudia,first=0,second=0,heart=0) {
     if (claudia) {
       for (const s of [-1,1]) for (const [x,y] of [[4,16],[8,19],[12,17],[16,21],[20,19]]) ellipse(s*x,y,.9,.8,'#b9765f')
       at(0,24,0,()=>{
-        shape('M-11 -2 L-3 -3 0 -2 3 -3 11 -2 Q1 15 -11 -2Z',lipstick,'#b43d25',1.3)
-        shape('M-8 -1 Q0 1 8 -1 Q0 9 -8 -1',rust,null)
-        shape('M-8 -1 Q0 0 8 -1 Q0 4 -8 -1','white',null)
+        shape('M-10 -2 L-3 -2.6 0 -1.3 3 -2.6 10 -2 Q0 10 -10 -2Z',lipstick,'#ae392a',.85)
+        shape('M-7 -1 Q0 .5 7 -1 Q0 6 -7 -1',rust,null)
+        shape('M-7 -1 Q0 0 7 -1 Q0 3 -7 -1','white',null)
       },1,.88+.33*beat)
       shape('M-43 32 C-56 -25 -32 -50 0 -50 C39 -50 53 -22 43 32 L29 35 Q35 9 30 -11 L17 -10 14 -18 14 -10 0 -10 -2 -16 -3 -10 -15 -10 -16 -15 -17 -10 -30 -11 Q-35 14 -29 35Z',bob,bob)
       shape('M-42 -17 Q-20 -39 30 -30 L40 -20 22 -24 23 -20 8 -24 7 -21 -7 -25 -14 -21 -16 -24Z',gloss,null)
-      shape('M-5 -49 Q-29 -42 -30 -10 H-20 Q-20 -40 -5 -49',clay,null)
-      shape('M-27 -22 L-20 -25 -20 -21 -28 -18Z','#ffb48f',null)
+      shape('M-5 -49 Q-29 -42 -30 -10 H-20 Q-20 -40 -5 -49',streak,null)
+      shape('M-27 -22 L-20 -25 -20 -21 -28 -18Z',trim,null)
+      shape('M-8 -46 Q-24 -35 -25 -15 M-15 -26 L-12 -32 M-9 -27 L-7 -31',null,trim,1.1)
+      shape('M-16 -10 L-14 -22 -13 -10 M-3 -10 L-2 -21 0 -10 M15 -10 L13 -23 18 -10',gloss,null)
       bobEnds()
       at(33,-16,.2,clipStar)
       shape('M38 7 Q34 23 15 25',null,bob,2.1); ellipse(15,25,4,2.5,bob)
@@ -405,11 +409,11 @@ function perform(c,b,count,claudia,first=0,second=0,heart=0) {
       c.beginPath(); c.moveTo(waist,-9)
       c.quadraticCurveTo(waist*1.6+drift*.28,28,x,y+4); c.lineTo(nx,ny+4)
       c.quadraticCurveTo(waist*1.6+drift*.35+9,21,waist,-9)
-      c.fillStyle=i%2 ? light : '#e55a00'; c.fill()
+      c.fillStyle=i%2 ? light : '#1651d9'; c.fill()
     }
     c.beginPath()
     for (let i=0;i<=8;i++) { const [x,y]=hem(i); c.lineTo(x,y-5) }
-    c.strokeStyle='#fff087'; c.lineWidth=2; c.stroke(); c.restore()
+    c.strokeStyle=trim; c.lineWidth=2; c.stroke(); c.restore()
   }
   ellipse(center,658,67+beat*6,6,'#241c3926')
   if (spin>.48 && !(claudia && count>52 && count<55.2)) {
