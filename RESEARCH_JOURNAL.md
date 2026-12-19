@@ -112,3 +112,19 @@ Decision (wassname): "can't we please try em; btw you can start /arj if you need
 **Caveat:** Turchin's parameters were fitted on 1945-2020 US data with most adults employed; any measure after mass job loss is extrapolation. `wp/(GDP per adult)` rises 36-42% before physical automation (noted by the Gemini pane), so lines dip before they rise.
 
 -- pi/claude-opus-5.5
+
+## 2026-12-19 21:28 — Cross-family `/oracle` + cold-reader `/review` of post-Opus build (`bb4743d`)
+
+**Question:** What are the sharpest remaining modeling flaws, visual collisions, or reader misunderstandings across the full 2040 study after Claude Opus 5.5's switch to `typical adult = LFP * wp + transfers` (`bb4743d`)?
+
+**Evidence (three independent non-Gemini, non-Claude model families run via `moa`):**
+- Scientist review 1 (`openai/gpt-6.2-astra`, `-k medium -t 4500 -T 2000`): [brief](slop/reviews/2026-12-19_scientist_brief.md), [answer](slop/reviews/2026-12-19_gpt-6.2-astra_scientist_astra.answer.md)
+- Scientist review 2 (`moonshotai/kimi-k3.1-pro`, `-k medium -t 4500 -T 2000`): [answer](slop/reviews/2026-12-19_kimi-k3.1-pro_scientist_kimi.answer.md)
+- Cold-reader panel (`z-ai/glm-5.3-prime`, `-k medium -t 4000 -T 2000 -f README.md`): [brief](slop/reviews/2026-12-19_panel_brief.md), [answer](slop/reviews/2026-12-19_glm-5.3-prime_panel_glm.answer.md)
+- Own live Playwright/Chrome visual audit (`outputs/review_hero_desktop.png`, `outputs/review_mobile.png`).
+
+**Parent triage (accept / adapt / reject):**
+1. **ACCEPT (visual bug, own audit):** In `docs/charts.js` `capNotes()`, alternating `y` put `↑ 12x` at `y = 5.62` right on top of the dashed teal `Plan A: Non-US (resources)` line on both desktop and mobile. Fix `capNotes()` to mirror `model_agreement.png` (`↑ 147x` and `↑ 12x` at `y = 6.22`; `↑ 7x` at `y = 5.68` to the right of teal).
+2. **ACCEPT (stale numbers & naming, own audit + GLM-5.3):** `docs/index.qmd` line 85 still cited 2035's `"9x to 11x GDP growth"` and contradicted Opus's new `typical adult` bullet right below it; Section 2 still used old scenario names (`Plan S pause`, `US Plan A`, `Non-US`); `scenarios.py` still said `PSI=84` (now `38`) for Race `$37T` debt; `tables.py` omitted `2040 = 476` in the control footnote and ended cognitive shares at 2035 instead of 2040; `psi_instability.png` right-margin cap labels omitted the `Plan A:` prefix.
+3. **ADAPT (GPT-6.2 Astra + Kimi K3.1 Pro convergence):** Both frontier reviewers independently flagged that `Plan A: US (no dividend)` (`147x`) combines zero transfers, deficit-spiral debt (`2.30`), and Plan A's UBI-depressed participation (`11.5%`)—making it a conditional stress test rather than an identified causal dividend effect—and that rescaled historical multiples are analogies, not calibrated revolution probabilities. Clarify both directly in one merged, plain-English Turchin assumptions bullet in `docs/index.qmd` without cluttering the charts.
+4. **REJECT (Astra/Kimi proposal to drop `no dividend` from the hero):** Keeping `Plan A: US (no dividend)` visualizes *AI 2040* p. 17's tax-base collapse warning, while `results.md` already reports fixed-2025-fiscal (`1.01x` / `66x`) and fixed `$37T` real-debt (`0.29x`) sensitivities. Also keep Opus's `LFP * wp` primary measure unchanged (avoids the median 50%-LFP cliff; qualitative 2040 ordering matches `Wage-share w` across every scenario).

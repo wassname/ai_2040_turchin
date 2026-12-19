@@ -1491,7 +1491,7 @@
       "psi_wage_share": 453.2,
       "cog_peak_loss": 97,
       "nonhuman_gdp_pct": 100.0,
-      "note": "Evaluated 2031 (same-year control=203; HumShr hits 0.01% in 2032, below w=0.05 cutoff). Deficit prior Debt/GDP=1.45; fixed $37.3T real debt on $139.5T Y gives PSI=84."
+      "note": "Evaluated 2031 (same-year control=203; HumShr hits 0.01% in 2032, below w=0.05 cutoff). Deficit prior Debt/GDP=1.45; fixed $37.3T real debt on $139.5T Y gives PSI=38."
     },
     {
       "id": "us_no_div",

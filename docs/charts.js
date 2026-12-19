@@ -99,14 +99,17 @@
   function capNotes(xref, yref, size) {
     return DATA.turchin
       .filter((s) => s.cap && s.id !== "us_race")
-      .map((s, i, all) => ({
-        xref, yref, showarrow: false,
-        // Broken lines get their label to the left; neighbouring exits alternate height.
-        ...(s.cap.broken
+      .map((s) => {
+        const pos = s.cap.broken
           ? { x: s.cap.x - 0.15, y: 5.35, xanchor: "right" }
-          : { x: s.cap.x + 0.12, y: all.slice(0, i).filter((t) => !t.cap.broken).length % 2 ? 5.62 : 6.22, xanchor: "left" }),
-        text: `<b>↑ ${s.cap.text.replace(" (2040)", "")}</b>`, font: { size, color: s.color },
-      }));
+          : s.id === "non_us_resources"
+            ? { x: s.cap.x + 0.25, y: 5.72, xanchor: "left" }
+            : { x: s.cap.x + 0.18, y: 6.22, xanchor: "left" };
+        return {
+          xref, yref, showarrow: false, ...pos,
+          text: `<b>↑ ${s.cap.text.replace(" (2040)", "")}</b>`, font: { size, color: s.color },
+        };
+      });
   }
 
   const TIPS = {
@@ -249,7 +252,7 @@
       refNote({ xref: "x", yref: "y", x: 2025.2, y: eras["2020"] - 0.25, text: "US 2020 ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us2020),
       refNote({ xref: "x", yref: "y", x: 2025.2, y: 4.52, text: "US 1860 Civil War ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.us1860),
       refNote({ xref: "x", yref: "y", x: 2025.2, y: 2.52, text: "England 1640 / France 1789 ⓘ", xanchor: "left", font: { size: 9.0, color: "#737373" } }, TIPS.earlyModern),
-      refNote({ xref: "x", yref: "y", x: 2031.1, y: 5.95, text: "<b>↑ breaks<br>2032 ⓘ</b>", xanchor: "right", font: { size: 9.2, color: "#b45309" } }, TIPS.raceBreak),
+      refNote({ xref: "x", yref: "y", x: 2031.1, y: 5.95, text: "<b>breaks 2032,<br>dotted = trend ⓘ</b>", xanchor: "right", font: { size: 9.0, color: "#b45309" } }, TIPS.raceBreak),
       ...capNotes("x", "y", 9.5),
       refNote({ xref: "x2", yref: "y2", x: 2025.2, y: 57.5, text: "Norway ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.norway),
       refNote({ xref: "x2", yref: "y2", x: 2025.2, y: 75.8, text: "Qatar ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.qatar),

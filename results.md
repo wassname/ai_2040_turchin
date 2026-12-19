@@ -10,7 +10,7 @@
 | Plan A: US (wages + Citizen's Dividend)                                 | **10** |            3–32 |            0.02x |            10 |       0.71 |          88% | Eval 2040. Assumes permit revenue or GDP growth cuts Debt/GDP to 0.12 [0.05-0.30] by 2040 (0.15 in 2035), Distrust 0.65 [0.50-0.84]; UBI/GDP peaks 89.5% in 2036 then slips to 41.5% in 2040.                           |
 | &nbsp;&nbsp;↳ Plan A: US (earned wage share only)                       |    647 |        207–2090 |            1.36x |           185 |       0.06 |           0% | Eval 2040. Same Plan A macro and Debt/Distrust, omitting dividend from RelWage (earned wages fall to 5.4% of GDP by 2040).                                                                                              |
 | &nbsp;&nbsp;↳ Plan A: US (no permit tax, deficit-spiral debt, p. 17)    |  17552 |     13044–22931 |           36.91x |          5012 |       0.06 |           0% | Eval 2040. Deficit-spiral prior Debt/GDP 1.95 (2035) -> 2.30 (2040) [1.85-2.85], Distrust 0.92 [0.85-0.97]. Fixed $37.3T real debt dilutes to ~0% on $8,085T GDP.                                                       |
-| Plan D: Race / AI 2040 Default World (US)                               |    208 |         171–256 |            1.02x |           208 |       0.55 |           0% | Eval 2031. Evaluated 2031 (same-year control=203; HumShr hits 0.01% in 2032, below w=0.05 cutoff). Deficit prior Debt/GDP=1.45; fixed $37.3T real debt on $139.5T Y gives PSI=84.                                       |
+| Plan D: Race / AI 2040 Default World (US)                               |    208 |         171–256 |            1.02x |           208 |       0.55 |           0% | Eval 2031. Evaluated 2031 (same-year control=203; HumShr hits 0.01% in 2032, below w=0.05 cutoff). Deficit prior Debt/GDP=1.45; fixed $37.3T real debt on $139.5T Y gives PSI=38.                                       |
 |                                                                         |        |                 |                  |               |            |              |                                                                                                                                                                                                                         |
 | Plan A: RoW aggregate (counterfactual: foreign aid only)                |    287 |         179–397 | 12.36x (vs 2025) |           278 |       0.28 |          87% | Eval 2040. Not US-calibrated; ratio is vs own 2025 baseline. Single RoW aggregate with US+CN aid (10.5% of Y in 2035, 22.3% in 2040) as earned wages fall to 3.2%; Debt/GDP 0.65->1.25 [0.90-1.60].                     |
 | &nbsp;&nbsp;↳ Plan A: Resource exporter (e.g., Australia, illustrative) |    132 |          59–311 |  7.36x (vs 2025) |            89 |       0.20 |          82% | Eval 2040. Illustrative (not an Explorer region). Ratio vs own 2025 baseline. Commodity boom cushions Debt/GDP 0.45->0.32 [0.18-0.65] and funds 15% GDP royalty transfers, yet earned wages still drop to 3.2% by 2040. |
@@ -21,7 +21,7 @@
 |                                                                         |        |                 |                  |               |            |              |                                                                                                                                                                                                                         |
 | *US Baseline Continuation (fitted PSI2020.R slopes, control)*           |    476 |         343–669 |            1.00x |           476 |       0.42 |           0% | Eval 2040. Control using fitted linear slopes from 2025 to 2040: RelWage 0.425 (+/-0.05), Debt/GDP 1.43 (+/-0.12), Distrust 0.84 (+/-0.06).                                                                             |
 
-<sub>Table: PSI computed with exact `PSI2020.R` equations (`data/raw/turchin2020/PSI2020.R`). `vs control` compares each US scenario to the same-year fitted-slope no-AI control (2031 = 203, 2035 = 295); RoW rows compare against their own 2025 baseline (normalized so `epsilon[2020] = 1.0`). `Dividend %` is `UBI / (wage + UBI)` (excludes capital and land income). Plan D (`default_world_us`) is evaluated at 2031 because human wage share hits 0.01% in 2032, below the `w = 0.05` reporting cutoff.</sub>
+<sub>Table: PSI computed with exact `PSI2020.R` equations (`data/raw/turchin2020/PSI2020.R`). `vs control` compares each US scenario to the same-year fitted-slope no-AI control (2031 = 203, 2035 = 295, 2040 = 476); RoW rows compare against their own 2025 baseline (normalized so `epsilon[2020] = 1.0`). `Dividend %` is `UBI / (wage + UBI)` (excludes capital and land income). Plan D (`default_world_us`) is evaluated at 2031 because human wage share hits 0.01% in 2032, below the `w = 0.05` reporting cutoff.</sub>
 
 ## Structural sensitivity: debt assumptions, wage numerator, and ODE damping
 
@@ -48,9 +48,9 @@
 
 | AI 2040 trajectory      |   2025 cog/phys wage |   Trough cog/phys wage |   2025 cog share |   End cog share |
 |:------------------------|---------------------:|-----------------------:|-----------------:|----------------:|
-| US Plan A               |                1.81x |           0.71x (2032) |            39.2% |     4.4% (2035) |
+| US Plan A               |                1.81x |           0.71x (2032) |            39.2% |     4.0% (2040) |
 | US Race / Default World |                1.81x |           0.06x (2031) |            39.2% |     0.9% (2031) |
-| Rest of World (Plan A)  |                1.04x |           0.09x (2035) |            36.6% |     1.8% (2035) |
+| Rest of World (Plan A)  |                1.04x |           0.09x (2035) |            36.6% |     2.0% (2040) |
 
 ### Verified real-world rentier benchmarks (ILOSTAT SDG 10.4.1)
 

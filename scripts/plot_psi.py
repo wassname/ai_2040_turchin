@@ -348,16 +348,16 @@ def make_instability_figure(
     # Series climbing off the 6.6x cap before 2040 (staggered so zero labels touch lines or each other)
     # Lines that leave the chart are labelled in the right margin with their 2040 value or break year.
     for key, col, lw, ls, y_lbl, name in [
-        ("plan_a_row_aid_only", C_ROW, 2.5, "-", 6.3, "Non-US (svc)"),
-        ("plan_a_resource_exporter", C_AUS, 2.2, (0, (3.5, 1.8)), 5.75, "Non-US (res)"),
-        ("plan_a_us_no_reform", C_NORF, 2.4, "-", 5.2, "US (no div.)"),
+        ("plan_a_row_aid_only", C_ROW, 2.5, "-", 6.3, "Plan A: Non-US (svc)"),
+        ("plan_a_resource_exporter", C_AUS, 2.2, (0, (3.5, 1.8)), 5.75, "Plan A: Non-US (res)"),
+        ("plan_a_us_no_reform", C_NORF, 2.4, "-", 5.2, "Plan A: US (no div.)"),
     ]:
         yr, c, _, _ = _full_range_ratio(runs_exact, sens, key)
         ax.plot(yr, c, color=col, lw=lw, ls=ls, zorder=4)
         lab = _cap_label(runs_exact, sens, key)
         if lab["broken"]:
             ax.plot([yr[-1], yr[-1] + 0.45], [c[-1], 6.65], color=col, lw=2.2, ls=":", zorder=5)
-        ax.text(2040.35, y_lbl, f"{name} · ↑ {lab['text']}", color=col, fontsize=9.0, fontweight="bold", va="center")
+        ax.text(2040.35, y_lbl, f"{name} · ↑ {lab['text']}", color=col, fontsize=8.6, fontweight="bold", va="center")
 
     # US Race (ends 2031, dotted line shoots off top in 2032 as human wages -> 0.01% of GDP)
     y_d, c_d, _, _ = _full_range_ratio(runs_exact, sens, "plan_d_race_us")
@@ -376,7 +376,7 @@ def make_instability_figure(
         arrowprops={"arrowstyle": "->", "color": C_RACE, "lw": 1.3, "connectionstyle": "arc3,rad=-0.12"},
     )
 
-    ax.set_xlim(2024.7, 2046.2)
+    ax.set_xlim(2024.7, 2048.2)
     ax.set_ylim(-0.25, 6.65)
     ax.set_xticks([2025, 2028, 2031, 2034, 2037, 2040])
     ax.set_yticks([0, 1, 2, 3, 4, 5, 6])

@@ -189,9 +189,9 @@ def build_results_markdown(
         econ = json.loads(econ_json_path.read_text(encoding="utf-8"))
         cog_rows = []
         specs_cog = [
-            ("plan_a_us", "US Plan A", 2032, 2035),
+            ("plan_a_us", "US Plan A", 2032, 2040),
             ("default_world_us", "US Race / Default World", 2031, 2031),
-            ("plan_a_row", "Rest of World (Plan A)", 2035, 2035),
+            ("plan_a_row", "Rest of World (Plan A)", 2035, 2040),
         ]
         for s_key, label, trough_yr, share_yr in specs_cog:
             by_y = {int(r["year"]): r for r in econ[s_key]["rows"]}
@@ -257,7 +257,7 @@ def build_results_markdown(
 
 {main_table}
 
-<sub>Table: PSI computed with exact `PSI2020.R` equations (`data/raw/turchin2020/PSI2020.R`). `vs control` compares each US scenario to the same-year fitted-slope no-AI control (2031 = {_val_at(ctrl['psi'], ctrl['year'], 2031):.0f}, 2035 = {_val_at(ctrl['psi'], ctrl['year'], 2035):.0f}); RoW rows compare against their own 2025 baseline (normalized so `epsilon[2020] = 1.0`). `Dividend %` is `UBI / (wage + UBI)` (excludes capital and land income). Plan D (`default_world_us`) is evaluated at 2031 because human wage share hits 0.01% in 2032, below the `w = 0.05` reporting cutoff.</sub>
+<sub>Table: PSI computed with exact `PSI2020.R` equations (`data/raw/turchin2020/PSI2020.R`). `vs control` compares each US scenario to the same-year fitted-slope no-AI control (2031 = {_val_at(ctrl['psi'], ctrl['year'], 2031):.0f}, 2035 = {_val_at(ctrl['psi'], ctrl['year'], 2035):.0f}, 2040 = {_val_at(ctrl['psi'], ctrl['year'], 2040):.0f}); RoW rows compare against their own 2025 baseline (normalized so `epsilon[2020] = 1.0`). `Dividend %` is `UBI / (wage + UBI)` (excludes capital and land income). Plan D (`default_world_us`) is evaluated at 2031 because human wage share hits 0.01% in 2032, below the `w = 0.05` reporting cutoff.</sub>
 
 ## Structural sensitivity: debt assumptions, wage numerator, and ODE damping
 

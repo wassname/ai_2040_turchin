@@ -339,7 +339,7 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
             author_cop_note="35% extreme COP given align",
             transfer_share_eval=0.0,
             provenance="econ-explorer default_world_us (AI 2040 p. 85 shifts AI 2027 takeoff to 2030)",
-            assumption_note="Evaluated 2031 (same-year control=203; HumShr hits 0.01% in 2032, below w=0.05 cutoff). Deficit prior Debt/GDP=1.45; fixed $37.3T real debt on $139.5T Y gives PSI=84.",
+            assumption_note="Evaluated 2031 (same-year control=203; HumShr hits 0.01% in 2032, below w=0.05 cutoff). Deficit prior Debt/GDP=1.45; fixed $37.3T real debt on $139.5T Y gives PSI=38.",
             bands=make_us_bands(
                 rw_def_us,
                 rw_def_us,
