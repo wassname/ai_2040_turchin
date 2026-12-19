@@ -1,0 +1,139 @@
+{
+  "A": {
+    "2025": {
+      "trillion": 30.6,
+      "dividend": 0,
+      "participation": 62.28297007757665,
+      "automation": 2.620554446041405,
+      "cognitive": 39.1980682491074
+    },
+    "2026": {
+      "trillion": 31.325475452215816,
+      "dividend": 0,
+      "participation": 62.10235263512358,
+      "automation": 3.0501457920432418,
+      "cognitive": 38.478359035493746
+    },
+    "2027": {
+      "trillion": 32.44008462196384,
+      "dividend": 0,
+      "participation": 62.22225458606376,
+      "automation": 3.7202261445059226,
+      "cognitive": 37.468766891989105
+    },
+    "2028": {
+      "trillion": 34.06644822290184,
+      "dividend": 0,
+      "participation": 62.398759250229155,
+      "automation": 4.732826673867427,
+      "cognitive": 35.94620528040305
+    },
+    "2029": {
+      "trillion": 36.41221317433789,
+      "dividend": 0,
+      "participation": 62.635115615860094,
+      "automation": 6.355317364072169,
+      "cognitive": 33.57124243816661
+    },
+    "2030": {
+      "trillion": 38.069061210894134,
+      "dividend": 0,
+      "participation": 62.88240646834146,
+      "automation": 6.726590726772431,
+      "cognitive": 32.827202165425895
+    },
+    "2031": {
+      "trillion": 40.378720588911655,
+      "dividend": 0,
+      "participation": 62.85064065658202,
+      "automation": 9.451794855227602,
+      "cognitive": 28.179064692342337
+    },
+    "2032": {
+      "trillion": 50.40999444618803,
+      "dividend": 44599.58601176821,
+      "participation": 63.88506246266129,
+      "automation": 14.089447876797024,
+      "cognitive": 20.301615552004016
+    },
+    "2033": {
+      "trillion": 78.38420025899029,
+      "dividend": 129961.55298147335,
+      "participation": 52.31711311245846,
+      "automation": 31.172141617575438,
+      "cognitive": 13.615958060760978
+    },
+    "2034": {
+      "trillion": 166.17232392993776,
+      "dividend": 346991.9732036708,
+      "participation": 43.894843538260744,
+      "automation": 45.85925564638087,
+      "cognitive": 7.575531581068562
+    },
+    "2035": {
+      "trillion": 343.6403082340733,
+      "dividend": 977989.169290608,
+      "participation": 31.883696001999436,
+      "automation": 55.47983958675196,
+      "cognitive": 4.4265872971379485
+    }
+  },
+  "D": {
+    "2025": {
+      "trillion": 30.6,
+      "dividend": 0,
+      "participation": 62.28297007757665,
+      "automation": 2.620554446041405,
+      "cognitive": 39.1980682491074
+    },
+    "2026": {
+      "trillion": 31.26403075533713,
+      "dividend": 0,
+      "participation": 62.0,
+      "automation": 3.0564131294343264,
+      "cognitive": 38.46762267593113
+    },
+    "2027": {
+      "trillion": 32.293326455970146,
+      "dividend": 0,
+      "participation": 62.00594689809795,
+      "automation": 3.699622765930435,
+      "cognitive": 37.446392438629154
+    },
+    "2028": {
+      "trillion": 33.75883159945138,
+      "dividend": 0,
+      "participation": 61.989130907592106,
+      "automation": 4.72219479265183,
+      "cognitive": 35.87846180055396
+    },
+    "2029": {
+      "trillion": 35.75730783599186,
+      "dividend": 0,
+      "participation": 61.90797601636786,
+      "automation": 6.320149474416886,
+      "cognitive": 33.36509916702211
+    },
+    "2030": {
+      "trillion": 36.87988855733524,
+      "dividend": 0,
+      "participation": 58.639706897614495,
+      "automation": 9.156332107168616,
+      "cognitive": 26.73650533044497
+    },
+    "2031": {
+      "trillion": 139.50478562291786,
+      "dividend": 0,
+      "participation": 79.07598325979751,
+      "automation": 41.252433718962514,
+      "cognitive": 0.8912961979427876
+    },
+    "2032": {
+      "trillion": 3426.449790627538,
+      "dividend": 0,
+      "participation": 8.100846522312247,
+      "automation": 72.00484456309408,
+      "cognitive": 0.007624764640031437
+    }
+  }
+}

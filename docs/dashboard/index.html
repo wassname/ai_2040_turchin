@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<!-- Standalone preview and export controls · Pi / GPT-6.3 Astra -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instability 2040 · Two futures</title>
+<link rel="icon" href="data:,">
+<style>
+  * {box-sizing:border-box}
+  body {margin:0; background:#e8e8df; color:#171b20; font:16px/1.45 system-ui,sans-serif}
+  main {width:min(730px,100%,max(410px,100svh - 135px)); margin:12px auto 3rem}
+  #site {position:absolute; left:2%; width:61%; bottom:0; height:7%}
+  #site:focus-visible {outline:3px solid gold; outline-offset:-3px}
+  #tap {position:absolute; z-index:1; bottom:8%; left:50%; transform:translateX(-50%); background:#ffdc66; color:#151a20; padding:5px 10px; white-space:nowrap}
+  canvas {cursor:pointer}
+  canvas {display:block; width:100%; box-shadow:0 4px 18px #171b2014; background:#fffcf0}
+  nav,section {display:flex; gap:6px; align-items:center; padding:10px 0 0}
+  button,select {border:1px solid #a6a89e; border-radius:5px; color:inherit; padding:8px 12px; background:#fffcf2; font:600 14px system-ui; cursor:pointer}
+  button[aria-pressed=true], #play {background:#151a20; color:white; border-color:#151a20}
+  #play {width:80px} #dance {margin-left:auto} input {flex:1; min-width:0; accent-color:#126a52; cursor:pointer}
+  output {font:14px monospace} details {margin:14px 0; font-size:14px; color:#3e4745} summary {cursor:pointer} a {color:#16614d}
+  @media(max-width:660px) {main{margin-top:0} button,select{font-size:12px; padding:8px 6px} nav,section,details {padding-inline:6px} nav{flex-wrap:wrap;gap:4px}}
+</style>
+<main>
+  <div style="position:relative">
+    <canvas width="730" height="720" aria-label="Instability 2040: simulated political stress, US wages and economic growth"></canvas>
+    <a id="site" href="https://wassname.github.io/instability-2040/" target="_blank" rel="noopener" aria-label="Open the Instability 2040 analysis"></a>
+    <button id="tap" hidden>♫ Tap for sound</button>
+  </div>
+  <div id="status" role="status">Loading scenarios…</div>
+  <section aria-label="Playback">
+    <button id="play">Play</button><input type="range" id="time" min="0" max="659" value="0" aria-label="Video frame"><output></output>
+  </section>
+  <nav aria-label="Cut and layers">
+    <button id="A">Plan A · Dividend</button><button id="D">Plan D · Race</button>
+    <select id="dance" aria-label="Dancer">
+      <option value="claudia">Claudia + Hermes</option>
+      <option value="original">Purple dancer</option>
+      <option value="none">No dancer</option>
+    </select>
+    <button id="audio" aria-pressed="true">Music</button>
+  </nav>
+  <details><summary>What do the numbers mean?</summary>
+    <p>These are conditional scenarios, not probabilities of unrest. Each line shows Turchin’s Political Stress Indicator (PSI) relative to its own 2025 value. Plan A counts the dividend as income and assumes falling US debt/GDP and distrust. The comparison is an illustrative rest-of-world aggregate with aid but no domestic dividend, not a forecast for each country.</p>
+    <p>In Plan D, relative wages fall below the study’s reporting cutoff in 2032. The stress line ends in 2031. The clock continues, but the last economic readings freeze at the break.</p>
+    <p>Workers can bargain by withholding labour. If AI can do their jobs, that threat may carry less weight. Wages as a share of GDP are a proxy, not a direct measure of bargaining power. The ILOSTAT figures for Qatar and Venezuela cover all workers, including migrants, not just citizens. Pay compares cognitive to physical wages, relative to 2025. AI permits are a share of federal receipts, not GDP: approximate milestones from <i>AI 2040</i> p. 18 as reported in the study, held until the next milestone.</p>
+    <p>Months interpolate annual values for animation. See the <a href="../">full analysis and alternative assumptions</a>, <a href="../data/chart_data.json">chart data</a> and <a href="https://ai-2040.com/econ-explorer">AI 2040 Economic Growth Explorer</a>.</p>
+  </details>
+</main>
+<script type="module" src="./app.js"></script>
+</html>
