@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Evaluating Turchin’s Political Stress Indicator, Campante &amp; Chor’s educated wage-premium model, and Rentier-State Theory on AI 2040 and AI 2027 forecasts.">
+
+<title>Political Instability and Citizen Power in AI 2040</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="index_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap-d6f9768d743083d7d82d5d46cf62cf91.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer=""></script>
+<script src="./charts.js" defer=""></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#where-the-three-models-agree-and-where-they-split" id="toc-where-the-three-models-agree-and-where-they-split" class="nav-link active" data-scroll-target="#where-the-three-models-agree-and-where-they-split">Where the three models agree and where they split</a></li>
+  <li><a href="#turchins-structural-demographic-model" id="toc-turchins-structural-demographic-model" class="nav-link" data-scroll-target="#turchins-structural-demographic-model">1. Turchin's structural-demographic model</a></li>
+  <li><a href="#educated-workers-losing-out-campante-chor" id="toc-educated-workers-losing-out-campante-chor" class="nav-link" data-scroll-target="#educated-workers-losing-out-campante-chor">2. Educated workers losing out (Campante &amp; Chor)</a></li>
+  <li><a href="#citizens-losing-taxpayer-power-rentier-state-theory" id="toc-citizens-losing-taxpayer-power-rentier-state-theory" class="nav-link" data-scroll-target="#citizens-losing-taxpayer-power-rentier-state-theory">3. Citizens losing taxpayer power (Rentier-State Theory)</a></li>
+  <li><a href="#see-related-work" id="toc-see-related-work" class="nav-link" data-scroll-target="#see-related-work">See related work</a></li>
+  <li><a href="#details-code-and-reproduction" id="toc-details-code-and-reproduction" class="nav-link" data-scroll-target="#details-code-and-reproduction">Details, code, and reproduction</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Political Instability and Citizen Power in AI 2040</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="top-links">
+<p><a href="https://github.com/wassname/ai_2040_turchin">GitHub repository</a> <a href="https://github.com/wassname/ai_2040_turchin/blob/main/results.md">Full tables &amp; sensitivity runs</a> <a href="https://github.com/wassname/ai_2040_turchin/blob/main/RESEARCH_JOURNAL.md">Research journal</a> <a href="https://github.com/wassname/ai_2040_turchin/blob/main/docs/arab_spring_unrest_review.md">Arab Spring unrest review</a></p>
+</div>
+<p><em>AI 2027</em> <span class="citation" data-cites="ai2027">(<a href="#ref-ai2027" role="doc-biblioref">Kokotajlo et al. 2025</a>)</span> by the superforecasters at the AI Futures Project has tracked reality closely so far, so I use their <em>AI 2040</em> <span class="citation" data-cites="ai2040">(<a href="#ref-ai2040" role="doc-biblioref">Larsen et al. 2026</a>)</span> forecasts here.</p>
+<p>In <em>AI 2040</em>, they say:</p>
+<blockquote class="blockquote">
+<p>"The rest of the world's allocation primarily goes to nuclear powers and countries with datacenters or semiconductor manufacturing, e.g., the UK, France, Germany, Israel, Russia, India, Pakistan, South Korea, and Taiwan."</p>
+<p>"In 2032 they begin distributing an average of $1,200 per person per year to the rest of the world's adult population (around 4 billion people, excluding China since they're experiencing a similar AI wealth boom). This reaches $10k by 2035."</p>
+<p>Source: AI Futures Project, <em>AI 2040: Plan A</em> <span class="citation" data-cites="ai2040">(<a href="#ref-ai2040" role="doc-biblioref">Larsen et al. 2026</a>)</span>, pp. 18-19.</p>
+</blockquote>
+<p>How would that look in practice? Would it cause instability?</p>
+<p>Let's combine the forecasts from <em>AI 2027</em> and <em>AI 2040</em> with three published models of political instability and see how it goes. Every chart below puts worse outcomes toward the right or top, anchors the y-axes against real historical eras and real countries, and shares the same 2025 to 2035 timeline so you can compare them directly.</p>
+<section id="where-the-three-models-agree-and-where-they-split" class="level2">
+<h2 class="anchored" data-anchor-id="where-the-three-models-agree-and-where-they-split">Where the three models agree and where they split</h2>
+<div class="chart-card">
+<div id="chart-agreement" class="plotly-host">
+<p><img class="chart-fallback" src="./figures/model_agreement.png" alt="Side-by-side comparison across Turchin PSI, Campante &amp; Chor educated-premium loss, and Rentier-State non-human GDP share for six AI 2040 scenarios."></p>
+</div>
+<div class="chart-caption">
+Hover any dot for exact values and debt-guess ranges. Right = worse in all three columns. Dotted lines mark 2020 US turmoil, US educated-to-manual wage parity (45% loss), Norway (54% non-human GDP), and Qatar (73%).
+</div>
+</div>
+<p>All three models agree on the worst paths and the calmest path. An unmanaged race, a United States path without dividends, and service-heavy non-hub countries score badly across every model, while a 2029 pause (Plan S) keeps shocks smallest and stays near present-day Norway.</p>
+<p>The models split sharply on the optimistic United States Plan A with a Citizen's Dividend (shaded blue row). Turchin's model predicts calm streets if compute permits pay down public debt, while the other two models flash red because educated pay drops below manual pay and citizens lose their earned share of the economy.</p>
+<div class="policy-note">
+<p><strong>Note for Australian and resource-exporter policy readers:</strong> <em>AI 2040</em> projects global primary energy growing more than eightfold by 2040 alongside heavy demand for iron, copper, lithium, rare earths, uranium, and solar land <span class="citation" data-cites="ai2040">(<a href="#ref-ai2040" role="doc-biblioref">Larsen et al. 2026</a>)</span>. Adding an explicit illustrative resource-exporter track (teal) shows that an export boom cushions public debt and fiscal unrest compared with service-heavy non-hub countries, yet urban white-collar wage inversion (91% drop) and Gulf-style rentier concentration (crossing past Norway and Qatar to 77% non-human GDP) still hit hard.</p>
+</div>
+</section>
+<section id="turchins-structural-demographic-model" class="level2">
+<h2 class="anchored" data-anchor-id="turchins-structural-demographic-model">1. Turchin's structural-demographic model</h2>
+<blockquote class="blockquote">
+<p>"The key output variable in the model is the Political Stress Indicator (PSI or <span class="math inline">\(\Psi\)</span>), which summarizes the structural-demographic pressures for instability (or, equivalently, the loss of social resilience of the modeled state)."</p>
+<p>Source: Peter Turchin and Andrey Korotayev <span class="citation" data-cites="turchin2020">(<a href="#ref-turchin2020" role="doc-biblioref">Turchin and Korotayev 2020</a>)</span>.</p>
+</blockquote>
+<p>Turchin and Korotayev's model multiplies declining worker pay relative to the economy, rising competition among elite aspirants, and growing government debt paired with public distrust <span class="citation" data-cites="turchin2020">(<a href="#ref-turchin2020" role="doc-biblioref">Turchin and Korotayev 2020</a>)</span>. Because it was fitted on United States history from 1945 to 2020 (<code>PSI2020.R</code>), applying it to <em>AI 2040</em> requires explicit debt and distrust guesses (shown as shaded bands). Dotted lines anchor the log scale to real United States turmoil eras: 2020 sat at 80.6 (about 31x calmer 1980 levels), so a further 2x to 5x jump above 2025 represents an extreme structural shock, while the race path breaks the model once human wages approach zero.</p>
+<div class="chart-card">
+<div id="chart-turchin" class="plotly-host tall">
+<p><img class="chart-fallback" src="./figures/psi_instability.png" alt="Turchin PSI unrest pressure from 2025 to 2035 across AI 2040 scenarios, anchored to US 2000, 2010, and 2020 turmoil levels."></p>
+</div>
+<div class="chart-caption">
+Click legend items to hide or isolate paths; shaded bands span Low to High debt and distrust guesses plus structural debt-dilution and per-worker wage checks.
+</div>
+</div>
+</section>
+<section id="educated-workers-losing-out-campante-chor" class="level2">
+<h2 class="anchored" data-anchor-id="educated-workers-losing-out-campante-chor">2. Educated workers losing out (Campante &amp; Chor)</h2>
+<blockquote class="blockquote">
+<p>"Using the World Values Survey, we find that individuals with higher levels of schooling, but whose income outcomes fall short of that predicted by their biographical characteristics, in turn display a greater propensity to engage in protest activities."</p>
+<p>Source: Filipe Campante and Davin Chor <span class="citation" data-cites="campante2014 campante2012">(<a href="#ref-campante2014" role="doc-biblioref">Campante and Chor 2014</a>, <a href="#ref-campante2012" role="doc-biblioref">2012</a>)</span>.</p>
+</blockquote>
+<p>Survey studies of the Arab Spring and global protests find that bare joblessness weakly predicts protest, whereas educated workers watching their schooling returns collapse mobilize strongly <span class="citation" data-cites="campante2012 campante2014">(<a href="#ref-campante2012" role="doc-biblioref">Campante and Chor 2012</a>, <a href="#ref-campante2014" role="doc-biblioref">2014</a>)</span>. Because <em>AI 2040</em> models cognitive and physical wages separately, this test needs zero debt or distrust guesses. Across every fast-AI path, the educated wage advantage collapses past the 45% United States breaking point where educated cognitive pay drops below manual pay, including for urban white-collar workers in resource-exporting countries like Australia.</p>
+<div class="chart-card">
+<div id="chart-cognitive" class="plotly-host">
+<p><img class="chart-fallback" src="./figures/cognitive_premium.png" alt="Percentage loss of the educated (cognitive-to-physical) wage advantage from 2025 to 2035 across AI 2040 scenarios."></p>
+</div>
+<div class="chart-caption">
+Zero debt or distrust guesses. Up = bigger drop in the cognitive-to-physical wage ratio from 2025; crossing 45% in the United States means educated pay falls below manual pay.
+</div>
+</div>
+</section>
+<section id="citizens-losing-taxpayer-power-rentier-state-theory" class="level2">
+<h2 class="anchored" data-anchor-id="citizens-losing-taxpayer-power-rentier-state-theory">3. Citizens losing taxpayer power (Rentier-State Theory)</h2>
+<blockquote class="blockquote">
+<p>"...a 'rentier effect,' which suggests that resource-rich governments use low tax rates and patronage to dampen democratic pressures..."</p>
+<p>Source: Michael L. Ross <span class="citation" data-cites="ross2001 morrison2009 bdm2010">(<a href="#ref-ross2001" role="doc-biblioref">Ross 2001</a>; <a href="#ref-morrison2009" role="doc-biblioref">Morrison 2009</a>; <a href="#ref-bdm2010" role="doc-biblioref">Bueno de Mesquita and Smith 2010</a>)</span>.</p>
+</blockquote>
+<p>States usually hold stability under stress through either large wealth transfers or authoritarian suppression. Rentier-state and selectorate theory shows that when a state funds itself from concentrated rents instead of broad worker taxes, generous spending can calm streets while citizens lose democratic bargaining power and internal security agencies grow stronger <span class="citation" data-cites="ross2001 morrison2009 bdm2010">(<a href="#ref-ross2001" role="doc-biblioref">Ross 2001</a>; <a href="#ref-morrison2009" role="doc-biblioref">Morrison 2009</a>; <a href="#ref-bdm2010" role="doc-biblioref">Bueno de Mesquita and Smith 2010</a>)</span>. Anchoring the non-human share of GDP to official ILO labor-share data <span class="citation" data-cites="ilostat2026">(<a href="#ref-ilostat2026" role="doc-biblioref">International Labour Organization 2026</a>)</span> makes the shift concrete: Plan S keeps democracies near present-day <strong>Norway (54%)</strong>, while fast AI pushes non-hub countries and resource exporters past <strong>UAE (63%)</strong> and <strong>Qatar (73%)</strong> and pushes United States Plan A past <strong>Venezuela (90%)</strong> as federal revenue flips almost completely to AI permits.</p>
+<div class="chart-card">
+<div id="chart-rentier" class="plotly-host tall">
+<p><img class="chart-fallback" src="./figures/citizen_leverage.png" alt="Non-human share of GDP from 2025 to 2035 across AI 2040 scenarios, benchmarked against ILOSTAT data for Australia, Norway, UAE, Qatar, and Venezuela."></p>
+</div>
+<div class="chart-caption">
+Zero debt or distrust guesses. Up = larger AI, robot, and capital share of GDP (less earned citizen taxpayer leverage). Dotted country lines use official ILOSTAT SDG 10.4.1 labor shares.
+</div>
+</div>
+<p><em>AI 2040</em> explicitly flags this exact citizen-leverage danger on page 28 (citing <em>The Intelligence Curse</em> <span class="citation" data-cites="drago2025">(<a href="#ref-drago2025" role="doc-biblioref">Drago and Laine 2025</a>)</span>):</p>
+<blockquote class="blockquote">
+<p>"These AIs say that normal people no longer have significant economic leverage over the future; human labor is largely obsolete. This puts their political leverage in jeopardy. There's still a chance that things will trend towards techno-oligarchy as corporations, politicians, and wealthy shareholders get in bed with each other and gradually disempower the common folk."</p>
+<p>Source: AI Futures Project, <em>AI 2040: Plan A</em> <span class="citation" data-cites="ai2040">(<a href="#ref-ai2040" role="doc-biblioref">Larsen et al. 2026</a>)</span>, p. 28 and fn. 70.</p>
+</blockquote>
+<p>Frontier datacenter hubs can fund dividends that make citizens state dependents, while service-heavy non-hub countries face pressure to keep order with emergency rules, oligopolies, or AI restrictions that exempt government, intelligence, military, and defense agencies. Cutting existential risk (<code>P(doom)</code>) must avoid concentrating power in ways that raise authoritarian risk (<code>P(Orwell)</code>).</p>
+</section>
+<section id="see-related-work" class="level2">
+<h2 class="anchored" data-anchor-id="see-related-work">See related work</h2>
+<ul>
+<li><a href="https://intelligence-curse.ai/"><em>The Intelligence Curse</em></a> <span class="citation" data-cites="drago2025">(<a href="#ref-drago2025" role="doc-biblioref">Drago and Laine 2025</a>)</span> argues that post-AGI states face the same rentier trap as petrostates: <em>"The states and companies that earn rents mostly or entirely from AI won't need to rely on people for revenue. This problem looks a lot like the plague that affects rentier states, or states that predominantly rely on rents from a resource for their wealth instead of taxes from their citizens."</em></li>
+<li><a href="https://ai-2040.com/"><em>AI 2040</em></a> and <a href="https://ai-2027.com/"><em>AI 2027</em></a> <span class="citation" data-cites="ai2040 ai2027">(<a href="#ref-ai2040" role="doc-biblioref">Larsen et al. 2026</a>; <a href="#ref-ai2027" role="doc-biblioref">Kokotajlo et al. 2025</a>)</span> publish the Economic Growth Explorer and scenario trajectories analyzed here.</li>
+<li>Unrest and rentier-state literature <span class="citation" data-cites="turchin2020 campante2012 campante2014 ross2001 morrison2009 bdm2010">(<a href="#ref-turchin2020" role="doc-biblioref">Turchin and Korotayev 2020</a>; <a href="#ref-campante2012" role="doc-biblioref">Campante and Chor 2012</a>, <a href="#ref-campante2014" role="doc-biblioref">2014</a>; <a href="#ref-ross2001" role="doc-biblioref">Ross 2001</a>; <a href="#ref-morrison2009" role="doc-biblioref">Morrison 2009</a>; <a href="#ref-bdm2010" role="doc-biblioref">Bueno de Mesquita and Smith 2010</a>)</span>, alongside our empirical check of Arab Spring unrest models in <a href="https://github.com/wassname/ai_2040_turchin/blob/main/docs/arab_spring_unrest_review.md">arab_spring_unrest_review.md</a>.</li>
+</ul>
+</section>
+<section id="details-code-and-reproduction" class="level2">
+<h2 class="anchored" data-anchor-id="details-code-and-reproduction">Details, code, and reproduction</h2>
+<ul>
+<li>Full scenario tables, debt-assumption checks, ILO benchmarks, and sensitivity runs: <a href="https://github.com/wassname/ai_2040_turchin/blob/main/results.md">results.md</a></li>
+<li>Model code and scenario priors: <a href="https://github.com/wassname/ai_2040_turchin/tree/main/src/ai_2040_turchin">src/ai_2040_turchin/</a> and <a href="https://github.com/wassname/ai_2040_turchin/tree/main/scripts">scripts/</a></li>
+<li>Research notes and independent code/oracle reviews: <a href="https://github.com/wassname/ai_2040_turchin/blob/main/RESEARCH_JOURNAL.md">RESEARCH_JOURNAL.md</a></li>
+<li>Data sources and checksums: <a href="https://github.com/wassname/ai_2040_turchin/blob/main/data/README.md">data/README.md</a>, <a href="https://github.com/wassname/ai_2040_turchin/blob/main/LICENSE">LICENSE</a>, and <a href="https://github.com/wassname/ai_2040_turchin/blob/main/CITATION.cff">CITATION.cff</a></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> sync <span class="kw">&amp;&amp;</span> <span class="ex">just</span> all</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-bdm2010" class="csl-entry" role="listitem">
+Bueno de Mesquita, Bruce, and Alastair Smith. 2010. <span>“Leader Survival, Revolutions, and the Nature of Government Finance.”</span> <em>American Journal of Political Science</em> 54 (4): 936–50. <a href="https://doi.org/10.1111/j.1540-5907.2010.00463.x">https://doi.org/10.1111/j.1540-5907.2010.00463.x</a>.
+</div>
+<div id="ref-campante2012" class="csl-entry" role="listitem">
+Campante, Filipe R., and Davin Chor. 2012. <span>“Why Was the Arab World Poised for Revolution? Schooling, Economic Opportunities, and the Arab Spring.”</span> <em>Journal of Economic Perspectives</em> 26 (2): 167–88. <a href="https://doi.org/10.1257/jep.26.2.167">https://doi.org/10.1257/jep.26.2.167</a>.
+</div>
+<div id="ref-campante2014" class="csl-entry" role="listitem">
+Campante, Filipe R., and Davin Chor. 2014. <span>“<span>‘The People Want the Fall of the Regime’</span>: Schooling, Political Protest, and the Economy.”</span> <em>Journal of Comparative Economics</em> 42 (3): 495–517. <a href="https://doi.org/10.1016/j.jce.2014.04.010">https://doi.org/10.1016/j.jce.2014.04.010</a>.
+</div>
+<div id="ref-drago2025" class="csl-entry" role="listitem">
+Drago, Luke, and Rudolf Laine. 2025. <em>The Intelligence Curse</em>. <a href="https://intelligence-curse.ai/">https://intelligence-curse.ai/</a>.
+</div>
+<div id="ref-ilostat2026" class="csl-entry" role="listitem">
+International Labour Organization. 2026. <em><span class="nocase">ILOSTAT SDG Indicator 10.4.1: Labour income share as a percent of GDP</span></em>. <a href="https://ilostat.ilo.org/topics/labour-income/">https://ilostat.ilo.org/topics/labour-income/</a>.
+</div>
+<div id="ref-ai2027" class="csl-entry" role="listitem">
+Kokotajlo, Daniel, Scott Alexander, Thomas Larsen, Eli Lifland, and Romeo Dean. 2025. <em><span>AI 2027</span></em>. AI Futures Project. <a href="https://ai-2027.com/">https://ai-2027.com/</a>.
+</div>
+<div id="ref-ai2040" class="csl-entry" role="listitem">
+Larsen, Thomas, Romeo Dean, Brendan Halstead, Eli Lifland, Ryan Greenblatt, and Daniel Kokotajlo. 2026. <em><span>AI 2040: Plan A</span></em>. AI Futures Project. <a href="https://ai-2040.com/AI-2040.pdf">https://ai-2040.com/AI-2040.pdf</a>.
+</div>
+<div id="ref-morrison2009" class="csl-entry" role="listitem">
+Morrison, Kevin M. 2009. <span>“Oil, Nontax Revenue, and the Redistributional Foundations of Regime Stability.”</span> <em>International Organization</em> 63 (1): 107–38. <a href="https://doi.org/10.1017/S0020818309090043">https://doi.org/10.1017/S0020818309090043</a>.
+</div>
+<div id="ref-ross2001" class="csl-entry" role="listitem">
+Ross, Michael L. 2001. <span>“Does Oil Hinder Democracy?”</span> <em>World Politics</em> 53 (3): 325–61. <a href="https://doi.org/10.1353/wp.2001.0011">https://doi.org/10.1353/wp.2001.0011</a>.
+</div>
+<div id="ref-turchin2020" class="csl-entry" role="listitem">
+Turchin, Peter, and Andrey Korotayev. 2020. <span>“The 2010 Structural-Demographic Forecast for the 2010–2020 Decade: A Retrospective Assessment.”</span> <em>PLoS ONE</em> 15 (8): e0237458. <a href="https://doi.org/10.1371/journal.pone.0237458">https://doi.org/10.1371/journal.pone.0237458</a>.
+</div>
+</div></section></div></main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="index_files/libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

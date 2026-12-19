@@ -1,0 +1,689 @@
+{
+  "agreement": [
+    {
+      "key": "plan_d_race_us",
+      "label": "US Race / Default World (2031\u201332)",
+      "color": "#d97706",
+      "psi_central": 3.791,
+      "psi_low": 0.6996,
+      "psi_high": 4.6691,
+      "cog_peak_loss": 96.64,
+      "nonhuman_gdp_pct": 99.99,
+      "tag": "All 3 agree"
+    },
+    {
+      "key": "plan_a_us_no_reform",
+      "label": "US without dividend (2035)",
+      "color": "#b91c1c",
+      "psi_central": 21.4876,
+      "psi_low": 1.1971,
+      "psi_high": 28.2094,
+      "cog_peak_loss": 60.74,
+      "nonhuman_gdp_pct": 91.52,
+      "tag": "All 3 agree"
+    },
+    {
+      "key": "plan_a_row_aid_only",
+      "label": "Service-heavy non-hubs (foreign aid only, 2035)",
+      "color": "#7c3aed",
+      "psi_central": 5.3309,
+      "psi_low": 3.5781,
+      "psi_high": 7.5068,
+      "cog_peak_loss": 90.97,
+      "nonhuman_gdp_pct": 77.21,
+      "tag": "All 3 agree"
+    },
+    {
+      "key": "plan_a_resource_exporter",
+      "label": "Resource exporter (e.g., Australia, illustrative)",
+      "color": "#0f766e",
+      "psi_central": 1.9485,
+      "psi_low": 0.8969,
+      "psi_high": 4.2218,
+      "cog_peak_loss": 90.97,
+      "nonhuman_gdp_pct": 77.21,
+      "tag": "Fiscal cushion only"
+    },
+    {
+      "key": "plan_a_us_total",
+      "label": "US Plan A + Dividend (2035)",
+      "color": "#1d4ed8",
+      "psi_central": 0.1338,
+      "psi_low": 0.0549,
+      "psi_high": 1.3062,
+      "cog_peak_loss": 60.74,
+      "nonhuman_gdp_pct": 91.52,
+      "tag": "Models split"
+    },
+    {
+      "key": "baseline_no_ai",
+      "label": "No-AI / Plan S pause (2035)",
+      "color": "#737373",
+      "psi_central": 2.4664,
+      "psi_low": 1.952,
+      "psi_high": 3.1228,
+      "cog_peak_loss": 22.5,
+      "nonhuman_gdp_pct": 54.5,
+      "tag": "Near Norway"
+    }
+  ],
+  "benchmarks": {
+    "us_era_psi_x2025": {
+      "1980": 0.0221,
+      "2000": 0.0805,
+      "2010": 0.2794,
+      "2020": 0.6739
+    },
+    "us_parity_loss_pct": 44.67,
+    "ilo_nonhuman_gdp": [
+      {
+        "code": "AUS",
+        "label": "Australia (today)",
+        "nonhuman_pct": 41.8,
+        "note": "Taxpayer democracy (ILOSTAT 58.2% labor share)"
+      },
+      {
+        "code": "USA",
+        "label": "US (today)",
+        "nonhuman_pct": 44.2,
+        "note": "Taxpayer democracy (ILOSTAT 55.8% labor share)"
+      },
+      {
+        "code": "NOR",
+        "label": "Norway (today)",
+        "nonhuman_pct": 54.2,
+        "note": "Oil exporter with broad democratic taxes (ILOSTAT 45.8%)"
+      },
+      {
+        "code": "ARE",
+        "label": "UAE (today)",
+        "nonhuman_pct": 63.2,
+        "note": "Stable Gulf rentier state (ILOSTAT 36.8%)"
+      },
+      {
+        "code": "QAT",
+        "label": "Qatar (today)",
+        "nonhuman_pct": 72.5,
+        "note": "Extreme Gulf rentier state (ILOSTAT 27.5%)"
+      },
+      {
+        "code": "VEN",
+        "label": "Venezuela (today)",
+        "nonhuman_pct": 90.3,
+        "note": "Collapsed petrostate (ILOSTAT 9.7%)"
+      }
+    ]
+  },
+  "turchin": [
+    {
+      "key": "plan_a_us_no_reform",
+      "name": "US without dividend",
+      "color": "#b91c1c",
+      "dash": "solid",
+      "years": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032,
+        2033,
+        2034,
+        2035
+      ],
+      "central": [
+        1.0,
+        1.0982,
+        1.2072,
+        1.3306,
+        1.4768,
+        1.6194,
+        1.97,
+        2.447,
+        4.0017,
+        8.1541,
+        21.4876
+      ],
+      "low": [
+        1.0,
+        1.0504,
+        1.0922,
+        1.1234,
+        1.1436,
+        1.1763,
+        1.239,
+        1.1397,
+        1.1146,
+        1.001,
+        1.1971
+      ],
+      "high": [
+        1.0,
+        1.119,
+        1.2524,
+        1.4044,
+        1.5847,
+        1.7657,
+        2.2589,
+        2.9262,
+        4.9589,
+        10.4204,
+        28.2094
+      ]
+    },
+    {
+      "key": "plan_a_row_aid_only",
+      "name": "Service-heavy non-hubs (aid only)",
+      "color": "#7c3aed",
+      "dash": "solid",
+      "years": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032,
+        2033,
+        2034,
+        2035
+      ],
+      "central": [
+        1.0,
+        1.1518,
+        1.3228,
+        1.5177,
+        1.7394,
+        1.99,
+        2.2747,
+        2.4652,
+        3.0294,
+        3.7138,
+        5.3309
+      ],
+      "low": [
+        1.0,
+        1.0949,
+        1.199,
+        1.3155,
+        1.4452,
+        1.5885,
+        1.748,
+        1.8271,
+        2.169,
+        2.5727,
+        3.5781
+      ],
+      "high": [
+        1.0,
+        1.215,
+        1.4623,
+        1.7489,
+        2.0803,
+        2.4612,
+        2.9004,
+        3.2324,
+        4.0754,
+        5.1159,
+        7.5068
+      ]
+    },
+    {
+      "key": "plan_d_race_us",
+      "name": "US Race / Default World (ends 2031)",
+      "color": "#d97706",
+      "dash": "solid",
+      "years": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+      ],
+      "central": [
+        1.0,
+        1.093,
+        1.1955,
+        1.3119,
+        1.4495,
+        1.6338,
+        3.791
+      ],
+      "low": [
+        1.0,
+        1.0525,
+        1.0969,
+        1.1334,
+        1.1641,
+        1.2529,
+        0.6996
+      ],
+      "high": [
+        1.0,
+        1.1148,
+        1.2428,
+        1.3891,
+        1.5623,
+        1.7914,
+        4.6691
+      ]
+    },
+    {
+      "key": "baseline_no_ai",
+      "name": "No-AI trend / Plan S pause",
+      "color": "#737373",
+      "dash": "dash",
+      "years": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032,
+        2033,
+        2034,
+        2035
+      ],
+      "central": [
+        1.0,
+        1.0894,
+        1.188,
+        1.297,
+        1.4174,
+        1.5505,
+        1.6979,
+        1.8612,
+        2.0422,
+        2.2432,
+        2.4664
+      ],
+      "low": [
+        1.0,
+        1.0692,
+        1.1433,
+        1.2224,
+        1.3069,
+        1.3973,
+        1.494,
+        1.5973,
+        1.7077,
+        1.8257,
+        1.952
+      ],
+      "high": [
+        1.0,
+        1.1099,
+        1.2344,
+        1.3757,
+        1.5364,
+        1.7196,
+        1.9288,
+        2.1683,
+        2.4429,
+        2.7587,
+        3.1228
+      ]
+    },
+    {
+      "key": "plan_a_resource_exporter",
+      "name": "Resource exporter (e.g. Australia, illustrative)",
+      "color": "#0f766e",
+      "dash": "dash",
+      "years": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032,
+        2033,
+        2034,
+        2035
+      ],
+      "central": [
+        1.0,
+        1.0424,
+        1.0845,
+        1.1277,
+        1.1715,
+        1.1989,
+        1.2216,
+        1.2712,
+        1.397,
+        1.5229,
+        1.9485
+      ],
+      "low": [
+        1.0,
+        0.9854,
+        0.9663,
+        0.9438,
+        0.9174,
+        0.8746,
+        0.8256,
+        0.791,
+        0.7942,
+        0.7836,
+        0.8969
+      ],
+      "high": [
+        1.0,
+        1.1338,
+        1.2805,
+        1.4428,
+        1.6215,
+        1.7929,
+        1.9712,
+        2.2108,
+        2.6163,
+        3.0688,
+        4.2218
+      ]
+    },
+    {
+      "key": "plan_a_us_total",
+      "name": "US Plan A + Dividend",
+      "color": "#1d4ed8",
+      "dash": "solid",
+      "years": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032,
+        2033,
+        2034,
+        2035
+      ],
+      "central": [
+        1.0,
+        1.0806,
+        1.1693,
+        1.2691,
+        1.3876,
+        1.4995,
+        1.6672,
+        0.5866,
+        0.417,
+        0.2712,
+        0.1338
+      ],
+      "low": [
+        1.0,
+        1.0442,
+        1.0794,
+        1.1038,
+        1.1173,
+        1.1428,
+        1.1857,
+        0.3403,
+        0.2261,
+        0.1337,
+        0.0549
+      ],
+      "high": [
+        1.0,
+        1.0972,
+        1.205,
+        1.3271,
+        1.4718,
+        1.6128,
+        1.8179,
+        1.3311,
+        1.3135,
+        1.325,
+        1.3062
+      ]
+    }
+  ],
+  "campante_chor": [
+    {
+      "name": "US Race / Default World (ends 2031)",
+      "color": "#d97706",
+      "dash": "solid",
+      "years": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+      ],
+      "loss_pct": [
+        0.0,
+        3.43,
+        7.94,
+        14.24,
+        23.48,
+        46.02,
+        96.64
+      ]
+    },
+    {
+      "name": "Non-US / RoW Plan A (incl. urban Australia)",
+      "color": "#7c3aed",
+      "dash": "solid",
+      "years": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032,
+        2033,
+        2034,
+        2035
+      ],
+      "loss_pct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        7.07,
+        27.42,
+        76.32,
+        88.07,
+        90.97
+      ]
+    },
+    {
+      "name": "US Plan A",
+      "color": "#1d4ed8",
+      "dash": "solid",
+      "years": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032,
+        2033,
+        2034,
+        2035
+      ],
+      "loss_pct": [
+        0.0,
+        3.39,
+        7.69,
+        13.78,
+        22.26,
+        25.38,
+        39.99,
+        60.74,
+        58.68,
+        60.38,
+        51.17
+      ]
+    },
+    {
+      "name": "US Plan S 2029 pause",
+      "color": "#737373",
+      "dash": "dash",
+      "years": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032,
+        2033,
+        2034,
+        2035
+      ],
+      "loss_pct": [
+        0.0,
+        5.62,
+        11.25,
+        16.88,
+        22.5,
+        22.5,
+        22.5,
+        22.5,
+        22.5,
+        22.5,
+        22.5
+      ]
+    }
+  ],
+  "rentier": [
+    {
+      "name": "US Race / Default World (ends 2032)",
+      "color": "#d97706",
+      "dash": "solid",
+      "years": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032
+      ],
+      "nonhuman_pct": [
+        45.62,
+        46.0,
+        46.54,
+        47.41,
+        48.82,
+        51.56,
+        78.83,
+        99.99
+      ]
+    },
+    {
+      "name": "US Plan A (with or without dividend)",
+      "color": "#1d4ed8",
+      "dash": "solid",
+      "years": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032,
+        2033,
+        2034,
+        2035
+      ],
+      "nonhuman_pct": [
+        45.62,
+        45.99,
+        46.56,
+        47.42,
+        48.84,
+        49.1,
+        51.68,
+        55.56,
+        71.16,
+        83.51,
+        91.52
+      ]
+    },
+    {
+      "name": "Non-US / Resource exporters (Plan A)",
+      "color": "#7c3aed",
+      "dash": "solid",
+      "years": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032,
+        2033,
+        2034,
+        2035
+      ],
+      "nonhuman_pct": [
+        40.13,
+        40.5,
+        41.04,
+        41.85,
+        42.79,
+        43.71,
+        44.69,
+        48.95,
+        57.7,
+        63.12,
+        77.21
+      ]
+    },
+    {
+      "name": "US Plan S 2029 pause",
+      "color": "#737373",
+      "dash": "dash",
+      "years": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032,
+        2033,
+        2034,
+        2035
+      ],
+      "nonhuman_pct": [
+        45.6,
+        46.4,
+        47.2,
+        48.0,
+        48.8,
+        49.75,
+        50.7,
+        51.65,
+        52.6,
+        53.55,
+        54.5
+      ]
+    }
+  ]
+}

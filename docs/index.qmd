@@ -1,0 +1,184 @@
+---
+title: "Political Instability and Citizen Power in AI 2040"
+pagetitle: "Political Instability and Citizen Power in AI 2040"
+description-meta: "Evaluating Turchin's Political Stress Indicator, Campante & Chor's educated wage-premium model, and Rentier-State Theory on AI 2040 and AI 2027 forecasts."
+from: markdown-smart
+bibliography: refs.bib
+filters:
+  - strip-comments.lua
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    format-links: false
+    link-citations: true
+    page-layout: article
+    grid:
+      body-width: 880px
+      gutter-width: 1.2rem
+    css: styles.css
+    strip-comments: true
+    anchor-sections: true
+    smooth-scroll: true
+    include-in-header:
+      text: |
+        <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+        <script src="./charts.js" defer></script>
+  gfm:
+    csl: harvard-doi-md.csl
+    wrap: none
+    toc: false
+    suppress-bibliography: true
+---
+
+```{=markdown}
+<!-- Generated from docs/index.qmd by `just docs`; edit docs/index.qmd, not this file. -->
+```
+
+::: {.content-visible when-format="html"}
+::: {.top-links}
+[GitHub repository](https://github.com/wassname/ai_2040_turchin)
+[Full tables & sensitivity runs](https://github.com/wassname/ai_2040_turchin/blob/main/results.md)
+[Research journal](https://github.com/wassname/ai_2040_turchin/blob/main/RESEARCH_JOURNAL.md)
+[Arab Spring unrest review](https://github.com/wassname/ai_2040_turchin/blob/main/docs/arab_spring_unrest_review.md)
+:::
+:::
+
+::: {.content-visible when-format="gfm"}
+*Interactive HTML version with hoverable plots and full BibTeX citations: [wassname.github.io/ai_2040_turchin](https://wassname.github.io/ai_2040_turchin/)*
+:::
+
+*AI 2027* [@ai2027] by the superforecasters at the AI Futures Project has tracked reality closely so far, so I use their *AI 2040* [@ai2040] forecasts here.
+
+<!-- provenance: verbatim quotes from data/raw/ai2040/ai-2040-plan-a.md (pp. 18-19) -->
+In *AI 2040*, they say:
+
+> "The rest of the world's allocation primarily goes to nuclear powers and countries with datacenters or semiconductor manufacturing, e.g., the UK, France, Germany, Israel, Russia, India, Pakistan, South Korea, and Taiwan."
+>
+> "In 2032 they begin distributing an average of $1,200 per person per year to the rest of the world's adult population (around 4 billion people, excluding China since they're experiencing a similar AI wealth boom). This reaches $10k by 2035."
+>
+> Source: AI Futures Project, *AI 2040: Plan A* [@ai2040], pp. 18-19.
+
+How would that look in practice? Would it cause instability?
+
+Let's combine the forecasts from *AI 2027* and *AI 2040* with three published models of political instability and see how it goes. Every chart below puts worse outcomes toward the right or top, anchors the y-axes against real historical eras and real countries, and shares the same 2025 to 2035 timeline so you can compare them directly.
+
+## Where the three models agree and where they split
+
+<!-- provenance: outputs/psi_trajectories.csv, data/interim/econ_explorer_outputs.json, and ILOSTAT SDG 10.4.1 via scripts/plot_psi.py -->
+::: {.content-visible when-format="html"}
+::: {.chart-card}
+<div id="chart-agreement" class="plotly-host">
+<img class="chart-fallback" src="./figures/model_agreement.png" alt="Side-by-side comparison across Turchin PSI, Campante & Chor educated-premium loss, and Rentier-State non-human GDP share for six AI 2040 scenarios." />
+</div>
+<div class="chart-caption">Hover any dot for exact values and debt-guess ranges. Right = worse in all three columns. Dotted lines mark 2020 US turmoil, US educated-to-manual wage parity (45% loss), Norway (54% non-human GDP), and Qatar (73%).</div>
+:::
+:::
+
+::: {.content-visible when-format="gfm"}
+![Where the three models agree (high risk on unmanaged paths) vs split (Plan A calms streets while eroding leverage; resource booms cushion debt only).](figures/model_agreement.png){fig-alt="Three-column dot plot comparing six AI 2040 scenarios across Turchin PSI, Campante & Chor peak loss of educated wage premium, and Rentier-State non-human share of GDP, with right = worse across all three columns."}
+:::
+
+All three models agree on the worst paths and the calmest path. An unmanaged race, a United States path without dividends, and service-heavy non-hub countries score badly across every model, while a 2029 pause (Plan S) keeps shocks smallest and stays near present-day Norway.
+
+The models split sharply on the optimistic United States Plan A with a Citizen's Dividend (shaded blue row). Turchin's model predicts calm streets if compute permits pay down public debt, while the other two models flash red because educated pay drops below manual pay and citizens lose their earned share of the economy.
+
+::: {.policy-note}
+**Note for Australian and resource-exporter policy readers:** *AI 2040* projects global primary energy growing more than eightfold by 2040 alongside heavy demand for iron, copper, lithium, rare earths, uranium, and solar land [@ai2040]. Adding an explicit illustrative resource-exporter track (teal) shows that an export boom cushions public debt and fiscal unrest compared with service-heavy non-hub countries, yet urban white-collar wage inversion (91% drop) and Gulf-style rentier concentration (crossing past Norway and Qatar to 77% non-human GDP) still hit hard.
+:::
+
+## 1. Turchin's structural-demographic model
+
+<!-- provenance: verbatim quote from Turchin & Korotayev (2020, PLoS ONE 15(8): e0237458) -->
+> "The key output variable in the model is the Political Stress Indicator (PSI or $\Psi$), which summarizes the structural-demographic pressures for instability (or, equivalently, the loss of social resilience of the modeled state)."
+>
+> Source: Peter Turchin and Andrey Korotayev [@turchin2020].
+
+Turchin and Korotayev's model multiplies declining worker pay relative to the economy, rising competition among elite aspirants, and growing government debt paired with public distrust [@turchin2020]. Because it was fitted on United States history from 1945 to 2020 (`PSI2020.R`), applying it to *AI 2040* requires explicit debt and distrust guesses (shown as shaded bands). Dotted lines anchor the log scale to real United States turmoil eras: 2020 sat at 80.6 (about 31x calmer 1980 levels), so a further 2x to 5x jump above 2025 represents an extreme structural shock, while the race path breaks the model once human wages approach zero.
+
+<!-- provenance: exact PSI2020.R reproduction + forward runs via src/ai_2040_turchin/turchin.py & scenarios.py -->
+::: {.content-visible when-format="html"}
+::: {.chart-card}
+<div id="chart-turchin" class="plotly-host tall">
+<img class="chart-fallback" src="./figures/psi_instability.png" alt="Turchin PSI unrest pressure from 2025 to 2035 across AI 2040 scenarios, anchored to US 2000, 2010, and 2020 turmoil levels." />
+</div>
+<div class="chart-caption">Click legend items to hide or isolate paths; shaded bands span Low to High debt and distrust guesses plus structural debt-dilution and per-worker wage checks.</div>
+:::
+:::
+
+::: {.content-visible when-format="gfm"}
+![Turchin PSI unrest pressure across AI 2040 paths relative to 2025, anchored to historical US turmoil eras (2000, 2010, 2020).](figures/psi_instability.png){fig-alt="Log-scale line chart of Turchin PSI from 2025 to 2035 (up = worse). US without dividend reaches 21x, service-heavy non-hubs 5.3x, US Race 3.8x in 2031 before breaking in 2032, No-AI/Plan S 2.5x, illustrative resource exporter 1.9x, and US Plan A + Dividend 0.13x if debt drops."}
+:::
+
+## 2. Educated workers losing out (Campante & Chor)
+
+<!-- provenance: verbatim quote from Campante & Chor (2014, Journal of Comparative Economics 42(3): 495-517) -->
+> "Using the World Values Survey, we find that individuals with higher levels of schooling, but whose income outcomes fall short of that predicted by their biographical characteristics, in turn display a greater propensity to engage in protest activities."
+>
+> Source: Filipe Campante and Davin Chor [@campante2014; @campante2012].
+
+Survey studies of the Arab Spring and global protests find that bare joblessness weakly predicts protest, whereas educated workers watching their schooling returns collapse mobilize strongly [@campante2012; @campante2014]. Because *AI 2040* models cognitive and physical wages separately, this test needs zero debt or distrust guesses. Across every fast-AI path, the educated wage advantage collapses past the 45% United States breaking point where educated cognitive pay drops below manual pay, including for urban white-collar workers in resource-exporting countries like Australia.
+
+<!-- provenance: data/interim/econ_explorer_outputs.json wc/wp ratios via scripts/plot_psi.py -->
+::: {.content-visible when-format="html"}
+::: {.chart-card}
+<div id="chart-cognitive" class="plotly-host">
+<img class="chart-fallback" src="./figures/cognitive_premium.png" alt="Percentage loss of the educated (cognitive-to-physical) wage advantage from 2025 to 2035 across AI 2040 scenarios." />
+</div>
+<div class="chart-caption">Zero debt or distrust guesses. Up = bigger drop in the cognitive-to-physical wage ratio from 2025; crossing 45% in the United States means educated pay falls below manual pay.</div>
+:::
+:::
+
+::: {.content-visible when-format="gfm"}
+![Loss of educated (cognitive-to-physical) wage advantage across AI 2040 paths with zero debt guesses.](figures/cognitive_premium.png){fig-alt="Line chart of percentage loss in cognitive-to-physical wage ratio from 2025 to 2035 (up = worse). US Race reaches 97% loss in 2031, Non-US Plan A 91% in 2035, US Plan A 61% in 2032 and 51% in 2035, and Plan S pause stays near 22%."}
+:::
+
+## 3. Citizens losing taxpayer power (Rentier-State Theory)
+
+<!-- provenance: verbatim quote from Michael L. Ross (2001, World Politics 53(3): 325-361) -->
+> "...a 'rentier effect,' which suggests that resource-rich governments use low tax rates and patronage to dampen democratic pressures..."
+>
+> Source: Michael L. Ross [@ross2001; @morrison2009; @bdm2010].
+
+States usually hold stability under stress through either large wealth transfers or authoritarian suppression. Rentier-state and selectorate theory shows that when a state funds itself from concentrated rents instead of broad worker taxes, generous spending can calm streets while citizens lose democratic bargaining power and internal security agencies grow stronger [@ross2001; @morrison2009; @bdm2010]. Anchoring the non-human share of GDP to official ILO labor-share data [@ilostat2026] makes the shift concrete: Plan S keeps democracies near present-day **Norway (54%)**, while fast AI pushes non-hub countries and resource exporters past **UAE (63%)** and **Qatar (73%)** and pushes United States Plan A past **Venezuela (90%)** as federal revenue flips almost completely to AI permits.
+
+<!-- provenance: data/processed/econ_explorer_series.csv + ILOSTAT SDG 10.4.1 benchmarks fetched 2026-12-19 -->
+::: {.content-visible when-format="html"}
+::: {.chart-card}
+<div id="chart-rentier" class="plotly-host tall">
+<img class="chart-fallback" src="./figures/citizen_leverage.png" alt="Non-human share of GDP from 2025 to 2035 across AI 2040 scenarios, benchmarked against ILOSTAT data for Australia, Norway, UAE, Qatar, and Venezuela." />
+</div>
+<div class="chart-caption">Zero debt or distrust guesses. Up = larger AI, robot, and capital share of GDP (less earned citizen taxpayer leverage). Dotted country lines use official ILOSTAT SDG 10.4.1 labor shares.</div>
+:::
+:::
+
+::: {.content-visible when-format="gfm"}
+![Non-human share of GDP across AI 2040 paths anchored to ILOSTAT real-world benchmarks (Australia, Norway, UAE, Qatar, Venezuela).](figures/citizen_leverage.png){fig-alt="Line chart of non-human share of GDP from 2025 to 2035 (up = less citizen taxpayer leverage). Plan S stays near Norway at 54%, Non-US / resource exporters reach 77% past UAE and Qatar, US Plan A reaches 91.5% past Venezuela, and US Race hits 99.99% in 2032."}
+:::
+
+*AI 2040* explicitly flags this exact citizen-leverage danger on page 28 (citing *The Intelligence Curse* [@drago2025]):
+
+<!-- provenance: verbatim quote from data/raw/ai2040/ai-2040-plan-a.md p. 28 and fn. 70 -->
+> "These AIs say that normal people no longer have significant economic leverage over the future; human labor is largely obsolete. This puts their political leverage in jeopardy. There's still a chance that things will trend towards techno-oligarchy as corporations, politicians, and wealthy shareholders get in bed with each other and gradually disempower the common folk."
+>
+> Source: AI Futures Project, *AI 2040: Plan A* [@ai2040], p. 28 and fn. 70.
+
+Frontier datacenter hubs can fund dividends that make citizens state dependents, while service-heavy non-hub countries face pressure to keep order with emergency rules, oligopolies, or AI restrictions that exempt government, intelligence, military, and defense agencies. Cutting existential risk (`P(doom)`) must avoid concentrating power in ways that raise authoritarian risk (`P(Orwell)`).
+
+## See related work
+
+<!-- provenance: verbatim quote from Luke Drago & Rudolf Laine (2025), https://intelligence-curse.ai/ -->
+- [*The Intelligence Curse*](https://intelligence-curse.ai/) [@drago2025] argues that post-AGI states face the same rentier trap as petrostates: *"The states and companies that earn rents mostly or entirely from AI won't need to rely on people for revenue. This problem looks a lot like the plague that affects rentier states, or states that predominantly rely on rents from a resource for their wealth instead of taxes from their citizens."*
+- [*AI 2040*](https://ai-2040.com/) and [*AI 2027*](https://ai-2027.com/) [@ai2040; @ai2027] publish the Economic Growth Explorer and scenario trajectories analyzed here.
+- Unrest and rentier-state literature [@turchin2020; @campante2012; @campante2014; @ross2001; @morrison2009; @bdm2010], alongside our empirical check of Arab Spring unrest models in [arab_spring_unrest_review.md](https://github.com/wassname/ai_2040_turchin/blob/main/docs/arab_spring_unrest_review.md).
+
+## Details, code, and reproduction
+
+- Full scenario tables, debt-assumption checks, ILO benchmarks, and sensitivity runs: [results.md](https://github.com/wassname/ai_2040_turchin/blob/main/results.md)
+- Model code and scenario priors: [src/ai_2040_turchin/](https://github.com/wassname/ai_2040_turchin/tree/main/src/ai_2040_turchin) and [scripts/](https://github.com/wassname/ai_2040_turchin/tree/main/scripts)
+- Research notes and independent code/oracle reviews: [RESEARCH_JOURNAL.md](https://github.com/wassname/ai_2040_turchin/blob/main/RESEARCH_JOURNAL.md)
+- Data sources and checksums: [data/README.md](https://github.com/wassname/ai_2040_turchin/blob/main/data/README.md), [LICENSE](https://github.com/wassname/ai_2040_turchin/blob/main/LICENSE), and [CITATION.cff](https://github.com/wassname/ai_2040_turchin/blob/main/CITATION.cff)
+
+```bash
+uv sync && just all
+```

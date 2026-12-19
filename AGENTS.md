@@ -19,14 +19,14 @@ At most 8 code/doc files per directory (`just layout` checks this).
 | Kind | Place |
 |:--|:--|
 | Reusable model & formatting code | `src/ai_2040_turchin/` (`turchin.py`, `scenarios.py`, `tables.py`) |
-| Data DAG scripts | `scripts/data/` (`01_fetch_sources.py`, `02_export_econ_explorer.mjs`, `03_build_processed.py`) |
+| Data DAG scripts | `scripts/data/` (`01_fetch_sources.py`, `02_export_econ_explorer.py`, `03_build_processed.py` in Polars) |
 | Primary entry points | `scripts/main.py`, `scripts/plot_psi.py` |
 | Maintained tests | `tests/test_turchin.py` |
 | One-off scripts & tests (gitignored) | `scripts/scratch/`, `tests/tdd/` |
 | Immutable raw upstream sources | `data/raw/` (`turchin2020/`, `manifest.json` tracked; bulky downloads gitignored) |
 | Exported model trajectories | `data/interim/econ_explorer_outputs.json` (tracked for offline rebuilds) |
 | Processed tables & run outputs (gitignored) | `data/processed/`, `outputs/` |
-| Figures & literature notes | `docs/figures/`, `docs/arab_spring_unrest_review.md` |
+| Figures, site & literature notes | `docs/index.qmd` -> `docs/index.html` + `README.md`, `docs/figures/`, `docs/arab_spring_unrest_review.md` |
 | Agent drafts & handovers (gitignored) | `slop/handovers/` |
 
 ## Commands
@@ -34,7 +34,8 @@ At most 8 code/doc files per directory (`just layout` checks this).
 ```bash
 just data     # rebuild data/processed/ from tracked raw + interim inputs
 just run      # run PSI scenarios + ODE sensitivity -> outputs/ + results.md
-just plot     # render model_agreement.png, psi_instability.png, cognitive_premium.png, and citizen_leverage.png
+just plot     # render 4 PNG figures + docs/data/chart_data.json
+just docs     # render Quarto GitHub Pages site (docs/index.html) + synced README.md
 just test     # run pytest verification suite
 just layout   # check <= 8 files per directory
 just all      # run full offline pipeline + tests + layout check

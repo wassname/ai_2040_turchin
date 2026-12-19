@@ -34,6 +34,18 @@ US_DEBT_2025 = 1.22
 US_DIST_2025 = 0.78
 US_REAL_DEBT_2025_USD = US_DEBT_2025 * 30.6e12  # $37.33T in 2025 dollars
 
+# Verified real-world country benchmarks for Model 3 (non-human share of GDP = 100% - labor share).
+# Source: ILOSTAT SDG indicator 10.4.1 (LAP_2GDP_NOC_RT_A / SDG_1041_NOC_RT_A, 2026 modelled estimates,
+# fetched directly from rplumber.ilo.org on 2026-12-19).
+ILO_NONHUMAN_GDP_BENCHMARKS: tuple[dict[str, float | str], ...] = (
+    {"code": "AUS", "label": "Australia (today)", "nonhuman_pct": 41.8, "note": "Taxpayer democracy (ILOSTAT 58.2% labor share)"},
+    {"code": "USA", "label": "US (today)", "nonhuman_pct": 44.2, "note": "Taxpayer democracy (ILOSTAT 55.8% labor share)"},
+    {"code": "NOR", "label": "Norway (today)", "nonhuman_pct": 54.2, "note": "Oil exporter with broad democratic taxes (ILOSTAT 45.8%)"},
+    {"code": "ARE", "label": "UAE (today)", "nonhuman_pct": 63.2, "note": "Stable Gulf rentier state (ILOSTAT 36.8%)"},
+    {"code": "QAT", "label": "Qatar (today)", "nonhuman_pct": 72.5, "note": "Extreme Gulf rentier state (ILOSTAT 27.5%)"},
+    {"code": "VEN", "label": "Venezuela (today)", "nonhuman_pct": 90.3, "note": "Collapsed petrostate (ILOSTAT 9.7%)"},
+)
+
 
 @dataclass(frozen=True)
 class ScenarioSpec:
@@ -422,6 +434,53 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
                     ("low", {2020: 0.60, 2025: 0.65, 2031: 0.68, 2035: 0.15}, {2020: 0.70, 2025: 0.72, 2035: 0.55}),
                     ("central", {2020: 0.60, 2025: 0.65, 2031: 0.70, 2035: 0.25}, {2020: 0.70, 2025: 0.72, 2035: 0.68}),
                     ("high", {2020: 0.60, 2025: 0.65, 2031: 0.72, 2035: 0.45}, {2020: 0.70, 2025: 0.72, 2035: 0.80}),
+                ]
+            },
+        )
+    )
+
+    # 6b. Sub-row: Resource & energy exporter (e.g., Australia, Canada, Chile — illustrative split)
+    # Grounded in AI 2040 economics supplement (8.4x global energy buildout + mining boom) + ILOSTAT/ABS Australia baseline:
+    # Earned labor share follows plan_a_row's automation curve, cushioned by +15% GDP commodity-royalty transfers by 2035,
+    # keeping Debt/GDP contained (0.45 -> 0.35 [0.20-0.65]) vs service-heavy non-hub deficit stress.
+    rw_res = np.zeros(len(years), dtype=float)
+    base_row_hum = float(plan_a_row[2025]["human_cog_share"]) + float(plan_a_row[2025]["human_phys_share"])
+    royalty_gdp_path = _interp(years, {2020: 0.0, 2025: 0.0, 2029: 0.03, 2032: 0.10, 2035: 0.15})
+    for i, yr in enumerate(years):
+        y = int(yr)
+        if y < 2025:
+            rw_res[i] = 0.65
+        else:
+            r = plan_a_row[y]
+            hum = float(r["human_cog_share"]) + float(r["human_phys_share"])
+            rw_res[i] = 0.65 * ((hum + royalty_gdp_path[i]) / base_row_hum)
+    res_urb = _interp(years, {2020: 0.86, 2025: 0.87, 2035: 0.88})
+    res_a20 = _interp(years, {2020: 13.5 / 60.0, 2025: 13.2 / 60.0, 2035: 12.6 / 60.0})
+    scenarios.append(
+        ScenarioSpec(
+            key="plan_a_resource_exporter",
+            label="Plan A: Resource exporter (e.g., Australia, illustrative)",
+            group="econ_explorer",
+            region="RoW",
+            eval_year=2035,
+            is_subrow=True,
+            is_control=False,
+            author_cop_note="n/a",
+            transfer_share_eval=0.15 / (0.23 + 0.15),
+            provenance="Illustrative split: plan_a_row automation + AI 2040 8.4x energy/mining buildout royalties",
+            assumption_note="Illustrative (not an Explorer region). Ratio vs own 2025 baseline. Commodity boom cushions Debt/GDP 0.45->0.35 [0.20-0.65] and funds 15% GDP royalty transfers, yet non-human GDP still reaches ~77%.",
+            bands={
+                b: {
+                    "rel_wage": rw_res,
+                    "debt": _interp(years, debt_a),
+                    "distrust": _interp(years, dist_a),
+                    "urb": res_urb,
+                    "a20": res_a20,
+                }
+                for b, debt_a, dist_a in [
+                    ("low", {2020: 0.40, 2025: 0.45, 2035: 0.20}, {2020: 0.62, 2025: 0.65, 2035: 0.58}),
+                    ("central", {2020: 0.40, 2025: 0.45, 2035: 0.35}, {2020: 0.62, 2025: 0.65, 2035: 0.72}),
+                    ("high", {2020: 0.40, 2025: 0.45, 2035: 0.65}, {2020: 0.62, 2025: 0.65, 2035: 0.84}),
                 ]
             },
         )
