@@ -166,100 +166,76 @@ def make_small_multiples_figure(
     out_png: Path,
     thumb_png: Path,
 ) -> None:
-    """Tufte 3-panel small-multiple overview: identical 2025-2035 x-axes, UP = WORSE, matching colors."""
-    fig, axes = plt.subplots(1, 3, figsize=(12.2, 5.4), dpi=200)
+    """Tufte 2-panel small-multiple hero: identical 2025-2035 x-axes, UP = WORSE, matching colors."""
+    fig, axes = plt.subplots(1, 2, figsize=(11.2, 5.2), dpi=200)
     fig.patch.set_facecolor("#ffffff")
 
     yrs_s = np.arange(2025, 2036)
-    loss_s = np.interp(yrs_s, [2025, 2029, 2035], [0.0, 22.5, 22.5])
     nonhum_s = 100.0 - np.interp(yrs_s, [2025, 2029, 2035], [54.4, 51.2, 45.5])
 
-    # Panel 1: Turchin PSI (LINEAR 0x-6.5x matching Panels 2 & 3; US no dividend climbs off-top to 21x)
+    # Panel 1: Turchin PSI (LINEAR 0x-6.5x matching Panel 2; US no dividend climbs off-top to 21x)
     ax0 = axes[0]
     _style_axis(ax0)
-    ax0.text(2034.85, 1.07, "US 2025", color="#555555", fontsize=7.8, va="bottom", ha="right")
+    ax0.text(2034.85, 0.94, "US 2025", color="#555555", fontsize=8.2, va="top", ha="right")
     ax0.axhline(us_era_x[2020], color="#dcdcdc", ls=":", lw=0.9, zorder=1)
-    ax0.text(2025.15, us_era_x[2020] - 0.14, "US 2020", color="#737373", fontsize=7.8, va="top")
+    ax0.text(2025.15, us_era_x[2020] - 0.14, "US 2020", color="#737373", fontsize=8.2, va="top")
 
     for key, col, lw, ls in [
-        ("plan_s_shutdown_us", C_GREY, 1.6, "--"),
-        ("plan_a_resource_exporter", C_AUS, 2.0, (0, (3.5, 1.8))),
-        ("plan_a_us_no_reform", C_NORF, 2.2, "-"),
-        ("plan_a_row_aid_only", C_ROW, 2.2, "-"),
-        ("plan_d_race_us", C_RACE, 2.1, "-"),
-        ("plan_a_us_total", C_PLANA, 2.5, "-"),
+        ("plan_s_shutdown_us", C_GREY, 1.7, "--"),
+        ("plan_a_resource_exporter", C_AUS, 2.2, (0, (3.5, 1.8))),
+        ("plan_a_us_no_reform", C_NORF, 2.4, "-"),
+        ("plan_a_row_aid_only", C_ROW, 2.4, "-"),
+        ("plan_d_race_us", C_RACE, 2.2, "-"),
+        ("plan_a_us_total", C_PLANA, 2.7, "-"),
     ]:
         yr, c, _, _ = _full_range_ratio(runs_exact, sens, key)
         ax0.plot(yr, c, color=col, lw=lw, ls=ls, zorder=4)
         if key == "plan_d_race_us":
-            ax0.scatter([yr[-1]], [c[-1]], facecolor="#ffffff", edgecolor=col, s=36, lw=1.8, zorder=6)
+            ax0.scatter([yr[-1]], [c[-1]], facecolor="#ffffff", edgecolor=col, s=40, lw=1.8, zorder=6)
+            ax0.plot([yr[-1], 2031.48], [c[-1], 6.65], color=col, lw=2.0, ls=":", zorder=5)
+            ax0.text(2031.52, 6.25, "↑ breaks\n2032", color="#b45309", fontsize=8.4, fontweight="bold", ha="left", va="top")
         elif key != "plan_a_us_no_reform":
-            ax0.scatter([yr[-1]], [c[-1]], marker="D" if col == C_AUS else "o", color=col, s=20, zorder=5)
+            ax0.scatter([yr[-1]], [c[-1]], marker="D" if col == C_AUS else "o", color=col, s=24, zorder=5)
 
-    ax0.text(2033.75, 6.25, "↑ 21x", color=C_NORF, fontsize=8.6, fontweight="bold", ha="left", va="top")
+    ax0.text(2033.75, 6.25, "↑ 21x", color=C_NORF, fontsize=9.0, fontweight="bold", ha="left", va="top")
     ax0.set_ylim(*_overview_limits(1.0, 6.6))
     ax0.set_yticks([0, 2, 4, 6])
     ax0.set_yticklabels(["0x", "2x", "4x", "6x"])
     ax0.spines["left"].set_bounds(0, 6)
-    ax0.set_title("1. Street unrest\n(PSI, Turchin 2020)", loc="left", fontsize=9.8, fontweight="bold", pad=8)
-    ax0.set_ylabel("Multiple of 2025 (up = worse)", fontsize=9.0, color="#333333")
+    ax0.set_title("1. Street unrest\n(PSI, Turchin 2020)", loc="left", fontsize=10.6, fontweight="bold", pad=9)
+    ax0.set_ylabel("Multiple of 2025 (up = worse)", fontsize=9.5, color="#333333")
 
-    # Panel 2: Campante & Chor educated wage-advantage loss
+    # Panel 2: Lost human economic power (Non-labor GDP share, Ross 2001)
     ax1 = axes[1]
     _style_axis(ax1)
-    ax1.axhline(US_1970S_GLUT_LOSS_PCT, color="#dcdcdc", ls=":", lw=0.9, zorder=1)
-    ax1.text(2034.85, US_1970S_GLUT_LOSS_PCT + 1.8, "1970s glut", color="#737373", fontsize=7.8, va="bottom", ha="right")
-    ax1.axhline(us_parity_loss, color="#dcdcdc", ls=":", lw=0.9, zorder=1)
-    ax1.text(2025.15, us_parity_loss + 1.8, "Manual pay", color="#737373", fontsize=7.8, va="bottom", ha="left")
-
-    yr_pa, loss_pa = _cog_loss_series(econ, "plan_a_us", 2035)
-    yr_rw, loss_rw = _cog_loss_series(econ, "plan_a_row", 2035)
-    yr_d, loss_d = _cog_loss_series(econ, "default_world_us", 2031)
-    ax1.plot(yrs_s, loss_s, color=C_GREY, lw=1.6, ls="--", zorder=3)
-    ax1.plot(yr_pa, loss_pa, color=C_PLANA, lw=3.0, zorder=4)
-    ax1.plot(yr_rw, loss_rw, color=C_ROW, lw=2.3, zorder=5)
-    ax1.plot(yr_d, loss_d, color=C_RACE, lw=1.8, zorder=7)
-    ax1.scatter([2035, 2035, 2035], [loss_s[-1], loss_pa[-1], loss_rw[-1]], color=[C_GREY, C_PLANA, C_ROW], s=20, zorder=8)
-    ax1.scatter([2031], [loss_d[-1]], facecolor="#ffffff", edgecolor=C_RACE, s=36, lw=1.8, zorder=8)
-
-    ax1.set_ylim(*_overview_limits(0, 105))
-    ax1.set_yticks([0, 25, 50, 75, 100])
-    ax1.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
-    ax1.spines["left"].set_bounds(0, 100)
-    ax1.set_title("2. Graduate backlash\n(Educated pay, Campante 2014)", loc="left", fontsize=9.8, fontweight="bold", pad=8)
-    ax1.set_ylabel("Drop from 2025 ratio (%, up = worse)", fontsize=9.0, color="#333333")
-
-    # Panel 3: Rentier State non-human share of GDP
-    ax2 = axes[2]
-    _style_axis(ax2)
     for pct, lbl, dy in [(54.2, "Norway", 1.3), (72.5, "Qatar", 1.3), (90.3, "Venezuela", 1.3)]:
-        ax2.axhline(pct, color="#dcdcdc", ls=":", lw=0.9, zorder=1)
-        ax2.text(2025.15, pct + dy, lbl, color="#737373", fontsize=7.8, va="bottom")
+        ax1.axhline(pct, color="#dcdcdc", ls=":", lw=0.9, zorder=1)
+        ax1.text(2025.15, pct + dy, lbl, color="#737373", fontsize=8.2, va="bottom")
 
     yr_hus, val_hus = hum["plan_a_us"]
     yr_hrw, val_hrw = hum["plan_a_row"]
     yr_hd, val_hd = hum["default_world_us"]
     m_d = yr_hd <= 2032
-    ax2.plot(yrs_s, nonhum_s, color=C_GREY, lw=1.6, ls="--", zorder=3)
-    ax2.plot(yr_hus, 100.0 - val_hus, color=C_PLANA, lw=3.0, zorder=4)
-    ax2.plot(yr_hrw, 100.0 - val_hrw, color=C_ROW, lw=2.3, zorder=5)
-    ax2.plot(yr_hd[m_d], 100.0 - val_hd[m_d], color=C_RACE, lw=1.8, zorder=7)
-    ax2.scatter([2035, 2035, 2035], [nonhum_s[-1], 100.0 - val_hus[-1], 100.0 - val_hrw[-1]], color=[C_GREY, C_PLANA, C_ROW], s=20, zorder=8)
-    ax2.scatter([2032], [100.0 - val_hd[m_d][-1]], facecolor="#ffffff", edgecolor=C_RACE, s=36, lw=1.8, zorder=8)
+    ax1.plot(yrs_s, nonhum_s, color=C_GREY, lw=1.7, ls="--", zorder=3)
+    ax1.plot(yr_hus, 100.0 - val_hus, color=C_PLANA, lw=3.0, zorder=4)
+    ax1.plot(yr_hrw, 100.0 - val_hrw, color=C_ROW, lw=2.4, zorder=5)
+    ax1.plot(yr_hd[m_d], 100.0 - val_hd[m_d], color=C_RACE, lw=2.0, zorder=7)
+    ax1.scatter([2035, 2035, 2035], [nonhum_s[-1], 100.0 - val_hus[-1], 100.0 - val_hrw[-1]], color=[C_GREY, C_PLANA, C_ROW], s=24, zorder=8)
+    ax1.scatter([2032], [100.0 - val_hd[m_d][-1]], facecolor="#ffffff", edgecolor=C_RACE, s=40, lw=1.8, zorder=8)
 
-    ax2.set_ylim(*_overview_limits(100.0 - val_hus[0], 105))
-    ax2.set_yticks([40, 60, 80, 100])
-    ax2.set_yticklabels(["40%", "60%", "80%", "100%"])
-    ax2.spines["left"].set_bounds(40, 100)
-    ax2.set_title("3. Power concentration\n(Worker leverage, Ross 2001)", loc="left", fontsize=9.8, fontweight="bold", pad=8)
-    ax2.set_ylabel("Non-human GDP (%, up = worse)", fontsize=9.0, color="#333333")
+    ax1.set_ylim(*_overview_limits(100.0 - val_hus[0], 105))
+    ax1.set_yticks([40, 60, 80, 100])
+    ax1.set_yticklabels(["40%", "60%", "80%", "100%"])
+    ax1.spines["left"].set_bounds(40, 100)
+    ax1.set_title("2. Lost human economic power\n(Non-labor GDP, Ross 2001)", loc="left", fontsize=10.6, fontweight="bold", pad=9)
+    ax1.set_ylabel("Non-human GDP (%, up = worse)", fontsize=9.5, color="#333333")
 
-    for ax, today in zip(axes, (1, 0, 100 - val_hus[0]), strict=True):
+    for ax, today in zip(axes, (1, 100 - val_hus[0]), strict=True):
         ax.axhline(today, color="#a2abb5", lw=1, zorder=1)
         ax.set_xlim(2024.7, 2035.5)
         ax.set_xticks([2025, 2030, 2035])
         ax.spines["bottom"].set_bounds(2025, 2035)
-        ax.tick_params(labelsize=9.0)
+        ax.tick_params(labelsize=9.4)
 
     # Single shared legend strip across the top (6 short labels, zero on-chart text clutter)
     handles = [
@@ -273,26 +249,26 @@ def make_small_multiples_figure(
     fig.legend(
         handles=handles,
         loc="upper left",
-        bbox_to_anchor=(0.05, 0.895),
+        bbox_to_anchor=(0.055, 0.895),
         ncol=6,
         frameon=False,
         fontsize=9.1,
-        handlelength=2.3,
-        columnspacing=1.1,
+        handlelength=2.2,
+        columnspacing=1.0,
     )
     fig.suptitle(
-        "US Plan A lowers modeled unrest but not pay loss or dependence on non-labour income",
-        x=0.055,
+        "US Plan A calms modeled street unrest while human economic power still collapses",
+        x=0.06,
         y=0.96,
         ha="left",
-        fontsize=12.0,
+        fontsize=12.2,
         fontweight="bold",
         color="#111111",
     )
 
-    fig.subplots_adjust(left=0.065, right=0.985, top=0.75, bottom=0.15, wspace=0.31)
-    fig.text(0.065, 0.035, "Panels 2 and 3: both non-US paths share the purple line. Both US Plan A variants share the blue line.",
-             fontsize=9.2, color="#444444")
+    fig.subplots_adjust(left=0.075, right=0.975, top=0.74, bottom=0.15, wspace=0.26)
+    fig.text(0.075, 0.035, "Panel 2: Non-US paths share purple; US Plan A and US no dividend share blue. Dotted orange = US Race blows up in 2032.",
+             fontsize=9.0, color="#444444")
     _save_with_thumb(fig, out_png, thumb_png)
 
 
@@ -316,7 +292,7 @@ def make_instability_figure(
     ax.text(2025.15, us_era_x[2010] - 0.10, "US 2010 (0.28x)", color="#737373", fontsize=8.4, va="top")
 
     ax.plot([2032, 2032], [0, 6.2], color="#e5e5e5", ls=":", lw=1.0, zorder=1)
-    ax.text(2031.85, 6.15, "2032 permits", color="#737373", fontsize=8.3, va="top", ha="right")
+    ax.text(2032.12, 6.15, "2032 permits", color="#737373", fontsize=8.3, va="top", ha="left")
 
     # Series with crisp 2-3 word direct labels
     specs = [
@@ -355,14 +331,15 @@ def make_instability_figure(
         arrowprops={"arrowstyle": "->", "color": C_NORF, "lw": 1.3},
     )
 
-    # US Race (ends 2031 before 2032 model break)
+    # US Race (ends 2031, dotted line shoots off top in 2032 as human wages -> 0.01% of GDP)
     y_d, c_d, _, _ = _full_range_ratio(runs_exact, sens, "plan_d_race_us")
     ax.plot(y_d, c_d, color=C_RACE, lw=2.4, zorder=5)
+    ax.plot([y_d[-1], 2031.42], [c_d[-1], 6.65], color=C_RACE, lw=2.2, ls=":", zorder=5)
     ax.scatter([y_d[-1]], [c_d[-1]], facecolor="#ffffff", edgecolor=C_RACE, s=48, lw=2.0, zorder=6)
     ax.annotate(
-        f"US Race · {c_d[-1]:.1f}x\n(breaks 2032)",
-        xy=(2030.88, c_d[-1] + 0.14),
-        xytext=(2028.7, 5.15),
+        f"US Race · {c_d[-1]:.1f}x\n(↑ breaks 2032)",
+        xy=(2030.92, c_d[-1] + 0.14),
+        xytext=(2028.7, 5.25),
         color="#b45309",
         fontsize=9.6,
         fontweight="bold",
@@ -522,7 +499,7 @@ def make_leverage_figure(
 
     ax.set_ylabel("Non-human GDP share (%, up = worse)", fontsize=10.0, color="#222222", labelpad=8)
     ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2039.8 - 2024.7))
-    ax.set_title("3. Power concentration (Worker leverage, Ross 2001)", loc="left", fontsize=12.0, fontweight="bold", color="#111111", pad=12)
+    ax.set_title("2. Lost human economic power (Non-labor GDP, Ross 2001)", loc="left", fontsize=12.0, fontweight="bold", color="#111111", pad=12)
 
     fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
     _save_with_thumb(fig, out_png, thumb_png)

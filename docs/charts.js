@@ -91,20 +91,25 @@
 
   const TIPS = {
     us2025:
-      "<b>US 2025 baseline (aligned across all 3 panels)</b><br>" +
-      "Model 1: 1.0x stress · Model 2: 0% pay loss · Model 3: 45.6% non-labor GDP.<br>" +
+      "<b>US 2025 baseline (aligned across both panels)</b><br>" +
+      "Panel 1: 1.0x stress · Panel 2: 45.6% non-labor GDP (54.4% human wages).<br>" +
       "Curves rising above this line worsen relative to today's United States.",
     us2020:
       "<b>US 2020 turmoil (0.67x of 2025 PSI)</b><br>" +
-      "Turchin's 2020 crisis peak (PSI 80.6, ~31x calmer 1980 levels).<br>" +
-      "Scores above this line exceed recent US social instability.",
+      "Turchin's 2020 peak (PSI 80.6) already jumped ~31x above calm 1980.<br>" +
+      "In Turchin (2013), pre-Civil War stress rose ~30x–60x from 1830 to 1860;<br>" +
+      "2x–5x above 2025 sits ~90x–240x above calm 1980.",
     us2010:
       "<b>US 2010 post-GFC (0.28x of 2025 PSI)</b><br>" +
-      "Post-2008 financial crisis baseline (PSI 33.7), before the 2010s polarization surge.",
+      "Post-2008 financial crisis baseline (PSI 33.4), before the 2010s polarization surge.",
     permits2032:
       "<b>2032 AI compute permits</b><br>" +
       "In AI 2040 Plan A, US federal compute permit fees kick in at scale,<br>" +
       "funding dividends and replacing ~80% of federal tax revenue.",
+    raceBreak:
+      "<b>US Race breaks in 2032 (wages → 0.01% of GDP)</b><br>" +
+      "Human wages plunge from 21% to 0.01% of GDP in 2032, blowing up<br>" +
+      "Turchin's 1/wage term past thousands of times 2025.",
     glut1970s:
       "<b>1970s US graduate glut (~10% pay-advantage loss)</b><br>" +
       "When baby-boomer college grads flooded the market, the US college wage<br>" +
@@ -134,7 +139,7 @@
       "leaving ordinary citizens with minimal economic bargaining power.",
   };
 
-  // --- 1. Small-multiples 3-panel interactive overview (all 2025-2035, all UP = WORSE) ---
+  // --- 1. Small-multiples 2-panel interactive hero (all 2025-2035, all UP = WORSE) ---
   function renderSmallMultiples() {
     const el = document.getElementById("chart-agreement");
     if (!el || !DATA) return;
@@ -142,8 +147,6 @@
 
     const traces = [];
     const eras = DATA.benchmarks.us_era_psi_x2025;
-    const parity = DATA.benchmarks.us_parity_loss_pct;
-    const glut = DATA.benchmarks.us_1970s_glut_loss_pct;
 
     // Panel 1: Turchin PSI
     DATA.turchin.forEach((s) => {
@@ -156,15 +159,30 @@
         x: s.years,
         y: s.central,
         opacity: lineOpacity(s.id),
-        line: { color: s.color, width: lineWidth(s.id, 2.3), dash: dashStyle(s.dash) },
-        marker: { size: 5, color: s.color, symbol: s.id === "non_us_resources" ? "diamond" : "circle" },
+        line: { color: s.color, width: lineWidth(s.id, 2.5), dash: dashStyle(s.dash) },
+        marker: { size: 5.5, color: s.color, symbol: s.id === "non_us_resources" ? "diamond" : "circle" },
         hovertemplate: `<b>${s.name}</b> (%{x})<br>Turchin PSI: <b>%{y:.2f}x</b> of 2025<extra></extra>`,
         showlegend: false,
       });
+      if (s.id === "us_race") {
+        traces.push({
+          type: "scatter",
+          mode: "lines",
+          xaxis: "x",
+          yaxis: "y",
+          name: "US Race (2032 break)",
+          x: [s.years[s.years.length - 1], 2031.48],
+          y: [s.central[s.central.length - 1], 6.7],
+          opacity: lineOpacity("us_race"),
+          line: { color: s.color, width: lineWidth("us_race", 2.1), dash: "dot" },
+          hoverinfo: "skip",
+          showlegend: false,
+        });
+      }
     });
 
-    // Panel 2: Campante & Chor educated pay loss
-    sharedPaths(DATA.campante_chor).forEach((s) => {
+    // Panel 2: Lost human economic power (Non-labor GDP share, Ross 2001)
+    sharedPaths(DATA.rentier).forEach((s) => {
       traces.push({
         type: "scatter",
         mode: "lines+markers",
@@ -172,28 +190,10 @@
         yaxis: "y2",
         name: s.name,
         x: s.years,
-        y: s.loss_pct,
-        opacity: lineOpacity(s.id),
-        line: { color: s.color, width: lineWidth(s.id, 2.3), dash: dashStyle(s.dash) },
-        marker: { size: 5, color: s.color },
-        hovertemplate: `<b>${s.name}</b> (%{x})<br>Educated-pay loss: <b>%{y:.0f}%</b><extra></extra>`,
-        showlegend: false,
-      });
-    });
-
-    // Panel 3: Rentier-State non-human share of GDP
-    sharedPaths(DATA.rentier).forEach((s) => {
-      traces.push({
-        type: "scatter",
-        mode: "lines+markers",
-        xaxis: "x3",
-        yaxis: "y3",
-        name: s.name,
-        x: s.years,
         y: s.nonhuman_pct,
         opacity: lineOpacity(s.id),
-        line: { color: s.color, width: lineWidth(s.id, 2.3), dash: dashStyle(s.dash) },
-        marker: { size: 5, color: s.color },
+        line: { color: s.color, width: lineWidth(s.id, 2.5), dash: dashStyle(s.dash) },
+        marker: { size: 5.5, color: s.color },
         hovertemplate: `<b>${s.name}</b> (%{x})<br>Non-human GDP: <b>%{y:.1f}%</b><extra></extra>`,
         showlegend: false,
       });
@@ -202,42 +202,36 @@
     const shapes = [
       { type: "line", xref: "paper", yref: "paper", x0: 0, x1: 1, y0: 1/6, y1: 1/6, layer: "below", line: { color: "#9ca6af", width: 1.3 } },
       { type: "line", xref: "x", yref: "y", x0: 2025, x1: 2035, y0: eras["2020"], y1: eras["2020"], line: { color: "#dcdcdc", width: 1, dash: "dot" } },
-      { type: "line", xref: "x2", yref: "y2", x0: 2025, x1: 2035, y0: glut, y1: glut, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
-      { type: "line", xref: "x2", yref: "y2", x0: 2025, x1: 2035, y0: parity, y1: parity, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
-      { type: "line", xref: "x3", yref: "y3", x0: 2025, x1: 2035, y0: 54.2, y1: 54.2, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
-      { type: "line", xref: "x3", yref: "y3", x0: 2025, x1: 2035, y0: 72.5, y1: 72.5, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
-      { type: "line", xref: "x3", yref: "y3", x0: 2025, x1: 2035, y0: 90.3, y1: 90.3, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+      { type: "line", xref: "x2", yref: "y2", x0: 2025, x1: 2035, y0: 54.2, y1: 54.2, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+      { type: "line", xref: "x2", yref: "y2", x0: 2025, x1: 2035, y0: 72.5, y1: 72.5, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+      { type: "line", xref: "x2", yref: "y2", x0: 2025, x1: 2035, y0: 90.3, y1: 90.3, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
     ];
 
     const annotations = [
-      { xref: "x domain", yref: "paper", x: 0, y: 1.15, align: "left", text: "<b>1. Street unrest</b><br><span style='font-size:10px;color:#555555'>(PSI, Turchin 2020)</span>", showarrow: false, xanchor: "left", font: { size: 11.5 } },
-      { xref: "x2 domain", yref: "paper", x: 0, y: 1.15, align: "left", text: "<b>2. Graduate backlash</b><br><span style='font-size:10px;color:#555555'>(Educated pay, Campante 2014)</span>", showarrow: false, xanchor: "left", font: { size: 11.5 } },
-      { xref: "x3 domain", yref: "paper", x: 0, y: 1.15, align: "left", text: "<b>3. Power concentration</b><br><span style='font-size:10px;color:#555555'>(Worker leverage, Ross 2001)</span>", showarrow: false, xanchor: "left", font: { size: 11.5 } },
-      refNote({ xref: "x", yref: "paper", x: 2034.9, y: 1/6, yshift: -10, text: "US 2025 ⓘ", xanchor: "right", font: { size: 9.5, color: "#555555" } }, TIPS.us2025),
-      refNote({ xref: "x", yref: "y", x: 2025.1, y: eras["2020"] - 0.25, text: "US 2020 ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.us2020),
-      { xref: "x", yref: "y", x: 2033.7, y: 6.2, text: "<b>↑ 21x</b>", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#b91c1c" } },
-      refNote({ xref: "x2", yref: "y2", x: 2025.1, y: parity + 4.5, text: "Manual pay ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.manualPay),
-      refNote({ xref: "x2", yref: "y2", x: 2034.9, y: glut + 4.5, text: "1970s glut ⓘ", xanchor: "right", font: { size: 9.5, color: "#737373" } }, TIPS.glut1970s),
-      refNote({ xref: "x3", yref: "y3", x: 2025.1, y: 57.5, text: "Norway ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.norway),
-      refNote({ xref: "x3", yref: "y3", x: 2025.1, y: 75.8, text: "Qatar ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.qatar),
-      refNote({ xref: "x3", yref: "y3", x: 2025.1, y: 93.6, text: "Venezuela ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.venezuela),
+      { xref: "x domain", yref: "paper", x: 0, y: 1.15, align: "left", text: "<b>1. Street unrest</b><br><span style='font-size:10.5px;color:#555555'>(PSI, Turchin 2020)</span>", showarrow: false, xanchor: "left", font: { size: 12 } },
+      { xref: "x2 domain", yref: "paper", x: 0, y: 1.15, align: "left", text: "<b>2. Lost human economic power</b><br><span style='font-size:10.5px;color:#555555'>(Non-labor GDP, Ross 2001)</span>", showarrow: false, xanchor: "left", font: { size: 12 } },
+      refNote({ xref: "x", yref: "paper", x: 2034.9, y: 1/6, yshift: -7, text: "US 2025 ⓘ", xanchor: "right", font: { size: 10, color: "#555555" } }, TIPS.us2025),
+      refNote({ xref: "x", yref: "y", x: 2025.1, y: eras["2020"] - 0.25, text: "US 2020 ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us2020),
+      refNote({ xref: "x", yref: "y", x: 2031.25, y: 5.95, text: "<b>↑ breaks 2032 ⓘ</b>", xanchor: "right", font: { size: 9.5, color: "#b45309" } }, TIPS.raceBreak),
+      { xref: "x", yref: "y", x: 2033.7, y: 6.2, text: "<b>↑ 21x</b>", showarrow: false, xanchor: "left", font: { size: 10, color: "#b91c1c" } },
+      refNote({ xref: "x2", yref: "y2", x: 2025.1, y: 57.5, text: "Norway ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.norway),
+      refNote({ xref: "x2", yref: "y2", x: 2025.1, y: 75.8, text: "Qatar ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.qatar),
+      refNote({ xref: "x2", yref: "y2", x: 2025.1, y: 93.6, text: "Venezuela ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.venezuela),
     ];
 
     const layout = {
       paper_bgcolor: "#ffffff",
       plot_bgcolor: "#ffffff",
-      font: { family: SANS, color: "#14202e", size: 11 },
-      margin: { l: 42, r: 18, t: 54, b: 32 },
-      height: 410,
+      font: { family: SANS, color: "#14202e", size: 11.5 },
+      margin: { l: 46, r: 20, t: 54, b: 34 },
+      height: 415,
       hovermode: "closest",
       shapes,
       annotations,
-      xaxis: { domain: [0.0, 0.28], range: [2024.7, 2035.4], tickvals: [2025, 2030, 2035], showgrid: false },
+      xaxis: { domain: [0.0, 0.44], range: [2024.7, 2035.4], tickvals: [2025, 2030, 2035], showgrid: false },
       yaxis: { range: DATA.overview_limits[0], zeroline: false, tickvals: [0, 2, 4, 6], ticktext: ["0x", "2x", "4x", "6x"], gridcolor: "#f0f0f0" },
-      xaxis2: { domain: [0.36, 0.64], range: [2024.7, 2035.4], tickvals: [2025, 2030, 2035], showgrid: false },
-      yaxis2: { anchor: "x2", range: DATA.overview_limits[1], zeroline: false, tickvals: [0, 25, 50, 75, 100], ticktext: ["0%", "25%", "50%", "75%", "100%"], gridcolor: "#f0f0f0" },
-      xaxis3: { domain: [0.72, 1.0], range: [2024.7, 2035.4], tickvals: [2025, 2030, 2035], showgrid: false },
-      yaxis3: { anchor: "x3", range: DATA.overview_limits[2], tickvals: [40, 60, 80, 100], ticktext: ["40%", "60%", "80%", "100%"], gridcolor: "#f0f0f0" },
+      xaxis2: { domain: [0.56, 1.0], range: [2024.7, 2035.4], tickvals: [2025, 2030, 2035], showgrid: false },
+      yaxis2: { anchor: "x2", range: DATA.overview_limits[2], tickvals: [40, 60, 80, 100], ticktext: ["40%", "60%", "80%", "100%"], gridcolor: "#f0f0f0" },
     };
 
     Plotly.newPlot(el, traces, layout, PLOTLY_CFG);
@@ -250,6 +244,20 @@
     el.innerHTML = "";
 
     const traces = detailTraces(DATA.turchin, "central", "PSI relative to 2025");
+    const race = DATA.turchin.find((s) => s.id === "us_race");
+    if (race) {
+      traces.push({
+        type: "scatter",
+        mode: "lines",
+        name: "US Race (2032 break)",
+        x: [race.years[race.years.length - 1], 2031.42],
+        y: [race.central[race.central.length - 1], 6.65],
+        opacity: lineOpacity("us_race"),
+        line: { color: race.color, width: lineWidth("us_race", 2.2), dash: "dot" },
+        hoverinfo: "skip",
+        showlegend: false,
+      });
+    }
 
     const eras = DATA.benchmarks.us_era_psi_x2025;
     const layout = {
@@ -269,6 +277,7 @@
       annotations: [
         refNote({ x: 2025.1, y: eras["2020"] - 0.16, text: "US 2020 (0.67x) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us2020),
         refNote({ x: 2025.1, y: eras["2010"] - 0.15, text: "US 2010 (0.28x) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us2010),
+        refNote({ x: 2031.32, y: 5.5, text: "<b>↑ US Race breaks 2032 ⓘ</b>", xanchor: "right", font: { size: 10, color: "#b45309" } }, TIPS.raceBreak),
         refNote({ x: 2031.88, y: 6.2, text: "2032 permits ⓘ", xanchor: "right", font: { size: 10, color: "#737373" } }, TIPS.permits2032),
         { x: 2035.2, y: 6.2, text: el.clientWidth < 720 ? "<b>↑ 21x</b>" : "<b>US no dividend ↑ 21x</b>", showarrow: false, xanchor: "right", font: { size: 10, color: "#b91c1c" } },
       ],
@@ -368,7 +377,6 @@
       { key: "psi_central", label: "PSI score" },
       { key: "psi_2025_fiscal", label: "2025 debt" },
       { key: "psi_const_debt", label: "$37T debt" },
-      { key: "cog_peak_loss", label: "Ed. pay loss" },
       { key: "nonhuman_gdp_pct", label: "Non-human GDP" },
     ];
 
@@ -405,7 +413,6 @@
           <td>${fmt(r.psi_central)}</td>
           <td>${fmt(r.psi_2025_fiscal)}</td>
           <td>${fmt(r.psi_const_debt)}</td>
-          <td>${fmt(r.cog_peak_loss, "%")}</td>
           <td>${fmt(r.nonhuman_gdp_pct, "%")}</td>
         </tr>`;
       })
