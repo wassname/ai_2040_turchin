@@ -21,8 +21,9 @@ function cloth(parent,n,rows,colour,patches=false){
   }
   g.setIndex(index);g.setAttribute('position',p);g.setAttribute('color',new T.Float32BufferAttribute(colours,3))
   const mesh=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));mesh.frustumCulled=false;parent.add(mesh)
-  if(patches)sponsors(mesh,n)
-  return fn=>{
+  const fade=patches ? sponsors(mesh,n) : null
+  return (fn,beat)=>{
+    fade?.(beat)
     for(let i=0;i<=n;i++)for(let j=0;j<rows;j++)p.setXYZ(i*rows+j,...fn((i/n-.5)*tau,j))
     p.needsUpdate=true
   }
@@ -67,13 +68,29 @@ function sponsors(skirt,n){
   const uv=[]
   for(let i=0;i<=n;i++)for(const f of pleatRows)uv.push(i/n,1-f)
   const g=skirt.geometry;g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
-  const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
-  const print=new T.Mesh(g,new T.MeshBasicMaterial({map,alphaTest:.42,side:T.DoubleSide,
-    polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2}))
-  print.frustumCulled=false;print.renderOrder=1;skirt.parent.add(print)
+  const flags=canvas.cloneNode(), f=flags.getContext('2d')
+  f.drawImage(canvas,0,610,3072,68,0,610,3072,68)
+  const us=insignia('US'),cn=insignia('CN')
+  for(let x=512;x<3072;x+=1024){
+    f.drawImage(us,27,23,458,146,x-442,192,412,222)
+    f.drawImage(cn,x+30,192,412,222)
+    f.drawImage(insignia(['DOD','Five Eyes','DHS'][(x-512)/1024]),x-153,439,306,125)
+    if(x===1536)f.drawImage(insignia('MI5'),x+176,444,238,114)
+  }
+  function layer(image,order){
+    const map=new T.CanvasTexture(image);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
+    const print=new T.Mesh(g,new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,
+      polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2}))
+    print.frustumCulled=false;print.renderOrder=order;skirt.parent.add(print)
+    return print.material
+  }
+  const companies=layer(canvas,1), governments=layer(flags,2)
+  return beat=>{
+    companies.opacity=1-T.MathUtils.smoothstep(beat,32,48)
+    governments.opacity=T.MathUtils.smoothstep(beat,38,54)
+  }
 }
-// The costume changes on musical beats, not on model thresholds.
-function agencyPatch(parent,label,width,height){
+function insignia(label){
   const canvas=document.createElement('canvas');canvas.width=512;canvas.height=192
   const c=canvas.getContext('2d')
   if(label==='US'){
@@ -83,18 +100,69 @@ function agencyPatch(parent,label,width,height){
     c.fillStyle='#173e87';c.fillRect(27,23,184,79)
     c.fillStyle='white'
     for(let j=0;j<9;j++)for(let i=0;i<6-j%2;i++)c.fillRect(38+30*i+15*(j%2),27+j*8,6,6)
+  }else if(label==='CN'){
+    c.fillStyle='#d83133';c.fillRect(0,0,512,192)
+    c.scale(512/30,192/20);c.fillStyle='#ffdf48'
+    for(const [x,y,r] of [[5,5,3],[10,2,1],[12,4,1],[12,7,1],[10,9,1]]){
+      const start=r===3?-tau/4:Math.atan2(5-y,5-x)
+      c.beginPath()
+      for(let i=0;i<10;i++){
+        const a=start+i*tau/10, length=i%2?r*.382:r
+        c.lineTo(x+length*Math.cos(a),y+length*Math.sin(a))
+      }
+      c.fill()
+    }
+  }else if(label==='Five Eyes'){
+    c.fillStyle='#7399cc'
+    for(let x=56;x<=456;x+=100){
+      c.beginPath();c.moveTo(x-46,96);c.quadraticCurveTo(x,13,x+46,96)
+      c.quadraticCurveTo(x,179,x-46,96);c.moveTo(x+25,96);c.arc(x,96,25,0,tau);c.fill('evenodd')
+      c.beginPath();c.arc(x,96,11,0,tau);c.fill()
+    }
   }else{
-    c.fillStyle=label==='CIA'?'#75a6ff':'#5279ad'
+    c.fillStyle=label==='NSA'?'#5279ad':'#75a6ff'
     c.textAlign='center';c.font='bold 182px monospace'
     c.fillText(label,256,160,451)
   }
-  const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
+  return canvas
+}
+function agencyPatch(parent,label,width,height){
+  const map=new T.CanvasTexture(insignia(label));map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
   const panel=new T.PlaneGeometry(width,height,12)
   const p=panel.attributes.position
   for(let i=0;i<p.count;i++)p.setZ(i,-3*p.getX(i)**2)
-  const patch=new T.Mesh(panel,new T.MeshBasicMaterial({map,alphaTest:.5}))
+  const patch=new T.Mesh(panel,new T.MeshBasicMaterial({map,transparent:true,depthWrite:false}))
   parent.add(patch)
   return patch
+}
+function blueEyes(m){
+  // Keep the original pupil, lash shadow and catchlights in both eye maps.
+  const canvas=document.createElement('canvas'), image=m.map.image
+  canvas.width=image.width;canvas.height=image.height
+  const c=canvas.getContext('2d');c.drawImage(image,0,0)
+  const pixels=c.getImageData(0,0,canvas.width,canvas.height), p=pixels.data
+  for(let i=0;i<p.length;i+=4){
+    const light=p[i]/255
+    p[i]=16+215*light**3
+    p[i+1]=Math.min(247,light*372)
+    p[i+2]=Math.min(255,light*730)
+  }
+  c.putImageData(pixels,0,0)
+  const map=new T.CanvasTexture(canvas);map.flipY=false;map.colorSpace=m.map.colorSpace
+  m.map=m.shadeMultiplyTexture=map;m.needsUpdate=true
+}
+function widenMouth(g){
+  // Stretch the lip seam and mouth interior together without moving the nose or jaw.
+  const p=g.attributes.position
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i), y=p.getY(i)
+    if(p.getZ(i)<.03)continue
+    const lip=1-T.MathUtils.smoothstep(Math.abs(y-1.386),.011,.03)
+    const width=1+.29*lip*(1-T.MathUtils.smoothstep(Math.abs(x),.02,.045))
+    p.setX(i,x*width)
+    for(const delta of g.morphAttributes.position)delta.setX(i,delta.getX(i)*width)
+  }
+  p.needsUpdate=true
 }
 function cheeks(m){
   // Paint on the face map so the tint follows the mouth and cheek blend shapes.
@@ -111,7 +179,7 @@ function cheeks(m){
       c.beginPath();c.arc(500+x*side,y,3,0,tau);c.fill()
     }
   }
-  c.fillStyle='#d64b37';c.beginPath();c.ellipse(500,757,58,4,0,0,tau);c.fill()
+  c.fillStyle='#be3c36';c.beginPath();c.ellipse(500,757,61,6,0,0,tau);c.fill()
   const map=new T.CanvasTexture(canvas);map.flipY=false;map.colorSpace=m.map.colorSpace
   m.map=map;m.needsUpdate=true
 }
@@ -120,25 +188,36 @@ export function costume(vrm,bone){
   const atRest=(joint,xyz)=>{
     const root=new T.Group();root.position.copy(joint.worldToLocal(V(...xyz)));joint.add(root);return root
   }
-  // Use the original skin weights for the tights, including the bent knees.
+  // Paint the sock cuffs in rest coordinates so they bend with the knees.
   vrm.scene.traverse(o=>{
     if(!o.isMesh)return
     for(const m of [o.material].flat()){
+      if(m.name==='EyeIris_00_EYE')blueEyes(m)
+      if(m.name==='Face_00_SKIN'||m.name==='FaceMouth_00_FACE')widenMouth(o.geometry)
       if(m.name==='Face_00_SKIN')cheeks(m)
       if(m.name.startsWith('Hair'))m.visible=false
       if(m.name==='Body_00_SKIN'){
-        const g=o.geometry, p=g.attributes.position, skin=[], tights=[]
+        const g=o.geometry, p=g.attributes.position, skin=[], socks=[]
         // Tuck the base mesh under the fitted shirt at the waist.
         for(let i=0;i<p.count;i++)if(p.getY(i)>.9 && p.getY(i)<1.12)p.setX(i,p.getX(i)*.78)
         p.needsUpdate=true
         for(let i=0;i<g.index.count;i+=3){
           const a=g.index.getX(i),b=g.index.getX(i+1),c=g.index.getX(i+2)
-          const part=p.getY(a)<.91?tights:skin
+          const part=p.getY(a)<.76?socks:skin
           part.push(a,b,c)
         }
-        g.setIndex(skin.concat(tights));g.clearGroups()
-        g.addGroup(0,skin.length,0);g.addGroup(skin.length,tights.length,1)
-        o.material=[m,new T.MeshStandardMaterial({color:0x243055,roughness:.92})]
+        g.setIndex(skin.concat(socks));g.clearGroups()
+        g.addGroup(0,skin.length,0);g.addGroup(skin.length,socks.length,1)
+        const uv=new T.BufferAttribute(new Float32Array(2*p.count),2)
+        for(let i=0;i<p.count;i++)uv.setXY(i,p.getY(i),.5)
+        g.setAttribute('uv1',uv)
+        const stripe=document.createElement('canvas');stripe.width=1000;stripe.height=1
+        const c=stripe.getContext('2d')
+        c.fillStyle='#eed2c4';c.fillRect(0,0,1000,1)
+        c.fillStyle='#171c31';c.fillRect(0,0,590,1)
+        c.fillStyle='#ffcf40';c.fillRect(565,0,14,1)
+        const map=new T.CanvasTexture(stripe);map.channel=1;map.colorSpace=T.SRGBColorSpace
+        o.material=[m,new T.MeshStandardMaterial({map,roughness:.92})]
       }
       if(m.name.startsWith('Tops')){
         m.color.set('#1555e2')
@@ -169,6 +248,13 @@ export function costume(vrm,bone){
   clip.position.set(.093,.052,.09);clip.rotation.y=.78;face.add(clip)
   wire(face,[[.115,-.012,.041],[.093,-.048,.078],[.06,-.063,.094],[.034,-.066,.098]],.0035,ink)
   ball(face,ink,.034,-.066,.098,.012,.008,.009)
+  // Anchor each bracelet to the forearm, just above the wrist joint.
+  for(const side of ['left','right']){
+    const band=new T.Mesh(new T.TorusGeometry(.026,.009,8,24),paint(lemon))
+    band.position.copy(bone(side+'Hand').position).multiplyScalar(.91)
+    band.rotation.y=Math.PI/2
+    bone(side+'LowerArm').add(band)
+  }
   const neck=atRest(chest,[0,1.275,0])
   for(const s of [-1,1]){
     ball(neck,milk,s*.044,.003,.053,.064,.044,.022).rotation.z=s*.37
@@ -182,7 +268,12 @@ export function costume(vrm,bone){
     tail.rotation.z=s*.54
   }
   ball(neck,0xff8e18,0,-.04,.134,.022,.022,.021)
-  const agency=agencyPatch(atRest(bone('chest'),[0,1.103,.139]),'CIA',.113,.05)
+  const shirt=atRest(bone('chest'),[0,1.103,.139])
+  const cia=agencyPatch(shirt,'CIA',.113,.05)
+  const back=atRest(bone('chest'),[0,1.093,-.1]);back.rotation.y=Math.PI
+  const mss=agencyPatch(back,'MSS',.143,.061)
+  const barrette=new T.Group();barrette.position.set(0,.056,-.16);barrette.rotation.y=Math.PI;face.add(barrette)
+  const china=agencyPatch(barrette,'CN',.097,.065)
   const flag=agencyPatch(face,'US',.081,.047)
   flag.position.set(.024,.058,.138);flag.rotation.z=.09
   const nsa=agencyPatch(face,'NSA',.105,.045)
@@ -200,9 +291,12 @@ export function costume(vrm,bone){
   let previous=0, swing=0, speed=0, lag=0, velocity=0, lastYaw=0
   return (t,delta)=>{
     const beat=t*178/60
-    flag.visible=beat>=16
-    agency.visible=beat>=32
-    nsa.visible=beat>=48
+    // Costume cues follow the music, not a forecast of agency involvement.
+    flag.material.opacity=china.material.opacity=T.MathUtils.smoothstep(beat,28,36)
+    cia.material.opacity=mss.material.opacity=T.MathUtils.smoothstep(beat,38,45)
+    nsa.material.opacity=T.MathUtils.smoothstep(beat,46,52)
+    back.visible=back.getWorldDirection(V()).z>.5
+    barrette.visible=barrette.getWorldDirection(V()).z>.45
     const phi=hips.rotation.y, change=Math.atan2(Math.sin(phi-previous),Math.cos(phi-previous))
     previous=phi
     if(delta<=0||delta>.15){speed=0;swing=0}
@@ -229,17 +323,18 @@ export function costume(vrm,bone){
       const f=pleatRows[j]
       const angle=a+swing*f*f*.48, x=Math.sin(angle),z=Math.cos(angle)
       const ripple=.012*Math.cos(16*a)+.02*Math.sin(a*3+t*8)+.04*swing*x
-      let radius=.12+.164*f**.88+f*ripple+.074*Math.abs(swing)*f
+      const flare=T.MathUtils.smoothstep(f,.04,.37)
+      let radius=.108+.176*f**1.1+f*flare*(ripple+.074*Math.abs(swing))
       let lift=0
       for(const leg of legs){
         const forward=x*leg.x+z*leg.z, across=x*leg.z-z*leg.x
         const w=T.MathUtils.smoothstep(forward,.12,.31)*(1-T.MathUtils.smoothstep(Math.abs(across),.07,.31))
         const rise=w*Math.max(0,leg.y+.39)
         lift=Math.max(lift,rise)
-        radius=Math.max(radius,.12+(forward+.09-.12)*f*w)
+        radius=Math.max(radius,.108+(forward+.09-.108)*f*w*flare)
       }
-      const y=.14-.37*f+f*f*ripple+lift*f*.66
-      return [radius*x+.026*f*swing,y,.012+(radius+.014-.032*f)*z]
-    })
+      const y=.14-.423*f+f*f*ripple+lift*f*.73
+      return [radius*x+.026*f*swing,y,.012+(radius+.026-.044*f)*z]
+    },beat)
   }
 }

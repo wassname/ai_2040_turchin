@@ -93,7 +93,7 @@ function pose(time){
     }
   }
   const face=vrm.expressionManager
-  for(const [key,name] of [['Ah','aa'],['Oh','oh'],['U','ou'],['Ch','ih']])face.setValue(name,.46*value('blendShape.'+key)/100)
+  for(const [key,name] of [['Ah','aa'],['Oh','oh'],['U','ou'],['Ch','ih']])face.setValue(name,value('blendShape.'+key)/100)
   face.setValue('blink',Math.max(value('blendShape.Blink'),value('blendShape.Blink Happy'))/100)
   face.setValue('happy',.18)
 }
