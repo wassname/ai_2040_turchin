@@ -109,9 +109,9 @@ function perform(c,b,count,claudia,first=0,second=0,heart=0) {
     c.save();c.translate(x,y);c.rotate(r);c.scale(sx,sy);fn();c.restore()
   }
   const star = 'M0 -10 L2.8 -3 10 -3 4 1 6 9 0 5 -6 9 -4 1 -10 -3 -2.8 -3Z'
-  const clay = '#d97757', lipstick = '#eb5632', bob = '#101116', gloss = '#393b47'
+  const clay = '#d97757', lipstick = '#ff7025', bob = '#101116', gloss = '#393b47'
   const shirt = claudia ? '#c4d9f4' : black
-  const satin = '#a41938', light = '#df3651', seam = '#620f30'
+  const satin = '#ff7900', light = '#ffb300', seam = '#a54400'
   function fabric(d) {
     shape(d,shirt)
     if (!claudia) return
@@ -132,6 +132,21 @@ function perform(c,b,count,claudia,first=0,second=0,heart=0) {
   const dx = (1-spin*.72)*(21*sway+6*turn)*(1-.8*close), bounce = 5*beat - jump
   const lean = ((.16*step + (move===6 ? .38 : .12)*turn)*(1-spin) + .16*travel - hip*.7)*(1-.72*close)
   const width = 1 - .33*profile
+  const hairSwing = 5*Math.sin(Math.PI*b-.65) + 2*wave + 11*(yaw-oldYaw) - 5*travel
+  const hairLift = 2*Math.sin(tau*b-.9) - 4*spin
+  function bobEnds() {
+    // Let the ends swing free while the roots stay attached to the temples.
+    for (const s of [-1,1]) at(0,0,0,()=>{
+      const x = s*hairSwing, y = hairLift - Math.abs(x)*.22
+      c.beginPath(); c.moveTo(30,-13)
+      c.bezierCurveTo(34,3,33+x,24+y,27+x,37+y)
+      c.quadraticCurveTo(37+x,37+y,49+x,32+y)
+      c.bezierCurveTo(43+x,17+y,49,0,42,-20)
+      c.fillStyle=bob; c.fill()
+      c.beginPath(); c.moveTo(41,-6); c.quadraticCurveTo(41,12,42+x,26+y)
+      c.strokeStyle=gloss; c.lineWidth=2; c.stroke()
+    },s)
+  }
   const facing = lateral>0 ? 1 : -1
   function leg(side) {
     const kick = Math.max(0,side*sway)**2
@@ -144,8 +159,9 @@ function perform(c,b,count,claudia,first=0,second=0,heart=0) {
     at(x,y,side*kick*.24,()=>{
       if (claudia) {
         shape('M-9 -9 H9 V-5 H-9Z',satin,navy,1.6)
-        shape('M-10 -3 Q-2 4 10 -2 Q23 0 25 8 Q9 13 3 7 L-5 3 -6 11 H-10Z',light)
-        shape('M8 3 L16 4',null,'#ffb1ab',1.5)
+        shape('M-10 -4 Q0 3 9 -3 C24 -3 27 4 23 10 H-10Z',satin)
+        shape('M-10 6 H24 L23 11 H-10Z',cream,navy,1.8)
+        shape('M9 1 L16 2',null,'#fff087',1.8)
         return
       }
       shape('M-10 -9 L9 -9 10 -4 Q27 1 24 10 L-11 10Z',black)
@@ -203,6 +219,7 @@ function perform(c,b,count,claudia,first=0,second=0,heart=0) {
     if (claudia && forward<-.48) {
       shape('M-44 32 C-59 -79 58 -79 44 32 Q0 42 -44 32Z',bob)
       shape('M-38 -18 Q-6 -39 38 -18 L21 -13 20 -18 -1 -14 -3 -19 -18 -13Z',gloss,null)
+      bobEnds()
       shape('M-40 27 Q-5 33 39 25 Q8 37 -40 27',gloss,null)
       return
     }
@@ -256,6 +273,7 @@ function perform(c,b,count,claudia,first=0,second=0,heart=0) {
       shape('M-42 -17 Q-20 -39 30 -30 L40 -20 22 -24 23 -20 8 -24 7 -21 -7 -25 -14 -21 -16 -24Z',gloss,null)
       shape('M-5 -49 Q-29 -42 -30 -10 H-20 Q-20 -40 -5 -49',clay,null)
       shape('M-27 -22 L-20 -25 -20 -21 -28 -18Z','#ffb48f',null)
+      bobEnds()
       at(33,-16,.2,clipStar)
       shape('M38 7 Q34 23 15 25',null,bob,2.1); ellipse(15,25,4,2.5,bob)
     } else {
@@ -341,7 +359,8 @@ function perform(c,b,count,claudia,first=0,second=0,heart=0) {
       at(0,0,-upper,()=>{
         if (claudia) {
           shape('M-7 -2 H7 V34 H-7Z',peach)
-          fabric('M-11 0 Q-7 -17 9 -9 L12 13 -10 16Z')
+          fabric('M-11 -1 Q-2 -18 11 -7 Q18 6 10 15 L-10 15 Q-16 9 -11 -1Z')
+          shape('M-10 12 H10 V17 H-10Z',cream,navy,1.6)
           return
         }
         fabric('M-11 0 Q-7 -17 9 -9 L14 30 -12 35Z')
@@ -365,11 +384,11 @@ function perform(c,b,count,claudia,first=0,second=0,heart=0) {
   }
   function dress() {
     // The waist follows the hips. The lower folds lag and spread on turns.
-    const lag = Math.sin(Math.PI*b-.9), flare = .9*spin+.15*Math.abs(step)
-    const drift = 12*lag + 19*(yaw-oldYaw)
+    const lag = Math.sin(Math.PI*b-1.2), flare = .9*spin+.15*Math.abs(step)
+    const drift = 15*lag + 24*(yaw-oldYaw) - 7*travel
     const hem = (i) => {
       const u = i/8, x = 2*u-1, phase = tau*b-6*u
-      return [x*(50+flare*30)+drift, 62-9*x*x-9*flare+5*Math.sin(phase)+x*(10*lag-9*spin)]
+      return [x*(55+flare*30)+drift, 69-9*x*x-9*flare+5*Math.sin(phase)+x*(10*lag-9*spin)-.24*jump]
     }
     c.beginPath(); c.moveTo(-18,-11); c.lineTo(18,-11)
     const [right,ry]=hem(8)
@@ -386,11 +405,11 @@ function perform(c,b,count,claudia,first=0,second=0,heart=0) {
       c.beginPath(); c.moveTo(waist,-9)
       c.quadraticCurveTo(waist*1.6+drift*.28,28,x,y+4); c.lineTo(nx,ny+4)
       c.quadraticCurveTo(waist*1.6+drift*.35+9,21,waist,-9)
-      c.fillStyle=i%2 ? light : '#871537'; c.fill()
+      c.fillStyle=i%2 ? light : '#e55a00'; c.fill()
     }
     c.beginPath()
     for (let i=0;i<=8;i++) { const [x,y]=hem(i); c.lineTo(x,y-5) }
-    c.strokeStyle='#ffb4a1'; c.lineWidth=2; c.stroke(); c.restore()
+    c.strokeStyle='#fff087'; c.lineWidth=2; c.stroke(); c.restore()
   }
   ellipse(center,658,67+beat*6,6,'#241c3926')
   if (spin>.48 && !(claudia && count>52 && count<55.2)) {
@@ -419,7 +438,7 @@ function perform(c,b,count,claudia,first=0,second=0,heart=0) {
       at(0,0,0,()=>{
         if (claudia) {
           fabric('M-11 -69 L-28 -60 -21 -36 21 -36 28 -60 11 -69Z')
-          shape('M-8 -79 L-8 -66 -18 -62 0 -45 18 -62 8 -66 8 -79Z',peach)
+          shape('M-8 -79 L-8 -65 Q0 -58 8 -65 L8 -79Z',peach)
           shape('M-25 -60 L-19 -65 -14 -44 14 -44 19 -65 25 -60 20 -37 -20 -37Z',satin,navy,2)
           if (forward<0) {
             shape('M-23 -49 H23 L17 -13 19 -6 Q0 -2 -19 -6 L-17 -13Z',satin)
@@ -427,9 +446,11 @@ function perform(c,b,count,claudia,first=0,second=0,heart=0) {
             shape('M-17 -15 Q0 -11 17 -15 L18 -9 Q0 -5 -18 -9Z',bob,navy,1.4)
             return
           }
-          shape('M-22 -47 Q-12 -55 0 -45 Q12 -55 22 -47 Q27 -38 20 -30 L16 -13 19 -6 Q0 -2 -19 -6 L-16 -13 -20 -30 Q-27 -38 -22 -47Z',satin)
-          shape('M-18 -45 Q-10 -50 -4 -44 L-9 -15 -14 -15Z',light,null)
-          shape('M17 -44 Q10 -29 12 -14 L16 -14 20 -37Z',seam,null)
+          shape('M-23 -54 Q0 -48 23 -54 L19 -13 20 -6 Q0 -2 -20 -6 L-19 -13Z',satin)
+          shape('M-19 -49 L-10 -48 -12 -15 -16 -15Z',light,null)
+          shape('M-10 -68 L-22 -61 Q-17 -40 0 -53 Q17 -40 22 -61 L10 -68 Q0 -59 -10 -68Z',cream)
+          at(lateral*13,-51,.15*step-.08*wave,bow,.74,.78)
+          for (const y of [-36,-25]) ellipse(lateral*12,y,2.4,2.4,cream,navy,1.3)
           shape('M-17 -15 Q0 -11 17 -15 L18 -9 Q0 -5 -18 -9Z',bob,navy,1.4)
           if (forward>0) ellipse(lateral*12,-11,4,3,gold)
           return
@@ -441,7 +462,7 @@ function perform(c,b,count,claudia,first=0,second=0,heart=0) {
         if (forward>0) at(lateral*16,-45,.09*step,bow,1-.4*profile)
       },width,1)
       if (profile>=.76 && close<.36) sleeve(facing)
-      if (claudia) at(0,-103+2*beat,-lean*.5+.13*sway,face,.88,.84)
+      if (claudia) at(0,-104+3*beat,-lean*.55+.16*Math.cos(Math.PI*b-.4),face,.94,.89)
       else at(0,-102+2*beat,-lean*.5+.13*sway,face,.93,.87)
       if (close>=.36) poseHands()
     })
