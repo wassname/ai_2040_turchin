@@ -151,7 +151,7 @@ def export_economy():
         full = {int(r['year']): float(r['psi']) for r in csv.DictReader(f)
                 if r['scenario'] == 'plan_a_row_full_treaty' and r['elite_mode'] == 'exact' and r['band'] == 'central'}
     cuts = {}
-    for cut, plan, last in [('A', 'plan_a', 2035), ('D', 'default_world', 2032)]:
+    for cut, plan, last in [('A', 'plan_a', 2040), ('D', 'default_world', 2032)]:
         us = {r['year']: r for r in econ[f'{plan}_us']['rows']}
         row = {r['year']: r for r in econ[f'{plan}_row']['rows']}
         cuts[cut] = {}
@@ -181,7 +181,9 @@ def export_economy():
                     row_full_psi=round(full[year] / full[2025], 4),
                     # Dividends are redistributed GDP, so the stack shows them instead of the AI and capital income that funds them.
                     handouts=r['ubi_per_person'] * r['WorkingAgePop'] / 1e12,
-                    row_handouts=abroad['ubi_per_person'] * abroad['WorkingAgePop'] / 1e12,
+                    # The RoW dividend includes US and Chinese aid, which is not RoW GDP.
+                    row_handouts=(abroad['ubi_per_person'] * abroad['WorkingAgePop'] - aid) / 1e12,
+                    row_aid_total=aid / 1e12,
                 )
                 for p in ['', 'row_']:
                     assert values[p + 'wages'] + values[p + 'handouts'] <= values[p + 'trillion'], (year, p)

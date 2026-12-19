@@ -18,7 +18,8 @@
       "row_participation": 70.05173803395472,
       "row_full_psi": 1.0,
       "handouts": 0.0,
-      "row_handouts": 0.0
+      "row_handouts": 0.0,
+      "row_aid_total": 0.0
     },
     "2026": {
       "trillion": 31.325475452215816,
@@ -38,7 +39,8 @@
       "row_participation": 68.77973607485002,
       "row_full_psi": 1.0749,
       "handouts": 0.0,
-      "row_handouts": 0.0
+      "row_handouts": 0.0,
+      "row_aid_total": 0.0
     },
     "2027": {
       "trillion": 32.44008462196384,
@@ -58,7 +60,8 @@
       "row_participation": 68.7010581277145,
       "row_full_psi": 1.156,
       "handouts": 0.0,
-      "row_handouts": 0.0
+      "row_handouts": 0.0,
+      "row_aid_total": 0.0
     },
     "2028": {
       "trillion": 34.06644822290184,
@@ -78,7 +81,8 @@
       "row_participation": 68.63186834496958,
       "row_full_psi": 1.2459,
       "handouts": 0.0,
-      "row_handouts": 0.0
+      "row_handouts": 0.0,
+      "row_aid_total": 0.0
     },
     "2029": {
       "trillion": 36.41221317433789,
@@ -98,7 +102,8 @@
       "row_participation": 68.60145625588525,
       "row_full_psi": 1.3451,
       "handouts": 0.0,
-      "row_handouts": 0.0
+      "row_handouts": 0.0,
+      "row_aid_total": 0.0
     },
     "2030": {
       "trillion": 38.069061210894134,
@@ -118,7 +123,8 @@
       "row_participation": 68.59202172578793,
       "row_full_psi": 1.4532,
       "handouts": 0.0,
-      "row_handouts": 0.0
+      "row_handouts": 0.0,
+      "row_aid_total": 0.0
     },
     "2031": {
       "trillion": 40.378720588911655,
@@ -138,7 +144,8 @@
       "row_participation": 68.72803054431112,
       "row_full_psi": 1.5722,
       "handouts": 0.0,
-      "row_handouts": 0.0
+      "row_handouts": 0.0,
+      "row_aid_total": 0.0
     },
     "2032": {
       "trillion": 50.40999444618803,
@@ -158,7 +165,8 @@
       "row_participation": 69.52053533884819,
       "row_full_psi": 1.2052,
       "handouts": 12.942799860615136,
-      "row_handouts": 24.776216876034688
+      "row_handouts": 16.640742677933748,
+      "row_aid_total": 8.135474198100942
     },
     "2033": {
       "trillion": 78.38420025899029,
@@ -178,7 +186,8 @@
       "row_participation": 62.800436117225985,
       "row_full_psi": 0.9866,
       "handouts": 38.091731178869836,
-      "row_handouts": 63.341107274577844
+      "row_handouts": 48.97508294426122,
+      "row_aid_total": 14.366024330316625
     },
     "2034": {
       "trillion": 166.17232392993776,
@@ -198,7 +207,8 @@
       "row_participation": 57.68178656406202,
       "row_full_psi": 0.7506,
       "handouts": 102.70962406828656,
-      "row_handouts": 159.72394600007013
+      "row_handouts": 132.05523094493986,
+      "row_aid_total": 27.668715055130267
     },
     "2035": {
       "trillion": 343.6403082340733,
@@ -218,7 +228,113 @@
       "row_participation": 45.323899362622974,
       "row_full_psi": 0.5173,
       "handouts": 292.4187616178918,
-      "row_handouts": 437.2356721334192
+      "row_handouts": 375.96697922300376,
+      "row_aid_total": 61.26869291041543
+    },
+    "2036": {
+      "trillion": 644.6829519186778,
+      "wages": 53.38170073142204,
+      "automation": 362.8000024104174,
+      "capital": 228.50124877683837,
+      "row_trillion": 933.9439120740637,
+      "row_wages": 91.68411274495296,
+      "pay_per_adult": 176760.59844841727,
+      "row_pay_per_adult": 21446.576080690727,
+      "dividend": 1911508.1680245476,
+      "row_aid": 41260.75460804125,
+      "row_dividend": 214877.43633538362,
+      "row_automation": 490.56528158946793,
+      "row_capital": 351.694517739643,
+      "participation": 25.460057759568244,
+      "row_participation": 30.9930053691539,
+      "row_full_psi": 0.5166,
+      "handouts": 577.2754667434134,
+      "row_handouts": 742.2113143843886,
+      "row_aid_total": 176.38972594937636
+    },
+    "2037": {
+      "trillion": 1231.2187693726044,
+      "wages": 101.02740350066328,
+      "automation": 697.6542032486558,
+      "capital": 432.5371626232854,
+      "row_trillion": 1704.4079881541506,
+      "row_wages": 74.66041381263081,
+      "pay_per_adult": 331237.38852676464,
+      "row_pay_per_adult": 17286.504703086535,
+      "dividend": 3502014.727726815,
+      "row_aid": 101380.08779514005,
+      "row_dividend": 419344.90860717016,
+      "row_automation": 998.3379890988047,
+      "row_capital": 631.4095852427154,
+      "participation": 20.480188393851574,
+      "row_participation": 19.838220389780577,
+      "row_full_psi": 0.503,
+      "handouts": 1068.1144919566784,
+      "row_handouts": 1373.290061087158,
+      "row_aid_total": 437.86059918720986
+    },
+    "2038": {
+      "trillion": 2298.317882007102,
+      "wages": 185.2284239591212,
+      "automation": 1306.5722546681995,
+      "capital": 806.5172033797816,
+      "row_trillion": 3221.5167126897713,
+      "row_wages": 145.1145384400781,
+      "pay_per_adult": 601195.7934408343,
+      "row_pay_per_adult": 33184.96614148002,
+      "dividend": 6075374.636648991,
+      "row_aid": 224217.03567173026,
+      "row_dividend": 774567.941411432,
+      "row_automation": 1895.8189531855687,
+      "row_capital": 1180.5832210641242,
+      "participation": 16.61294874411322,
+      "row_participation": 14.832113788676107,
+      "row_full_psi": 0.4812,
+      "handouts": 1871.8229255515544,
+      "row_handouts": 2406.629475709142,
+      "row_aid_total": 980.4786752889092
+    },
+    "2039": {
+      "trillion": 4193.594535947102,
+      "wages": 310.50309484524445,
+      "automation": 2408.914310936761,
+      "capital": 1474.177130165096,
+      "row_trillion": 6058.204996229291,
+      "row_wages": 260.97938893687353,
+      "pay_per_adult": 998081.3077635623,
+      "row_pay_per_adult": 58953.079793280485,
+      "dividend": 8938859.961791363,
+      "row_aid": 407389.5424414416,
+      "row_dividend": 1215046.4325263975,
+      "row_automation": 3585.0210798767434,
+      "row_capital": 2212.2045274156744,
+      "participation": 13.43496628243952,
+      "row_participation": 11.053215294375356,
+      "row_full_psi": 0.4457,
+      "handouts": 2780.879334113293,
+      "row_handouts": 3575.416286717091,
+      "row_aid_total": 1803.472765434018
+    },
+    "2040": {
+      "trillion": 8085.464722697292,
+      "wages": 438.4412799077566,
+      "automation": 4817.343108205037,
+      "capital": 2829.6803345844983,
+      "row_trillion": 11830.465381925313,
+      "row_wages": 381.8079459779656,
+      "pay_per_adult": 1394977.0280234055,
+      "row_pay_per_adult": 85211.67361750742,
+      "dividend": 10669738.62619035,
+      "row_aid": 588053.6420063175,
+      "row_dividend": 1550323.2380166554,
+      "row_automation": 7146.87689674686,
+      "row_capital": 4301.780539200486,
+      "participation": 11.469604371082115,
+      "row_participation": 8.722916932460633,
+      "row_full_psi": 0.4859,
+      "handouts": 3353.498850211627,
+      "row_handouts": 4311.641378843521,
+      "row_aid_total": 2634.891953737707
     }
   },
   "D": {

@@ -12,7 +12,7 @@ const icons = {
 for(const key in icons)icons[key]=new Path2D(icons[key])
 const months = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ')
 const clamp = x => Math.max(0, Math.min(1, x))
-const amount = x => x.toFixed(x >= 100 ? 0 : 1)
+const amount = x => x >= 1000 ? Math.round(x).toLocaleString('en-US') : x.toFixed(x >= 100 ? 0 : 1)
 const multiple = x => x.toFixed(x >= 5 ? 1 : 2) + '×'
 const cues = {
   A: [
@@ -24,6 +24,9 @@ const cues = {
     [8, 'With aid alone, pressure abroad keeps rising.'],
     [9, 'US wages rise, but workers’ share shrinks.'],
     [10, 'A dividend can replace pay, not bargaining power.'],
+    [11.5, 'Wages keep rising, but few people earn them.'],
+    [13, 'Dividends shrink as a share of GDP after 2036.'],
+    [14.5, 'By 2040, 11.5% of US adults still work.'],
   ],
   R: [
     [0, 'Who gets the AI dividend outside the US and China?'],
@@ -32,7 +35,9 @@ const cues = {
     [4.5, 'All three cases use the same wage forecast.'],
     [7, 'The full dividend includes foreign aid.'],
     [8.5, 'Debt and trust also differ across these cases.'],
-    [10, 'Only the full dividend case ends below 2025 pressure.'],
+    [11, 'RoW wages fall until 2037, then recover.'],
+    [12.5, 'With aid only, pressure triples after 2035.'],
+    [14, 'Only the full dividend case ends below 2025 pressure.'],
   ],
   D: [
     [0, 'Can AI wealth prevent unrest?'],
@@ -103,11 +108,11 @@ export function dashboard(c, data, econ, site) {
     c.fillStyle=color;c.fill(icons[key],'evenodd')
     c.restore()
   }
-  function outputStack(left,cut,metric,growth) {
-    const race=cut==='D', unit={A:10,R:20,D:40}[cut], columns=race?10:8, pitch=186/columns
-    const base=race?585:508, height=race?19:21, gdp=metric('trillion')
-    // Dividends are paid out of AI and capital income, so those owners keep only the remainder.
+  function outputShares(left,cut,metric,growth) {
+    // 100 fixed squares, one per percent of GDP, filled column by column so each group stays in place.
+    const race=cut==='D', gdp=metric('trillion')
     const wages=metric('wages'), handouts=race?0:metric('handouts'), owned=metric('automation')+metric('capital')
+    // Dividends are paid out of AI and capital income, so those owners keep only the remainder.
     const kept=(gdp-wages-handouts)/owned
     const groups=[
       ['person','Wages',ink,wages],
@@ -116,44 +121,39 @@ export function dashboard(c, data, econ, site) {
       ['capital','Other capital','#62695f',metric('capital')*kept],
     ]
     text(cut==='R'?'RoW GDP':'US GDP',left,375,19)
-    text('$'+amount(gdp)+'T',left+185,375,24,ink,'right',false,106)
-    text(growth.toFixed(1)+'× 2025',left,396,16,grey,'left',false,88)
-    text('$'+unit+'T / block',left+185,396,16,grey,'right',false,91)
-    // Give each partial block its own silhouette rather than splicing two icons together.
-    let slot=0
+    text('$'+amount(gdp)+'T',left+185,375,gdp<1000?24:21,ink,'right',false,96)
+    text(growth.toFixed(growth<100?1:0)+'× 2025',left,396,16,grey,'left',false,82)
+    text('■ = 1%',left+185,396,16,grey,'right',false,70)
+    // Largest-remainder rounding keeps exactly 100 squares.
+    const raw=groups.map(g=>100*g[3]/gdp), counts=raw.map(Math.floor)
+    raw.map((v,i)=>[v-counts[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,100-counts.reduce((a,b)=>a+b,0)).forEach(([,i])=>counts[i]++)
+    let k=0
     for(const [j,[key,name,color,value]] of groups.entries()){
-      for(let i=0;i<value/unit;i++,slot++){
-        const x=left+slot%columns*pitch, y=base-(1+Math.floor(slot/columns))*height
-        const size=Math.min(pitch,height)-1.5, dx=x+(pitch-size)/2, fraction=clamp(value/unit-i)
-        if(fraction<1)symbol(key,dx,y,size,color+'30')
-        c.save();c.beginPath();c.rect(dx,y,size*fraction,size);c.clip()
-        rect(dx,y,size,size,color+'21')
-        symbol(key,dx,y,size,color)
-        c.restore()
-      }
-      const y=race?base+18+21*j:base+15+19*j
+      for(let n=0;n<counts[j];n++,k++)rect(left+Math.floor(k/5)*9.3,408+k%5*13,7.8,11,color)
+      const y=race?492+24*j:486+21*j
       symbol(key,left,y-15,17,color)
       text(name,left+23,y,16,color,'left',false,98)
       text('$'+amount(value)+'T',left+185,y,17,color,'right',false,64)
     }
-    for(const row of race?[3,6,9]:[2,4]){
-      if(Math.ceil(slot/columns)>=row)continue
-      const y=base-row*height
-      line([[left,y],[left+117,y]],'#babdb5',1,true)
-      text('$'+row*columns*unit+'T',left+185,y+5,14,grey,'right')
-    }
+    // Aid is paid from US and Chinese output, so it is not a share of RoW GDP.
+    if(cut==='R')text('+ $'+amount(metric('aid_total'))+'T aid from US + China',left,574,14,transfer,'left',false,185)
   }
-  function graph(values, n, dashed=false, fixedColor=null) {
-    const points = values.slice(0, Math.ceil(n)+1).map((v,i) => [52+44*i, 256-23*v])
+  function graph(values, n, span, dashed=false, fixedColor=null) {
+    const X = i => 52+440*i/span
+    const points = values.slice(0, Math.ceil(n)+1).map((v,i) => [X(i), 256-23*v])
     const current=sample(values,n)
-    const [x,y] = points[points.length-1] = [52+44*n, 256-23*current]
-    if(fixedColor)line(points,fixedColor,4,dashed)
-    else for(const [top,h,color] of [[110,123,red],[233,30,'#007353']]){
+    const [x,y] = points[points.length-1] = [X(n), 256-23*current]
+    // Lines above 6x leave the chart; the readout still shows the value.
+    for(const [top,h,color] of fixedColor?[[110,153,fixedColor]]:[[110,123,red],[233,30,'#007353']]){
       c.save();c.beginPath();c.rect(45,top,455,h);c.clip()
       line(points,color,4,dashed);c.restore()
     }
-    c.beginPath(); c.arc(x,y,6,0,2*Math.PI); c.fillStyle=fixedColor??pressureColor(current);c.fill()
-    return [x,y]
+    const off=y<116
+    c.beginPath()
+    if(off){c.moveTo(x-7,124);c.lineTo(x+7,124);c.lineTo(x,112)}
+    else c.arc(x,y,6,0,2*Math.PI)
+    c.fillStyle=fixedColor??pressureColor(current);c.fill()
+    return [x,Math.max(y,116)]
   }
   function sample(values, t) {
     const i = Math.floor(t)
@@ -165,7 +165,7 @@ export function dashboard(c, data, econ, site) {
     for(let i=2;i<values.length;i++){
       if(values[i-1]-values[i]>values[end-1]-values[end])end=i
     }
-    const yearTime=i=>seconds*(.025+.835*(race ? i*.86/7 : i/10))
+    const yearTime=i=>seconds*(.025+.835*(race ? i*.86/7 : i/15))
     return [yearTime(end-1)-.38,yearTime(end)+.55]
   }
   const reactions={}
@@ -194,7 +194,8 @@ export function dashboard(c, data, econ, site) {
     const s = series('turchin',race?'us_race':'us_plan_a')
     // Race lingers on 2031 before the break.
     const elapsed = clamp((progress - .025) / .835)
-    const year = race ? (elapsed < .86 ? 7*elapsed/.86 : 7+3*(elapsed-.86)/.14) : 10*elapsed
+    const span = race ? 10 : 15
+    const year = race ? (elapsed < .86 ? 7*elapsed/.86 : 7+3*(elapsed-.86)/.14) : span*elapsed
     const broken = race && year >= 7
     const rows=Object.values(econ[plan])
     const offset = Math.min(year,rows.length-1)
@@ -239,8 +240,8 @@ export function dashboard(c, data, econ, site) {
     }
     // Same anchor as the main study: Turchin (2013) rescaled to the 2025 level.
     text('US 1860 Civil War ≈ 3×',58,256-3*23-5,13,grey,'left',false,190)
-    for (let i=0;i<=10;i+=2) text(2025+i,52+i*44,278,14,grey,'center',true)
-    line([[52+44*offset,116],[52+44*offset,256]],'#aaa99e',1,true)
+    for (let i=0;i<=span;i+=race?2:5) text(2025+i,52+440*i/span,278,14,grey,'center',true)
+    line([[52+440*offset/span,116],[52+440*offset/span,256]],'#aaa99e',1,true)
     function readPSI(y,name,value,dashed,color=pressureColor(value)) {
       line([[527,y-6],[550,y-6]],color,4,dashed)
       text(name,560,y,16,ink,'left',false,147)
@@ -250,19 +251,19 @@ export function dashboard(c, data, econ, site) {
     let point
     if(abroad){
       for(const [i,[name,values,color,dashed]] of rowCases.entries()){
-        point=graph(values,year,dashed,color)
+        point=graph(values,year,span,dashed,color)
         readPSI(107+66*i,name,sample(values,year),dashed,color)
       }
     } else if (race) {
-      point=graph(s.central,t)
+      point=graph(s.central,t,span)
       readPSI(126,year>6 ? 'US · 2031' : 'United States',psi,false)
       const participation=metric('participation')
       heading('work','US participation',525,211,180)
       text(participation.toFixed(1)+'%',525,250,37,accent)
       participationIcons(participation,accent)
     } else {
-      graph(outside.central,year,true)
-      point=graph(s.central,t)
+      graph(outside.central,year,span,true)
+      point=graph(s.central,t,span)
       readPSI(117,'RoW · aid only',sample(outside.central,year),true)
       readPSI(215,'United States',psi,false)
     }
@@ -291,7 +292,7 @@ export function dashboard(c, data, econ, site) {
     const right=535+19*clamp((shift-35)/42)
     const prefix=abroad?'row_':''
     const local=key=>metric(prefix+key)
-    outputStack(left,cut,local,local('trillion')/rows[0][prefix+'trillion'])
+    outputShares(left,cut,local,local('trillion')/rows[0][prefix+'trillion'])
     if (!race) incomeMix(left,abroad,metric)
     const regions=[['US',pct,'us'],['RoW',rowPct,'row']]
     if(abroad)regions.reverse()
