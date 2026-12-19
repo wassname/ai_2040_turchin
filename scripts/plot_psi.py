@@ -201,7 +201,7 @@ def make_small_multiples_figure(
     ax0.set_yticks([0, 2, 4, 6])
     ax0.set_yticklabels(["0x", "2x", "4x", "6x"])
     ax0.spines["left"].set_bounds(0, 6)
-    ax0.set_title("1. Unrest (Turchin 2020)", loc="left", fontsize=10.2, fontweight="bold", pad=8)
+    ax0.set_title("1. Street unrest\n(PSI, Turchin 2020)", loc="left", fontsize=9.8, fontweight="bold", pad=8)
     ax0.set_ylabel("Multiple of 2025 (up = worse)", fontsize=9.0, color="#333333")
 
     # Panel 2: Campante & Chor educated wage-advantage loss
@@ -210,7 +210,7 @@ def make_small_multiples_figure(
     ax1.axhline(US_1970S_GLUT_LOSS_PCT, color="#dcdcdc", ls=":", lw=0.9, zorder=1)
     ax1.text(2034.85, US_1970S_GLUT_LOSS_PCT + 1.8, "1970s glut", color="#737373", fontsize=7.8, va="bottom", ha="right")
     ax1.axhline(us_parity_loss, color="#dcdcdc", ls=":", lw=0.9, zorder=1)
-    ax1.text(2025.15, us_parity_loss + 1.8, "US parity", color="#737373", fontsize=7.8, va="bottom", ha="left")
+    ax1.text(2025.15, us_parity_loss + 1.8, "Manual pay", color="#737373", fontsize=7.8, va="bottom", ha="left")
 
     yr_pa, loss_pa = _cog_loss_series(econ, "plan_a_us", 2035)
     yr_rw, loss_rw = _cog_loss_series(econ, "plan_a_row", 2035)
@@ -226,7 +226,7 @@ def make_small_multiples_figure(
     ax1.set_yticks([0, 25, 50, 75, 100])
     ax1.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
     ax1.spines["left"].set_bounds(0, 100)
-    ax1.set_title("2. Educated pay (Campante 2014)", loc="left", fontsize=10.2, fontweight="bold", pad=8)
+    ax1.set_title("2. Graduate backlash\n(Educated pay, Campante 2014)", loc="left", fontsize=9.8, fontweight="bold", pad=8)
     ax1.set_ylabel("Drop from 2025 ratio (%, up = worse)", fontsize=9.0, color="#333333")
 
     # Panel 3: Rentier State non-human share of GDP
@@ -251,7 +251,7 @@ def make_small_multiples_figure(
     ax2.set_yticks([40, 60, 80, 100])
     ax2.set_yticklabels(["40%", "60%", "80%", "100%"])
     ax2.spines["left"].set_bounds(40, 100)
-    ax2.set_title("3. Rentier GDP (Ross 2001)", loc="left", fontsize=10.2, fontweight="bold", pad=8)
+    ax2.set_title("3. Power concentration\n(Worker leverage, Ross 2001)", loc="left", fontsize=9.8, fontweight="bold", pad=8)
     ax2.set_ylabel("Non-human GDP (%, up = worse)", fontsize=9.0, color="#333333")
 
     for ax, today in zip(axes, (1, 0, 100 - val_hus[0]), strict=True):
@@ -381,7 +381,7 @@ def make_instability_figure(
 
     ax.set_ylabel("Multiple of 2025 PSI (linear, up = worse)", fontsize=10.0, color="#222222", labelpad=8)
     ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2040.2 - 2024.7))
-    ax.set_title("1. Unrest: Turchin & Korotayev (2020)", loc="left", fontsize=12.2, fontweight="bold", color="#111111", pad=12)
+    ax.set_title("1. Street unrest (PSI, Turchin 2020)", loc="left", fontsize=12.0, fontweight="bold", color="#111111", pad=12)
 
     fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
     _save_with_thumb(fig, out_png, thumb_png)
@@ -401,7 +401,7 @@ def make_cognitive_premium_figure(
     ax.plot([2025, 2035], [US_1970S_GLUT_LOSS_PCT, US_1970S_GLUT_LOSS_PCT], color="#d4d4d4", ls=":", lw=1.0, zorder=1)
     ax.text(2034.85, US_1970S_GLUT_LOSS_PCT + 1.8, "1970s US glut (10%)", color="#737373", fontsize=8.5, va="bottom", ha="right")
     ax.plot([2025, 2035], [us_parity_loss, us_parity_loss], color="#d4d4d4", ls=":", lw=1.0, zorder=1)
-    ax.text(2025.15, us_parity_loss + 1.8, "US parity (45%)", color="#737373", fontsize=8.5, va="bottom", ha="left")
+    ax.text(2025.15, us_parity_loss + 1.8, "Manual pay (45%)", color="#737373", fontsize=8.5, va="bottom", ha="left")
 
     yrs_s = np.arange(2025, 2036)
     loss_s = np.interp(yrs_s, [2025, 2029, 2035], [0.0, 22.5, 22.5])
@@ -446,7 +446,7 @@ def make_cognitive_premium_figure(
 
     ax.set_ylabel("Educated wage-advantage loss (%, up = worse)", fontsize=10.0, color="#222222", labelpad=8)
     ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2039.8 - 2024.7))
-    ax.set_title("2. Educated pay loss: Campante & Chor (2014)", loc="left", fontsize=12.2, fontweight="bold", color="#111111", pad=12)
+    ax.set_title("2. Graduate backlash (Educated pay, Campante 2014)", loc="left", fontsize=12.0, fontweight="bold", color="#111111", pad=12)
 
     fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
     _save_with_thumb(fig, out_png, thumb_png)
@@ -522,7 +522,7 @@ def make_leverage_figure(
 
     ax.set_ylabel("Non-human GDP share (%, up = worse)", fontsize=10.0, color="#222222", labelpad=8)
     ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2039.8 - 2024.7))
-    ax.set_title("3. Rentier GDP share: Ross (2001)", loc="left", fontsize=12.2, fontweight="bold", color="#111111", pad=12)
+    ax.set_title("3. Power concentration (Worker leverage, Ross 2001)", loc="left", fontsize=12.0, fontweight="bold", color="#111111", pad=12)
 
     fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
     _save_with_thumb(fig, out_png, thumb_png)

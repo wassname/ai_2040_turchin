@@ -73,6 +73,67 @@
     return "solid";
   }
 
+  const REF_HOVER = {
+    bgcolor: "#14202e",
+    bordercolor: "#14202e",
+    font: { family: SANS, color: "#fffff8", size: 11.5 },
+  };
+
+  function refNote(opts, tip) {
+    return {
+      showarrow: false,
+      captureevents: true,
+      hovertext: tip,
+      hoverlabel: REF_HOVER,
+      ...opts,
+    };
+  }
+
+  const TIPS = {
+    us2025:
+      "<b>US 2025 baseline (aligned across all 3 panels)</b><br>" +
+      "Model 1: 1.0x stress · Model 2: 0% pay loss · Model 3: 45.6% non-labor GDP.<br>" +
+      "Curves rising above this line worsen relative to today's United States.",
+    us2020:
+      "<b>US 2020 turmoil (0.67x of 2025 PSI)</b><br>" +
+      "Turchin's 2020 crisis peak (PSI 80.6, ~31x calmer 1980 levels).<br>" +
+      "Scores above this line exceed recent US social instability.",
+    us2010:
+      "<b>US 2010 post-GFC (0.28x of 2025 PSI)</b><br>" +
+      "Post-2008 financial crisis baseline (PSI 33.7), before the 2010s polarization surge.",
+    permits2032:
+      "<b>2032 AI compute permits</b><br>" +
+      "In AI 2040 Plan A, US federal compute permit fees kick in at scale,<br>" +
+      "funding dividends and replacing ~80% of federal tax revenue.",
+    glut1970s:
+      "<b>1970s US graduate glut (~10% pay-advantage loss)</b><br>" +
+      "When baby-boomer college grads flooded the market, the US college wage<br>" +
+      "premium fell ~10% (Katz & Murphy 1992): the biggest modern US dip, tiny beside AI 2040.",
+    manualPay:
+      "<b>Manual pay parity (45% loss)</b><br>" +
+      "In 2025 cognitive work pays ~1.8x manual labor in AI 2040.<br>" +
+      "Crossing 45% means educated cognitive work earns no more than manual labor.",
+    australia:
+      "<b>Australia today (41.8% non-labor GDP)</b><br>" +
+      "Official ILO labor share is 58.2%: human wages still fund most of the economy and tax base.",
+    norway:
+      "<b>Norway today (54.2% non-labor GDP)</b><br>" +
+      "North Sea oil raises capital share (ILO 2026), yet high broad taxes and<br>" +
+      "sovereign-fund rules kept democratic accountability strong.",
+    uae:
+      "<b>UAE today (63.2% non-labor GDP)</b><br>" +
+      "Oil-rent state (ILO 2026): generous citizen benefits keep streets calm<br>" +
+      "alongside non-democratic rule and tight speech controls.",
+    qatar:
+      "<b>Qatar today (72.5% non-labor GDP)</b><br>" +
+      "Rentier petrostate (ILO 2026): state revenue comes overwhelmingly from<br>" +
+      "concentrated resource rents rather than broad citizen income taxes.",
+    venezuela:
+      "<b>Venezuela today (90.3% non-labor GDP)</b><br>" +
+      "Extreme rentier collapse (ILO 2026): human wages fall under 10% of GDP,<br>" +
+      "leaving ordinary citizens with minimal economic bargaining power.",
+  };
+
   // --- 1. Small-multiples 3-panel interactive overview (all 2025-2035, all UP = WORSE) ---
   function renderSmallMultiples() {
     const el = document.getElementById("chart-agreement");
@@ -149,25 +210,25 @@
     ];
 
     const annotations = [
-      { xref: "x domain", yref: "paper", x: 0, y: 1.11, text: "<b>1. Unrest (Turchin 2020)</b>", showarrow: false, xanchor: "left", font: { size: 11.5 } },
-      { xref: "x2 domain", yref: "paper", x: 0, y: 1.11, text: "<b>2. Educated pay (Campante 2014)</b>", showarrow: false, xanchor: "left", font: { size: 11.5 } },
-      { xref: "x3 domain", yref: "paper", x: 0, y: 1.11, text: "<b>3. Rentier GDP (Ross 2001)</b>", showarrow: false, xanchor: "left", font: { size: 11.5 } },
-      { xref: "x", yref: "paper", x: 2034.9, y: 1/6, yshift: 10, text: "US 2025", showarrow: false, xanchor: "right", font: { size: 10, color: "#555555" } },
-      { xref: "x", yref: "y", x: 2025.1, y: eras["2020"] - 0.25, text: "US 2020", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#737373" } },
+      { xref: "x domain", yref: "paper", x: 0, y: 1.15, align: "left", text: "<b>1. Street unrest</b><br><span style='font-size:10px;color:#555555'>(PSI, Turchin 2020)</span>", showarrow: false, xanchor: "left", font: { size: 11.5 } },
+      { xref: "x2 domain", yref: "paper", x: 0, y: 1.15, align: "left", text: "<b>2. Graduate backlash</b><br><span style='font-size:10px;color:#555555'>(Educated pay, Campante 2014)</span>", showarrow: false, xanchor: "left", font: { size: 11.5 } },
+      { xref: "x3 domain", yref: "paper", x: 0, y: 1.15, align: "left", text: "<b>3. Power concentration</b><br><span style='font-size:10px;color:#555555'>(Worker leverage, Ross 2001)</span>", showarrow: false, xanchor: "left", font: { size: 11.5 } },
+      refNote({ xref: "x", yref: "paper", x: 2034.9, y: 1/6, yshift: -10, text: "US 2025 ⓘ", xanchor: "right", font: { size: 9.5, color: "#555555" } }, TIPS.us2025),
+      refNote({ xref: "x", yref: "y", x: 2025.1, y: eras["2020"] - 0.25, text: "US 2020 ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.us2020),
       { xref: "x", yref: "y", x: 2033.7, y: 6.2, text: "<b>↑ 21x</b>", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#b91c1c" } },
-      { xref: "x2", yref: "y2", x: 2025.1, y: parity + 4.5, text: "US parity", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#737373" } },
-      { xref: "x2", yref: "y2", x: 2034.9, y: glut + 4.5, text: "1970s glut", showarrow: false, xanchor: "right", font: { size: 9.5, color: "#737373" } },
-      { xref: "x3", yref: "y3", x: 2025.1, y: 57.5, text: "Norway", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#737373" } },
-      { xref: "x3", yref: "y3", x: 2025.1, y: 75.8, text: "Qatar", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#737373" } },
-      { xref: "x3", yref: "y3", x: 2025.1, y: 93.6, text: "Venezuela", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#737373" } },
+      refNote({ xref: "x2", yref: "y2", x: 2025.1, y: parity + 4.5, text: "Manual pay ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.manualPay),
+      refNote({ xref: "x2", yref: "y2", x: 2034.9, y: glut + 4.5, text: "1970s glut ⓘ", xanchor: "right", font: { size: 9.5, color: "#737373" } }, TIPS.glut1970s),
+      refNote({ xref: "x3", yref: "y3", x: 2025.1, y: 57.5, text: "Norway ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.norway),
+      refNote({ xref: "x3", yref: "y3", x: 2025.1, y: 75.8, text: "Qatar ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.qatar),
+      refNote({ xref: "x3", yref: "y3", x: 2025.1, y: 93.6, text: "Venezuela ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.venezuela),
     ];
 
     const layout = {
       paper_bgcolor: "#ffffff",
       plot_bgcolor: "#ffffff",
       font: { family: SANS, color: "#14202e", size: 11 },
-      margin: { l: 42, r: 18, t: 40, b: 32 },
-      height: 390,
+      margin: { l: 42, r: 18, t: 54, b: 32 },
+      height: 410,
       hovermode: "closest",
       shapes,
       annotations,
@@ -206,9 +267,9 @@
         { type: "line", x0: 2032, x1: 2032, y0: 0, y1: 6.4, line: { color: "#e5e5e5", width: 1, dash: "dot" } },
       ],
       annotations: [
-        { x: 2025.1, y: eras["2020"] - 0.16, text: "US 2020 (0.67x)", showarrow: false, xanchor: "left", font: { size: 10, color: "#737373" } },
-        { x: 2025.1, y: eras["2010"] - 0.15, text: "US 2010 (0.28x)", showarrow: false, xanchor: "left", font: { size: 10, color: "#737373" } },
-        { x: 2031.88, y: 6.2, text: "2032 permits", showarrow: false, xanchor: "right", font: { size: 10, color: "#737373" } },
+        refNote({ x: 2025.1, y: eras["2020"] - 0.16, text: "US 2020 (0.67x) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us2020),
+        refNote({ x: 2025.1, y: eras["2010"] - 0.15, text: "US 2010 (0.28x) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us2010),
+        refNote({ x: 2031.88, y: 6.2, text: "2032 permits ⓘ", xanchor: "right", font: { size: 10, color: "#737373" } }, TIPS.permits2032),
         { x: 2035.2, y: 6.2, text: el.clientWidth < 720 ? "<b>↑ 21x</b>" : "<b>US no dividend ↑ 21x</b>", showarrow: false, xanchor: "right", font: { size: 10, color: "#b91c1c" } },
       ],
       xaxis: { range: [2024.8, 2035.3], tickvals: [2025, 2027, 2029, 2031, 2033, 2035], showgrid: false },
@@ -247,8 +308,8 @@
         { type: "line", x0: 2025, x1: 2035, y0: parity, y1: parity, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
       ],
       annotations: [
-        { x: 2034.9, y: glut + 3.8, text: "1970s US glut (10%)", showarrow: false, xanchor: "right", font: { size: 10, color: "#737373" } },
-        { x: 2025.1, y: parity + 3.8, text: "US parity (45%)", showarrow: false, xanchor: "left", font: { size: 10, color: "#737373" } },
+        refNote({ x: 2034.9, y: glut + 3.8, text: "1970s US glut (10%) ⓘ", xanchor: "right", font: { size: 10, color: "#737373" } }, TIPS.glut1970s),
+        refNote({ x: 2025.1, y: parity + 3.8, text: "Manual pay (45%) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.manualPay),
       ],
       xaxis: { range: [2024.8, 2035.3], tickvals: [2025, 2027, 2029, 2031, 2033, 2035], showgrid: false },
       yaxis: { range: [-3, 104], tickvals: [0, 25, 50, 75, 100], ticktext: ["0%", "25%", "50%", "75%", "100%"], title: "Educated wage-advantage loss (%, up = worse)", gridcolor: "#f0f0f0" },
@@ -266,17 +327,17 @@
     const traces = detailTraces(sharedPaths(DATA.rentier), "nonhuman_pct", "Non-human GDP");
 
     const refs = [
-      { y: 41.8, text: "Australia (42%)", dy: -3.4 },
-      { y: 54.2, text: "Norway (54%)", dy: 2.2 },
-      { y: 63.2, text: "UAE (63%)", dy: 2.2 },
-      { y: 72.5, text: "Qatar (73%)", dy: 2.2 },
-      { y: 90.3, text: "Venezuela (90%)", dy: 2.2 },
+      { y: 41.8, text: "Australia (42%) ⓘ", dy: -3.4, tip: TIPS.australia },
+      { y: 54.2, text: "Norway (54%) ⓘ", dy: 2.2, tip: TIPS.norway },
+      { y: 63.2, text: "UAE (63%) ⓘ", dy: 2.2, tip: TIPS.uae },
+      { y: 72.5, text: "Qatar (73%) ⓘ", dy: 2.2, tip: TIPS.qatar },
+      { y: 90.3, text: "Venezuela (90%) ⓘ", dy: 2.2, tip: TIPS.venezuela },
     ];
     const shapes = refs.map((r) => ({ type: "line", x0: 2025, x1: 2035, y0: r.y, y1: r.y, line: { color: "#dcdcdc", width: 1, dash: "dot" } }));
     shapes.push({ type: "line", x0: 2032, x1: 2032, y0: 36, y1: 100, line: { color: "#e5e5e5", width: 1, dash: "dot" } });
 
-    const annotations = refs.map((r) => ({ x: 2025.1, y: r.y + r.dy, text: r.text, showarrow: false, xanchor: "left", font: { size: 10, color: "#737373" } }));
-    annotations.push({ x: 2035, y: 37.5, text: "2032: 80% AI permits", showarrow: false, xanchor: "right", font: { size: 10, color: "#737373" } });
+    const annotations = refs.map((r) => refNote({ x: 2025.1, y: r.y + r.dy, text: r.text, xanchor: "left", font: { size: 10, color: "#737373" } }, r.tip));
+    annotations.push(refNote({ x: 2035, y: 37.5, text: "2032: 80% AI permits ⓘ", xanchor: "right", font: { size: 10, color: "#737373" } }, TIPS.permits2032));
 
     const layout = {
       paper_bgcolor: "#ffffff",

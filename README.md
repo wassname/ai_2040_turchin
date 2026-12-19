@@ -4,17 +4,17 @@
 
 *Interactive HTML site with linked scenario filters, hoverable charts, sortable table, and full BibTeX citations: [wassname.github.io/instability-2040](https://wassname.github.io/instability-2040/)*
 
-AI alignment faces two dangers: misaligned AI taking power (`P(doom)`), and obedient AI concentrating power in authoritarian hands ([`P(Orwell)`](https://wassname.com/agenda-character.html)). What happens to stability and citizen power if fast AI turns workers from taxpayers into dependents, especially outside US datacenter hubs?
+What happens to political stability and citizen power if fast AI turns workers from taxpayers into dependents ([`P(Orwell)`](https://wassname.com/agenda-character.html)), using *AI 2040* ([Larsen *et al.*, 2026](<https://ai-2040.com/AI-2040.pdf>)) and *AI 2027* ([Kokotajlo *et al.*, 2025](<https://ai-2027.com/>)) forecasts?
+
+<img src="docs/figures/model_agreement.png" data-fig-alt="Three-panel linear small-multiple time chart from 2025 to 2035 with US 2025 aligned horizontally across all three panels: Street unrest (PSI, Turchin 2020), Graduate backlash (Educated pay, Campante 2014), and Power concentration (Worker leverage, Ross 2001)." alt="Three side-by-side linear time charts from 2025 to 2035 (US 2025 baseline aligned): Street unrest (Turchin 2020), Graduate backlash (Campante 2014), and Power concentration (Ross 2001)." />
+
+## Key findings
+
+AI alignment faces two dangers: misaligned AI taking power (`P(doom)`), and obedient AI concentrating power in authoritarian hands ([`P(Orwell)`](https://wassname.com/agenda-character.html)). In *AI 2040* ([Larsen *et al.*, 2026](<https://ai-2040.com/AI-2040.pdf>)), foreign aid pays non-US adults **"\$1,200 per person per year... reaching \$10k by 2035"** against **\$1M** in the US, raising the rentier trap flagged by *The Intelligence Curse*:
 
 > "The states and companies that earn rents mostly or entirely from AI **won't need to rely on people for revenue**... like the plague that affects **rentier states**." (*The Intelligence Curse*, Drago and Laine ([2025](<https://intelligence-curse.ai/>)))
 
-Using the AI Futures Project's *AI 2040* ([Larsen *et al.*, 2026](<https://ai-2040.com/AI-2040.pdf>)) forecasts (which follow *AI 2027* ([Kokotajlo *et al.*, 2025](<https://ai-2027.com/>)), and pay non-US adults **"\$1,200 per person per year... reaching \$10k by 2035"** against **\$1M** in the US), here is what two unrest models and one power-concentration model predict.
-
-## Three models side by side (two unrest + one power concentration)
-
-<img src="docs/figures/model_agreement.png" data-fig-alt="Three-panel linear small-multiple time chart from 2025 to 2035 with US 2025 aligned horizontally across all three panels: Turchin unrest (0x to 6x, US no dividend climbs to 21x), Campante &amp; Chor educated pay loss (0% to 100%), and Ross Rentier non-human GDP share (40% to 100%)." alt="Three side-by-side linear time charts from 2025 to 2035 (two unrest models plus one power-concentration model, US 2025 baseline aligned): US Plan A lowers modeled unrest while white-collar pay loss and non-human GDP share still climb." />
-
-All three models agree on the worst paths (**US Race**, **US no dividend**, **Non-US (services)**) and the calmest (**Plan S pause**, near present-day Norway). Only **US Plan A** (blue) splits the models: huge Citizen's Dividends and permit-funded debt paydown push Turchin street unrest down to 0.13x, while white-collar pay and citizen taxpayer share still collapse.
+All three models agree on the worst paths (**US Race**, **US no dividend**, **Non-US (services)**) and the calmest (**Plan S pause**, near present-day Norway). Only **US Plan A** (blue) splits the models: huge Citizen's Dividends and permit-funded debt paydown push street unrest down to 0.13x, while graduate pay collapse and lost worker bargaining power still climb.
 
 Since I am Australian and work in the resources sector, I also separate non-US countries into **Non-US (resources)** and **Non-US (services)**. *AI 2040* projects global primary energy climbing more than eightfold by 2040 ([Larsen *et al.*, 2026](<https://ai-2040.com/AI-2040.pdf>)), giving resource-rich exporters like Australia (my home) a big edge in both **size** and **reliability** over service-heavy non-hubs like New Zealand (my birth country): foreign charity (\$1,200 to \$10k/yr) hinges on US voter goodwill, whereas even a conservative 4x Australian export boom (assuming automated mining does not crash prices) could scale Australia's existing ~\$27,230/yr welfare baseline roughly 4x to ~\$109k/yr under domestic control, easing Model 1's budget crunch while leaving urban white-collar wage collapse (Model 2) and rentier dependence (Model 3) untouched.
 
@@ -27,7 +27,7 @@ All models are wrong, and some are useful (George Box). Extrapolating historical
 - Rentier-state theory ([Ross, 2001](<https://doi.org/10.1353/wp.2001.0011>)); ([Morrison, 2009](<https://doi.org/10.1017/S0020818309090043>)); ([Bueno de Mesquita and Smith, 2010](<https://doi.org/10.1111/j.1540-5907.2010.00463.x>)) tracks power concentration (`P(Orwell)`) rather than bare street unrest. *The Intelligence Curse* ([Drago and Laine, 2025](<https://intelligence-curse.ai/>)) already laid out this qualitative argument for AI using Ross, selectorate theory, and Norway before *AI 2040* existed; here we put *AI 2040*'s 2026 numbers and real ILOSTAT country benchmarks onto that argument. The core leap is assuming that without an explicit plan for broadly held citizen equity or Norway-style democratic oversight, rising non-human GDP drifts toward narrow state or corporate rent capture.
 - Because *AI 2040* models Rest of World as one aggregate, the teal **Non-US (resources)** path (Australia, Canada, Chile) is an illustrative Model 1 split assuming domestic commodity royalties fund up to 15% of GDP in transfers (roughly scaling Australia's ~\$27k welfare baseline 4x under a 4x boom). Distributing royalties from existing rents does not raise non-labor GDP share without a separate added-output model, so both non-US paths share one purple line in Models 2 and 3; national economic independence is not citizen economic independence, because a resource exporter can fund domestic UBI while still drifting toward a rentier state.
 
-## 1. Unrest: Turchin & Korotayev (2020)
+## 1. Street unrest (PSI, Turchin 2020)
 
 > "The Political Stress Indicator (PSI or $`\Psi`$)... summarizes the **structural-demographic pressures for instability** (or, equivalently, the **loss of social resilience** of the modeled state)." (Turchin and Korotayev ([2020](<https://doi.org/10.1371/journal.pone.0237458>)))
 
@@ -37,7 +37,7 @@ Technical details and code: reproduces upstream `PSI2020.R` verbatim in [turchin
 
 <img src="docs/figures/psi_instability.png" data-fig-alt="Linear-scale line chart of Turchin PSI from 2025 to 2035 (up = worse, capped at 6x). US no dividend climbs off scale to 21x, Non-US (services) reaches 5.3x, US Race hits 3.8x in 2031 before breaking in 2032, Plan S pause 2.5x, Non-US (resources) 1.9x, and US Plan A drops to 0.13x if debt drops." alt="Turchin structural unrest pressure from 2025 to 2035 relative to 2025 (linear scale), anchored to US 2010 and 2020." />
 
-## 2. Educated pay loss: Campante & Chor (2014)
+## 2. Graduate backlash (Educated pay, Campante 2014)
 
 > "...individuals with **higher levels of schooling**, but whose **income outcomes fall short** of that predicted... display a **greater propensity to engage in protest** activities." (Campante and Chor ([2014](<https://doi.org/10.1016/j.jce.2014.04.010>)); Campante and Chor ([2012](<https://doi.org/10.1257/jep.26.2.167>)))
 
@@ -47,7 +47,7 @@ Technical details and code: computes the percentage drop in `wc / wp` from 2025 
 
 <img src="docs/figures/cognitive_premium.png" data-fig-alt="Line chart of educated wage-advantage loss from 2025 to 2035 (up = worse). US Race reaches 97% in 2031, Non-US reaches 91% in 2035, US Plan A hits 61% peak (51% in 2035), and Plan S pause stays near 22%." alt="Educated wage-advantage loss from 2025 to 2035 with zero debt guesses, anchored to the 1970s US glut (10%) and US parity (45%)." />
 
-## 3. Rentier GDP share: Ross (2001)
+## 3. Power concentration (Worker leverage, Ross 2001)
 
 > "...a **'rentier effect,'** which suggests that resource-rich governments use **low tax rates and patronage to dampen democratic pressures**..." (Ross ([2001](<https://doi.org/10.1353/wp.2001.0011>)); Morrison ([2009](<https://doi.org/10.1017/S0020818309090043>)); Bueno de Mesquita and Smith ([2010](<https://doi.org/10.1111/j.1540-5907.2010.00463.x>)))
 
