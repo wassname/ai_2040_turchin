@@ -62,7 +62,7 @@ class ScenarioSpec:
     assumption_note: str
     bands: dict[str, dict[str, np.ndarray]]
     # Optional sensitivity paths (central Debt/Distrust, alternative wage or debt assumptions)
-    worker_rel_wage: np.ndarray | None = None
+    share_rel_wage: np.ndarray | None = None
     const_real_debt: np.ndarray | None = None
     const_2025_debt: np.ndarray | None = None
     const_2025_distrust: np.ndarray | None = None
@@ -78,47 +78,65 @@ def _econ_year_map(econ: dict, series_key: str) -> dict[int, dict]:
     return {int(r["year"]): r for r in econ[series_key]["rows"]}
 
 
-def _us_rel_wage_from_econ(
-    years: np.ndarray,
-    w_2020: float,
-    econ_rows: dict[int, dict],
-    *,
-    include_ubi: bool,
-    worker_only: bool = False,
-) -> tuple[np.ndarray, float]:
-    """Map published econ-explorer yearly series onto Turchin's RelWage scale (anchored at 2025)."""
-    base = econ_rows[2025]
-    base_hum = float(base["human_cog_share"]) + float(base["human_phys_share"])
-    base_lfp = float(base["participation_rate"])
-    base_ratio = (base_hum / base_lfp) if worker_only else base_hum
+def _transfer_gdp(years: np.ndarray, econ_rows: dict[int, dict], kind: str) -> np.ndarray:
+    """Transfers paid to adults as a share of GDP: 'none', 'dividend' (Explorer UBI) or 'aid' (US + China aid received)."""
+    out = np.full(len(years), np.nan)
+    for i, yr in enumerate(years):
+        r = econ_rows.get(int(yr))
+        if r is None:
+            continue
+        if kind == "none":
+            out[i] = 0.0
+        elif kind == "dividend":
+            out[i] = float(r.get("ubi_per_person") or 0.0) * float(r["WorkingAgePop"]) / float(r["Y"])
+        elif kind == "aid":
+            out[i] = (float(r["foreign_aid_in_us"]) + float(r["foreign_aid_in_china"])) / float(r["Y"])
+        else:
+            raise ValueError(kind)
+    return out
 
-    out = np.zeros(len(years), dtype=float)
-    xfer_share_2035 = 0.0
+
+def _rel_wage_paths(
+    years: np.ndarray,
+    econ_rows: dict[int, dict],
+    transfer_gdp: np.ndarray,
+    *,
+    anchor_2025: float,
+    pre_2025: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Two RelWage paths scaled so 2025 equals `anchor_2025`.
+
+    typical: income of a typical adult relative to GDP per adult. Turchin used production and
+      unskilled wages so that top pay would not count; we pay each employed adult the Explorer's
+      physical-worker wage, weight by the share of adults in work, and add transfers. Unlike a
+      median this has no cliff when half of adults stop working.
+    share: human share of GDP plus transfers (the average adult; counts AI-oversight pay).
+    """
+    base = econ_rows[2025]
+    base_typ = float(base["participation_rate"]) * float(base["wp"]) * float(base["WorkingAgePop"]) / float(base["Y"])
+    base_hum = float(base["human_cog_share"]) + float(base["human_phys_share"])
+    typical = np.full(len(years), np.nan)
+    share = np.full(len(years), np.nan)
     for i, yr in enumerate(years):
         y = int(yr)
         if y < 2025:
-            t = (y - 2020) / 5.0
-            out[i] = w_2020 + t * (US_W_2025 - w_2020)
+            typical[i] = share[i] = pre_2025[i]
             continue
-        if y not in econ_rows:
-            out[i] = np.nan
+        r = econ_rows.get(y)
+        if r is None:
             continue
-        r = econ_rows[y]
+        typ = float(r["participation_rate"]) * float(r["wp"]) * float(r["WorkingAgePop"]) / float(r["Y"])
         hum = float(r["human_cog_share"]) + float(r["human_phys_share"])
-        gdp = float(r["Y"])
-        wap = float(r["WorkingAgePop"])
-        ubi = float(r.get("ubi_per_person") or 0.0)
-        ubi_gdp = (ubi * wap / gdp) if gdp > 0 else 0.0
-        wage_ad = float(r.get("wage_per_worker") or 0.0)
-        if y == 2040 and include_ubi and (wage_ad + ubi) > 0:
-            xfer_share_2035 = ubi / (wage_ad + ubi)
-        if worker_only:
-            lfp = max(float(r["participation_rate"]), 1e-4)
-            ratio = (hum + (ubi_gdp if include_ubi else 0.0)) / lfp
-        else:
-            ratio = hum + (ubi_gdp if include_ubi else 0.0)
-        out[i] = US_W_2025 * (ratio / base_ratio)
-    return out, xfer_share_2035
+        typical[i] = anchor_2025 * (typ + transfer_gdp[i]) / base_typ
+        share[i] = anchor_2025 * (hum + transfer_gdp[i]) / base_hum
+    return typical, share
+
+
+def _transfer_share(econ_rows: dict[int, dict], transfer_gdp: np.ndarray, years: np.ndarray, year: int) -> float:
+    """Transfers as a share of the average adult's wages plus transfers in `year`."""
+    r = econ_rows[year]
+    t = transfer_gdp[years == year][0] * float(r["Y"]) / float(r["WorkingAgePop"])
+    return t / (float(r["wage_per_worker"]) + t)
 
 
 def _us_const_real_debt_ratio(years: np.ndarray, d_2020: float, econ_rows: dict[int, dict]) -> np.ndarray:
@@ -136,42 +154,6 @@ def _us_const_real_debt_ratio(years: np.ndarray, d_2020: float, econ_rows: dict[
         else:
             out[i] = last_valid
     return out
-
-
-def _row_rel_wage_from_econ(
-    years: np.ndarray,
-    econ_rows: dict[int, dict],
-    *,
-    mode: str,  # "aid_only" or "full_treaty"
-) -> tuple[np.ndarray, float]:
-    """Map published econ-explorer plan_a_row onto Turchin's RelWage scale (anchored at 0.65 in 2025)."""
-    row_w_2025 = 0.65
-    base = econ_rows[2025]
-    base_hum = float(base["human_cog_share"]) + float(base["human_phys_share"])
-
-    out = np.zeros(len(years), dtype=float)
-    xfer_share_2035 = 0.0
-    for i, yr in enumerate(years):
-        y = int(yr)
-        if y < 2025:
-            out[i] = row_w_2025
-            continue
-        r = econ_rows[y]
-        hum = float(r["human_cog_share"]) + float(r["human_phys_share"])
-        gdp = float(r["Y"])
-        wap = float(r["WorkingAgePop"])
-        wage_ad = float(r.get("wage_per_worker") or 0.0)
-        if mode == "full_treaty":
-            ubi_ad = float(r.get("ubi_per_person") or 0.0)
-            xfer_gdp = (ubi_ad * wap / gdp) if gdp > 0 else 0.0
-        else:
-            aid_tot = float(r.get("foreign_aid_in_us") or 0.0) + float(r.get("foreign_aid_in_china") or 0.0)
-            ubi_ad = aid_tot / wap if wap > 0 else 0.0
-            xfer_gdp = (aid_tot / gdp) if gdp > 0 else 0.0
-        if y == 2040 and (wage_ad + ubi_ad) > 0:
-            xfer_share_2035 = ubi_ad / (wage_ad + ubi_ad)
-        out[i] = row_w_2025 * ((hum + xfer_gdp) / base_hum)
-    return out, xfer_share_2035
 
 
 def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -> list[ScenarioSpec]:
@@ -221,11 +203,17 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
             for b in ("low", "central", "high")
         }
 
+    us_pre = _interp(years, {2020: w_2020, 2025: US_W_2025})
+    row_pre = np.full(len(years), 0.65)
+    us_div = _transfer_gdp(years, plan_a_us, "dividend")
+    us_none = _transfer_gdp(years, plan_a_us, "none")
+    rw_pa_tot, rw_pa_tot_s = _rel_wage_paths(years, plan_a_us, us_div, anchor_2025=US_W_2025, pre_2025=us_pre)
+    rw_pa_wage, rw_pa_wage_s = _rel_wage_paths(years, plan_a_us, us_none, anchor_2025=US_W_2025, pre_2025=us_pre)
+
     scenarios: list[ScenarioSpec] = []
 
     # 1. Plan A (US, Total Income = Wages + Citizen's Dividend)
-    rw_pa_tot, xfer_pa = _us_rel_wage_from_econ(years, w_2020, plan_a_us, include_ubi=True)
-    rw_pa_tot_w, _ = _us_rel_wage_from_econ(years, w_2020, plan_a_us, include_ubi=True, worker_only=True)
+    xfer_pa = _transfer_share(plan_a_us, us_div, years, 2040)
     scenarios.append(
         ScenarioSpec(
             key="plan_a_us_total",
@@ -254,7 +242,7 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
                     "high": {2031: 0.84, 2035: 0.82, 2040: 0.84},
                 },
             ),
-            worker_rel_wage=None,
+            share_rel_wage=rw_pa_tot_s,
             const_real_debt=pa_real_debt,
             const_2025_debt=us_const_debt,
             const_2025_distrust=us_const_dist,
@@ -262,8 +250,6 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
     )
 
     # 2. Sub-row: Plan A (US, Earned Wage Share Only — same Plan A macro, excluding dividend from metric)
-    rw_pa_wage, _ = _us_rel_wage_from_econ(years, w_2020, plan_a_us, include_ubi=False)
-    rw_pa_wage_w, _ = _us_rel_wage_from_econ(years, w_2020, plan_a_us, include_ubi=False, worker_only=True)
     scenarios.append(
         ScenarioSpec(
             key="plan_a_us_wage_only",
@@ -292,7 +278,7 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
                     "high": {2031: 0.84, 2035: 0.82, 2040: 0.84},
                 },
             ),
-            worker_rel_wage=rw_pa_wage_w,
+            share_rel_wage=rw_pa_wage_s,
             const_real_debt=pa_real_debt,
             const_2025_debt=us_const_debt,
             const_2025_distrust=us_const_dist,
@@ -328,7 +314,7 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
                     "high": {2030: 0.85, 2035: 0.96, 2040: 0.97},
                 },
             ),
-            worker_rel_wage=rw_pa_wage_w,
+            share_rel_wage=rw_pa_wage_s,
             const_real_debt=pa_real_debt,
             const_2025_debt=us_const_debt,
             const_2025_distrust=us_const_dist,
@@ -336,10 +322,11 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
     )
 
     # 4. Plan D: Race / AI 2040 Default World (US) — exact econ-explorer default_world_us
-    rw_def_us, _ = _us_rel_wage_from_econ(years, w_2020, default_us, include_ubi=False)
-    rw_def_us_w, _ = _us_rel_wage_from_econ(years, w_2020, default_us, include_ubi=False, worker_only=True)
+    rw_def_us, rw_def_us_s = _rel_wage_paths(
+        years, default_us, _transfer_gdp(years, default_us, "none"), anchor_2025=US_W_2025, pre_2025=us_pre
+    )
     rw_def_us = np.where(np.isnan(rw_def_us), rw_def_us[years == 2034][0], rw_def_us)
-    rw_def_us_w = np.where(np.isnan(rw_def_us_w), rw_def_us_w[years == 2034][0], rw_def_us_w)
+    rw_def_us_s = np.where(np.isnan(rw_def_us_s), rw_def_us_s[years == 2034][0], rw_def_us_s)
     scenarios.append(
         ScenarioSpec(
             key="plan_d_race_us",
@@ -368,7 +355,7 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
                     "high": {2030: 0.86, 2031: 0.92, 2035: 0.96},
                 },
             ),
-            worker_rel_wage=rw_def_us_w,
+            share_rel_wage=rw_def_us_s,
             const_real_debt=def_real_debt,
             const_2025_debt=us_const_debt,
             const_2025_distrust=us_const_dist,
@@ -376,7 +363,9 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
     )
 
     # 5. Plan A (Rest of World — counterfactual foreign-aid-only allocation on RoW aggregate)
-    rw_row_aid, xfer_row_aid = _row_rel_wage_from_econ(years, plan_a_row, mode="aid_only")
+    row_aid = _transfer_gdp(years, plan_a_row, "aid")
+    rw_row_aid, rw_row_aid_s = _rel_wage_paths(years, plan_a_row, row_aid, anchor_2025=0.65, pre_2025=row_pre)
+    xfer_row_aid = _transfer_share(plan_a_row, row_aid, years, 2040)
     scenarios.append(
         ScenarioSpec(
             key="plan_a_row_aid_only",
@@ -390,6 +379,7 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
             transfer_share_eval=xfer_row_aid,
             provenance="econ-explorer plan_a_row (HumShr + US/CN aid through 2040; excludes domestic permit UBI)",
             assumption_note="Not US-calibrated; ratio is vs own 2025 baseline. Single RoW aggregate with US+CN aid (10.5% of Y in 2035, 22.3% in 2040) as earned wages fall to 3.2%; Debt/GDP 0.65->1.25 [0.90-1.60].",
+            share_rel_wage=rw_row_aid_s,
             bands={
                 b: {
                     "rel_wage": rw_row_aid,
@@ -408,7 +398,9 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
     )
 
     # 6. Sub-row: Plan A (Rest of World — full RoW aggregate including domestic treaty permit UBI)
-    rw_row_full, xfer_row_full = _row_rel_wage_from_econ(years, plan_a_row, mode="full_treaty")
+    row_div = _transfer_gdp(years, plan_a_row, "dividend")
+    rw_row_full, rw_row_full_s = _rel_wage_paths(years, plan_a_row, row_div, anchor_2025=0.65, pre_2025=row_pre)
+    xfer_row_full = _transfer_share(plan_a_row, row_div, years, 2040)
     scenarios.append(
         ScenarioSpec(
             key="plan_a_row_full_treaty",
@@ -422,6 +414,7 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
             transfer_share_eval=xfer_row_full,
             provenance="econ-explorer plan_a_row (HumShr + full domestic permit UBI through 2040)",
             assumption_note="Ratio is vs own 2025 baseline. Counterfactual assuming full 45% RoW permit pool is redistributed and Debt/GDP falls to 0.22 [0.12-0.40] by 2040.",
+            share_rel_wage=rw_row_full_s,
             bands={
                 b: {
                     "rel_wage": rw_row_full,
@@ -443,17 +436,8 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
     # Grounded in AI 2040 economics supplement (8.4x global energy buildout + mining boom) + ILOSTAT/ABS Australia baseline:
     # Earned labor share follows plan_a_row's automation curve, cushioned by +15% GDP commodity-royalty transfers by 2035,
     # keeping Debt/GDP contained (0.45 -> 0.35 [0.20-0.65]) vs service-heavy non-hub deficit stress.
-    rw_res = np.zeros(len(years), dtype=float)
-    base_row_hum = float(plan_a_row[2025]["human_cog_share"]) + float(plan_a_row[2025]["human_phys_share"])
     royalty_gdp_path = _interp(years, {2020: 0.0, 2025: 0.0, 2029: 0.03, 2032: 0.10, 2035: 0.15, 2040: 0.15})
-    for i, yr in enumerate(years):
-        y = int(yr)
-        if y < 2025:
-            rw_res[i] = 0.65
-        else:
-            r = plan_a_row[y]
-            hum = float(r["human_cog_share"]) + float(r["human_phys_share"])
-            rw_res[i] = 0.65 * ((hum + royalty_gdp_path[i]) / base_row_hum)
+    rw_res, rw_res_s = _rel_wage_paths(years, plan_a_row, royalty_gdp_path, anchor_2025=0.65, pre_2025=row_pre)
     res_urb = _interp(years, {2020: 0.86, 2025: 0.87, 2035: 0.88, 2040: 0.89})
     res_a20 = _interp(years, {2020: 13.5 / 60.0, 2025: 13.2 / 60.0, 2035: 12.6 / 60.0, 2040: 12.3 / 60.0})
     scenarios.append(
@@ -469,6 +453,7 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
             transfer_share_eval=0.15 / (0.0323 + 0.15),
             provenance="Illustrative split: plan_a_row automation + AI 2040 8.4x energy/mining buildout royalties",
             assumption_note="Illustrative (not an Explorer region). Ratio vs own 2025 baseline. Commodity boom cushions Debt/GDP 0.45->0.32 [0.18-0.65] and funds 15% GDP royalty transfers, yet earned wages still drop to 3.2% by 2040.",
+            share_rel_wage=rw_res_s,
             bands={
                 b: {
                     "rel_wage": rw_res,
@@ -651,7 +636,7 @@ def evaluate_structural_sensitivities(
     scenarios: list[ScenarioSpec],
 ) -> dict[str, dict[str, dict[str, np.ndarray] | None]]:
     """Run targeted structural sensitivity checks on central paths:
-      - worker_wage: per-employed-worker wage (HumShr / LFP) instead of per-adult HumShr
+      - wage_share: human share of GDP plus transfers (average adult) instead of the typical adult
       - const_real_debt: fixed 2025 real US debt ($37.3T) diluted by Explorer GDP growth
       - fixed_2025_fiscal: fixed 2025 Debt/GDP (1.22) and Distrust (0.78)
     """
@@ -660,14 +645,14 @@ def evaluate_structural_sensitivities(
         e_init, eps0 = _region_inits(hist, sc.region)
         c = sc.bands["central"]
         res: dict[str, dict[str, np.ndarray] | None] = {
-            "worker_wage": None,
+            "wage_share": None,
             "const_real_debt": None,
             "fixed_2025_fiscal": None,
         }
-        if sc.worker_rel_wage is not None:
-            res["worker_wage"] = simulate_psi(
+        if sc.share_rel_wage is not None:
+            res["wage_share"] = simulate_psi(
                 YEARS_2020_2040,
-                sc.worker_rel_wage,
+                sc.share_rel_wage,
                 c["debt"],
                 c["distrust"],
                 c["urb"],

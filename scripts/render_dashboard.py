@@ -170,8 +170,8 @@ def export_economy():
             if cut == 'A':
                 aid = abroad['foreign_aid_in_us'] + abroad['foreign_aid_in_china']
                 values.update(
-                    # Explorer divides the wage bill by all working-age adults, including non-workers.
-                    pay_per_adult=r['wage_per_worker'], row_pay_per_adult=abroad['wage_per_worker'],
+                    # A typical adult: the share in work times a physical worker's wage, as in the PSI runs.
+                    typical_pay=r['wp'] * r['participation_rate'], row_typical_pay=abroad['wp'] * abroad['participation_rate'],
                     dividend=r['ubi_per_person'], row_aid=aid / abroad['WorkingAgePop'],
                     row_dividend=abroad['ubi_per_person'],
                     row_automation=values['row_trillion'] * (abroad['ai_share'] + abroad['robot_share']),

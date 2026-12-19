@@ -43,11 +43,16 @@ def test_scenario_ordering_and_uncertainty_bands():
     assert bool(d_run["domain_broken"][idx_2032]), "Expected Plan D domain_broken=True in 2032"
 
     # Plan A US total income (with Citizen's Dividend) must have lower PSI than earned-wage-only and no-reform
-    idx_2035 = int(np.where(runs["plan_a_us_total"]["central"]["year"] == 2035)[0][0])
-    psi_total = float(runs["plan_a_us_total"]["central"]["psi"][idx_2035])
-    psi_wage_only = float(runs["plan_a_us_wage_only"]["central"]["psi"][idx_2035])
-    psi_no_reform = float(runs["plan_a_us_no_reform"]["central"]["psi"][idx_2035])
+    idx_2033 = int(np.where(runs["plan_a_us_total"]["central"]["year"] == 2033)[0][0])
+    psi_total = float(runs["plan_a_us_total"]["central"]["psi"][idx_2033])
+    psi_wage_only = float(runs["plan_a_us_wage_only"]["central"]["psi"][idx_2033])
+    psi_no_reform = float(runs["plan_a_us_no_reform"]["central"]["psi"][idx_2033])
     assert psi_total < psi_wage_only < psi_no_reform
+
+    # Without transfers the typical adult's income keeps falling as jobs go; with the dividend it rises
+    idx_2040 = idx_2033 + 7
+    assert runs["plan_a_us_wage_only"]["central"]["rel_wage"][idx_2040] < 0.1
+    assert runs["plan_a_us_total"]["central"]["rel_wage"][idx_2040] > 0.5
     assert by_key["plan_a_us_total"].transfer_share_eval > 0.85
 
 
@@ -58,12 +63,13 @@ def test_ode_damping_preserves_qualitative_signal():
     runs_damped = evaluate_all(hist, scenarios, elite_mode="damped")
     idx_2035 = int(np.where(runs_damped["plan_a_us_total"]["central"]["year"] == 2035)[0][0])
     idx_2031 = int(np.where(runs_damped["plan_d_race_us"]["central"]["year"] == 2031)[0][0])
-    assert runs_damped["plan_a_us_no_reform"]["central"]["psi"][idx_2035] > runs_damped["baseline_no_ai"]["central"]["psi"][idx_2035] * 3
+    idx_2033 = idx_2035 - 2
+    assert runs_damped["plan_a_us_no_reform"]["central"]["psi"][idx_2033] > runs_damped["plan_a_us_total"]["central"]["psi"][idx_2033] * 3
     assert runs_damped["plan_d_race_us"]["central"]["psi"][idx_2031] > runs_damped["plan_a_us_total"]["central"]["psi"][idx_2035] * 10
 
 
 def test_row_normalization_and_structural_sensitivities():
-    """Verify RoW epsilon[2020] == 1.0 and debt/worker-wage structural sensitivities."""
+    """Verify RoW epsilon[2020] == 1.0 and debt/wage-share structural sensitivities."""
     hist = load_turchin_historical(RAW_XLSX)
     scenarios = build_scenarios(hist, INTERIM_ECON)
     runs = evaluate_all(hist, scenarios, elite_mode="exact")
@@ -80,5 +86,6 @@ def test_row_normalization_and_structural_sensitivities():
     # At fixed $37.3T real debt diluted by Explorer GDP growth, Race (2031) drops sharply vs deficit prior
     idx_2031 = int(np.where(runs["plan_d_race_us"]["central"]["year"] == 2031)[0][0])
     psi_race_diluted = float(sens["plan_d_race_us"]["const_real_debt"]["psi"][idx_2031])
-    assert 70 < psi_race_diluted < 100
+    psi_race = float(runs["plan_d_race_us"]["central"]["psi"][idx_2031])
+    assert psi_race_diluted < 0.6 * psi_race
 

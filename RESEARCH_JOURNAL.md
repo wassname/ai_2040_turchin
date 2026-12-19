@@ -100,3 +100,15 @@ Decision (wassname): "can't we please try em; btw you can start /arj if you need
 | **Shevsky (2020)** (`10.21237/c7clio11142348`) & **Malkov, Meshcherina & Korotayev (2020)** (*BioSystems*, `10.1016/j.biosystems.2020.104231`) — **Ukraine 2014 & Egypt 2011** | Ukraine 2007–2014; Egypt 2011–2013 | No single multiplicative Turchin PSI time series published (Ukraine checks components separately; Egypt fits a separate nonlinear stability ODE) | Not honestly convertible without inventing a PSI series | **n/a** | Cannot place on Panel 1 without fabricating numbers |
 
 **Belief update:** Every modern Western PSI study (US 2020, UK 2016 Brexit, France 2018–2023, Chile 2019) clusters right around `0.6x–0.9x` of US 2025, whereas major regime ruptures (Chile 1973 Coup `~1.5x`, England 1640 / France 1789 `+3.5 SD ≈ 2.7x`, US 1860 Civil War `2.9x–4.3x`, Poland 1989 ODE blowup `~20x+`) form a clean, non-overlapping risk ladder right up Panel 1.
+
+## 2026-12-19 — Wage measure: typical adult instead of average wage share (median tried and rejected)
+
+**Question:** Turchin's RelWage is production and unskilled wages over GDP per person. After 2035 the Explorer's wage share is mostly pay for a few AI-oversight jobs (US participation 11.5% in 2040; *AI 2040* economics supplement: "regulation only preserves critical AI oversight jobs"). Which wage input follows Turchin's intent?
+
+**Tried 1, median adult** (physical-worker wage `wp` + transfers while participation >= 50%, transfers alone after): one-year cliff when participation crosses 50% (US 2034, RoW 2035). Turchin's elite ODE (`de = mu0 (w0 - w)/w`) amplified the step: RoW aid-only went 2.50x (2034) -> 16.9x (2035) -> 52.6x (2040); resource exporter 1.13x -> 5.0x -> 35.9x; US no-dividend hit w = 0 and broke in 2034. Michael: "non us resources down and then infinite lol". Rejected as an artefact of a median over a population with a mass of zero wages.
+
+**Adopted, typical adult:** `(participation * wp + transfers per adult) / (GDP per adult)`, rebased to 2025. Excludes the oversight-wage premium (US 2040 `wc` $15.1M vs `wp` $7.9M), counts job loss smoothly. Central PSI vs 2025 (exact elite mode): RoW aid-only 2.6x (2034), 3.4x (2035), 12.4x (2040); full domestic dividend 0.53x (2035), 0.44x (2040); resource exporter 7.4x (2040); US Plan A 0.08x (2040); US no dividend 147x (2040); Race 1.7x (2031), breaks 2032. Old average-adult wage share stays as the `Wage-share w` sensitivity column in `results.md`.
+
+**Caveat:** Turchin's parameters were fitted on 1945-2020 US data with most adults employed; any measure after mass job loss is extrapolation. `wp/(GDP per adult)` rises 36-42% before physical automation (noted by the Gemini pane), so lines dip before they rise.
+
+-- pi/claude-opus-5.5

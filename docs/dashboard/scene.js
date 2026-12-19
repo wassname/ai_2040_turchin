@@ -36,7 +36,7 @@ const cues = {
     [7, 'The full dividend includes foreign aid.'],
     [8.5, 'Debt and trust also differ across these cases.'],
     [11, 'RoW wages fall until 2037, then recover.'],
-    [12.5, 'With aid only, pressure triples after 2035.'],
+    [12.5, 'Once most adults lose their jobs, aid alone is not enough.'],
     [14, 'Only the full dividend case ends below 2025 pressure.'],
   ],
   D: [
@@ -80,15 +80,15 @@ export function dashboard(c, data, econ, site) {
     text('Adult / yr',left,601,15,grey,'left',false,54)
     text('Wages',left+109,601,15,ink,'right',false,48)
     text('Handouts',left+185,601,16,transfer,'right',false,70)
-    const cases=abroad ? [['Full','row_pay_per_adult','row_dividend'],['Aid only','row_pay_per_adult','row_aid']]
-                       : [['US','pay_per_adult','dividend'],['RoW aid','row_pay_per_adult','row_aid']]
+    const cases=abroad ? [['Full','row_typical_pay','row_dividend'],['Aid only','row_typical_pay','row_aid']]
+                       : [['US','typical_pay','dividend'],['RoW aid','row_typical_pay','row_aid']]
     for(const [i,[name,payKey,cashKey]] of cases.entries()){
       const y=623+i*29, pay=metric(payKey), payout=metric(cashKey)
       text(name,left,y,15,grey,'left',false,52)
       text(cash(pay),left+109,y,17,ink,'right',false,49)
       text(cash(payout),left+185,y,17,transfer,'right')
       // The denominator here is pay plus transfers, never GDP.
-      const earned=185*pay/(pay+payout)
+      const earned=pay+payout>0 ? 185*pay/(pay+payout) : 0
       rect(left,y+4,earned,8,ink)
       rect(left+earned,y+4,185-earned,8,transfer)
     }
@@ -132,8 +132,8 @@ export function dashboard(c, data, econ, site) {
       for(let n=0;n<counts[j];n++,k++)rect(left+Math.floor(k/5)*9.3,408+k%5*13,7.8,11,color)
       const y=race?492+24*j:486+21*j
       symbol(key,left,y-15,17,color)
-      text(name,left+23,y,16,color,'left',false,98)
-      text('$'+amount(value)+'T',left+185,y,17,color,'right',false,64)
+      text(name,left+23,y,16,color,'left',false,90)
+      text('$'+amount(value)+'T',left+185,y,17,color,'right',false,66)
     }
     // Aid is paid from US and Chinese output, so it is not a share of RoW GDP.
     if(cut==='R')text('+ $'+amount(metric('aid_total'))+'T aid from US + China',left,574,14,transfer,'left',false,185)

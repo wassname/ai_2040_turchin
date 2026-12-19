@@ -92,12 +92,26 @@ def _full_range_ratio(
         c["psi"][mask] / base_2025,
         runs_exact[key]["high"]["psi"][mask] / base_2025,
     ]
-    for sname in ("const_real_debt", "fixed_2025_fiscal", "worker_wage"):
+    for sname in ("const_real_debt", "fixed_2025_fiscal", "wage_share"):
         sr = sens[key].get(sname)
         if sr is not None:
             candidates.append(sr["psi"][mask] / base_2025)
     stack = np.vstack(candidates)
     return yrs[mask], c["psi"][mask] / base_2025, stack.min(axis=0), stack.max(axis=0)
+
+
+def _cap_label(runs_exact: dict, sens: dict, key: str, cap: float = 6.6) -> dict:
+    """Where a PSI line leaves the 0-6.6x chart, and what to print there."""
+    run = runs_exact[key]["central"]
+    after = run["year"] >= 2025
+    broken = run["year"][after & run["domain_broken"]]
+    yr, c, _, _ = _full_range_ratio(runs_exact, sens, key)
+    if len(broken):
+        return {"x": float(yr[-1]) + 0.3, "text": f"breaks {int(broken[0])}", "broken": int(broken[0])}
+    i = int(np.argmax(c > cap))
+    assert c[i] > cap, f"{key} never leaves the chart"
+    x = yr[i - 1] + (cap - c[i - 1]) / (c[i] - c[i - 1])
+    return {"x": round(float(x), 2), "text": f"{c[-1]:.0f}x (2040)", "broken": None}
 
 
 def _cog_loss_series(econ: dict, key: str, max_yr: int = 2040) -> tuple[np.ndarray, np.ndarray]:
@@ -203,9 +217,15 @@ def make_small_multiples_figure(
         elif key in ("plan_s_shutdown_us", "plan_a_us_total"):
             ax0.scatter([yr[-1]], [c[-1]], color=col, s=24, zorder=5)
 
-    ax0.text(2033.7, 6.32, "↑ 231x", color=C_NORF, fontsize=8.3, fontweight="bold", ha="left", va="top")
-    ax0.text(2035.8, 6.32, "↑ 16x", color=C_ROW, fontsize=8.3, fontweight="bold", ha="left", va="top")
-    ax0.text(2038.6, 6.32, "↑ 9.4x", color=C_AUS, fontsize=8.3, fontweight="bold", ha="left", va="top")
+    for key, col, y_top in [("plan_a_us_no_reform", C_NORF, 6.32), ("plan_a_row_aid_only", C_ROW, 6.32), ("plan_a_resource_exporter", C_AUS, 5.72)]:
+        lab = _cap_label(runs_exact, sens, key)
+        text = "↑ " + lab["text"].replace(" (2040)", "")
+        if lab["broken"]:
+            yr, c, _, _ = _full_range_ratio(runs_exact, sens, key)
+            ax0.plot([yr[-1], yr[-1] + 0.45], [c[-1], 6.65], color=col, lw=2.0, ls=":", zorder=5)
+            ax0.text(lab["x"] - 0.15, 5.35, text, color=col, fontsize=8.3, fontweight="bold", ha="right", va="top")
+        else:
+            ax0.text(lab["x"] + 0.35, y_top, text, color=col, fontsize=8.3, fontweight="bold", ha="left", va="top")
     ax0.set_ylim(*_overview_limits(1.0, 6.6))
     ax0.set_yticks([0, 2, 4, 6])
     ax0.set_yticklabels(["0x", "2x", "4x", "6x"])
@@ -320,14 +340,18 @@ def make_instability_figure(
         ax.text(2040.35, c[-1] + yoff, f"{lbl} · {val_s}", color=col, fontsize=9.4, fontweight="bold" if bold else "normal", va="center")
 
     # Series climbing off the 6.6x cap before 2040 (staggered so zero labels touch lines or each other)
-    for key, col, lw, ls, x_lbl, y_lbl, ha, lbl_txt in [
-        ("plan_a_us_no_reform", C_NORF, 2.4, "-", 2033.7, 6.52, "left", "Plan A: US (no div.)\n↑ 231x (2040)"),
-        ("plan_a_row_aid_only", C_ROW, 2.5, "-", 2036.05, 5.42, "left", "Plan A: Non-US (svc)\n↑ 16x (2040)"),
-        ("plan_a_resource_exporter", C_AUS, 2.2, (0, (3.5, 1.8)), 2038.65, 6.52, "left", "Plan A: Non-US (res)\n↑ 9.4x (2040)"),
+    # Lines that leave the chart are labelled in the right margin with their 2040 value or break year.
+    for key, col, lw, ls, y_lbl, name in [
+        ("plan_a_row_aid_only", C_ROW, 2.5, "-", 6.3, "Non-US (svc)"),
+        ("plan_a_resource_exporter", C_AUS, 2.2, (0, (3.5, 1.8)), 5.75, "Non-US (res)"),
+        ("plan_a_us_no_reform", C_NORF, 2.4, "-", 5.2, "US (no div.)"),
     ]:
         yr, c, _, _ = _full_range_ratio(runs_exact, sens, key)
         ax.plot(yr, c, color=col, lw=lw, ls=ls, zorder=4)
-        ax.text(x_lbl, y_lbl, lbl_txt, color=col, fontsize=8.3, fontweight="bold", ha=ha, va="top")
+        lab = _cap_label(runs_exact, sens, key)
+        if lab["broken"]:
+            ax.plot([yr[-1], yr[-1] + 0.45], [c[-1], 6.65], color=col, lw=2.2, ls=":", zorder=5)
+        ax.text(2040.35, y_lbl, f"{name} · ↑ {lab['text']}", color=col, fontsize=9.0, fontweight="bold", va="center")
 
     # US Race (ends 2031, dotted line shoots off top in 2032 as human wages -> 0.01% of GDP)
     y_d, c_d, _, _ = _full_range_ratio(runs_exact, sens, "plan_d_race_us")
@@ -623,6 +647,8 @@ def export_chart_json(
             "central": [round(float(v), 4) for v in c],
             "low": [round(float(v), 4) for v in lo],
             "high": [round(float(v), 4) for v in hi],
+            # Where the line leaves the 0-6.6x chart, or the year the model's wage input hits zero.
+            "cap": _cap_label(runs_exact, sens, key) if c.max() > 6.6 or len(yrs) < 16 else None,
         }
 
     yr_pa, loss_pa = _cog_loss_series(econ, "plan_a_us", 2040)
@@ -675,7 +701,7 @@ def export_chart_json(
                 "psi_hi_x2025": round(float(hi_rat[-1]), 2),
                 "psi_2025_fiscal": val_at(sens[key]["fixed_2025_fiscal"], yr),
                 "psi_const_debt": val_at(sens[key]["const_real_debt"], yr),
-                "psi_worker_w": val_at(sens[key]["worker_wage"], yr),
+                "psi_wage_share": val_at(sens[key]["wage_share"], yr),
                 "cog_peak_loss": cog_pk,
                 "nonhuman_gdp_pct": nonhum_end,
                 "note": sc.assumption_note,

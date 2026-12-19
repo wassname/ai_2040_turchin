@@ -121,7 +121,7 @@ def build_results_markdown(
         disable_numparse=True,
     )
 
-    # Structural sensitivity table: debt-stock dilution, fixed-2025 fiscal, per-worker wage, ODE damping
+    # Structural sensitivity table: debt-stock dilution, fixed-2025 fiscal, wage-share measure, ODE damping
     sens_rows = []
     for k in ordered_keys:
         sc = by_key[k]
@@ -137,7 +137,7 @@ def build_results_markdown(
                 f"{_val_at(ex['psi'], ex['year'], yr):.0f}",
                 _fmt_opt(st["fixed_2025_fiscal"], yr),
                 _fmt_opt(st["const_real_debt"], yr),
-                _fmt_opt(st["worker_wage"], yr),
+                _fmt_opt(st["wage_share"], yr),
                 f"{_val_at(dm['psi'], dm['year'], yr):.0f}",
                 f"{_val_at(fr['psi'], fr['year'], yr):.0f}",
                 sc.author_cop_note,
@@ -151,7 +151,7 @@ def build_results_markdown(
             "Central↓",
             "2025 fiscal↓",
             "$37T real debt↓",
-            "Per-worker w↓",
+            "Wage-share w↓",
             "Damped e↓",
             "Frozen e↓",
             "AI 2040 author note",
@@ -261,11 +261,11 @@ def build_results_markdown(
 
 ## Structural sensitivity: debt assumptions, wage numerator, and ODE damping
 
-*Tests how sensitive central PSI is to the two largest modeling choices—Debt/GDP under AI hypergrowth and per-adult (`HumShr`) vs per-employed-worker (`HumShr / LFP`) relative wage—alongside elite-accumulation ODE damping and AI Futures Project published power-concentration notes from `plans_comparison.xlsx`.*
+*Tests how sensitive central PSI is to the two largest modeling choices—Debt/GDP under AI hypergrowth and the typical adult's income vs the average adult's (`HumShr` plus transfers) as relative wage—alongside elite-accumulation ODE damping and AI Futures Project published power-concentration notes from `plans_comparison.xlsx`.*
 
 {sens_table}
 
-<sub>Table: `2025 fiscal` holds Debt/GDP at 1.22 and Distrust at 0.78 (isolating pure wage/transfer effects). `$37T real debt` holds 2025 US real debt stock ($37.3T) fixed while Explorer GDP grows (`Debt/GDP = $37.3T / Y_t`). `Per-worker w` uses `HumShr / LFP` rebased to 2025, matching `PSI2020.R`'s per-worker wage-rate numerator. `Damped e` caps `|de/dt| <= 0.15/yr`. `Frozen e` holds `e` fixed at 2025 (`epsilon = (1 - 0.5*w)/e` still varies with `w`).</sub>
+<sub>Table: `2025 fiscal` holds Debt/GDP at 1.22 and Distrust at 0.78 (isolating pure wage/transfer effects). `$37T real debt` holds 2025 US real debt stock ($37.3T) fixed while Explorer GDP grows (`Debt/GDP = $37.3T / Y_t`). Main runs use a typical adult's income: the share of adults in work times the Explorer's physical-worker wage, plus transfers. `Wage-share w` uses the human share of GDP plus transfers instead, which counts the pay of the few remaining (mostly AI-oversight) workers. `Damped e` caps `|de/dt| <= 0.15/yr`. `Frozen e` holds `e` fixed at 2025 (`epsilon = (1 - 0.5*w)/e` still varies with `w`).</sub>
 {cog_section}
 ## Historical US PSI reproduction (`PSI2020.R`)
 

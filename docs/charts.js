@@ -89,6 +89,20 @@
     };
   }
 
+  // Labels where PSI lines leave the 0-6.6x chart, computed in scripts/plot_psi.py.
+  function capNotes(xref, yref, size) {
+    return DATA.turchin
+      .filter((s) => s.cap && s.id !== "us_race")
+      .map((s, i, all) => ({
+        xref, yref, showarrow: false,
+        // Broken lines get their label to the left; neighbouring exits alternate height.
+        ...(s.cap.broken
+          ? { x: s.cap.x - 0.15, y: 5.35, xanchor: "right" }
+          : { x: s.cap.x + 0.12, y: all.slice(0, i).filter((t) => !t.cap.broken).length % 2 ? 5.62 : 6.22, xanchor: "left" }),
+        text: `<b>↑ ${s.cap.text.replace(" (2040)", "")}</b>`, font: { size, color: s.color },
+      }));
+  }
+
   const TIPS = {
     us2025:
       "<b>US 2025 baseline (aligned across both panels)</b><br>" +
@@ -175,17 +189,17 @@
         hovertemplate: `<b>${s.name}</b> (%{x})<br>Turchin PSI: <b>%{y:.2f}x</b> of 2025<extra></extra>`,
         showlegend: false,
       });
-      if (s.id === "us_race") {
+      if (s.cap && s.cap.broken) {
         traces.push({
           type: "scatter",
           mode: "lines",
           xaxis: "x",
           yaxis: "y",
-          name: "US Race (2032 break)",
-          x: [s.years[s.years.length - 1], 2031.48],
+          name: `${s.name} (${s.cap.broken} break)`,
+          x: [s.years[s.years.length - 1], s.years[s.years.length - 1] + 0.48],
           y: [s.central[s.central.length - 1], 6.7],
-          opacity: lineOpacity("us_race"),
-          line: { color: s.color, width: lineWidth("us_race", 2.1), dash: "dot" },
+          opacity: lineOpacity(s.id),
+          line: { color: s.color, width: lineWidth(s.id, 2.1), dash: "dot" },
           hoverinfo: "skip",
           showlegend: false,
         });
@@ -230,9 +244,7 @@
       refNote({ xref: "x", yref: "y", x: 2025.2, y: 4.52, text: "US 1860 Civil War ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.us1860),
       refNote({ xref: "x", yref: "y", x: 2025.2, y: 2.52, text: "England 1640 / France 1789 ⓘ", xanchor: "left", font: { size: 9.0, color: "#737373" } }, TIPS.earlyModern),
       refNote({ xref: "x", yref: "y", x: 2031.1, y: 5.95, text: "<b>↑ breaks<br>2032 ⓘ</b>", xanchor: "right", font: { size: 9.2, color: "#b45309" } }, TIPS.raceBreak),
-      { xref: "x", yref: "y", x: 2033.7, y: 6.22, text: "<b>↑ 231x</b>", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#b91c1c" } },
-      { xref: "x", yref: "y", x: 2035.8, y: 6.22, text: "<b>↑ 16x</b>", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#7c3aed" } },
-      { xref: "x", yref: "y", x: 2038.6, y: 6.22, text: "<b>↑ 9.4x</b>", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#0f766e" } },
+      ...capNotes("x", "y", 9.5),
       refNote({ xref: "x2", yref: "y2", x: 2025.2, y: 57.5, text: "Norway ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.norway),
       refNote({ xref: "x2", yref: "y2", x: 2025.2, y: 75.8, text: "Qatar ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.qatar),
       refNote({ xref: "x2", yref: "y2", x: 2025.2, y: 93.6, text: "Venezuela ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.venezuela),
@@ -304,9 +316,7 @@
         refNote({ x: 2025.2, y: 2.52, text: "England 1640 / France 1789 (~2.7x) ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.earlyModern),
         refNote({ x: 2031.2, y: 5.55, text: "<b>↑ Plan D (Race) breaks 2032 ⓘ</b>", xanchor: "right", font: { size: 10, color: "#b45309" } }, TIPS.raceBreak),
         refNote({ x: 2032.15, y: 0.35, text: "2032 permits ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.permits2032),
-        { x: 2033.7, y: 6.25, text: "<b>↑ 231x</b>", showarrow: false, xanchor: "left", font: { size: 10, color: "#b91c1c" } },
-        { x: 2035.8, y: 6.25, text: "<b>↑ 16x</b>", showarrow: false, xanchor: "left", font: { size: 10, color: "#7c3aed" } },
-        { x: 2038.6, y: 6.25, text: "<b>↑ 9.4x</b>", showarrow: false, xanchor: "left", font: { size: 10, color: "#0f766e" } },
+        ...capNotes("x", "y", 10),
       ],
       xaxis: { range: [2024.8, 2040.5], tickvals: [2025, 2028, 2031, 2034, 2037, 2040], showgrid: false },
       yaxis: {
