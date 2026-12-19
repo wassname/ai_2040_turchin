@@ -32,9 +32,42 @@
     return isFocused(sid) ? 1.0 : 0.14;
   }
 
-  function bandAlpha(sid, baseAlpha) {
-    if (ACTIVE_ID === "all") return baseAlpha;
-    return sid === ACTIVE_ID ? Math.min(0.24, baseAlpha * 1.6) : 0.02;
+  // In models 2 and 3 the two fiscal variants share the same economic inputs.
+  function sharedPaths(series) {
+    const pairs = [
+      ["non_us_services", "non_us_resources", "Non-US (services & resources)"],
+      ["us_plan_a", "us_no_div", "US Plan A (both variants)"],
+    ];
+    return series.flatMap((s) => {
+      const pair = pairs.find(([a, b]) => s.id === a || s.id === b);
+      if (!pair) return [s];
+      const [a, b, name] = pair;
+      const selected = ACTIVE_ID === b ? b : a;
+      return s.id === selected ? [{ ...s, name }] : [];
+    });
+  }
+
+  function detailTraces(series, metric, label) {
+    const psi = metric === "central";
+    const unit = psi ? "x" : "%";
+    const sensitivity = psi ? "Fiscal & wage checks" : "Adoption ±1 year";
+    const bands = series.filter((s) => isFocused(s.id)).map((s) => ({
+      type: "scatter", mode: "lines", fill: "toself", legendgroup: s.id,
+      x: s.years.concat(s.years.slice().reverse()),
+      y: s.high.concat(s.low.slice().reverse()),
+      fillcolor: hexToRgba(s.color, ACTIVE_ID === "all" ? 0.05 : 0.12),
+      line: { width: 0 }, showlegend: false, hoverinfo: "skip",
+    }));
+    const lines = series.map((s) => ({
+      type: "scatter", mode: "lines+markers", name: s.name, legendgroup: s.id,
+      x: s.years, y: s[metric], opacity: lineOpacity(s.id),
+      line: { color: s.color, width: lineWidth(s.id, 2.5), dash: dashStyle(s.dash) },
+      marker: { size: 6, color: s.color, symbol: s.id === "non_us_resources" ? "diamond" : "circle" },
+      customdata: s.low.map((lo, i) => [lo, s.high[i]]),
+      hovertemplate: `<b>${s.name}</b><br>${label}: <b>%{y:.2f}${unit}</b>` +
+        `<br>${sensitivity}: %{customdata[0]:.2f}${unit}–%{customdata[1]:.2f}${unit}<extra></extra>`,
+    }));
+    return bands.concat(lines);
   }
 
   function lineWidth(sid, baseWidth) {
@@ -63,19 +96,6 @@
     DATA.turchin.forEach((s) => {
       traces.push({
         type: "scatter",
-        mode: "lines",
-        xaxis: "x",
-        yaxis: "y",
-        x: s.years.concat(s.years.slice().reverse()),
-        y: s.high.concat(s.low.slice().reverse()),
-        fill: "toself",
-        fillcolor: hexToRgba(s.color, bandAlpha(s.id, 0.09)),
-        line: { color: "transparent" },
-        showlegend: false,
-        hoverinfo: "skip",
-      });
-      traces.push({
-        type: "scatter",
         mode: "lines+markers",
         xaxis: "x",
         yaxis: "y",
@@ -84,16 +104,14 @@
         y: s.central,
         opacity: lineOpacity(s.id),
         line: { color: s.color, width: lineWidth(s.id, 2.3), dash: dashStyle(s.dash) },
-        marker: { size: 5, color: s.color },
-        customdata: s.years.map((_, i) => [s.low[i].toFixed(2), s.high[i].toFixed(2)]),
-        hovertemplate: `<b>${s.name}</b> (%{x})<br>Turchin PSI: <b>%{y:.2f}x</b> of 2025<br>Debt range: %{customdata[0]}x–%{customdata[1]}x<extra></extra>`,
+        marker: { size: 5, color: s.color, symbol: s.id === "non_us_resources" ? "diamond" : "circle" },
+        hovertemplate: `<b>${s.name}</b> (%{x})<br>Turchin PSI: <b>%{y:.2f}x</b> of 2025<extra></extra>`,
         showlegend: false,
       });
     });
 
     // Panel 2: Campante & Chor educated pay loss
-    DATA.campante_chor.forEach((s) => {
-      if (s.id === "us_no_div" && ACTIVE_ID !== "us_no_div") return;
+    sharedPaths(DATA.campante_chor).forEach((s) => {
       traces.push({
         type: "scatter",
         mode: "lines+markers",
@@ -111,8 +129,7 @@
     });
 
     // Panel 3: Rentier-State non-human share of GDP
-    DATA.rentier.forEach((s) => {
-      if (s.id === "us_no_div" && ACTIVE_ID !== "us_no_div") return;
+    sharedPaths(DATA.rentier).forEach((s) => {
       traces.push({
         type: "scatter",
         mode: "lines+markers",
@@ -130,7 +147,7 @@
     });
 
     const shapes = [
-      { type: "line", xref: "x", yref: "y", x0: 2025, x1: 2035, y0: 1.0, y1: 1.0, line: { color: "#d0d0d0", width: 1 } },
+      { type: "line", xref: "paper", yref: "paper", x0: 0, x1: 1, y0: 1/6, y1: 1/6, layer: "below", line: { color: "#9ca6af", width: 1.3 } },
       { type: "line", xref: "x", yref: "y", x0: 2025, x1: 2035, y0: eras["2020"], y1: eras["2020"], line: { color: "#dcdcdc", width: 1, dash: "dot" } },
       { type: "line", xref: "x2", yref: "y2", x0: 2025, x1: 2035, y0: glut, y1: glut, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
       { type: "line", xref: "x2", yref: "y2", x0: 2025, x1: 2035, y0: parity, y1: parity, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
@@ -143,6 +160,7 @@
       { xref: "x domain", yref: "paper", x: 0, y: 1.11, text: "<b>1. Unrest (Turchin 2020)</b>", showarrow: false, xanchor: "left", font: { size: 11.5 } },
       { xref: "x2 domain", yref: "paper", x: 0, y: 1.11, text: "<b>2. Educated pay (Campante 2014)</b>", showarrow: false, xanchor: "left", font: { size: 11.5 } },
       { xref: "x3 domain", yref: "paper", x: 0, y: 1.11, text: "<b>3. Rentier GDP (Ross 2001)</b>", showarrow: false, xanchor: "left", font: { size: 11.5 } },
+      { xref: "x", yref: "paper", x: 2034.9, y: 1/6, yshift: 10, text: "US 2025", showarrow: false, xanchor: "right", font: { size: 10, color: "#555555" } },
       { xref: "x", yref: "y", x: 2025.1, y: eras["2020"] - 0.25, text: "US 2020", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#737373" } },
       { xref: "x", yref: "y", x: 2033.7, y: 6.2, text: "<b>↑ 21x</b>", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#b91c1c" } },
       { xref: "x2", yref: "y2", x: 2025.1, y: parity + 4.5, text: "US parity", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#737373" } },
@@ -156,17 +174,17 @@
       paper_bgcolor: "#ffffff",
       plot_bgcolor: "#ffffff",
       font: { family: SANS, color: "#14202e", size: 11 },
-      margin: { l: 48, r: 14, t: 44, b: 36 },
-      height: 360,
+      margin: { l: 42, r: 18, t: 50, b: 36 },
+      height: 500,
       hovermode: "closest",
       shapes,
       annotations,
       xaxis: { domain: [0.0, 0.28], range: [2024.7, 2035.4], tickvals: [2025, 2030, 2035], showgrid: false },
-      yaxis: { range: [-0.2, 6.6], tickvals: [0, 2, 4, 6], ticktext: ["0x", "2x", "4x", "6x"], gridcolor: "#f0f0f0" },
+      yaxis: { range: DATA.overview_limits[0], zeroline: false, tickvals: [0, 2, 4, 6], ticktext: ["0x", "2x", "4x", "6x"], gridcolor: "#f0f0f0" },
       xaxis2: { domain: [0.36, 0.64], range: [2024.7, 2035.4], tickvals: [2025, 2030, 2035], showgrid: false },
-      yaxis2: { anchor: "x2", range: [-4, 105], tickvals: [0, 50, 100], ticksuffix: "%", gridcolor: "#f0f0f0" },
+      yaxis2: { anchor: "x2", range: DATA.overview_limits[1], zeroline: false, tickvals: [0, 25, 50, 75, 100], ticktext: ["0%", "25%", "50%", "75%", "100%"], gridcolor: "#f0f0f0" },
       xaxis3: { domain: [0.72, 1.0], range: [2024.7, 2035.4], tickvals: [2025, 2030, 2035], showgrid: false },
-      yaxis3: { anchor: "x3", range: [35, 105], tickvals: [40, 60, 80, 100], ticksuffix: "%", gridcolor: "#f0f0f0" },
+      yaxis3: { anchor: "x3", range: DATA.overview_limits[2], tickvals: [40, 60, 80, 100], ticktext: ["40%", "60%", "80%", "100%"], gridcolor: "#f0f0f0" },
     };
 
     Plotly.newPlot(el, traces, layout, PLOTLY_CFG);
@@ -178,32 +196,7 @@
     if (!el || !DATA) return;
     el.innerHTML = "";
 
-    const traces = [];
-    DATA.turchin.forEach((s) => {
-      traces.push({
-        type: "scatter",
-        mode: "lines",
-        x: s.years.concat(s.years.slice().reverse()),
-        y: s.high.concat(s.low.slice().reverse()),
-        fill: "toself",
-        fillcolor: hexToRgba(s.color, bandAlpha(s.id, 0.11)),
-        line: { color: "transparent" },
-        showlegend: false,
-        hoverinfo: "skip",
-      });
-      traces.push({
-        type: "scatter",
-        mode: "lines+markers",
-        name: s.name,
-        x: s.years,
-        y: s.central,
-        opacity: lineOpacity(s.id),
-        line: { color: s.color, width: lineWidth(s.id, 2.5), dash: dashStyle(s.dash) },
-        marker: { size: 6, color: s.color },
-        customdata: s.years.map((_, i) => [s.low[i].toFixed(2), s.high[i].toFixed(2)]),
-        hovertemplate: `<b>${s.name}</b><br>Central: <b>%{y:.2f}x</b> of 2025<br>Debt-guess range: %{customdata[0]}x–%{customdata[1]}x<extra></extra>`,
-      });
-    });
+    const traces = detailTraces(DATA.turchin, "central", "PSI relative to 2025");
 
     const eras = DATA.benchmarks.us_era_psi_x2025;
     const layout = {
@@ -211,9 +204,9 @@
       plot_bgcolor: "#ffffff",
       font: { family: SANS, color: "#14202e", size: 11.5 },
       margin: { l: 62, r: 16, t: 18, b: 68 },
-      height: 410,
+      height: 520,
       hovermode: "x unified",
-      legend: { orientation: "h", y: -0.2, x: 0, font: { size: 11 } },
+      legend: { orientation: "h", y: -0.12, x: 0, font: { size: 11 } },
       shapes: [
         { type: "line", x0: 2025, x1: 2035, y0: 1.0, y1: 1.0, line: { color: "#d0d0d0", width: 1 } },
         { type: "line", x0: 2025, x1: 2035, y0: eras["2020"], y1: eras["2020"], line: { color: "#dcdcdc", width: 1, dash: "dot" } },
@@ -224,7 +217,7 @@
         { x: 2025.1, y: eras["2020"] - 0.16, text: "US 2020 (0.67x)", showarrow: false, xanchor: "left", font: { size: 10, color: "#737373" } },
         { x: 2025.1, y: eras["2010"] - 0.15, text: "US 2010 (0.28x)", showarrow: false, xanchor: "left", font: { size: 10, color: "#737373" } },
         { x: 2031.88, y: 6.2, text: "2032 permits", showarrow: false, xanchor: "right", font: { size: 10, color: "#737373" } },
-        { x: 2033.7, y: 6.2, text: "<b>US no dividend ↑ 21x</b>", showarrow: false, xanchor: "left", font: { size: 10, color: "#b91c1c" } },
+        { x: 2035.2, y: 6.2, text: el.clientWidth < 720 ? "<b>↑ 21x</b>" : "<b>US no dividend ↑ 21x</b>", showarrow: false, xanchor: "right", font: { size: 10, color: "#b91c1c" } },
       ],
       xaxis: { range: [2024.8, 2035.3], tickvals: [2025, 2027, 2029, 2031, 2033, 2035], showgrid: false },
       yaxis: {
@@ -245,19 +238,7 @@
     if (!el || !DATA) return;
     el.innerHTML = "";
 
-    const traces = DATA.campante_chor
-      .filter((s) => s.id !== "us_no_div" || ACTIVE_ID === "us_no_div")
-      .map((s) => ({
-        type: "scatter",
-        mode: "lines+markers",
-        name: s.name,
-        x: s.years,
-        y: s.loss_pct,
-        opacity: lineOpacity(s.id),
-        line: { color: s.color, width: lineWidth(s.id, 2.5), dash: dashStyle(s.dash) },
-        marker: { size: 6, color: s.color },
-        hovertemplate: `<b>${s.name}</b><br>Educated-pay loss: <b>%{y:.1f}%</b><extra></extra>`,
-      }));
+    const traces = detailTraces(sharedPaths(DATA.campante_chor), "loss_pct", "Educated-pay loss");
 
     const parity = DATA.benchmarks.us_parity_loss_pct;
     const glut = DATA.benchmarks.us_1970s_glut_loss_pct;
@@ -266,9 +247,9 @@
       plot_bgcolor: "#ffffff",
       font: { family: SANS, color: "#14202e", size: 11.5 },
       margin: { l: 62, r: 16, t: 18, b: 68 },
-      height: 390,
+      height: 520,
       hovermode: "x unified",
-      legend: { orientation: "h", y: -0.2, x: 0, font: { size: 11 } },
+      legend: { orientation: "h", y: -0.12, x: 0, font: { size: 11 } },
       shapes: [
         { type: "line", x0: 2025, x1: 2035, y0: glut, y1: glut, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
         { type: "line", x0: 2025, x1: 2035, y0: parity, y1: parity, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
@@ -278,7 +259,7 @@
         { x: 2025.1, y: parity + 3.8, text: "US parity (45%)", showarrow: false, xanchor: "left", font: { size: 10, color: "#737373" } },
       ],
       xaxis: { range: [2024.8, 2035.3], tickvals: [2025, 2027, 2029, 2031, 2033, 2035], showgrid: false },
-      yaxis: { range: [-3, 104], tickvals: [0, 25, 50, 75, 100], ticksuffix: "%", title: "Educated wage-advantage loss (%, up = worse)", gridcolor: "#f0f0f0" },
+      yaxis: { range: [-3, 104], tickvals: [0, 25, 50, 75, 100], ticktext: ["0%", "25%", "50%", "75%", "100%"], title: "Educated wage-advantage loss (%, up = worse)", gridcolor: "#f0f0f0" },
     };
 
     Plotly.newPlot(el, traces, layout, PLOTLY_CFG);
@@ -290,19 +271,7 @@
     if (!el || !DATA) return;
     el.innerHTML = "";
 
-    const traces = DATA.rentier
-      .filter((s) => s.id !== "us_no_div" || ACTIVE_ID === "us_no_div")
-      .map((s) => ({
-        type: "scatter",
-        mode: "lines+markers",
-        name: s.name,
-        x: s.years,
-        y: s.nonhuman_pct,
-        opacity: lineOpacity(s.id),
-        line: { color: s.color, width: lineWidth(s.id, 2.5), dash: dashStyle(s.dash) },
-        marker: { size: 6, color: s.color },
-        hovertemplate: `<b>${s.name}</b><br>Non-human GDP: <b>%{y:.1f}%</b><extra></extra>`,
-      }));
+    const traces = detailTraces(sharedPaths(DATA.rentier), "nonhuman_pct", "Non-human GDP");
 
     const refs = [
       { y: 41.8, text: "Australia (42%)", dy: -3.4 },
@@ -315,20 +284,20 @@
     shapes.push({ type: "line", x0: 2032, x1: 2032, y0: 36, y1: 100, line: { color: "#e5e5e5", width: 1, dash: "dot" } });
 
     const annotations = refs.map((r) => ({ x: 2025.1, y: r.y + r.dy, text: r.text, showarrow: false, xanchor: "left", font: { size: 10, color: "#737373" } }));
-    annotations.push({ x: 2032.12, y: 37.5, text: "2032: 80% AI permits", showarrow: false, xanchor: "left", font: { size: 10, color: "#737373" } });
+    annotations.push({ x: 2035, y: 37.5, text: "2032: 80% AI permits", showarrow: false, xanchor: "right", font: { size: 10, color: "#737373" } });
 
     const layout = {
       paper_bgcolor: "#ffffff",
       plot_bgcolor: "#ffffff",
       font: { family: SANS, color: "#14202e", size: 11.5 },
       margin: { l: 62, r: 16, t: 18, b: 68 },
-      height: 410,
+      height: 520,
       hovermode: "x unified",
-      legend: { orientation: "h", y: -0.2, x: 0, font: { size: 11 } },
+      legend: { orientation: "h", y: -0.12, x: 0, font: { size: 11 } },
       shapes,
       annotations,
       xaxis: { range: [2024.8, 2035.3], tickvals: [2025, 2027, 2029, 2031, 2033, 2035], showgrid: false },
-      yaxis: { range: [35, 104], tickvals: [40, 60, 80, 100], ticksuffix: "%", title: "Non-human GDP share (%, up = worse)", gridcolor: "#f0f0f0" },
+      yaxis: { range: [35, 104], tickvals: [40, 60, 80, 100], ticktext: ["40%", "60%", "80%", "100%"], title: "Non-human GDP share (%, up = worse)", gridcolor: "#f0f0f0" },
     };
 
     Plotly.newPlot(el, traces, layout, PLOTLY_CFG);

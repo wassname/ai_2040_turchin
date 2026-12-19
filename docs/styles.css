@@ -105,8 +105,18 @@ blockquote p:last-child {
   min-height: 430px;
 }
 
-.plotly-host.tall {
-  min-height: 460px;
+/* Let narrow screens pan across three full-width axes instead of crushing their labels. */
+.chart-card:has(#chart-agreement) {
+  overflow-x: auto;
+}
+
+#chart-agreement {
+  min-width: 750px;
+}
+
+#chart-agreement + .chart-caption {
+  position: sticky;
+  left: 0;
 }
 
 .chart-caption {

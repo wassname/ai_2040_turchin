@@ -115,6 +115,26 @@ def _cog_loss_series(econ: dict, key: str, max_yr: int = 2035) -> tuple[np.ndarr
     return np.array(yrs), loss_pct
 
 
+def _timing_range(values: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Shift adoption by ±1 year within each path, retaining the observed starting point."""
+    delayed = np.r_[values[0], values[:-1]]
+    earlier = np.r_[values[0], values[2:], values[-1]]
+    paths = np.stack([delayed, values, earlier])
+    return paths.min(axis=0), paths.max(axis=0)
+
+
+def _timing_bands(ax: plt.Axes, paths: list[tuple]) -> None:
+    for years, values, color in paths:
+        ax.fill_between(years, *_timing_range(values), color=color, alpha=0.065, lw=0, zorder=2)
+    ax.text(0, -0.18, "Shading: adoption one year earlier or later, within the years shown.",
+            transform=ax.transAxes, fontsize=8.8, color="#555555")
+
+
+def _overview_limits(today: float, top: float) -> tuple[float, float]:
+    # Place the US 2025 reference one sixth of the way up every linear axis.
+    return today - (top - today) / 5, top
+
+
 def _save_with_thumb(fig: plt.Figure, out_png: Path, thumb_png: Path) -> None:
     assert_no_clip(fig)
     out_png.parent.mkdir(parents=True, exist_ok=True)
@@ -147,7 +167,7 @@ def make_small_multiples_figure(
     thumb_png: Path,
 ) -> None:
     """Tufte 3-panel small-multiple overview: identical 2025-2035 x-axes, UP = WORSE, matching colors."""
-    fig, axes = plt.subplots(1, 3, figsize=(12.2, 4.7), dpi=200)
+    fig, axes = plt.subplots(1, 3, figsize=(12.2, 5.4), dpi=200)
     fig.patch.set_facecolor("#ffffff")
 
     yrs_s = np.arange(2025, 2036)
@@ -157,30 +177,27 @@ def make_small_multiples_figure(
     # Panel 1: Turchin PSI (LINEAR 0x-6.5x matching Panels 2 & 3; US no dividend climbs off-top to 21x)
     ax0 = axes[0]
     _style_axis(ax0)
-    ax0.axhline(1.0, color="#c8c8c8", lw=0.9, zorder=1)
-    ax0.text(2034.85, 1.07, "Today (2025)", color="#737373", fontsize=7.8, va="bottom", ha="right")
+    ax0.text(2034.85, 1.07, "US 2025", color="#555555", fontsize=7.8, va="bottom", ha="right")
     ax0.axhline(us_era_x[2020], color="#dcdcdc", ls=":", lw=0.9, zorder=1)
     ax0.text(2025.15, us_era_x[2020] - 0.14, "US 2020", color="#737373", fontsize=7.8, va="top")
 
-    for key, col, lw, ls, alpha_band in [
-        ("baseline_no_ai", C_GREY, 1.6, "--", 0.0),
-        ("plan_a_resource_exporter", C_AUS, 2.0, (0, (3.5, 1.8)), 0.08),
-        ("plan_a_us_no_reform", C_NORF, 2.2, "-", 0.08),
-        ("plan_a_row_aid_only", C_ROW, 2.2, "-", 0.10),
-        ("plan_d_race_us", C_RACE, 2.1, "-", 0.11),
-        ("plan_a_us_total", C_PLANA, 2.5, "-", 0.12),
+    for key, col, lw, ls in [
+        ("plan_s_shutdown_us", C_GREY, 1.6, "--"),
+        ("plan_a_resource_exporter", C_AUS, 2.0, (0, (3.5, 1.8))),
+        ("plan_a_us_no_reform", C_NORF, 2.2, "-"),
+        ("plan_a_row_aid_only", C_ROW, 2.2, "-"),
+        ("plan_d_race_us", C_RACE, 2.1, "-"),
+        ("plan_a_us_total", C_PLANA, 2.5, "-"),
     ]:
-        yr, c, lo, hi = _full_range_ratio(runs_exact, sens, key)
-        if alpha_band > 0:
-            ax0.fill_between(yr, lo, np.minimum(hi, 6.6), color=col, alpha=alpha_band, lw=0, zorder=2)
+        yr, c, _, _ = _full_range_ratio(runs_exact, sens, key)
         ax0.plot(yr, c, color=col, lw=lw, ls=ls, zorder=4)
         if key == "plan_d_race_us":
             ax0.scatter([yr[-1]], [c[-1]], facecolor="#ffffff", edgecolor=col, s=36, lw=1.8, zorder=6)
         elif key != "plan_a_us_no_reform":
-            ax0.scatter([yr[-1]], [c[-1]], color=col, s=20, zorder=5)
+            ax0.scatter([yr[-1]], [c[-1]], marker="D" if col == C_AUS else "o", color=col, s=20, zorder=5)
 
     ax0.text(2033.75, 6.25, "↑ 21x", color=C_NORF, fontsize=8.6, fontweight="bold", ha="left", va="top")
-    ax0.set_ylim(-0.2, 6.6)
+    ax0.set_ylim(*_overview_limits(1.0, 6.6))
     ax0.set_yticks([0, 2, 4, 6])
     ax0.set_yticklabels(["0x", "2x", "4x", "6x"])
     ax0.spines["left"].set_bounds(0, 6)
@@ -190,7 +207,6 @@ def make_small_multiples_figure(
     # Panel 2: Campante & Chor educated wage-advantage loss
     ax1 = axes[1]
     _style_axis(ax1)
-    ax1.axhline(0.0, color="#c8c8c8", lw=0.9, zorder=1)
     ax1.axhline(US_1970S_GLUT_LOSS_PCT, color="#dcdcdc", ls=":", lw=0.9, zorder=1)
     ax1.text(2034.85, US_1970S_GLUT_LOSS_PCT + 1.8, "1970s glut", color="#737373", fontsize=7.8, va="bottom", ha="right")
     ax1.axhline(us_parity_loss, color="#dcdcdc", ls=":", lw=0.9, zorder=1)
@@ -202,12 +218,11 @@ def make_small_multiples_figure(
     ax1.plot(yrs_s, loss_s, color=C_GREY, lw=1.6, ls="--", zorder=3)
     ax1.plot(yr_pa, loss_pa, color=C_PLANA, lw=3.0, zorder=4)
     ax1.plot(yr_rw, loss_rw, color=C_ROW, lw=2.3, zorder=5)
-    ax1.plot(yr_rw, loss_rw, color=C_AUS, lw=1.7, ls=(0, (3.5, 1.8)), zorder=6)
     ax1.plot(yr_d, loss_d, color=C_RACE, lw=1.8, zorder=7)
     ax1.scatter([2035, 2035, 2035], [loss_s[-1], loss_pa[-1], loss_rw[-1]], color=[C_GREY, C_PLANA, C_ROW], s=20, zorder=8)
     ax1.scatter([2031], [loss_d[-1]], facecolor="#ffffff", edgecolor=C_RACE, s=36, lw=1.8, zorder=8)
 
-    ax1.set_ylim(-4, 105)
+    ax1.set_ylim(*_overview_limits(0, 105))
     ax1.set_yticks([0, 25, 50, 75, 100])
     ax1.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
     ax1.spines["left"].set_bounds(0, 100)
@@ -217,8 +232,6 @@ def make_small_multiples_figure(
     # Panel 3: Rentier State non-human share of GDP
     ax2 = axes[2]
     _style_axis(ax2)
-    ax2.axhline(44.2, color="#c8c8c8", lw=0.9, zorder=1)
-    ax2.text(2025.15, 38.6, "Today (US/AU)", color="#737373", fontsize=7.8, va="top")
     for pct, lbl, dy in [(54.2, "Norway", 1.3), (72.5, "Qatar", 1.3), (90.3, "Venezuela", 1.3)]:
         ax2.axhline(pct, color="#dcdcdc", ls=":", lw=0.9, zorder=1)
         ax2.text(2025.15, pct + dy, lbl, color="#737373", fontsize=7.8, va="bottom")
@@ -230,19 +243,19 @@ def make_small_multiples_figure(
     ax2.plot(yrs_s, nonhum_s, color=C_GREY, lw=1.6, ls="--", zorder=3)
     ax2.plot(yr_hus, 100.0 - val_hus, color=C_PLANA, lw=3.0, zorder=4)
     ax2.plot(yr_hrw, 100.0 - val_hrw, color=C_ROW, lw=2.3, zorder=5)
-    ax2.plot(yr_hrw, 100.0 - val_hrw, color=C_AUS, lw=1.7, ls=(0, (3.5, 1.8)), zorder=6)
     ax2.plot(yr_hd[m_d], 100.0 - val_hd[m_d], color=C_RACE, lw=1.8, zorder=7)
     ax2.scatter([2035, 2035, 2035], [nonhum_s[-1], 100.0 - val_hus[-1], 100.0 - val_hrw[-1]], color=[C_GREY, C_PLANA, C_ROW], s=20, zorder=8)
     ax2.scatter([2032], [100.0 - val_hd[m_d][-1]], facecolor="#ffffff", edgecolor=C_RACE, s=36, lw=1.8, zorder=8)
 
-    ax2.set_ylim(34, 105)
+    ax2.set_ylim(*_overview_limits(100.0 - val_hus[0], 105))
     ax2.set_yticks([40, 60, 80, 100])
     ax2.set_yticklabels(["40%", "60%", "80%", "100%"])
     ax2.spines["left"].set_bounds(40, 100)
     ax2.set_title("3. Rentier GDP (Ross 2001)", loc="left", fontsize=10.2, fontweight="bold", pad=8)
     ax2.set_ylabel("Non-human GDP (%, up = worse)", fontsize=9.0, color="#333333")
 
-    for ax in axes:
+    for ax, today in zip(axes, (1, 0, 100 - val_hus[0]), strict=True):
+        ax.axhline(today, color="#a2abb5", lw=1, zorder=1)
         ax.set_xlim(2024.7, 2035.5)
         ax.set_xticks([2025, 2030, 2035])
         ax.spines["bottom"].set_bounds(2025, 2035)
@@ -253,7 +266,7 @@ def make_small_multiples_figure(
         plt.Line2D([0], [0], color=C_RACE, lw=2.4, label="US Race"),
         plt.Line2D([0], [0], color=C_NORF, lw=2.4, label="US no dividend"),
         plt.Line2D([0], [0], color=C_ROW, lw=2.4, label="Non-US (services)"),
-        plt.Line2D([0], [0], color=C_AUS, lw=2.2, ls=(0, (3.5, 1.8)), label="Non-US (resources)"),
+        plt.Line2D([0], [0], color=C_AUS, lw=2.2, ls=(0, (3.5, 1.8)), marker="D", ms=4, label="Non-US (resources)"),
         plt.Line2D([0], [0], color=C_PLANA, lw=2.6, label="US Plan A"),
         plt.Line2D([0], [0], color=C_GREY, lw=1.9, ls="--", label="Plan S pause"),
     ]
@@ -268,7 +281,7 @@ def make_small_multiples_figure(
         columnspacing=1.1,
     )
     fig.suptitle(
-        "Three models side by side: US Plan A splits the models; resource booms cushion debt only",
+        "US Plan A lowers modeled unrest but not pay loss or dependence on non-labour income",
         x=0.055,
         y=0.96,
         ha="left",
@@ -277,7 +290,9 @@ def make_small_multiples_figure(
         color="#111111",
     )
 
-    fig.subplots_adjust(left=0.065, right=0.985, top=0.75, bottom=0.12, wspace=0.31)
+    fig.subplots_adjust(left=0.065, right=0.985, top=0.75, bottom=0.15, wspace=0.31)
+    fig.text(0.065, 0.035, "Panels 2 and 3: both non-US paths share the purple line. Both US Plan A variants share the blue line.",
+             fontsize=9.2, color="#444444")
     _save_with_thumb(fig, out_png, thumb_png)
 
 
@@ -305,17 +320,16 @@ def make_instability_figure(
 
     # Series with crisp 2-3 word direct labels
     specs = [
-        ("baseline_no_ai", C_GREY, 1.8, "--", 0.0, "Plan S pause", 0.06, False),
-        ("plan_a_resource_exporter", C_AUS, 2.2, (0, (3.5, 1.8)), 0.09, "Non-US (resources)", -0.08, True),
-        ("plan_a_row_aid_only", C_ROW, 2.5, "-", 0.11, "Non-US (services)", 0.0, True),
-        ("plan_a_us_total", C_PLANA, 2.6, "-", 0.13, "US Plan A", 0.02, True),
+        ("plan_s_shutdown_us", C_GREY, 1.8, "--", "Plan S pause", 0.06, False),
+        ("plan_a_resource_exporter", C_AUS, 2.2, (0, (3.5, 1.8)), "Non-US (resources)", -0.08, True),
+        ("plan_a_row_aid_only", C_ROW, 2.5, "-", "Non-US (services)", 0.0, True),
+        ("plan_a_us_total", C_PLANA, 2.6, "-", "US Plan A", 0.02, True),
     ]
-    for key, col, lw, ls, alpha_b, lbl, yoff, bold in specs:
+    for key, col, lw, ls, lbl, yoff, bold in specs:
         yr, c, lo, hi = _full_range_ratio(runs_exact, sens, key)
-        if alpha_b > 0:
-            ax.fill_between(yr, lo, np.minimum(hi, 6.5), color=col, alpha=alpha_b, lw=0, zorder=2)
+        ax.fill_between(yr, lo, hi, color=col, alpha=0.05, lw=0, zorder=2)
         ax.plot(yr, c, color=col, lw=lw, ls=ls, zorder=4)
-        ax.scatter([yr[-1]], [c[-1]], color=col, s=26, zorder=5)
+        ax.scatter([yr[-1]], [c[-1]], marker="D" if col == C_AUS else "o", color=col, s=26, zorder=5)
         val_s = f"{c[-1]:.2f}x" if c[-1] < 1 else f"{c[-1]:.1f}x"
         ax.text(
             2035.3,
@@ -329,7 +343,7 @@ def make_instability_figure(
 
     # US no dividend climbs cleanly off the linear 6.5x cap to 21x in 2035
     y_nr, c_nr, lo_nr, hi_nr = _full_range_ratio(runs_exact, sens, "plan_a_us_no_reform")
-    ax.fill_between(y_nr, lo_nr, np.minimum(hi_nr, 6.5), color=C_NORF, alpha=0.09, lw=0, zorder=2)
+    ax.fill_between(y_nr, lo_nr, hi_nr, color=C_NORF, alpha=0.05, lw=0, zorder=2)
     ax.plot(y_nr, c_nr, color=C_NORF, lw=2.4, zorder=4)
     ax.annotate(
         "US no dividend · ↑ 21x\n(climbs off scale after 2033)",
@@ -345,7 +359,7 @@ def make_instability_figure(
 
     # US Race (ends 2031 before 2032 model break)
     y_d, c_d, lo_d, hi_d = _full_range_ratio(runs_exact, sens, "plan_d_race_us")
-    ax.fill_between(y_d, lo_d, hi_d, color=C_RACE, alpha=0.14, lw=0, zorder=3)
+    ax.fill_between(y_d, lo_d, hi_d, color=C_RACE, alpha=0.05, lw=0, zorder=2)
     ax.plot(y_d, c_d, color=C_RACE, lw=2.4, zorder=5)
     ax.scatter([y_d[-1]], [c_d[-1]], facecolor="#ffffff", edgecolor=C_RACE, s=48, lw=2.0, zorder=6)
     ax.annotate(
@@ -397,6 +411,8 @@ def make_cognitive_premium_figure(
     yr_pa, loss_pa = _cog_loss_series(econ, "plan_a_us", 2035)
     yr_rw, loss_rw = _cog_loss_series(econ, "plan_a_row", 2035)
     yr_d, loss_d = _cog_loss_series(econ, "default_world_us", 2031)
+    _timing_bands(ax, [(yrs_s, loss_s, C_GREY), (yr_pa, loss_pa, C_PLANA),
+                       (yr_rw, loss_rw, C_ROW), (yr_d, loss_d, C_RACE)])
 
     ax.plot(yrs_s, loss_s, color=C_GREY, lw=1.8, ls="--", zorder=3)
     ax.scatter([2035], [loss_s[-1]], color=C_GREY, s=22, zorder=4)
@@ -406,12 +422,10 @@ def make_cognitive_premium_figure(
     ax.scatter([2035], [loss_pa[-1]], color=C_PLANA, s=28, zorder=6)
     ax.text(2035.3, loss_pa[-1], "US Plan A · 51%\n(61% peak)", color=C_PLANA, fontsize=9.8, fontweight="bold", va="center")
 
-    # Both Non-US groups share cognitive wage drop (solid purple + dashed teal overlay)
     ax.plot(yr_rw, loss_rw, color=C_ROW, lw=2.8, zorder=5)
-    ax.plot(yr_rw, loss_rw, color=C_AUS, lw=1.9, ls=(0, (5, 2.5)), zorder=6)
     ax.scatter([2035], [loss_rw[-1]], color=C_ROW, s=28, zorder=7)
-    ax.text(2035.3, loss_rw[-1] + 2.5, "Non-US (services) · 91%", color=C_ROW, fontsize=9.8, fontweight="bold", va="center")
-    ax.text(2035.3, loss_rw[-1] - 4.2, "Non-US (resources) · 91%", color=C_AUS, fontsize=9.4, fontweight="bold", va="center")
+    ax.text(2035.3, loss_rw[-1], f"Non-US · {loss_rw[-1]:.0f}%\n(services & resources)",
+            color=C_ROW, fontsize=9.8, fontweight="bold", va="center")
 
     ax.plot(yr_d, loss_d, color=C_RACE, lw=1.9, zorder=7)
     ax.scatter([2031], [loss_d[-1]], facecolor="#ffffff", edgecolor=C_RACE, s=48, lw=2.0, zorder=8)
@@ -439,7 +453,7 @@ def make_cognitive_premium_figure(
     ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2039.8 - 2024.7))
     ax.set_title("2. Educated pay loss: Campante & Chor (2014)", loc="left", fontsize=12.2, fontweight="bold", color="#111111", pad=12)
 
-    fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
+    fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.18)
     _save_with_thumb(fig, out_png, thumb_png)
 
 
@@ -478,11 +492,12 @@ def make_leverage_figure(
     ax.text(2035.3, nonhum_s[-1], f"Plan S pause · {nonhum_s[-1]:.0f}%", color=C_GREY, fontsize=9.8, va="center")
 
     nonhum_rw = 100.0 - val_hrw
+    _timing_bands(ax, [(yrs_s, nonhum_s, C_GREY), (yr_hus, 100 - val_hus, C_PLANA),
+                       (yr_hrw, nonhum_rw, C_ROW), (yr_hd[m_d], 100 - val_hd[m_d], C_RACE)])
     ax.plot(yr_hrw, nonhum_rw, color=C_ROW, lw=2.8, zorder=5)
-    ax.plot(yr_hrw, nonhum_rw, color=C_AUS, lw=1.9, ls=(0, (5, 2.5)), zorder=6)
     ax.scatter([2035], [nonhum_rw[-1]], color=C_ROW, s=28, zorder=7)
-    ax.text(2035.3, nonhum_rw[-1] + 2.0, f"Non-US (services) · {nonhum_rw[-1]:.0f}%", color=C_ROW, fontsize=9.8, fontweight="bold", va="center")
-    ax.text(2035.3, nonhum_rw[-1] - 2.8, f"Non-US (resources) · {nonhum_rw[-1]:.0f}%", color=C_AUS, fontsize=9.4, fontweight="bold", va="center")
+    ax.text(2035.3, nonhum_rw[-1], f"Non-US · {nonhum_rw[-1]:.0f}%\n(services & resources)",
+            color=C_ROW, fontsize=9.8, fontweight="bold", va="center")
 
     nonhum_us = 100.0 - val_hus
     ax.plot(yr_hus, nonhum_us, color=C_PLANA, lw=3.4, zorder=4)
@@ -516,7 +531,7 @@ def make_leverage_figure(
     ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2039.8 - 2024.7))
     ax.set_title("3. Rentier GDP share: Ross (2001)", loc="left", fontsize=12.2, fontweight="bold", color="#111111", pad=12)
 
-    fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
+    fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.18)
     _save_with_thumb(fig, out_png, thumb_png)
 
 
@@ -621,7 +636,7 @@ def export_chart_json(
             pack_psi("plan_a_us_no_reform", "us_no_div", "US no dividend", C_NORF),
             pack_psi("plan_a_row_aid_only", "non_us_services", "Non-US (services)", C_ROW),
             pack_psi("plan_d_race_us", "us_race", "US Race", C_RACE),
-            pack_psi("baseline_no_ai", "plan_s", "Plan S pause", C_GREY, "dash"),
+            pack_psi("plan_s_shutdown_us", "plan_s", "Plan S pause", C_GREY, "dash"),
             pack_psi("plan_a_resource_exporter", "non_us_resources", "Non-US (resources)", C_AUS, "dash"),
             pack_psi("plan_a_us_total", "us_plan_a", "US Plan A", C_PLANA),
         ],
@@ -643,6 +658,14 @@ def export_chart_json(
         ],
         "table_rows": table_rows,
     }
+
+    payload["overview_limits"] = [
+        _overview_limits(1.0, 6.6), _overview_limits(0, 105), _overview_limits(100 - val_hus[0], 105),
+    ]
+    for model, metric in [("campante_chor", "loss_pct"), ("rentier", "nonhuman_pct")]:
+        for series in payload[model]:
+            low, high = _timing_range(np.array(series[metric]))
+            series.update(low=low.tolist(), high=high.tolist())
 
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
