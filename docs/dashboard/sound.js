@@ -1,9 +1,9 @@
-// Original 12-bar bubblegum loop. One sample clock for playback and export.
-export const rate = 44100, seconds = 22, beats = 48
+// Original bubblegum loop at 178 BPM, the tempo the 3D dance was captured at. One sample clock for playback and export.
+export const rate = 44100, seconds = 22, beats = seconds * 178 / 60
 
 export function score() {
   const out = new Float32Array(rate * seconds)
-  const beat = seconds / beats, tau = 2 * Math.PI
+  const beat = 60 / 178, tau = 2 * Math.PI
   const sine = x => Math.sin(tau * x)
   let seed = 79
   const noise = () => ((seed = seed * 16807 % 2147483647) / 1073741824 - 1)
@@ -25,7 +25,7 @@ export function score() {
   const chords = [[41, 69, 72, 76], [43, 67, 71, 74], [40, 67, 71, 76], [45, 69, 72, 76]]
   const tune = [[81, 79, 76, 0, 72, 76, 81, 0], [83, 0, 79, 74, 0, 74, 76, 79],
     [76, 0, 83, 84, 83, 79, 76, 0], [81, 79, 76, 72, 0, 76, 79, 0]]
-  for (let b = 0; b < beats; b++) {
+  for (let b = 0; b < Math.floor(beats); b++) {
     const bar = Math.floor(b / 4) % 4, [root, ...chord] = chords[bar]
     add(b, .8, .42, t => sine(52 * t + 2.6 * (1 - Math.exp(-42 * t))) * Math.exp(-14 * t))
     if (b % 2) add(b, .42, .21, t => (noise() + .36 * sine(180 * t)) * Math.exp(-23 * t))
@@ -35,7 +35,7 @@ export function score() {
     for (let i = 0; i < 2; i++) {
       const n = tune[bar][2 * (b % 4) + i]
       if (n) note(b + i / 2, n - (b >= 16 && b < 32 ? 12 : 0), .49, .159)
-      if (b >= 32) note(b + .25 + i / 2, chord[(b + i) % 3] + 12, .22, .065)
+      if (b >= 32 && b < 56) note(b + .25 + i / 2, chord[(b + i) % 3] + 12, .22, .065)
     }
   }
   return out

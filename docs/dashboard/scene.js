@@ -29,6 +29,7 @@ const cues = {
     [10.5, 'ECONOMY', 'State checks now 90% of typical income'],
     [11, 'ECONOMY', 'State now pays out 90% of US GDP'],
     [12, 'JOBS', 'One in five US adults still works'],
+    [13.2, 'ECONOMY', 'US workers’ share of GDP now below Venezuela’s'],
     [13, 'SCIENCE', 'AI alignment is now a science'],
     [14.5, 'JOBS', 'One in eight US adults still works'],
     [15, 'BREAKING', 'Pause ends: torch passes to AIs'],
@@ -83,11 +84,11 @@ export function dashboard(c, data, econ, site) {
   }
   function incomeMix(left,abroad,metric) {
     const cash=v=>v<1000?'$'+Math.round(v):v<1e6?'$'+(v/1000).toFixed(v<20000?1:0)+'k':'$'+(v/1e6).toFixed(1)+'M'
-    text('Adult / yr',left,601,15,grey,'left',false,54)
+    text('Per adult',left,601,15,grey,'left',false,54)
     text('Earned',left+109,601,15,ink,'right',false,48)
     text('From state',left+185,601,16,transfer,'right',false,72)
     const cases=abroad ? [['Full','row_typical_pay','row_dividend'],['Aid only','row_typical_pay','row_aid']]
-                       : [['US','typical_pay','dividend'],['RoW aid','row_typical_pay','row_aid']]
+                       : [['US','typical_pay','dividend'],['Non-US aid','row_typical_pay','row_aid']]
     for(const [i,[name,payKey,cashKey]] of cases.entries()){
       const y=623+i*29, pay=metric(payKey), payout=metric(cashKey)
       text(name,left,y,15,grey,'left',false,52)
@@ -127,7 +128,7 @@ export function dashboard(c, data, econ, site) {
       ['capital','Other owners','#62695f',metric('capital')*kept],
     ]
     // Who decides where each dollar goes: workers, the state (handouts) or owners (selectorate view).
-    text('Who controls '+(cut==='R'?'RoW':'US')+' GDP',left,375,19,ink,'left',false,185)
+    text('Who controls '+(cut==='R'?'non-US':'US')+' GDP',left,375,19,ink,'left',false,185)
     text('$'+amount(gdp)+'T · '+growth.toFixed(growth<100?1:0)+'× 2025',left,396,16,grey,'left',false,120)
     text('■ = 1%',left+185,396,16,grey,'right',false,70)
     // Largest-remainder rounding keeps exactly 100 squares.
@@ -238,7 +239,7 @@ export function dashboard(c, data, econ, site) {
     text('AI 2040',382,33,20,paper)
     text(race ? 'Plan D · Race' : abroad ? 'Plan A · Rest of world' : 'Plan A · US dividend',382,56,16,paper,'left',false,151)
     rect(550,17,158,42,paper)
-    text(broken ? 'DEC 2032' : date,629,47,25,accent,'center',true)
+    text(broken ? 'LAST: 2032' : date,629,47,broken?22:25,accent,'center',true)
     text('Pressure for unrest',25,106,23,accent)
     text('Turchin PSI  /  2025 = 1×',492,105,16,grey,'right',false,224)
     for (const v of [0,1,3,6]) {
@@ -277,7 +278,7 @@ export function dashboard(c, data, econ, site) {
         text('~'+multiple(trend),525,168,42,red)
       } else readPSI(126,year>6 ? 'US · 2031' : 'United States',psi,false)
       const participation=metric('participation')
-      heading('work','US participation',525,211,180)
+      heading('work','Adults with a job',525,211,180)
       text(participation.toFixed(1)+'%',525,250,37,accent)
       participationIcons(participation,accent)
     } else {
@@ -290,7 +291,7 @@ export function dashboard(c, data, econ, site) {
       for(const [i,[name,value,color,dashed]] of [
         ['US with dividend',psi,pressureColor(psi),false],
         ['US if dividend stops',sample(noDiv,year),'#7a1022',false],
-        ['RoW · aid only',sample(outside.central,year),red,true],
+        ['Non-US · aid only',sample(outside.central,year),red,true],
       ].entries()){
         line([[527,101+66*i],[550,101+66*i]],color,4,dashed)
         text(name,560,107+66*i,16,ink,'left',false,147)
@@ -331,7 +332,7 @@ export function dashboard(c, data, econ, site) {
     const local=key=>metric(prefix+key)
     outputShares(left,cut,local,local('trillion')/rows[0][prefix+'trillion'])
     if (!race) incomeMix(left,abroad,metric)
-    const regions=[['US',pct,'us'],['RoW',rowPct,'row']]
+    const regions=[['US',pct,'us'],['Non-US',rowPct,'row']]
     if(abroad)regions.reverse()
     for(const [i,[name,share,cue]] of regions.entries()){
       const top=375+115*i, color=share<50?red:ink
@@ -348,7 +349,7 @@ export function dashboard(c, data, econ, site) {
     }
     text('Labour share today (ILO)',right,596,16,grey,'left',false,166)
     for (const [i,name,code] of [[0,'Australia','AUS'],[1,'Qatar','QAT'],[2,'Venezuela','VEN']]) {
-      const v=benchmark(code), color = regions[0][1]<v ? red : grey
+      const v=benchmark(code), color = code!=='AUS' && regions[0][1]<v ? red : grey
       text(name,right,617+i*21,16,color)
       text(v.toFixed(1)+'%',right+166,617+i*21,17,color,'right',true)
     }

@@ -25,7 +25,7 @@ try {
 }
 showMusic()
 const clock = new AudioContext()
-let source, buffer, start, request, samples, localTrack, localDance, tiles, localRig, renderRig, travel
+let source, buffer, start, request, samples, localDance, tiles, localRig, renderRig, travel
 const sheet = new Image()
 const cast = $('#dance'), hermes = new Image()
 hermes.src = 'hermes.png'
@@ -34,7 +34,6 @@ const get = async url => {
   const response = await fetch(url)
   if (!response.ok) throw Error(`${response.status}: ${url}`)
   if (url === 'economy.json') {
-    localTrack = response.headers.get('X-Local-Track')
     localDance = response.headers.get('X-Local-Dance')
     localRig = response.headers.get('X-Local-VRM')
   }
@@ -43,29 +42,25 @@ const get = async url => {
 const draw = await Promise.all([get('../data/chart_data.json'), get('economy.json')])
   .then(([data, econ]) => dashboard(ctx, data, econ, $('#site').href.slice(8,-1)))
   .catch(err => { $('#status').textContent = err.message; throw err })
-if (localTrack) {
-  const track = await fetch(localTrack)
-  buffer = await clock.decodeAudioData(await track.arrayBuffer())
-}
 if (localDance) {
   cast.add(new Option('Chika', 'chika'))
 }
-if (localRig) cast.add(new Option('Claudia 3D + Hermes', 'vrm'), 0)
-cast.value = params.get('dancer') || ''
-if (!cast.value) cast.value = localRig ? 'vrm' : 'claudia'
+cast.add(new Option('Claudia 3D + Hermes', 'vrm'), 0)
+cast.value = params.get('dancer') || 'vrm'
 async function loadCast() {
   if (cast.value === 'vrm' && !renderRig) {
     const status = $('#status')
     status.hidden = false
     status.textContent = 'Loading Claudia 3D…'
     try {
-      if (localRig === 'cached' && !params.has('hd') && !params.has('live')) {
+      // Baked frames ship with the site; the live rig needs the local model and is used for HD export.
+      if (!localRig || !(params.has('hd') || params.has('live'))) {
         // The race costume differs, so each path has its own baked sheet.
         const baked = {}
         for (const path of ['slow', 'race']) {
           const sprites = new Image()
-          sprites.src = `dance-${path}.webp`
-          const [positions] = await Promise.all([get(`dance-${path}.json`), sprites.decode()])
+          sprites.src = `vrm/dance-${path}.webp`
+          const [positions] = await Promise.all([get(`vrm/dance-${path}.json`), sprites.decode()])
           if (positions.length !== frames) throw Error('Incomplete 3D dance')
           baked[path] = [sprites, positions]
         }
@@ -95,7 +90,7 @@ async function loadCast() {
 }
 $('#status').hidden = true
 await loadCast()
-const danceBeats = localTrack ? seconds * 178 / 60 : beats
+const danceBeats = beats
 
 function drawClip() {
   if (cast.value === 'vrm') return renderRig?.(ctx, frame, cut === 'D')

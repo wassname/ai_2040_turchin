@@ -6,10 +6,9 @@
 
 `just run` refreshes the tracked dashboard data with --data-only.
 Use --vrm, --claudia or --original for separate cuts in outputs/dashboard/watch.
-Claudia 3D is the default when installed locally. Use --chika for the keyed overlay.
-Run --bake-vrm after changing the local 3D costume or choreography.
-Chrome and FFmpeg render all three views by default. An optional 22 s local track at
-outputs/dashboard/dance.wav replaces the built-in loop for preview and export.
+Claudia 3D plays from the baked frames in docs/dashboard/vrm/. Use --chika for the keyed overlay.
+Run --bake-vrm (needs the local rig in outputs/dashboard/watch/vrm) after changing the costume or choreography.
+Chrome and FFmpeg render all three views by default, with the built-in 178 BPM track.
 Run with --key slop/chikaYo.mp4 once to prepare the optional local overlay.
 """
 
@@ -31,14 +30,14 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / 'docs'
 OUT = ROOT / 'outputs/dashboard'
-TRACK = OUT / 'dance.wav'
 SHEET = OUT / 'overlay.webp'
 INDEX = OUT / 'overlay.json'
 VRM = OUT / 'watch/vrm'
 VRM_ASSETS = ('motion.json', 'sample.vrm', 'lib/three.module.js', 'lib/three.core.js',
               'lib/three-vrm.js', 'lib/GLTFLoader.js', 'utils/BufferGeometryUtils.js', 'utils/SkeletonUtils.js')
-VRM_READY = TRACK.exists() and all((VRM / name).is_file() for name in VRM_ASSETS)
-BAKED = [VRM / f'dance-{path}.{ext}' for path in ('slow', 'race') for ext in ('webp', 'json')]
+VRM_READY = all((VRM / name).is_file() for name in VRM_ASSETS)
+# Baked 3D frames are tracked in docs so GitHub Pages can play them without the rig.
+BAKED = DOCS / 'dashboard/vrm'
 
 
 def key_dance(source):
@@ -82,7 +81,7 @@ def bake_vrm(browser, url):
 
 def bake_path(browser, url, path):
     # Crop each transparent frame before packing to keep the decoded sheet small.
-    cache, positions = VRM / f'dance-{path}.webp', VRM / f'dance-{path}.json'
+    cache, positions = BAKED / f'dance-{path}.webp', BAKED / f'dance-{path}.json'
     page = browser.new_page()
     page.goto(f'{url}/dashboard/?paused&dancer=none')
     page.wait_for_function('!!window.movie')
@@ -124,21 +123,17 @@ def bake_path(browser, url, path):
 
 class Preview(SimpleHTTPRequestHandler):
     def end_headers(self):
-        if TRACK.exists():
-            self.send_header('X-Local-Track', 'dance.wav')
         if INDEX.exists() and SHEET.exists():
             self.send_header('X-Local-Dance', 'overlay.json')
         if VRM_READY:
-            sources = [VRM / 'motion.json', VRM / 'sample.vrm', *(DOCS / 'dashboard/vrm').glob('*.js')]
-            cached = all(b.exists() for b in BAKED) and all(p.stat().st_mtime <= b.stat().st_mtime for p in sources for b in BAKED)
-            self.send_header('X-Local-VRM', 'cached' if cached else 'live')
+            self.send_header('X-Local-VRM', 'live')
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()
 
     def translate_path(self, path):
         if path.startswith('/dashboard/vrm/') and (name := path.removeprefix('/dashboard/vrm/')) in VRM_ASSETS:
             return str(VRM / name)
-        for file in (TRACK, SHEET, INDEX, *BAKED):
+        for file in (SHEET, INDEX):
             if path == f'/dashboard/{file.name}':
                 return str(file)
         return super().translate_path(path)
@@ -197,19 +192,16 @@ def render(browser, url, cut, dancer):
     page = browser.new_page(viewport={'width': 730, 'height': 720})
     page.on('pageerror', lambda error: print(error, flush=True))
     if not dancer:
-        dancer = 'vrm' if VRM_READY else 'claudia'
-    hd = '&hd' if dancer in ('claudia', 'vrm') else ''
+        dancer = 'vrm'
+    hd = '&hd' if dancer == 'claudia' or (dancer == 'vrm' and VRM_READY) else ''
     page.goto(f'{url}/dashboard/?cut={cut}&paused&dancer={dancer}{hd}')
     page.wait_for_function('window.movie !== undefined', timeout=8000)
     if page.locator('#dance').input_value() != dancer:
         raise RuntimeError(f'Could not load {dancer}: {page.locator("#status").text_content()}')
     frames, fps = page.evaluate('[movie.frames, movie.fps]')
-    if TRACK.exists():
-        audio_args = ['-i', str(TRACK)]
-    else:
-        audio = OUT / 'dance.f32'
-        audio.write_bytes(base64.b64decode(page.evaluate('movie.audio()')))
-        audio_args = ['-f', 'f32le', '-ar', '44100', '-ac', '1', '-i', str(audio)]
+    audio = OUT / 'dance.f32'
+    audio.write_bytes(base64.b64decode(page.evaluate('movie.audio()')))
+    audio_args = ['-f', 'f32le', '-ar', '44100', '-ac', '1', '-i', str(audio)]
     target = OUT / f'instability-2040-{cut}.mp4'
     if dancer != 'chika':
         target = OUT / 'watch' / f'{dancer}-{cut.lower()}.mp4'
