@@ -154,12 +154,13 @@ def make_small_multiples_figure(
     loss_s = np.interp(yrs_s, [2025, 2029, 2035], [0.0, 22.5, 22.5])
     nonhum_s = 100.0 - np.interp(yrs_s, [2025, 2029, 2035], [54.4, 51.2, 45.5])
 
-    # Panel 1: Turchin PSI (LINEAR scale 0x-6.5x to match linear Panels 2 & 3; US no dividend climbs off-top to 21x)
+    # Panel 1: Turchin PSI (LINEAR 0x-6.5x matching Panels 2 & 3; US no dividend climbs off-top to 21x)
     ax0 = axes[0]
     _style_axis(ax0)
-    ax0.axhline(1.0, color="#d0d0d0", lw=0.8, zorder=1)
+    ax0.axhline(1.0, color="#c8c8c8", lw=0.9, zorder=1)
+    ax0.text(2034.85, 1.07, "Today (2025)", color="#737373", fontsize=7.8, va="bottom", ha="right")
     ax0.axhline(us_era_x[2020], color="#dcdcdc", ls=":", lw=0.9, zorder=1)
-    ax0.text(2025.15, us_era_x[2020] - 0.14, "US 2020", color="#737373", fontsize=8.0, va="top")
+    ax0.text(2025.15, us_era_x[2020] - 0.14, "US 2020", color="#737373", fontsize=7.8, va="top")
 
     for key, col, lw, ls, alpha_band in [
         ("baseline_no_ai", C_GREY, 1.6, "--", 0.0),
@@ -183,16 +184,17 @@ def make_small_multiples_figure(
     ax0.set_yticks([0, 2, 4, 6])
     ax0.set_yticklabels(["0x", "2x", "4x", "6x"])
     ax0.spines["left"].set_bounds(0, 6)
-    ax0.set_title("1. Turchin unrest", loc="left", fontsize=10.6, fontweight="bold", pad=8)
+    ax0.set_title("1. Unrest (Turchin 2020)", loc="left", fontsize=10.2, fontweight="bold", pad=8)
     ax0.set_ylabel("Multiple of 2025 (up = worse)", fontsize=9.0, color="#333333")
 
     # Panel 2: Campante & Chor educated wage-advantage loss
     ax1 = axes[1]
     _style_axis(ax1)
+    ax1.axhline(0.0, color="#c8c8c8", lw=0.9, zorder=1)
     ax1.axhline(US_1970S_GLUT_LOSS_PCT, color="#dcdcdc", ls=":", lw=0.9, zorder=1)
-    ax1.text(2034.85, US_1970S_GLUT_LOSS_PCT + 1.8, "1970s glut", color="#737373", fontsize=8.0, va="bottom", ha="right")
+    ax1.text(2034.85, US_1970S_GLUT_LOSS_PCT + 1.8, "1970s glut", color="#737373", fontsize=7.8, va="bottom", ha="right")
     ax1.axhline(us_parity_loss, color="#dcdcdc", ls=":", lw=0.9, zorder=1)
-    ax1.text(2025.15, us_parity_loss + 1.8, "US parity", color="#737373", fontsize=8.0, va="bottom", ha="left")
+    ax1.text(2025.15, us_parity_loss + 1.8, "US parity", color="#737373", fontsize=7.8, va="bottom", ha="left")
 
     yr_pa, loss_pa = _cog_loss_series(econ, "plan_a_us", 2035)
     yr_rw, loss_rw = _cog_loss_series(econ, "plan_a_row", 2035)
@@ -200,7 +202,7 @@ def make_small_multiples_figure(
     ax1.plot(yrs_s, loss_s, color=C_GREY, lw=1.6, ls="--", zorder=3)
     ax1.plot(yr_pa, loss_pa, color=C_PLANA, lw=3.0, zorder=4)
     ax1.plot(yr_rw, loss_rw, color=C_ROW, lw=2.3, zorder=5)
-    ax1.plot(yr_rw, loss_rw, color=C_AUS, lw=1.7, ls=(0, (5, 2.5)), zorder=6)
+    ax1.plot(yr_rw, loss_rw, color=C_AUS, lw=1.7, ls=(0, (3.5, 1.8)), zorder=6)
     ax1.plot(yr_d, loss_d, color=C_RACE, lw=1.8, zorder=7)
     ax1.scatter([2035, 2035, 2035], [loss_s[-1], loss_pa[-1], loss_rw[-1]], color=[C_GREY, C_PLANA, C_ROW], s=20, zorder=8)
     ax1.scatter([2031], [loss_d[-1]], facecolor="#ffffff", edgecolor=C_RACE, s=36, lw=1.8, zorder=8)
@@ -209,15 +211,17 @@ def make_small_multiples_figure(
     ax1.set_yticks([0, 25, 50, 75, 100])
     ax1.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
     ax1.spines["left"].set_bounds(0, 100)
-    ax1.set_title("2. Educated pay loss", loc="left", fontsize=10.6, fontweight="bold", pad=8)
+    ax1.set_title("2. Educated pay (Campante 2014)", loc="left", fontsize=10.2, fontweight="bold", pad=8)
     ax1.set_ylabel("Drop from 2025 ratio (%, up = worse)", fontsize=9.0, color="#333333")
 
     # Panel 3: Rentier State non-human share of GDP
     ax2 = axes[2]
     _style_axis(ax2)
+    ax2.axhline(44.2, color="#c8c8c8", lw=0.9, zorder=1)
+    ax2.text(2025.15, 38.6, "Today (US/AU)", color="#737373", fontsize=7.8, va="top")
     for pct, lbl, dy in [(54.2, "Norway", 1.3), (72.5, "Qatar", 1.3), (90.3, "Venezuela", 1.3)]:
         ax2.axhline(pct, color="#dcdcdc", ls=":", lw=0.9, zorder=1)
-        ax2.text(2025.15, pct + dy, lbl, color="#737373", fontsize=8.0, va="bottom")
+        ax2.text(2025.15, pct + dy, lbl, color="#737373", fontsize=7.8, va="bottom")
 
     yr_hus, val_hus = hum["plan_a_us"]
     yr_hrw, val_hrw = hum["plan_a_row"]
@@ -226,16 +230,16 @@ def make_small_multiples_figure(
     ax2.plot(yrs_s, nonhum_s, color=C_GREY, lw=1.6, ls="--", zorder=3)
     ax2.plot(yr_hus, 100.0 - val_hus, color=C_PLANA, lw=3.0, zorder=4)
     ax2.plot(yr_hrw, 100.0 - val_hrw, color=C_ROW, lw=2.3, zorder=5)
-    ax2.plot(yr_hrw, 100.0 - val_hrw, color=C_AUS, lw=1.7, ls=(0, (5, 2.5)), zorder=6)
+    ax2.plot(yr_hrw, 100.0 - val_hrw, color=C_AUS, lw=1.7, ls=(0, (3.5, 1.8)), zorder=6)
     ax2.plot(yr_hd[m_d], 100.0 - val_hd[m_d], color=C_RACE, lw=1.8, zorder=7)
     ax2.scatter([2035, 2035, 2035], [nonhum_s[-1], 100.0 - val_hus[-1], 100.0 - val_hrw[-1]], color=[C_GREY, C_PLANA, C_ROW], s=20, zorder=8)
     ax2.scatter([2032], [100.0 - val_hd[m_d][-1]], facecolor="#ffffff", edgecolor=C_RACE, s=36, lw=1.8, zorder=8)
 
-    ax2.set_ylim(35, 105)
+    ax2.set_ylim(34, 105)
     ax2.set_yticks([40, 60, 80, 100])
     ax2.set_yticklabels(["40%", "60%", "80%", "100%"])
     ax2.spines["left"].set_bounds(40, 100)
-    ax2.set_title("3. Non-human GDP share", loc="left", fontsize=10.6, fontweight="bold", pad=8)
+    ax2.set_title("3. Rentier GDP (Ross 2001)", loc="left", fontsize=10.2, fontweight="bold", pad=8)
     ax2.set_ylabel("Non-human GDP (%, up = worse)", fontsize=9.0, color="#333333")
 
     for ax in axes:
@@ -366,7 +370,7 @@ def make_instability_figure(
 
     ax.set_ylabel("Multiple of 2025 PSI (linear, up = worse)", fontsize=10.0, color="#222222", labelpad=8)
     ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2040.2 - 2024.7))
-    ax.set_title("1. Turchin: structural unrest pressure", loc="left", fontsize=12.4, fontweight="bold", color="#111111", pad=12)
+    ax.set_title("1. Unrest: Turchin & Korotayev (2020)", loc="left", fontsize=12.2, fontweight="bold", color="#111111", pad=12)
 
     fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
     _save_with_thumb(fig, out_png, thumb_png)
@@ -433,7 +437,7 @@ def make_cognitive_premium_figure(
 
     ax.set_ylabel("Educated wage-advantage loss (%, up = worse)", fontsize=10.0, color="#222222", labelpad=8)
     ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2039.8 - 2024.7))
-    ax.set_title("2. Campante & Chor: educated pay loss", loc="left", fontsize=12.4, fontweight="bold", color="#111111", pad=12)
+    ax.set_title("2. Educated pay loss: Campante & Chor (2014)", loc="left", fontsize=12.2, fontweight="bold", color="#111111", pad=12)
 
     fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
     _save_with_thumb(fig, out_png, thumb_png)
@@ -510,7 +514,7 @@ def make_leverage_figure(
 
     ax.set_ylabel("Non-human GDP share (%, up = worse)", fontsize=10.0, color="#222222", labelpad=8)
     ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2039.8 - 2024.7))
-    ax.set_title("3. Rentier state: non-human share of GDP", loc="left", fontsize=12.4, fontweight="bold", color="#111111", pad=12)
+    ax.set_title("3. Rentier GDP share: Ross (2001)", loc="left", fontsize=12.2, fontweight="bold", color="#111111", pad=12)
 
     fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
     _save_with_thumb(fig, out_png, thumb_png)

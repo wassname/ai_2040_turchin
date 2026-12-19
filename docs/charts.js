@@ -140,9 +140,9 @@
     ];
 
     const annotations = [
-      { xref: "x domain", yref: "paper", x: 0, y: 1.11, text: "<b>1. Turchin unrest</b>", showarrow: false, xanchor: "left", font: { size: 12 } },
-      { xref: "x2 domain", yref: "paper", x: 0, y: 1.11, text: "<b>2. Educated pay loss</b>", showarrow: false, xanchor: "left", font: { size: 12 } },
-      { xref: "x3 domain", yref: "paper", x: 0, y: 1.11, text: "<b>3. Non-human GDP share</b>", showarrow: false, xanchor: "left", font: { size: 12 } },
+      { xref: "x domain", yref: "paper", x: 0, y: 1.11, text: "<b>1. Unrest (Turchin 2020)</b>", showarrow: false, xanchor: "left", font: { size: 11.5 } },
+      { xref: "x2 domain", yref: "paper", x: 0, y: 1.11, text: "<b>2. Educated pay (Campante 2014)</b>", showarrow: false, xanchor: "left", font: { size: 11.5 } },
+      { xref: "x3 domain", yref: "paper", x: 0, y: 1.11, text: "<b>3. Rentier GDP (Ross 2001)</b>", showarrow: false, xanchor: "left", font: { size: 11.5 } },
       { xref: "x", yref: "y", x: 2025.1, y: eras["2020"] - 0.25, text: "US 2020", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#737373" } },
       { xref: "x", yref: "y", x: 2033.7, y: 6.2, text: "<b>↑ 21x</b>", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#b91c1c" } },
       { xref: "x2", yref: "y2", x: 2025.1, y: parity + 4.5, text: "US parity", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#737373" } },

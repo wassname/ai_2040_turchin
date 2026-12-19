@@ -4,7 +4,9 @@
 
 *Interactive HTML site with linked scenario filters, hoverable charts, sortable table, and full BibTeX citations: [wassname.github.io/ai_2040_turchin](https://wassname.github.io/ai_2040_turchin/)*
 
-*AI 2027* ([Kokotajlo *et al.*, 2025](<https://ai-2027.com/>)) by the superforecasters at the AI Futures Project has tracked reality closely so far, so I use their *AI 2040* ([Larsen *et al.*, 2026](<https://ai-2040.com/AI-2040.pdf>)) forecasts here.
+When AI replaces most paid work, what happens to political stability and democratic power? As *The Intelligence Curse* ([Drago and Laine, 2025](<https://intelligence-curse.ai/>)) argues, states funded by AI rents rather than citizen taxes face the same trap as petrostates, where handouts or force can keep streets quiet while ordinary people lose leverage. Naive policies that cut existential risk (`P(doom)`) by concentrating AI inside governments, oligopolies, or emergency agencies can quietly raise authoritarian risk ([`P(Orwell)`](https://wassname.com/agenda-character.html)).
+
+*AI 2027* ([Kokotajlo *et al.*, 2025](<https://ai-2027.com/>)) by the superforecasters at the AI Futures Project has tracked reality closely so far, so I use their *AI 2040* ([Larsen *et al.*, 2026](<https://ai-2040.com/AI-2040.pdf>)) forecasts here to test what published models of political instability predict.
 
 In *AI 2040*, they say:
 
@@ -16,7 +18,7 @@ In *AI 2040*, they say:
 
 How would that look in practice? Would it cause instability?
 
-Let's combine the forecasts from *AI 2027* and *AI 2040* with three published models of political instability and see how it goes. Every chart below runs from 2025 to 2035, points upward for worse outcomes, splits non-US countries into **Non-US (services)** and **Non-US (resources)** (illustrative, e.g. Australia, Canada, Chile), and anchors every axis to real historical eras or countries.
+Since I am Australian and work in the resources sector, I noticed that a big slice of AI buildout spending flows straight to energy and mineral exporters, with global primary energy projected to climb more than eightfold by 2040 in *AI 2040* ([Larsen *et al.*, 2026](<https://ai-2040.com/AI-2040.pdf>)). That means resource-rich countries like Australia (my home) get a real fiscal buffer compared with service-heavy non-hub countries like New Zealand (my birth country). To help policy planners in both countries, I separate non-US countries into **Non-US (resources)** and **Non-US (services)** across all three linear charts below (every chart runs from 2025 to 2035, points upward for worse outcomes, and anchors its scale to real historical eras or countries).
 
 ## Three models side by side
 
@@ -24,11 +26,18 @@ Let's combine the forecasts from *AI 2027* and *AI 2040* with three published mo
 
 All three models agree on the worst paths and the calmest path. **US Race**, **US no dividend**, and **Non-US (services)** climb sharply in every panel, while **Plan S pause** keeps shocks smallest and stays near present-day Norway.
 
-The models split sharply on **US Plan A** (blue): Turchin's model drops downward if compute permits pay down public debt, while educated pay loss and non-human GDP still shoot upward.
+The models split sharply on **US Plan A** (blue), the only path that diverges across panels. In Turchin's equations, huge Citizen's Dividends plus permit-funded debt paydown push street-unrest pressure down to 0.13x, whereas Campante & Chor and Rentier-State Theory look at earned wages and who funds the state, which still collapse even when dividends are generous.
 
-**Resource vs service economies (e.g. Australia):** *AI 2040* projects global energy growing more than eightfold by 2040 alongside heavy demand for iron, copper, lithium, rare earths, uranium, and solar land ([Larsen *et al.*, 2026](<https://ai-2040.com/AI-2040.pdf>)). Separating **Non-US (resources)** (illustrative teal dashed path) shows that an export boom softens debt stress in Model 1 compared with **Non-US (services)**, yet urban white-collar wage inversion (91% loss) and Gulf-style rentier concentration (crossing Norway and Qatar to 77% non-human GDP) still bite.
+## Model assumptions and limits
 
-## 1. Turchin's structural-demographic model
+All models are wrong, and some are useful (George Box). Extrapolating historical political models onto an AI boom requires real liberties, yet an explicit imperfect model still beats guessing with no model at all (which is still a model, just one with hidden assumptions).
+
+- Turchin and Korotayev ([2020](<https://doi.org/10.1371/journal.pone.0237458>)) originally modeled slow shifts of income and power between human workers, rival elites, and state budgets in one economy. Here we treat AI and robot capital as an automated class taking labor's share of output, and we test both dividend and no-dividend cases across wide debt guesses.
+- Campante and Chor ([2014](<https://doi.org/10.1016/j.jce.2014.04.010>)) originally measured educated graduates whose incomes fell below what their schooling predicted (such as pre-2011 Egypt and Tunisia). Here we map that onto *AI 2040*'s drop in cognitive wages relative to manual wages, treating white-collar workers as the educated class losing its return first.
+- Rentier-state theory ([Ross, 2001](<https://doi.org/10.1353/wp.2001.0011>)); ([Morrison, 2009](<https://doi.org/10.1017/S0020818309090043>)); ([Bueno de Mesquita and Smith, 2010](<https://doi.org/10.1111/j.1540-5907.2010.00463.x>)) originally studied petrostates funded by oil wells instead of citizen taxes. Here we treat AI compute permits and booming mineral or energy exports as the same kind of concentrated non-tax rent that erodes taxpayer bargaining power even when handouts keep streets calm.
+- Because *AI 2040* models the Rest of World as one aggregate, the teal Non-US (resources) track (Australia, Canada, Chile) is an illustrative split assuming commodity royalties cushion public debt while urban white-collar wage inversion and rentier concentration still apply.
+
+## 1. Unrest: Turchin & Korotayev (2020)
 
 > "The key output variable in the model is the Political Stress Indicator (PSI or $`\Psi`$), which summarizes the structural-demographic pressures for instability (or, equivalently, the loss of social resilience of the modeled state)."
 >
@@ -38,7 +47,7 @@ Turchin and Korotayev multiply declining worker pay, rising competition among el
 
 <img src="docs/figures/psi_instability.png" data-fig-alt="Linear-scale line chart of Turchin PSI from 2025 to 2035 (up = worse, capped at 6x). US no dividend climbs off scale to 21x, Non-US (services) reaches 5.3x, US Race hits 3.8x in 2031 before breaking in 2032, Plan S pause 2.5x, Non-US (resources) 1.9x, and US Plan A drops to 0.13x if debt drops." alt="Turchin structural unrest pressure from 2025 to 2035 relative to 2025 (linear scale), anchored to US 2010 and 2020." />
 
-## 2. Educated workers losing out (Campante & Chor)
+## 2. Educated pay loss: Campante & Chor (2014)
 
 > "Using the World Values Survey, we find that individuals with higher levels of schooling, but whose income outcomes fall short of that predicted by their biographical characteristics, in turn display a greater propensity to engage in protest activities."
 >
@@ -48,7 +57,7 @@ Survey studies of the Arab Spring and global protests find that bare joblessness
 
 <img src="docs/figures/cognitive_premium.png" data-fig-alt="Line chart of educated wage-advantage loss from 2025 to 2035 (up = worse). US Race reaches 97% in 2031, Non-US services and resources reach 91% in 2035, US Plan A hits 61% peak (51% in 2035), and Plan S pause stays near 22%." alt="Educated wage-advantage loss from 2025 to 2035 with zero debt guesses, anchored to the 1970s US glut (10%) and US parity (45%)." />
 
-## 3. Citizens losing taxpayer power (Rentier-State Theory)
+## 3. Rentier GDP share: Ross (2001)
 
 > "...a 'rentier effect,' which suggests that resource-rich governments use low tax rates and patronage to dampen democratic pressures..."
 >
