@@ -8,7 +8,7 @@
 Use --vrm, --claudia or --original for separate cuts in outputs/dashboard/watch.
 Claudia 3D plays from the baked frames in docs/dashboard/vrm/. Use --chika for the keyed overlay.
 Run --bake-vrm (needs the local rig in outputs/dashboard/watch/vrm) after changing the costume or choreography.
-Chrome and FFmpeg render all three views by default, with docs/dashboard/music.mp3.
+Chrome and FFmpeg render all three views by default, with the built-in 178 BPM track.
 Run with --key slop/chikaYo.mp4 once to prepare the optional local overlay.
 """
 
@@ -191,7 +191,7 @@ def export_economy():
     (DOCS / 'dashboard/economy.json').write_text(json.dumps(cuts, indent=2, allow_nan=False) + '\n')
 
 
-def render(browser, url, cut, dancer, track):
+def render(browser, url, cut, dancer, track=None):
     page = browser.new_page(viewport={'width': 730, 'height': 720})
     page.on('pageerror', lambda error: print(error, flush=True))
     if not dancer:
@@ -202,7 +202,13 @@ def render(browser, url, cut, dancer, track):
     if page.locator('#dance').input_value() != dancer:
         raise RuntimeError(f'Could not load {dancer}: {page.locator("#status").text_content()}')
     frames, fps = page.evaluate('[movie.frames, movie.fps]')
-    audio_args = ['-i', str(track)]
+    if track:
+        # Videos for posting may use a local song; the site itself only ships the built-in loop.
+        audio_args = ['-i', str(track)]
+    else:
+        audio = OUT / 'dance.f32'
+        audio.write_bytes(base64.b64decode(page.evaluate('movie.audio()')))
+        audio_args = ['-f', 'f32le', '-ar', '44100', '-ac', '1', '-i', str(audio)]
     target = OUT / f'instability-2040-{cut}.mp4'
     if dancer != 'chika':
         target = OUT / 'watch' / f'{dancer}-{cut.lower()}.mp4'
@@ -235,7 +241,7 @@ if __name__ == '__main__':
     mode.add_argument('--cut', choices=['A', 'R', 'D'])
     mode.add_argument('--serve', type=int, metavar='PORT')
     mode.add_argument('--key', type=Path, metavar='GREEN_SCREEN')
-    parser.add_argument('--track', type=Path, default=DOCS / 'dashboard/music.mp3', help='audio for exported videos')
+    parser.add_argument('--track', type=Path, help='local audio for exported videos only')
     cast = parser.add_mutually_exclusive_group()
     for name in ['original', 'claudia', 'vrm', 'chika']:
         cast.add_argument(f'--{name}', dest='dancer', action='store_const', const=name)

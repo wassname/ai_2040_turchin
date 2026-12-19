@@ -1,4 +1,4 @@
-import { seconds, beats } from './sound.js'
+import { score, rate, seconds, beats } from './sound.js'
 import { dashboard } from './scene.js'
 
 const $ = selector => document.querySelector(selector)
@@ -25,7 +25,7 @@ try {
 }
 showMusic()
 const clock = new AudioContext()
-let source, buffer, start, request, localDance, tiles, localRig, renderRig, travel
+let source, buffer, start, request, samples, localDance, tiles, localRig, renderRig, travel
 const sheet = new Image()
 const cast = $('#dance'), hermes = new Image()
 hermes.src = 'hermes.png'
@@ -88,7 +88,6 @@ async function loadCast() {
   if (index.frames.length !== seconds * 12) throw Error('Incomplete dance overlay')
   tiles = index
 }
-buffer = await clock.decodeAudioData(await (await fetch('music.mp3')).arrayBuffer())
 $('#status').hidden = true
 await loadCast()
 const danceBeats = beats
@@ -117,6 +116,11 @@ function syncAudio() {
     $('#tap').hidden = false
     clock.resume()
     return
+  }
+  if (!buffer) {
+    samples ??= score()
+    buffer = clock.createBuffer(1, samples.length, rate)
+    buffer.copyToChannel(samples, 0)
   }
   source = clock.createBufferSource()
   source.buffer = buffer
@@ -185,5 +189,12 @@ window.movie = {
     if (playing) play(false)
     paint(i,true)
     return canvas.toDataURL().split(',')[1]
+  },
+  audio() {
+    samples ??= score()
+    const bytes = new Uint8Array(samples.buffer)
+    let s = ''
+    for (let i = 0; i < bytes.length; i += 16384) s += String.fromCharCode(...bytes.subarray(i, i + 16384))
+    return btoa(s)
   },
 }
