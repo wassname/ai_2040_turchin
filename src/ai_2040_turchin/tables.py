@@ -161,6 +161,54 @@ def build_results_markdown(
         disable_numparse=True,
     )
 
+    # Appendix table: separating earned wages (elite crowding de/dt) from handouts (mass income MMP)
+    sep_keys = [
+        "plan_a_us_total",
+        "plan_a_row_full_treaty",
+        "plan_a_resource_exporter",
+        "plan_a_row_aid_only",
+    ]
+    sep_rows = []
+    for k in sep_keys:
+        sc = by_key[k]
+        yr = sc.eval_year
+        ex = runs_exact[k]["central"]
+        st = sens_struct[k]
+        base25 = _val_at(ex["psi"], ex["year"], 2025)
+        orig_x = _val_at(ex["psi"], ex["year"], yr) / base25
+        sep_run = st["separated_elite"]
+        sep_d_run = st["separated_elite_damped"]
+        sep_ff_run = st["separated_elite_fixed_fiscal"]
+        sep_x = _val_at(sep_run["psi"], sep_run["year"], yr) / _val_at(sep_run["psi"], sep_run["year"], 2025)
+        sep_d_x = _val_at(sep_d_run["psi"], sep_d_run["year"], yr) / _val_at(sep_d_run["psi"], sep_d_run["year"], 2025)
+        sep_ff_s = (
+            f"{_val_at(sep_ff_run['psi'], sep_ff_run['year'], yr) / _val_at(sep_ff_run['psi'], sep_ff_run['year'], 2025):.2f}x"
+            if sep_ff_run is not None
+            else "—"
+        )
+        sep_rows.append(
+            [
+                sc.label,
+                f"{orig_x:.2f}x",
+                f"{sep_x:.2f}x",
+                f"{sep_d_x:.2f}x",
+                sep_ff_s,
+            ]
+        )
+    sep_table = tabulate(
+        sep_rows,
+        headers=[
+            "Transfer scenario (2040 vs own 2025)",
+            "Original PSI2020.R↓",
+            "Separated (wages ≠ handouts)↓",
+            "Separated (damped e)↓",
+            "Separated + 2025 debt↓",
+        ],
+        tablefmt="pipe",
+        colalign=("left", "right", "right", "right", "right"),
+        disable_numparse=True,
+    )
+
     # Historical reproduction anchor table
     hist_rows = []
     for yr in [1960, 1970, 1980, 1990, 2000, 2010, 2020]:
@@ -266,6 +314,12 @@ def build_results_markdown(
 {sens_table}
 
 <sub>Table: `2025 fiscal` holds Debt/GDP at 1.22 and Distrust at 0.78 (isolating pure wage/transfer effects). `$37T real debt` holds 2025 US real debt stock ($37.3T) fixed while Explorer GDP grows (`Debt/GDP = $37.3T / Y_t`). Main runs use a typical adult's income: the share of adults in work times the Explorer's physical-worker wage, plus transfers. `Wage-share w` uses the human share of GDP plus transfers instead, which counts the pay of the few remaining (mostly AI-oversight) workers. `Damped e` caps `|de/dt| <= 0.15/yr`. `Frozen e` holds `e` fixed at 2025 (`epsilon = (1 - 0.5*w)/e` still varies with `w`).</sub>
+
+## Appendix sensitivity: Turchin with wages and handouts separated
+
+*Modifies one line of `PSI2020.R`: mass living standards (`MMP = 1/w_total * U * A20`) and post-transfer elite surplus (`1 - 0.5 * w_total`) still include dividends and aid, while elite aspirant crowding (`de/dt = 0.1 * (1 - w_earned) / w_earned`) is driven by earned wages alone (`src/ai_2040_turchin/turchin.py`, `elite_rel_wage`).*
+
+{sep_table}
 {cog_section}
 ## Historical US PSI reproduction (`PSI2020.R`)
 

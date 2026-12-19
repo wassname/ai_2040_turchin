@@ -390,6 +390,76 @@ def make_instability_figure(
 
     fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
     _save_with_thumb(fig, out_png, thumb_png)
+
+
+def _ratio_from_run(run: dict[str, np.ndarray]) -> tuple[np.ndarray, np.ndarray]:
+    yrs = run["year"]
+    mask = (yrs >= 2025) & (~run["domain_broken"])
+    base_2025 = float(run["psi"][yrs == 2025][0])
+    return yrs[mask], run["psi"][mask] / base_2025
+
+
+def make_turchin_separated_figure(
+    runs_exact: dict,
+    sens: dict,
+    us_era_x: dict[int, float],
+    out_png: Path,
+    thumb_png: Path,
+) -> None:
+    """Appendix chart: Turchin PSI when earned wages drive elite crowding (de/dt) while handouts only calm MMP."""
+    fig, ax = plt.subplots(figsize=(9.8, 5.2), dpi=200)
+    fig.patch.set_facecolor("#ffffff")
+    _style_axis(ax)
+
+    # Same historical landmarks as Figure 1 so readers compare directly
+    ax.axhline(1.0, color="#d0d0d0", lw=0.8, zorder=1)
+    ax.axhline(us_era_x[2020], color="#dcdcdc", ls=":", lw=0.9, zorder=1)
+    ax.text(2025.2, us_era_x[2020] - 0.12, "US 2020 (0.67x)", color="#737373", fontsize=8.4, va="top")
+    ax.axhspan(2.9, 4.3, color="#9ca3af", alpha=0.10, zorder=1)
+    ax.axhline(2.9, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
+    ax.axhline(4.3, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
+    ax.text(2025.2, 4.36, "US 1860 Civil War (2.9x–4.3x)", color="#737373", fontsize=8.3, va="bottom")
+    ax.axhline(2.7, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
+    ax.text(2025.2, 2.58, "England 1640 / France 1789 (~2.7x)", color="#737373", fontsize=8.0, va="top")
+    ax.plot([2032, 2032], [0, 6.2], color="#e5e5e5", ls=":", lw=1.0, zorder=1)
+    ax.text(2032.15, 5.75, "2032 permits", color="#737373", fontsize=8.2, va="bottom", ha="left")
+
+    # Faint dotted original reference for Plan A: US (0.08x) and Non-US full UBI (0.44x)
+    for key, col in [("plan_a_us_total", C_PLANA), ("plan_a_row_full_treaty", "#4d7c0f")]:
+        yr0, c0 = _ratio_from_run(runs_exact[key]["central"])
+        ax.plot(yr0, c0, color=col, lw=1.2, ls=":", alpha=0.45, zorder=2)
+
+    # Separated-elite curves on 0-6.6x linear scale
+    specs = [
+        ("plan_a_us_total", "separated_elite", C_PLANA, 2.5, "-", 0.64, "Plan A: US (debt falls) · 0.64x (orig 0.08x)", True),
+        ("plan_a_row_full_treaty", "separated_elite", "#4d7c0f", 2.3, "-", 6.07, "Plan A: Non-US (full UBI) · 6.1x (orig 0.44x)", True),
+        ("plan_a_resource_exporter", "separated_elite", C_AUS, 2.2, (0, (3.5, 1.8)), 5.35, "Plan A: Non-US (res) · ↑ 37x (orig 7.4x)", False),
+        ("plan_a_us_total", "separated_elite_fixed_fiscal", "#1e3a5f", 2.1, "--", 4.70, "Plan A: US (2025 debt) · ↑ 7.8x (orig 1.0x)", False),
+        ("plan_a_row_aid_only", "separated_elite", C_ROW, 2.4, "-", 6.52, "Plan A: Non-US (svc) · ↑ 83x (orig 12x)", False),
+    ]
+    for key, sname, col, lw, ls, y_lbl, label_text, on_chart in specs:
+        yr, c = _ratio_from_run(sens[key][sname])
+        ax.plot(yr, c, color=col, lw=lw, ls=ls, zorder=4)
+        if on_chart:
+            ax.scatter([yr[-1]], [c[-1]], color=col, s=26, zorder=5)
+            ax.text(2040.35, y_lbl, label_text, color=col, fontsize=8.5, fontweight="bold", va="center")
+        else:
+            ax.text(2040.35, y_lbl, label_text, color=col, fontsize=8.4, fontweight="bold", va="center")
+
+    ax.set_xlim(2024.7, 2050.2)
+    ax.set_ylim(-0.25, 6.65)
+    ax.set_xticks([2025, 2028, 2031, 2034, 2037, 2040])
+    ax.set_yticks([0, 1, 2, 3, 4, 5, 6])
+    ax.set_yticklabels(["0x", "1x", "2x", "3x", "4x", "5x", "6x"])
+    ax.spines["left"].set_bounds(0, 6)
+    ax.spines["bottom"].set_bounds(2025, 2040)
+
+    ax.set_ylabel("Multiple of 2025 PSI (linear, up = worse)", fontsize=10.0, color="#222222", labelpad=8)
+    ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2032.5 - 2024.7) / (2050.2 - 2024.7))
+    ax.set_title("Appendix: Turchin PSI with wages and handouts separated", loc="left", fontsize=12.0, fontweight="bold", color="#111111", pad=12)
+
+    fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
+    _save_with_thumb(fig, out_png, thumb_png)
 def make_cognitive_premium_figure(
     econ: dict,
     us_parity_loss: float,
@@ -738,6 +808,25 @@ def export_chart_json(
             pack_psi("plan_a_resource_exporter", "non_us_resources", "Plan A: Non-US (resources)", C_AUS, "dash"),
             pack_psi("plan_a_us_total", "us_plan_a", "Plan A: US", C_PLANA),
         ],
+        "turchin_separated": [
+            {
+                "id": sid,
+                "name": name,
+                "color": color,
+                "dash": dash,
+                "years": [int(y) for y in _ratio_from_run(sens[key][sname])[0]],
+                "central": [round(float(v), 4) for v in _ratio_from_run(sens[key][sname])[1]],
+                "orig_2040": round(float(_ratio_from_run(runs_exact[key]["central"])[1][-1]), 2),
+                "sep_2040": round(float(_ratio_from_run(sens[key][sname])[1][-1]), 2),
+            }
+            for key, sname, sid, name, color, dash in [
+                ("plan_a_row_aid_only", "separated_elite", "non_us_services", "Plan A: Non-US (services, separated)", C_ROW, "solid"),
+                ("plan_a_resource_exporter", "separated_elite", "non_us_resources", "Plan A: Non-US (resources, separated)", C_AUS, "dash"),
+                ("plan_a_us_total", "separated_elite_fixed_fiscal", "us_plan_a", "Plan A: US (separated, fixed 2025 debt)", "#1e3a5f", "dash"),
+                ("plan_a_row_full_treaty", "separated_elite", "non_us_services", "Plan A: Non-US (full domestic UBI, separated)", "#4d7c0f", "solid"),
+                ("plan_a_us_total", "separated_elite", "us_plan_a", "Plan A: US (separated, debt falls)", C_PLANA, "solid"),
+            ]
+        ],
         "campante_chor": [
             {"id": "us_race", "name": "Plan D (Race): US", "color": C_RACE, "dash": "solid", "years": [int(y) for y in yr_d], "loss_pct": [round(float(v), 2) for v in loss_d]},
             {"id": "non_us_services", "name": "Plan A: Non-US (services)", "color": C_ROW, "dash": "solid", "years": [int(y) for y in yr_rw], "loss_pct": [round(float(v), 2) for v in loss_rw]},
@@ -851,6 +940,13 @@ def main() -> None:
         us_era_x,
         args.fig_dir / "psi_instability.png",
         args.thumb_dir / "psi_instability.thumb.png",
+    )
+    make_turchin_separated_figure(
+        runs_exact,
+        sens,
+        us_era_x,
+        args.fig_dir / "turchin_separated.png",
+        args.thumb_dir / "turchin_separated.thumb.png",
     )
     make_cognitive_premium_figure(
         econ,

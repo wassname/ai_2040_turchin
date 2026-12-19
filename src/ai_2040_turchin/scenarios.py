@@ -63,6 +63,7 @@ class ScenarioSpec:
     bands: dict[str, dict[str, np.ndarray]]
     # Optional sensitivity paths (central Debt/Distrust, alternative wage or debt assumptions)
     share_rel_wage: np.ndarray | None = None
+    earned_rel_wage: np.ndarray | None = None
     const_real_debt: np.ndarray | None = None
     const_2025_debt: np.ndarray | None = None
     const_2025_distrust: np.ndarray | None = None
@@ -243,6 +244,7 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
                 },
             ),
             share_rel_wage=rw_pa_tot_s,
+            earned_rel_wage=rw_pa_wage,
             const_real_debt=pa_real_debt,
             const_2025_debt=us_const_debt,
             const_2025_distrust=us_const_dist,
@@ -364,7 +366,9 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
 
     # 5. Plan A (Rest of World — counterfactual foreign-aid-only allocation on RoW aggregate)
     row_aid = _transfer_gdp(years, plan_a_row, "aid")
+    row_none = _transfer_gdp(years, plan_a_row, "none")
     rw_row_aid, rw_row_aid_s = _rel_wage_paths(years, plan_a_row, row_aid, anchor_2025=0.65, pre_2025=row_pre)
+    rw_row_wage, _ = _rel_wage_paths(years, plan_a_row, row_none, anchor_2025=0.65, pre_2025=row_pre)
     xfer_row_aid = _transfer_share(plan_a_row, row_aid, years, 2040)
     scenarios.append(
         ScenarioSpec(
@@ -380,6 +384,7 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
             provenance="econ-explorer plan_a_row (HumShr + US/CN aid through 2040; excludes domestic permit UBI)",
             assumption_note="Not US-calibrated; ratio is vs own 2025 baseline. Single RoW aggregate with US+CN aid (10.5% of Y in 2035, 22.3% in 2040) as earned wages fall to 3.2%; Debt/GDP 0.65->1.25 [0.90-1.60].",
             share_rel_wage=rw_row_aid_s,
+            earned_rel_wage=rw_row_wage,
             bands={
                 b: {
                     "rel_wage": rw_row_aid,
@@ -415,6 +420,7 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
             provenance="econ-explorer plan_a_row (HumShr + full domestic permit UBI through 2040)",
             assumption_note="Ratio is vs own 2025 baseline. Counterfactual assuming full 45% RoW permit pool is redistributed and Debt/GDP falls to 0.22 [0.12-0.40] by 2040.",
             share_rel_wage=rw_row_full_s,
+            earned_rel_wage=rw_row_wage,
             bands={
                 b: {
                     "rel_wage": rw_row_full,
@@ -454,6 +460,7 @@ def build_scenarios(hist: dict[str, np.ndarray | float], econ_json_path: Path) -
             provenance="Illustrative split: plan_a_row automation + AI 2040 8.4x energy/mining buildout royalties",
             assumption_note="Illustrative (not an Explorer region). Ratio vs own 2025 baseline. Commodity boom cushions Debt/GDP 0.45->0.32 [0.18-0.65] and funds 15% GDP royalty transfers, yet earned wages still drop to 3.2% by 2040.",
             share_rel_wage=rw_res_s,
+            earned_rel_wage=rw_row_wage,
             bands={
                 b: {
                     "rel_wage": rw_res,
@@ -648,6 +655,9 @@ def evaluate_structural_sensitivities(
             "wage_share": None,
             "const_real_debt": None,
             "fixed_2025_fiscal": None,
+            "separated_elite": None,
+            "separated_elite_damped": None,
+            "separated_elite_fixed_fiscal": None,
         }
         if sc.share_rel_wage is not None:
             res["wage_share"] = simulate_psi(
@@ -661,6 +671,44 @@ def evaluate_structural_sensitivities(
                 eps0=eps0,
                 elite_mode="exact",
             )
+        if sc.earned_rel_wage is not None:
+            res["separated_elite"] = simulate_psi(
+                YEARS_2020_2040,
+                c["rel_wage"],
+                c["debt"],
+                c["distrust"],
+                c["urb"],
+                c["a20"],
+                e_init=e_init,
+                eps0=eps0,
+                elite_mode="exact",
+                elite_rel_wage=sc.earned_rel_wage,
+            )
+            res["separated_elite_damped"] = simulate_psi(
+                YEARS_2020_2040,
+                c["rel_wage"],
+                c["debt"],
+                c["distrust"],
+                c["urb"],
+                c["a20"],
+                e_init=e_init,
+                eps0=eps0,
+                elite_mode="damped",
+                elite_rel_wage=sc.earned_rel_wage,
+            )
+            if sc.const_2025_debt is not None and sc.const_2025_distrust is not None:
+                res["separated_elite_fixed_fiscal"] = simulate_psi(
+                    YEARS_2020_2040,
+                    c["rel_wage"],
+                    sc.const_2025_debt,
+                    sc.const_2025_distrust,
+                    c["urb"],
+                    c["a20"],
+                    e_init=e_init,
+                    eps0=eps0,
+                    elite_mode="exact",
+                    elite_rel_wage=sc.earned_rel_wage,
+                )
         if sc.const_real_debt is not None:
             res["const_real_debt"] = simulate_psi(
                 YEARS_2020_2040,

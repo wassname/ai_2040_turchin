@@ -117,15 +117,21 @@ def simulate_psi(
     eps0: float,
     elite_mode: EliteMode = "exact",
     freeze_year: int = 2025,
+    elite_rel_wage: np.ndarray | None = None,
 ) -> dict[str, np.ndarray]:
     """Run Turchin's PSI equations on aligned yearly arrays.
 
     Sets `domain_broken` True whenever rel_wage falls below W_DOMAIN_MIN (0.05),
     preventing silent division-by-zero blowups from being read as calibrated stress.
+    If `elite_rel_wage` is supplied (earned wages without transfers), mass living
+    standards (MMP) and post-transfer surplus (1 - lambda*w) still use `rel_wage`,
+    while elite aspirant accumulation (de/dt) uses `elite_rel_wage` alone.
     """
     n = len(years)
     rw_eff = np.maximum(rel_wage, 1e-4)
-    domain_broken = rel_wage < W_DOMAIN_MIN
+    rw_elite_raw = rel_wage if elite_rel_wage is None else elite_rel_wage
+    rw_elite = np.maximum(rw_elite_raw, 1e-4)
+    domain_broken = (rel_wage < W_DOMAIN_MIN) | np.r_[False, rw_elite_raw[:-1] < W_DOMAIN_MIN]
 
     elite = np.zeros(n, dtype=float)
     elite[0] = float(e_init)
@@ -133,7 +139,7 @@ def simulate_psi(
         if elite_mode == "frozen" and years[t] > freeze_year:
             elite[t] = elite[t - 1]
             continue
-        de = MU_0 * (W_0 - rw_eff[t - 1]) / rw_eff[t - 1]
+        de = MU_0 * (W_0 - rw_elite[t - 1]) / rw_elite[t - 1]
         if elite_mode == "damped":
             de = float(np.clip(de, -DAMPED_DE_MAX, DAMPED_DE_MAX))
         elite[t] = max(0.1, elite[t - 1] + de)

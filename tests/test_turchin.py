@@ -89,3 +89,13 @@ def test_row_normalization_and_structural_sensitivities():
     psi_race = float(runs["plan_d_race_us"]["central"]["psi"][idx_2031])
     assert psi_race_diluted < 0.6 * psi_race
 
+    # Separating handouts out of elite crowding raises 2040 Plan A stress sharply without hitting domain break
+    idx_2040 = int(np.where(runs["plan_a_us_total"]["central"]["year"] == 2040)[0][0])
+    for key in ("plan_a_us_total", "plan_a_row_full_treaty", "plan_a_resource_exporter", "plan_a_row_aid_only"):
+        orig_2040 = float(runs[key]["central"]["psi"][idx_2040])
+        sep = sens[key]["separated_elite"]
+        assert sep is not None
+        assert not bool(sep["domain_broken"][idx_2040]), f"{key} unexpectedly hit domain break in 2040"
+        assert float(sep["psi"][idx_2040]) > 4.0 * orig_2040
+
+

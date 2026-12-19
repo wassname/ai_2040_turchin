@@ -1,5 +1,7 @@
 # Political Instability and Citizen Power in AI 2040
 
+Michael J. Clark 2026-12-20
+
 <!-- Generated from docs/index.qmd by `just docs`; edit docs/index.qmd, not this file. -->
 
 *Interactive HTML site with linked scenario filters, hoverable charts, sortable table, and full BibTeX citations: [wassname.github.io/instability-2040](https://wassname.github.io/instability-2040/)*
@@ -34,7 +36,7 @@ Turchin and Korotayev's stress score rises when worker pay falls behind the econ
 
 We measure worker pay as the income of a typical adult (see limits above). Outside the US and China, with foreign aid only (10.5% of GDP in 2035), pressure rises from 2.6x in 2034 to 3.4x in 2035 and 12x by 2040, as jobs disappear faster than aid grows. With the Explorer's full domestic dividend it ends at 0.44x. In the US, the dividend keeps Plan A at 0.08x by 2040, while the same economy without a dividend reaches 147x, and **Plan S (Pause): US** still climbs to 3.8x because pre-AI wage erosion, rising federal debt, and elite crowding continue without dividends (tracking right beside Turchin's no-AI US trend at 4.0x).
 
-Technical details and code: reproduces upstream `PSI2020.R` verbatim in [turchin.py](https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/turchin.py), maps *AI 2040* Economic Growth Explorer series through 2040 and explicit Low/Central/High debt priors in [scenarios.py](https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/scenarios.py), and audits fixed-2025 debt, fixed \$37T real debt, and the average-adult wage share in [results.md](https://github.com/wassname/instability-2040/blob/main/results.md).
+Technical details and code: reproduces upstream `PSI2020.R` verbatim in [turchin.py](https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/turchin.py), maps *AI 2040* Economic Growth Explorer series through 2040 and explicit Low/Central/High debt priors in [scenarios.py](https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/scenarios.py), tests separating handouts out of elite crowding in the [Appendix](#appendix-turchin-with-wages-and-handouts-separated), and audits fixed-2025 debt, fixed \$37T real debt, and the average-adult wage share in [results.md](https://github.com/wassname/instability-2040/blob/main/results.md).
 
 <img src="docs/figures/psi_instability.png" data-fig-alt="Linear-scale line chart of Turchin PSI from 2025 to 2040 (up = worse, capped at 6x). US Race breaks in 2032, US no dividend climbs off scale to 147x, Non-US (services) to 12x, Non-US (resources) to 7x by 2040, Plan S pause reaches 3.8x, and US Plan A stays at 0.08x if debt drops." alt="Turchin structural unrest pressure from 2025 to 2040 relative to 2025 (linear scale), anchored to US 2010, US 2020, and the rescaled US 1860 Civil War band." />
 
@@ -60,9 +62,9 @@ Selectorate theory ([Morrison, 2009](<https://doi.org/10.1017/S0020818309090043>
 
 Frontier datacenter hubs can fund dividends that leave citizens dependent on the state, while service-heavy non-hub countries face pressure to use emergency rules, oligopolies, or AI restrictions that exempt government, intelligence, military, and defense agencies. Cutting existential risk (P(doom)) must avoid concentrating power in ways that raise authoritarian risk (P(Orwell)).
 
-## 4. The authors' own trade-off between P(doom) and P(Orwell)
+## 4. The AI 2040 authors' own trade-off between P(doom) and P(Orwell)
 
-The *AI 2040* supplement "Comparing possible plans" ([Larsen *et al.*, 2026](<https://ai-2040.com/AI-2040.pdf>)) gives the authors' own estimates for each plan, assuming a typical rather than a competent implementation. It covers the race to superintelligence, not the economy, so it has no wage or dividend numbers for our unrest models. The fourth column multiplies their chance that the AI stays aligned by their chance of "extreme concentration of power" given alignment. They state that second number only for Plans B, C and D.
+The *AI 2040* supplement "Comparing possible plans" ([Larsen *et al.*, 2026](<https://ai-2040.com/AI-2040.pdf>)) gives the *AI 2040* authors' own estimates for each plan, assuming a typical rather than a competent implementation. It covers the race to superintelligence, not the economy, so it has no wage or dividend numbers for our unrest models. The fourth column multiplies their chance that the AI stays aligned by their chance of "extreme concentration of power" given alignment. They state that second number only for Plans B, C and D.
 
 | Plan | Who would control the strongest AI | Misaligned AI takes over | Aligned AI, extreme power concentration | Power spread (1-5) |
 |:---|:---|---:|---:|---:|
@@ -74,7 +76,30 @@ The *AI 2040* supplement "Comparing possible plans" ([Larsen *et al.*, 2026](<ht
 
 Plan B, sabotaging China and nationalising the project, cuts the chance of AI takeover from 75% to 50%. It also doubles the chance of extreme power concentration, from 8.8% to 17.5%. Most of the risk it removes from P(doom) reappears in P(Orwell): more futures stay under human control, and in those futures a single secret US project holds that control.
 
-Extreme power concentration here is not a US domestic problem. The authors describe the race outcome as one in which "a tiny group of people, or possibly just a single individual, is effectively in control of the world's only army of superintelligences for some months" before deciding what comes next (*AI 2040: Plan A*, Larsen *et al.* ([2026](<https://ai-2040.com/AI-2040.pdf>)), p. 3). For readers outside the US, like me in Australia, the table understates the problem. Even when the US stays democratic, Plans B, C and D leave the strongest AI with a US government or a US company that non-US citizens cannot vote for. The Plan B appendix says "some countries put up with this, placing their trust in US leadership, perhaps in return for having some say in what the rules are", while "China, Russia, and several other countries do not" (p. 78). Only Plan A spreads control across many countries.
+Extreme power concentration here is not a US domestic problem. The *AI 2040* authors describe the race outcome as one in which "a tiny group of people, or possibly just a single individual, is effectively in control of the world's only army of superintelligences for some months" before deciding what comes next (*AI 2040: Plan A*, Larsen *et al.* ([2026](<https://ai-2040.com/AI-2040.pdf>)), p. 3). For readers outside the US, like me in Australia, the table understates the problem. Even when the US stays democratic, Plans B, C and D leave the strongest AI with a US government or a US company that non-US citizens cannot vote for. The Plan B appendix says "some countries put up with this, placing their trust in US leadership, perhaps in return for having some say in what the rules are", while "China, Russia, and several other countries do not" (p. 78). Only Plan A spreads control across many countries.
+
+## Appendix: Turchin with wages and handouts separated
+
+In Turchin and Korotayev's original `PSI2020.R`, one relative-wage series drives both mass living standards and elite crowding, because between 1945 and 2020 ordinary households lived on earned wages rather than mass dividends. Under *AI 2040*, dividends and foreign aid buy food and pay rent, but they do not restore earned careers or stop displaced knowledge workers from competing for elite power and status.
+
+To test that distinction without altering our exact reproduction in Section 1, [turchin.py](https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/turchin.py) adds an optional `elite_rel_wage` argument that changes one line of `simulate_psi`:
+
+``` python
+# Mass living standards (MMP) and post-transfer elite surplus still include handouts:
+mmp = (1.0 / w_total) * urb * a20
+surplus_share = np.maximum(0.05, 1.0 - 0.5 * w_total)
+
+# Elite aspirant crowding (de/dt) is driven by earned wages alone (no handouts):
+de = 0.1 * (1.0 - w_earned[t - 1]) / w_earned[t - 1]
+```
+
+Everything else in `PSI2020.R` stays identical, and all inputs stay above the `w = 0.05` domain floor through 2040. We keep this variant in the appendix because no past United States period had mass dividends to calibrate a separate elite-growth parameter.
+
+<img src="docs/figures/turchin_separated.png" data-fig-alt="Linear-scale line chart comparing separated-elite Turchin PSI paths from 2025 to 2040. Plan A Non-US full UBI climbs from 0.44x to 6.1x past the Civil War band, fixed-debt US Plan A climbs from 1.0x to 7.8x, Non-US resources climbs from 7.4x to 37x, Non-US services climbs from 12x to 83x, and debt-falling US Plan A rises eightfold from 0.08x to 0.64x." alt="Appendix chart of Turchin PSI from 2025 to 2040 when earned wages drive elite crowding while handouts only calm mass living standards." />
+
+\| Transfer path (2040 vs. own 2025) \| Original `PSI2020.R` \| Wages ≠ handouts \| Damped elite (`|de/dt| <= 0.15`) \| Wages ≠ handouts + 2025 debt \| \|:---\|:---\|---:\|---:\|---:\| \| Plan A: US (debt falls with permits) \| 0.08x \| 0.64x \| 0.18x \| 7.8x \| \| Plan A: Non-US (full domestic UBI) \| 0.44x \| 6.1x \| 0.93x \| — \| \| Plan A: Non-US (resources, e.g. Australia) \| 7.4x \| 37x \| 5.6x \| — \| \| Plan A: Non-US (services, aid-only) \| 12x \| 83x \| 13x \| — \|
+
+Separating handouts out of elite crowding multiplies 2040 stress five- to fourteenfold across every transfer path. Even **Plan A: Non-US (full domestic UBI)** flips from calm (0.44x) past the Civil War band (6.1x), and **Plan A: US** stays below 1x (0.64x, eight times higher than 0.08x) only because compute permits cut federal debt twelvefold; holding 2025 debt and distrust fixed pushes United States Plan A to 7.8x. Under damped elite growth (`|de/dt| <= 0.15/yr`), overseas resources still reach 5.6x and fixed-debt United States reaches 1.5x (full tables in [results.md](https://github.com/wassname/instability-2040/blob/main/results.md)).
 
 ## See related work
 

@@ -341,6 +341,61 @@
     Plotly.newPlot(el, traces, layout, PLOTLY_CFG);
   }
 
+  // --- 2b. Appendix: Turchin with wages and handouts separated ---
+  function renderTurchinSeparated() {
+    const el = document.getElementById("chart-turchin-sep");
+    if (!el || !DATA || !DATA.turchin_separated) return;
+    el.innerHTML = "";
+
+    const traces = DATA.turchin_separated.map((s) => ({
+      type: "scatter",
+      mode: "lines+markers",
+      name: s.name,
+      x: s.years,
+      y: s.central,
+      opacity: lineOpacity(s.id),
+      line: { color: s.color, width: lineWidth(s.id, 2.4), dash: s.dash || "solid" },
+      marker: { size: 4, color: s.color },
+      hovertemplate: `<b>${s.name}</b><br>%{x}: %{y:.2f}x (2040 orig ${s.orig_2040}x → sep ${s.sep_2040}x)<extra></extra>`,
+    }));
+
+    const eras = DATA.benchmarks.us_era_psi_x2025;
+    const layout = {
+      paper_bgcolor: "#ffffff",
+      plot_bgcolor: "#ffffff",
+      font: { family: SANS, color: "#14202e", size: 11.5 },
+      margin: { l: 62, r: 16, t: 18, b: 84 },
+      height: 490,
+      hovermode: "x unified",
+      legend: { orientation: "h", y: -0.16, x: 0, font: { size: 10.5 } },
+      shapes: [
+        { type: "line", x0: 2025, x1: 2040, y0: 1.0, y1: 1.0, line: { color: "#d0d0d0", width: 1 } },
+        { type: "line", x0: 2025, x1: 2040, y0: eras["2020"], y1: eras["2020"], line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+        { type: "rect", x0: 2025, x1: 2040, y0: 2.9, y1: 4.3, layer: "below", fillcolor: "rgba(156,163,175,0.11)", line: { width: 0 } },
+        { type: "line", x0: 2025, x1: 2040, y0: 2.9, y1: 2.9, line: { color: "#d4d4d4", width: 0.9, dash: "dot" } },
+        { type: "line", x0: 2025, x1: 2040, y0: 4.3, y1: 4.3, line: { color: "#d4d4d4", width: 0.9, dash: "dot" } },
+        { type: "line", x0: 2025, x1: 2040, y0: 2.7, y1: 2.7, line: { color: "#d4d4d4", width: 0.9, dash: "dot" } },
+        { type: "line", x0: 2032, x1: 2032, y0: 0, y1: 6.4, line: { color: "#e5e5e5", width: 1, dash: "dot" } },
+      ],
+      annotations: [
+        refNote({ x: 2025.2, y: eras["2020"] - 0.16, text: "US 2020 (0.67x) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us2020),
+        refNote({ x: 2025.2, y: 4.48, text: "US 1860 Civil War (2.9x–4.3x) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us1860),
+        refNote({ x: 2025.2, y: 2.52, text: "England 1640 / France 1789 (~2.7x) ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.earlyModern),
+        refNote({ x: 2032.15, y: 0.35, text: "2032 permits ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.permits2032),
+      ],
+      xaxis: { range: [2024.8, 2040.5], tickvals: [2025, 2028, 2031, 2034, 2037, 2040], showgrid: false },
+      yaxis: {
+        range: [-0.25, 6.6],
+        tickvals: [0, 1, 2, 3, 4, 5, 6],
+        ticktext: ["0x", "1x", "2x", "3x", "4x", "5x", "6x"],
+        title: "Multiple of 2025 PSI (linear, up = worse)",
+        gridcolor: "#f0f0f0",
+      },
+    };
+
+    Plotly.newPlot(el, traces, layout, PLOTLY_CFG);
+  }
+
   // --- 3. Model 2 detail (Campante & Chor) ---
   function renderCampante() {
     const el = document.getElementById("chart-cognitive");
@@ -556,6 +611,7 @@
   function renderAllViews() {
     renderSmallMultiples();
     renderTurchin();
+    renderTurchinSeparated();
     renderCampante();
     renderRentier();
     renderStateDep();

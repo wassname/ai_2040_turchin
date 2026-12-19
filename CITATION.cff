@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this repository or analysis, please cite it as below."
-title: "ai_2040_turchin: Turchin's Political Stress Indicator on Published AI 2040 and AI 2027 Scenarios"
+title: "Political Instability and Citizen Power in AI 2040"
 type: software
+date-released: "2026-12-20"
 authors:
   - family-names: Clark
     given-names: Michael J.

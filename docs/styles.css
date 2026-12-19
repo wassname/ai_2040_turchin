@@ -56,14 +56,24 @@ h3 {
   margin-top: 1.6rem;
 }
 
+/* Links and inline code stay in the text colour so prose reads evenly. */
 a {
-  color: var(--accent);
+  color: inherit;
+  text-decoration-color: rgba(20, 32, 46, 0.35);
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
 }
 
 a:hover {
-  color: #5c0000;
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+p code, li code {
+  color: inherit;
+  background: none;
+  padding: 0;
+  font-size: 0.92em;
 }
 
 blockquote {

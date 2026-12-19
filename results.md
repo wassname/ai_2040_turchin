@@ -42,6 +42,17 @@
 
 <sub>Table: `2025 fiscal` holds Debt/GDP at 1.22 and Distrust at 0.78 (isolating pure wage/transfer effects). `$37T real debt` holds 2025 US real debt stock ($37.3T) fixed while Explorer GDP grows (`Debt/GDP = $37.3T / Y_t`). Main runs use a typical adult's income: the share of adults in work times the Explorer's physical-worker wage, plus transfers. `Wage-share w` uses the human share of GDP plus transfers instead, which counts the pay of the few remaining (mostly AI-oversight) workers. `Damped e` caps `|de/dt| <= 0.15/yr`. `Frozen e` holds `e` fixed at 2025 (`epsilon = (1 - 0.5*w)/e` still varies with `w`).</sub>
 
+## Appendix sensitivity: Turchin with wages and handouts separated
+
+*Modifies one line of `PSI2020.R`: mass living standards (`MMP = 1/w_total * U * A20`) and post-transfer elite surplus (`1 - 0.5 * w_total`) still include dividends and aid, while elite aspirant crowding (`de/dt = 0.1 * (1 - w_earned) / w_earned`) is driven by earned wages alone (`src/ai_2040_turchin/turchin.py`, `elite_rel_wage`).*
+
+| Transfer scenario (2040 vs own 2025)                      |   Original PSI2020.R↓ |   Separated (wages ≠ handouts)↓ |   Separated (damped e)↓ |   Separated + 2025 debt↓ |
+|:----------------------------------------------------------|----------------------:|--------------------------------:|------------------------:|-------------------------:|
+| Plan A: US (wages + Citizen's Dividend)                   |                 0.08x |                           0.64x |                   0.18x |                    7.82x |
+| Plan A: RoW aggregate (with domestic permit UBI)          |                 0.44x |                           6.07x |                   0.93x |                        — |
+| Plan A: Resource exporter (e.g., Australia, illustrative) |                 7.36x |                          36.64x |                   5.61x |                        — |
+| Plan A: RoW aggregate (counterfactual: foreign aid only)  |                12.36x |                          82.97x |                  12.71x |                        — |
+
 ## Debt-free companion indicators (Campante & Chor; Rentier / Selectorate)
 
 *Cognitive-to-physical wage ratio (`wc / wp`) and cognitive labor share (`human_cog_share`) computed directly from `data/interim/econ_explorer_outputs.json` with zero debt or distrust priors, alongside US federal permit-revenue share from AI 2040 p. 18 (0% in 2030, 80% in 2032, ~100% in 2034).*
