@@ -13,7 +13,7 @@ if (params.has('hd')) {
 let cut = params.get('cut') === 'D' ? 'D' : 'A'
 let frame = 0, playing = false, music = true
 const clock = new AudioContext()
-let source, buffer, start, request, samples, localTrack, localDance, tiles
+let source, buffer, start, request, samples, localTrack, localDance, tiles, localRig, renderRig, travel
 const sheet = new Image()
 const cast = $('#dance'), hermes = new Image()
 hermes.src = 'hermes.png'
@@ -24,6 +24,7 @@ const get = async url => {
   if (url === 'economy.json') {
     localTrack = response.headers.get('X-Local-Track')
     localDance = response.headers.get('X-Local-Dance')
+    localRig = response.headers.get('X-Local-VRM')
   }
   return response.json()
 }
@@ -37,29 +38,59 @@ if (localTrack) {
 if (localDance) {
   cast.add(new Option('Chika', 'chika'))
 }
-cast.value = params.get('dancer') || 'claudia'
+if (localRig) cast.add(new Option('Claudia 3D + Hermes', 'vrm'), 0)
+cast.value = params.get('dancer') || (localRig ? 'vrm' : 'claudia')
 if (!cast.value) cast.value = 'claudia'
 async function loadCast() {
+  if (cast.value === 'vrm' && !renderRig) {
+    const status = $('#status')
+    status.hidden = false
+    status.textContent = 'Loading Claudia 3D…'
+    try {
+      if (localRig === 'cached' && !params.has('hd') && !params.has('live')) {
+        const sprites = new Image()
+        sprites.src = 'dance.webp'
+        const [positions] = await Promise.all([get('dance.json'), sprites.decode()])
+        if (positions.length !== frames) throw Error('Incomplete 3D dance')
+        travel = i => positions[i][4]
+        renderRig = (c,i) => {
+          const [x,y,w,left] = positions[i]
+          c.drawImage(sprites,x,y,w,342,left,347,w,342)
+        }
+      } else {
+        const rig = await import('./vrm/rig.js')
+        renderRig = rig.renderRig
+        travel = rig.travel
+      }
+      status.hidden = true
+    } catch (err) {
+      status.textContent = `3D unavailable: ${err.message}. Select Claudia 2D to continue.`
+      cast.value = 'claudia'
+      console.error(err)
+    }
+  }
   if (cast.value !== 'chika' || tiles) return
   sheet.src = 'overlay.webp'
   const [index] = await Promise.all([get(localDance), sheet.decode()])
   if (index.frames.length !== seconds * 12) throw Error('Incomplete dance overlay')
   tiles = index
 }
+$('#status').hidden = true
 await loadCast()
 const danceBeats = localTrack ? seconds * 178 / 60 : beats
-$('#status').hidden = true
 
 function drawClip() {
+  if (cast.value === 'vrm') return renderRig?.(ctx, frame)
   if (!tiles) return
   const [x,y,w,left] = tiles.frames[Math.floor(frame * 12 / fps)]
   const scale = width / tiles.width
   ctx.imageSmoothingQuality = 'high'
   ctx.drawImage(sheet,x,y,w,tiles.height,left*scale,height-tiles.height*scale,w*scale,tiles.height*scale)
 }
-function paint(i) {
+function paint(i,animate=playing) {
   frame = i
-  draw(cut, i / frames, i * danceBeats / frames, cast.value, drawClip, hermes)
+  const shift = cast.value === 'vrm' && travel ? travel(i) : 0
+  draw(cut, i / frames, i * danceBeats / frames, cast.value, drawClip, hermes, shift, animate)
   slider.value = i
   $('output').value = `${(i / fps).toFixed(1)} / ${seconds}s`
 }
@@ -81,21 +112,24 @@ function syncAudio() {
   source = clock.createBufferSource()
   source.buffer = buffer
   source.connect(clock.destination)
+  start = clock.currentTime - frame / fps
   source.start(0, frame / fps)
 }
 function tick() {
-  const i = Math.floor((performance.now() - start) * fps / 1000)
-  paint(Math.min(i, frames - 1))
+  const now = source ? clock.currentTime : performance.now()/1000
+  const i = Math.floor((now - start) * fps)
+  if (i !== frame) paint(Math.min(i, frames - 1))
   if (i >= frames) play(true)
   else request = requestAnimationFrame(tick)
 }
 function play(on) {
   cancelAnimationFrame(request)
   playing = on
-  if (on && frame === frames - 1) paint(0)
+  if (!on) paint(frame)
+  else if (frame === frames - 1) paint(0)
   syncAudio()
   if (on) {
-    start = performance.now() - 1000 * frame / fps
+    if (!source) start = performance.now()/1000 - frame / fps
     request = requestAnimationFrame(tick)
   }
   $('#play').textContent = on ? 'Pause' : frame === frames - 1 ? 'Replay' : 'Play'
@@ -110,7 +144,7 @@ clock.onstatechange = () => { if (clock.state === 'running') syncAudio() }
 $('#tap').onclick = () => clock.resume()
 canvas.onclick = () => $('#tap').hidden ? play(!playing) : clock.resume()
 $('#play').onclick = () => play(!playing)
-slider.oninput = () => { paint(+slider.value); play(false) }
+slider.oninput = () => { frame = +slider.value; play(false) }
 for (const key of ['A', 'D']) $('#' + key).onclick = () => {
   choose(key)
   const url = new URL(location.href)
@@ -127,7 +161,7 @@ cast.onchange = async () => {
 $('#audio').onclick = () => {
   music = !music
   $('#audio').setAttribute('aria-pressed', music)
-  syncAudio()
+  play(playing)
 }
 choose(cut)
 if (!params.has('paused') && !matchMedia('(prefers-reduced-motion: reduce)').matches) play(true)
@@ -135,7 +169,7 @@ window.movie = {
   frames, fps,
   png(i) {
     if (playing) play(false)
-    paint(i)
+    paint(i,true)
     return canvas.toDataURL().split(',')[1]
   },
   audio() {

@@ -58,21 +58,15 @@ export function dance(c, b, progress, [x,y], broken, hermes) {
     c.restore()
   }
 
-  // Peek over the stage edge opposite the soloist, never over the readouts.
-  for (const [start,side] of [[6,1],[21,-1],[36,1],[52,-1]]) {
-    if (hermes && (start===6 || start===36)) continue
+  // Claudia has metric-triggered reactions instead of the backup dancers.
+  if (!claudia) for (const [start,side] of [[6,1],[21,-1],[36,1],[52,-1]]) {
     const pop = cue(count,start,start+3.2,.75)
     if (!pop) continue
     c.save()
     c.beginPath(); c.rect(230,550,268,120); c.clip()
     c.translate(365+side*85,686-76*pop+3*beat)
-    if (hermes) {
-      c.scale(side,1); c.rotate(.19+.11*Math.sin(Math.PI*b))
-      c.drawImage(hermes,-28,-1,56,61)
-    } else {
-      c.scale(-side*.51,.51); c.translate(-365,-347)
-      perform(c,b+.25,56,false,1)
-    }
+    c.scale(-side*.51,.51); c.translate(-365,-347)
+    perform(c,b+.25,56,false,1)
     c.restore()
   }
   const peace = cue(count,5,10,.95), shades = cue(count,28,32,.75)

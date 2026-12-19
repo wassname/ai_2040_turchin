@@ -4,7 +4,8 @@
 # ///
 """uv run scripts/render_dashboard.py [--serve 8083 | --data-only | --cut A|D].
 
-Use --claudia or --original for separate drawn cuts in outputs/dashboard/watch.
+Use --vrm, --claudia or --original for separate cuts in outputs/dashboard/watch.
+Run --bake-vrm after changing the local 3D costume or choreography.
 Chrome and FFmpeg render both scenarios by default. An optional 22 s local track at
 outputs/dashboard/dance.wav replaces the built-in loop for preview and export.
 Run with --key slop/chikaYo.mp4 once to prepare the optional local overlay.
@@ -12,6 +13,7 @@ Run with --key slop/chikaYo.mp4 once to prepare the optional local overlay.
 
 import argparse
 import base64
+import io
 import json
 import shutil
 import subprocess
@@ -30,6 +32,12 @@ OUT = ROOT / 'outputs/dashboard'
 TRACK = OUT / 'dance.wav'
 SHEET = OUT / 'overlay.webp'
 INDEX = OUT / 'overlay.json'
+VRM = OUT / 'watch/vrm'
+VRM_ASSETS = ('motion.json', 'sample.vrm', 'lib/three.module.js', 'lib/three.core.js',
+              'lib/three-vrm.js', 'lib/GLTFLoader.js', 'utils/BufferGeometryUtils.js', 'utils/SkeletonUtils.js')
+VRM_READY = TRACK.exists() and all((VRM / name).is_file() for name in VRM_ASSETS)
+CACHE = VRM / 'dance.webp'
+POSITIONS = VRM / 'dance.json'
 
 
 def key_dance(source):
@@ -66,17 +74,64 @@ def key_dance(source):
     INDEX.write_text(json.dumps(dict(width=width, height=height, frames=frames))+'\n')
 
 
+def bake_vrm(browser, url):
+    # Crop each transparent frame before packing to keep the decoded sheet small.
+    page = browser.new_page()
+    page.goto(f'{url}/dashboard/?paused&dancer=none')
+    page.wait_for_function('!!window.movie')
+    count = page.evaluate('''async () => {
+      const {renderRig, travel} = await import('./vrm/rig.js')
+      const layer = document.createElement('canvas')
+      layer.width=730; layer.height=342
+      const ctx=layer.getContext('2d')
+      window.snap = i => {
+        ctx.setTransform(1,0,0,1,0,-347)
+        ctx.clearRect(0,347,730,342)
+        renderRig(ctx,i)
+        return [travel(i),layer.toDataURL().split(',')[1]]
+      }
+      return movie.frames
+    }''')
+    atlas = Image.new('RGBA', (6144, 6144))
+    frames = []
+    x = y = 0
+    for i in range(count):
+        shift, encoded = page.evaluate('i => snap(i)', i)
+        frame = Image.open(io.BytesIO(base64.b64decode(encoded)))
+        left, top, right, bottom = frame.getbbox()
+        if top == 0 or bottom == frame.height or left <= 210+shift or right >= 520+shift:
+            raise ValueError(f'Clipped frame {i}: {frame.getbbox()}, offset={shift}')
+        w = right-left
+        if x+w > atlas.width:
+            x, y = 0, y+344
+        assert y+342 <= atlas.height
+        atlas.paste(frame.crop((left,0,right,342)), (x,y))
+        frames.append([x,y,w,left,shift])
+        x += w+2
+    page.close()
+    atlas.crop((0,0,atlas.width,y+342)).save(CACHE.with_suffix('.tmp.webp'), quality=94, method=3)
+    CACHE.with_suffix('.tmp.webp').replace(CACHE)
+    POSITIONS.write_text(json.dumps(frames)+'\n')
+    print(f'{count} frames, {CACHE.stat().st_size/1e6:.1f} MB, {CACHE}', flush=True)
+
+
 class Preview(SimpleHTTPRequestHandler):
     def end_headers(self):
         if TRACK.exists():
             self.send_header('X-Local-Track', 'dance.wav')
         if INDEX.exists() and SHEET.exists():
             self.send_header('X-Local-Dance', 'overlay.json')
+        if VRM_READY:
+            sources = [VRM / 'motion.json', VRM / 'sample.vrm', *(DOCS / 'dashboard/vrm').glob('*.js')]
+            cached = CACHE.exists() and POSITIONS.exists() and all(p.stat().st_mtime <= CACHE.stat().st_mtime for p in sources)
+            self.send_header('X-Local-VRM', 'cached' if cached else 'live')
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()
 
     def translate_path(self, path):
-        for file in (TRACK, SHEET, INDEX):
+        if path.startswith('/dashboard/vrm/') and (name := path.removeprefix('/dashboard/vrm/')) in VRM_ASSETS:
+            return str(VRM / name)
+        for file in (TRACK, SHEET, INDEX, CACHE, POSITIONS):
             if path == f'/dashboard/{file.name}':
                 return str(file)
         return super().translate_path(path)
@@ -105,9 +160,11 @@ def render(browser, url, cut, dancer):
     page.on('pageerror', lambda error: print(error, flush=True))
     if not dancer:
         dancer = 'chika' if INDEX.exists() and SHEET.exists() else 'claudia'
-    hd = '&hd' if dancer == 'claudia' else ''
+    hd = '&hd' if dancer in ('claudia', 'vrm') else ''
     page.goto(f'{url}/dashboard/?cut={cut}&paused&dancer={dancer}{hd}')
     page.wait_for_function('window.movie !== undefined', timeout=8000)
+    if page.locator('#dance').input_value() != dancer:
+        raise RuntimeError(f'Could not load {dancer}: {page.locator("#status").text_content()}')
     frames, fps = page.evaluate('[movie.frames, movie.fps]')
     if TRACK.exists():
         audio_args = ['-i', str(TRACK)]
@@ -143,11 +200,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--data-only', action='store_true')
+    mode.add_argument('--bake-vrm', action='store_true')
     mode.add_argument('--cut', choices=['A', 'D'])
     mode.add_argument('--serve', type=int, metavar='PORT')
     mode.add_argument('--key', type=Path, metavar='GREEN_SCREEN')
     cast = parser.add_mutually_exclusive_group()
-    for name in ['original', 'claudia']:
+    for name in ['original', 'claudia', 'vrm']:
         cast.add_argument(f'--{name}', dest='dancer', action='store_const', const=name)
     args = parser.parse_args()
     export_economy()
@@ -164,7 +222,11 @@ if __name__ == '__main__':
         with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server, sync_playwright() as pw:
             Thread(target=server.serve_forever, daemon=True).start()
             browser = pw.chromium.launch(executable_path=shutil.which('google-chrome'))
-            for cut in args.cut or 'AD':
-                render(browser, f'http://127.0.0.1:{server.server_port}', cut, args.dancer)
+            url = f'http://127.0.0.1:{server.server_port}'
+            if args.bake_vrm:
+                bake_vrm(browser, url)
+            else:
+                for cut in args.cut or 'AD':
+                    render(browser, url, cut, args.dancer)
             browser.close()
             server.shutdown()
