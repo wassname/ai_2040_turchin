@@ -85,9 +85,20 @@ function sponsors(skirt,n){
     return print.material
   }
   const companies=layer(canvas,1), governments=layer(flags,2)
+  // More agencies print onto the skirt in three waves, so the names fold with the pleats.
+  const slots=[]
+  for(const x of [512,1536,2560])slots.push([x-280,110],[x+280,110],[x-340,470],...x===1536?[]:[[x+340,470]])
+  const names=['FBI','GCHQ','ASIO','MI6','CSIS','DIA','NRO','GCSB','ODNI','NGA','GOV INT']
+  const waves=[0,1,2].map(w=>{
+    const sheet=document.createElement('canvas');sheet.width=3072;sheet.height=768
+    const s=sheet.getContext('2d')
+    names.forEach((name,i)=>{if(i%3===w)s.drawImage(insignia(name),slots[i][0]-125,slots[i][1],250,94)})
+    return layer(sheet,3+w)
+  })
   return (beat,race)=>{
     companies.opacity=1-T.MathUtils.smoothstep(beat,32,48)
     governments.opacity=T.MathUtils.smoothstep(beat,38,54)*(race?1-T.MathUtils.smoothstep(beat,52,58):1)
+    waves.forEach((wave,w)=>wave.opacity=race?0:T.MathUtils.smoothstep(beat,50+4*w,53+4*w))
   }
 }
 function insignia(label){
@@ -126,18 +137,8 @@ function insignia(label){
   }
   return canvas
 }
-function badge(label){
-  // Loud white badges, so the pile-up is not subtle.
-  const canvas=document.createElement('canvas');canvas.width=512;canvas.height=192
-  const c=canvas.getContext('2d')
-  c.fillStyle='#fffdf2';c.strokeStyle='#07183d';c.lineWidth=18
-  c.beginPath();c.roundRect(12,12,488,168,40);c.fill();c.stroke()
-  c.fillStyle='#07183d';c.textAlign='center';c.font='bold 128px Arial, sans-serif'
-  c.fillText(label,256,141,440)
-  return canvas
-}
-function agencyPatch(parent,label,width,height,loud=false){
-  const map=new T.CanvasTexture(loud?badge(label):insignia(label));map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
+function agencyPatch(parent,label,width,height){
+  const map=new T.CanvasTexture(insignia(label));map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
   const panel=new T.PlaneGeometry(width,height,12)
   const p=panel.attributes.position
   for(let i=0;i<p.count;i++)p.setZ(i,-3*p.getX(i)**2)
@@ -288,23 +289,6 @@ export function costume(vrm,bone){
   flag.position.set(.024,.058,.138);flag.rotation.z=.09
   const nsa=agencyPatch(face,'NSA',.105,.045)
   nsa.position.set(.008,.097,.115);nsa.rotation.x=-.43
-  // The joke escalates: one more agency per beat until the outfit is mostly patches.
-  const mid=(a,b,dz,t=.5)=>{
-    const p=bone(a).getWorldPosition(V()).lerp(bone(b).getWorldPosition(V()),t);p.z+=dz;return p.toArray()
-  }
-  const pile=[
-    ['FBI',hips,[-.07,.975,.15]], ['MI5',hips,[.07,.975,.15]],
-    ['GCHQ',bone('leftUpperArm'),mid('leftUpperArm','leftLowerArm',.04,.8)],
-    ['MI6',bone('rightUpperArm'),mid('rightUpperArm','rightLowerArm',.04,.8)],
-    ['Five Eyes',bone('chest'),[0,1.05,.14]],
-    ['ASIO',bone('chest'),[-.07,1.16,.125]], ['CSIS',bone('chest'),[.07,1.16,.125]],
-    ['DIA',bone('leftLowerArm'),mid('leftLowerArm','leftHand',.04)],
-    ['NRO',bone('rightLowerArm'),mid('rightLowerArm','rightHand',.04)],
-    ['GCSB',hips,[-.11,.92,.13]], ['ODNI',hips,[.11,.92,.13]],
-    ['DHS',bone('leftLowerLeg'),mid('leftLowerLeg','leftFoot',.06)],
-    ['NGA',bone('rightLowerLeg'),mid('rightLowerLeg','rightFoot',.06)],
-    ['GOV INT',hips,[0,.905,.155]],
-  ].map(([label,joint,xyz])=>agencyPatch(atRest(joint,xyz),label,.14,.053,true))
   const skirt=cloth(hips,128,10,(u,j)=>{
     if(j===0||j===1||j===9)return ink
     if(j===7)return milk
@@ -325,7 +309,6 @@ export function costume(vrm,bone){
     flag.material.opacity*=ousted;china.material.opacity*=ousted
     cia.material.opacity=mss.material.opacity=ousted*T.MathUtils.smoothstep(beat,38,45)
     nsa.material.opacity=ousted*T.MathUtils.smoothstep(beat,46,50)
-    pile.forEach((patch,i)=>patch.material.opacity=race?0:T.MathUtils.smoothstep(beat,50+i*.95,51+i*.95))
     back.visible=back.getWorldDirection(V()).z>.5
     barrette.visible=barrette.getWorldDirection(V()).z>.45
     const phi=hips.rotation.y, change=Math.atan2(Math.sin(phi-previous),Math.cos(phi-previous))
