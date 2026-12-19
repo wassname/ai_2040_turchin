@@ -322,9 +322,9 @@ export function dashboard(c, data, econ, site) {
     if(abroad)regions.reverse()
     for(const [i,[name,share,cue]] of regions.entries()){
       const top=375+115*i, color=share<50?red:ink
-      // Strike power: the share of GDP that stops if every worker walks out, i.e. wages / GDP.
-      heading('work',name+' strike stops',right,top,166)
-      text('of GDP',right,top+37,15,grey,'left',false,48)
+      // The main study's second model: human economic power, read as wages / GDP (Ross 2001).
+      heading('work',name+' economic power',right,top,166)
+      text('wages / GDP',right,top+37,14,grey,'left',false,52)
       const label=share<.01?'<0.01%':share.toFixed(share<1?2:1)+'%'
       text(share<50?corrupt(label,2+i):label,right+166,top+39,36,color,'right',false,124)
       if(watch)react(hermes,reactions[plan][cue],time,right+22,top+44,-1)
@@ -333,7 +333,7 @@ export function dashboard(c, data, econ, site) {
         rect(x,y,6.4,6,'#d5d4cb');rect(x,y,6.4*clamp(share-j),6,color)
       }
     }
-    text('Strike power today',right,596,16,grey,'left',false,166)
+    text('Same measure today',right,596,16,grey,'left',false,166)
     for (const [i,name,code] of [[0,'Australia','AUS'],[1,'Qatar','QAT'],[2,'Venezuela','VEN']]) {
       const v=benchmark(code), color = regions[0][1]<v ? red : grey
       text(name,right,617+i*21,16,color)
