@@ -1,20 +1,20 @@
-// Interactive Plotly.js charts for AI 2040 political instability report.
+// Interactive Plotly.js charts, linked scenario filter pills, and sortable results table.
 // Reads single-source-of-truth data from ./data/chart_data.json (exported by scripts/plot_psi.py).
-// Keeps static PNGs inside each container as automatic fallback when offline or if JS is disabled.
+// Keeps static PNGs inside each chart container as automatic fallback when JS is unavailable.
 
 (function () {
-  const FONT = 'Georgia, Charter, "Times New Roman", serif';
   const SANS = '-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
   const PLOTLY_CFG = {
     responsive: true,
     displaylogo: false,
-    displayModeBar: "hover",
-    modeBarButtonsToRemove: ["select2d", "lasso2d", "autoScale2d"],
+    displayModeBar: false,
   };
 
-  function clearFallback(el) {
-    el.innerHTML = "";
-  }
+  let DATA = null;
+  let ACTIVE_ID = "all";
+  let SORT_COL = "psi_x2025";
+  let SORT_ASC = false;
+  let SEARCH_Q = "";
 
   function hexToRgba(hex, alpha) {
     const clean = hex.replace("#", "");
@@ -24,206 +24,171 @@
     return `rgba(${r}, ${g}, ${b}, ${alpha})`;
   }
 
-  function renderAgreement(data) {
+  function isFocused(sid) {
+    return ACTIVE_ID === "all" || sid === ACTIVE_ID;
+  }
+
+  function lineOpacity(sid) {
+    return isFocused(sid) ? 1.0 : 0.14;
+  }
+
+  function bandAlpha(sid, baseAlpha) {
+    if (ACTIVE_ID === "all") return baseAlpha;
+    return sid === ACTIVE_ID ? Math.min(0.24, baseAlpha * 1.6) : 0.02;
+  }
+
+  function lineWidth(sid, baseWidth) {
+    if (ACTIVE_ID === "all") return baseWidth;
+    return sid === ACTIVE_ID ? baseWidth + 0.9 : Math.max(1.2, baseWidth - 0.8);
+  }
+
+  function dashStyle(dash) {
+    if (dash === "dash") return "dash";
+    if (dash === "dot") return "dot";
+    return "solid";
+  }
+
+  // --- 1. Small-multiples 3-panel interactive overview (all 2025-2035, all UP = WORSE) ---
+  function renderSmallMultiples() {
     const el = document.getElementById("chart-agreement");
-    if (!el) return;
-    clearFallback(el);
+    if (!el || !DATA) return;
+    el.innerHTML = "";
 
-    const SHORT_LABELS = {
-      plan_d_race_us: "US Race / Default<br>(2031–32)",
-      plan_a_us_no_reform: "US without dividend<br>(2035)",
-      plan_a_row_aid_only: "Service non-hubs<br>(foreign aid, 2035)",
-      plan_a_resource_exporter: "Resource exporter<br>(Australia, illust.)",
-      plan_a_us_total: "US Plan A + Dividend<br>(2035)",
-      baseline_no_ai: "No-AI / Plan S pause<br>(2035)",
-    };
-    const rows = data.agreement.slice().reverse();
-    const yLabels = rows.map((r) => SHORT_LABELS[r.key] || r.label);
     const traces = [];
+    const eras = DATA.benchmarks.us_era_psi_x2025;
+    const parity = DATA.benchmarks.us_parity_loss_pct;
+    const glut = DATA.benchmarks.us_1970s_glut_loss_pct;
 
-    // Column 1: Turchin PSI central dot + debt-guess range bars
-    traces.push({
-      type: "scatter",
-      mode: "markers+text",
-      xaxis: "x",
-      yaxis: "y",
-      x: rows.map((r) => r.psi_central),
-      y: yLabels,
-      text: rows.map((r) =>
-        r.psi_central < 1
-          ? `${r.psi_central.toFixed(2)}x`
-          : r.psi_central < 10
-          ? `${r.psi_central.toFixed(1)}x`
-          : `${r.psi_central.toFixed(0)}x`
-      ),
-      textposition: "top center",
-      textfont: { family: SANS, size: 11, color: rows.map((r) => r.color) },
-      error_x: {
-        type: "data",
-        symmetric: false,
-        array: rows.map((r) => Math.max(0, r.psi_high - r.psi_central)),
-        arrayminus: rows.map((r) => Math.max(0, r.psi_central - r.psi_low)),
-        color: "#888888",
-        thickness: 2,
-        width: 5,
-      },
-      marker: { size: 11, color: rows.map((r) => r.color) },
-      customdata: rows.map((r) => [r.psi_low.toFixed(2), r.psi_high.toFixed(2), r.tag]),
-      hovertemplate:
-        "<b>%{y}</b><br>Turchin PSI: <b>%{x:.2f}x</b> of 2025<br>Debt-guess range: %{customdata[0]}x - %{customdata[1]}x<br>Model pattern: %{customdata[2]}<extra></extra>",
-      showlegend: false,
+    // Panel 1: Turchin PSI
+    DATA.turchin.forEach((s) => {
+      traces.push({
+        type: "scatter",
+        mode: "lines",
+        xaxis: "x",
+        yaxis: "y",
+        x: s.years.concat(s.years.slice().reverse()),
+        y: s.high.concat(s.low.slice().reverse()),
+        fill: "toself",
+        fillcolor: hexToRgba(s.color, bandAlpha(s.id, 0.09)),
+        line: { color: "transparent" },
+        showlegend: false,
+        hoverinfo: "skip",
+      });
+      traces.push({
+        type: "scatter",
+        mode: "lines+markers",
+        xaxis: "x",
+        yaxis: "y",
+        name: s.name,
+        x: s.years,
+        y: s.central,
+        opacity: lineOpacity(s.id),
+        line: { color: s.color, width: lineWidth(s.id, 2.3), dash: dashStyle(s.dash) },
+        marker: { size: 5, color: s.color },
+        customdata: s.years.map((_, i) => [s.low[i].toFixed(2), s.high[i].toFixed(2)]),
+        hovertemplate: `<b>${s.name}</b> (%{x})<br>Turchin PSI: <b>%{y:.2f}x</b> of 2025<br>Debt range: %{customdata[0]}x–%{customdata[1]}x<extra></extra>`,
+        showlegend: false,
+      });
     });
 
-    // Column 2: Campante & Chor peak loss
-    traces.push({
-      type: "scatter",
-      mode: "markers+text",
-      xaxis: "x2",
-      yaxis: "y",
-      x: rows.map((r) => r.cog_peak_loss),
-      y: yLabels,
-      text: rows.map((r) => `${Math.round(r.cog_peak_loss)}%`),
-      textposition: "middle right",
-      textfont: { family: SANS, size: 11, color: rows.map((r) => r.color) },
-      marker: { size: 11, color: rows.map((r) => r.color) },
-      hovertemplate:
-        "<b>%{y}</b><br>Peak educated-premium loss: <b>%{x:.0f}%</b><br>(45% = US educated pay drops below manual pay)<extra></extra>",
-      showlegend: false,
+    // Panel 2: Campante & Chor educated pay loss
+    DATA.campante_chor.forEach((s) => {
+      if (s.id === "us_no_div" && ACTIVE_ID !== "us_no_div") return;
+      traces.push({
+        type: "scatter",
+        mode: "lines+markers",
+        xaxis: "x2",
+        yaxis: "y2",
+        name: s.name,
+        x: s.years,
+        y: s.loss_pct,
+        opacity: lineOpacity(s.id),
+        line: { color: s.color, width: lineWidth(s.id, 2.3), dash: dashStyle(s.dash) },
+        marker: { size: 5, color: s.color },
+        hovertemplate: `<b>${s.name}</b> (%{x})<br>Educated-pay loss: <b>%{y:.0f}%</b><extra></extra>`,
+        showlegend: false,
+      });
     });
 
-    // Column 3: Rentier-State non-human GDP share
-    traces.push({
-      type: "scatter",
-      mode: "markers+text",
-      xaxis: "x3",
-      yaxis: "y",
-      x: rows.map((r) => r.nonhuman_gdp_pct),
-      y: yLabels,
-      text: rows.map((r) => `${Math.round(r.nonhuman_gdp_pct)}% (${r.tag})`),
-      textposition: "middle right",
-      textfont: { family: SANS, size: 10.5, color: rows.map((r) => r.color) },
-      marker: { size: 11, color: rows.map((r) => r.color) },
-      hovertemplate:
-        "<b>%{y}</b><br>Non-human share of GDP: <b>%{x:.1f}%</b><br>Compare: Australia 42%, Norway 54%, UAE 63%, Qatar 73%, Venezuela 90%<extra></extra>",
-      showlegend: false,
+    // Panel 3: Rentier-State non-human share of GDP
+    DATA.rentier.forEach((s) => {
+      if (s.id === "us_no_div" && ACTIVE_ID !== "us_no_div") return;
+      traces.push({
+        type: "scatter",
+        mode: "lines+markers",
+        xaxis: "x3",
+        yaxis: "y3",
+        name: s.name,
+        x: s.years,
+        y: s.nonhuman_pct,
+        opacity: lineOpacity(s.id),
+        line: { color: s.color, width: lineWidth(s.id, 2.3), dash: dashStyle(s.dash) },
+        marker: { size: 5, color: s.color },
+        hovertemplate: `<b>${s.name}</b> (%{x})<br>Non-human GDP: <b>%{y:.1f}%</b><extra></extra>`,
+        showlegend: false,
+      });
     });
 
     const shapes = [
-      // Highlight US Plan A + Dividend row (index 1 in reversed list)
-      {
-        type: "rect",
-        xref: "paper",
-        yref: "y",
-        x0: 0,
-        x1: 1,
-        y0: 0.55,
-        y1: 1.45,
-        fillcolor: "rgba(29, 78, 216, 0.07)",
-        line: { width: 0 },
-        layer: "below",
-      },
-      // Reference dotted lines: 2020 US turmoil, 2025 baseline, US parity, Norway, Qatar
-      { type: "line", xref: "x", yref: "paper", x0: 0.67, x1: 0.67, y0: 0, y1: 1, line: { color: "#c8c8c8", width: 1, dash: "dot" } },
-      { type: "line", xref: "x", yref: "paper", x0: 1.0, x1: 1.0, y0: 0, y1: 1, line: { color: "#b5b5b5", width: 1 } },
-      { type: "line", xref: "x2", yref: "paper", x0: 44.7, x1: 44.7, y0: 0, y1: 1, line: { color: "#c8c8c8", width: 1, dash: "dot" } },
-      { type: "line", xref: "x3", yref: "paper", x0: 54.2, x1: 54.2, y0: 0, y1: 1, line: { color: "#c8c8c8", width: 1, dash: "dot" } },
-      { type: "line", xref: "x3", yref: "paper", x0: 72.5, x1: 72.5, y0: 0, y1: 1, line: { color: "#c8c8c8", width: 1, dash: "dot" } },
+      { type: "line", xref: "x", yref: "y", x0: 2025, x1: 2035, y0: 1.0, y1: 1.0, line: { color: "#d0d0d0", width: 1 } },
+      { type: "line", xref: "x", yref: "y", x0: 2025, x1: 2035, y0: eras["2020"], y1: eras["2020"], line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+      { type: "line", xref: "x", yref: "y", x0: 2025, x1: 2035, y0: eras["2010"], y1: eras["2010"], line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+      { type: "line", xref: "x2", yref: "y2", x0: 2025, x1: 2035, y0: glut, y1: glut, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+      { type: "line", xref: "x2", yref: "y2", x0: 2025, x1: 2035, y0: parity, y1: parity, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+      { type: "line", xref: "x3", yref: "y3", x0: 2025, x1: 2035, y0: 54.2, y1: 54.2, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+      { type: "line", xref: "x3", yref: "y3", x0: 2025, x1: 2035, y0: 72.5, y1: 72.5, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+      { type: "line", xref: "x3", yref: "y3", x0: 2025, x1: 2035, y0: 90.3, y1: 90.3, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
     ];
 
-    // Add thin neutral stems for Columns 2 & 3
-    rows.forEach((r, idx) => {
-      shapes.push({
-        type: "line",
-        xref: "x2",
-        yref: "y",
-        x0: 0,
-        x1: r.cog_peak_loss,
-        y0: idx,
-        y1: idx,
-        line: { color: "#dddddd", width: 1.5 },
-        layer: "below",
-      });
-      shapes.push({
-        type: "line",
-        xref: "x3",
-        yref: "y",
-        x0: 40,
-        x1: r.nonhuman_gdp_pct,
-        y0: idx,
-        y1: idx,
-        line: { color: "#dddddd", width: 1.5 },
-        layer: "below",
-      });
-    });
+    const annotations = [
+      { xref: "x domain", yref: "paper", x: 0, y: 1.11, text: "<b>1. Turchin unrest</b>", showarrow: false, xanchor: "left", font: { size: 12 } },
+      { xref: "x2 domain", yref: "paper", x: 0, y: 1.11, text: "<b>2. Educated pay loss</b>", showarrow: false, xanchor: "left", font: { size: 12 } },
+      { xref: "x3 domain", yref: "paper", x: 0, y: 1.11, text: "<b>3. Non-human GDP share</b>", showarrow: false, xanchor: "left", font: { size: 12 } },
+      { xref: "x", yref: "y", x: 2025.1, y: Math.log10(eras["2020"]), yshift: -9, text: "US 2020", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#737373" } },
+      { xref: "x", yref: "y", x: 2025.1, y: Math.log10(eras["2010"]), yshift: -9, text: "US 2010", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#737373" } },
+      { xref: "x2", yref: "y2", x: 2025.1, y: parity + 4.5, text: "US parity", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#737373" } },
+      { xref: "x2", yref: "y2", x: 2034.9, y: glut + 4.5, text: "1970s glut", showarrow: false, xanchor: "right", font: { size: 9.5, color: "#737373" } },
+      { xref: "x3", yref: "y3", x: 2025.1, y: 57.5, text: "Norway", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#737373" } },
+      { xref: "x3", yref: "y3", x: 2025.1, y: 75.8, text: "Qatar", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#737373" } },
+      { xref: "x3", yref: "y3", x: 2025.1, y: 93.6, text: "Venezuela", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#737373" } },
+    ];
 
     const layout = {
       paper_bgcolor: "#ffffff",
       plot_bgcolor: "#ffffff",
-      font: { family: SANS, color: "#14202e", size: 11.5 },
-      margin: { l: 158, r: 16, t: 74, b: 56 },
-      height: 460,
+      font: { family: SANS, color: "#14202e", size: 11 },
+      margin: { l: 48, r: 14, t: 44, b: 36 },
+      height: 360,
       hovermode: "closest",
       shapes,
-      yaxis: {
-        showgrid: false,
-        zeroline: false,
-        tickfont: { size: 11, color: "#14202e" },
-      },
-      xaxis: {
-        domain: [0.0, 0.27],
-        type: "log",
-        range: [Math.log10(0.04), Math.log10(65)],
-        tickvals: [0.1, 1, 10],
-        ticktext: ["0.1x", "1x", "10x"],
-        title: { text: "Multiple of 2025 (log)", font: { size: 10.5 } },
-        gridcolor: "#f0f0f0",
-      },
-      xaxis2: {
-        domain: [0.33, 0.60],
-        range: [0, 124],
-        tickvals: [0, 25, 50, 75, 100],
-        ticktext: ["0%", "25%", "50%", "75%", "100%"],
-        title: { text: "Educated premium loss", font: { size: 10.5 } },
-        gridcolor: "#f0f0f0",
-      },
-      xaxis3: {
-        domain: [0.66, 1.0],
-        range: [40, 178],
-        tickvals: [40, 60, 80, 100],
-        ticktext: ["40%", "60%", "80%", "100%"],
-        title: { text: "Non-human GDP share", font: { size: 10.5 } },
-        gridcolor: "#f0f0f0",
-      },
-      annotations: [
-        { xref: "x domain", yref: "paper", x: 0, y: 1.18, text: "<b>1. Turchin unrest</b><br>(bars = debt range)", align: "left", showarrow: false, xanchor: "left", font: { size: 11 } },
-        { xref: "x2 domain", yref: "paper", x: 0, y: 1.18, text: "<b>2. Campante & Chor</b><br>(no debt guesses)", align: "left", showarrow: false, xanchor: "left", font: { size: 11 } },
-        { xref: "x3 domain", yref: "paper", x: 0, y: 1.18, text: "<b>3. Rentier state</b><br>(no debt guesses)", align: "left", showarrow: false, xanchor: "left", font: { size: 11 } },
-        { xref: "x2", yref: "paper", x: 44.7, y: 1.03, text: "US parity", showarrow: false, font: { size: 9.5, color: "#666" } },
-        { xref: "x3", yref: "paper", x: 52.5, y: 1.03, text: "Norway", xanchor: "right", showarrow: false, font: { size: 9.5, color: "#666" } },
-        { xref: "x3", yref: "paper", x: 74.0, y: 1.03, text: "Qatar", xanchor: "left", showarrow: false, font: { size: 9.5, color: "#666" } },
-      ],
+      annotations,
+      xaxis: { domain: [0.0, 0.28], range: [2024.7, 2035.4], tickvals: [2025, 2030, 2035], showgrid: false },
+      yaxis: { type: "log", range: [Math.log10(0.04), Math.log10(38)], tickvals: [0.1, 1, 10], ticktext: ["0.1x", "1x", "10x"], gridcolor: "#f0f0f0" },
+      xaxis2: { domain: [0.36, 0.64], range: [2024.7, 2035.4], tickvals: [2025, 2030, 2035], showgrid: false },
+      yaxis2: { anchor: "x2", range: [-4, 105], tickvals: [0, 50, 100], ticksuffix: "%", gridcolor: "#f0f0f0" },
+      xaxis3: { domain: [0.72, 1.0], range: [2024.7, 2035.4], tickvals: [2025, 2030, 2035], showgrid: false },
+      yaxis3: { anchor: "x3", range: [35, 105], tickvals: [40, 60, 80, 100], ticksuffix: "%", gridcolor: "#f0f0f0" },
     };
 
     Plotly.newPlot(el, traces, layout, PLOTLY_CFG);
   }
 
-  function renderTurchin(data) {
+  // --- 2. Model 1 detail (Turchin PSI) ---
+  function renderTurchin() {
     const el = document.getElementById("chart-turchin");
-    if (!el) return;
-    clearFallback(el);
+    if (!el || !DATA) return;
+    el.innerHTML = "";
 
     const traces = [];
-    data.turchin.forEach((s) => {
-      // Uncertainty band (hover skipped; toggled with main line via legendgroup)
+    DATA.turchin.forEach((s) => {
       traces.push({
         type: "scatter",
         mode: "lines",
         x: s.years.concat(s.years.slice().reverse()),
         y: s.high.concat(s.low.slice().reverse()),
         fill: "toself",
-        fillcolor: hexToRgba(s.color, 0.11),
+        fillcolor: hexToRgba(s.color, bandAlpha(s.id, 0.11)),
         line: { color: "transparent" },
-        legendgroup: s.key,
         showlegend: false,
         hoverinfo: "skip",
       });
@@ -231,50 +196,45 @@
         type: "scatter",
         mode: "lines+markers",
         name: s.name,
-        legendgroup: s.key,
         x: s.years,
         y: s.central,
-        line: { color: s.color, width: 2.6, dash: s.dash === "dash" ? "dash" : "solid" },
+        opacity: lineOpacity(s.id),
+        line: { color: s.color, width: lineWidth(s.id, 2.5), dash: dashStyle(s.dash) },
         marker: { size: 6, color: s.color },
         customdata: s.years.map((_, i) => [s.low[i].toFixed(2), s.high[i].toFixed(2)]),
-        hovertemplate:
-          `<b>${s.name}</b><br>Year: %{x}<br>Central: <b>%{y:.2f}x</b> of 2025<br>Debt-guess range: %{customdata[0]}x - %{customdata[1]}x<extra></extra>`,
+        hovertemplate: `<b>${s.name}</b><br>Central: <b>%{y:.2f}x</b> of 2025<br>Debt-guess range: %{customdata[0]}x–%{customdata[1]}x<extra></extra>`,
       });
     });
 
-    const eras = data.benchmarks.us_era_psi_x2025;
-    const shapes = [
-      { type: "line", x0: 2025, x1: 2035, y0: 1.0, y1: 1.0, line: { color: "#cccccc", width: 1 } },
-      { type: "line", x0: 2025, x1: 2035, y0: eras["2020"], y1: eras["2020"], line: { color: "#d4d4d4", width: 1, dash: "dot" } },
-      { type: "line", x0: 2025, x1: 2035, y0: eras["2010"], y1: eras["2010"], line: { color: "#d4d4d4", width: 1, dash: "dot" } },
-      { type: "line", x0: 2025, x1: 2035, y0: eras["2000"], y1: eras["2000"], line: { color: "#d4d4d4", width: 1, dash: "dot" } },
-      { type: "line", x0: 2032, x1: 2032, y0: 0.04, y1: 35, line: { color: "#e0e0e0", width: 1, dash: "dot" } },
-    ];
-
-    const annotations = [
-      { x: 2025.1, y: Math.log10(eras["2020"]), yshift: -10, text: "US 2020 turmoil (0.67x; 31x above 1980)", showarrow: false, xanchor: "left", font: { size: 10.5, color: "#666" } },
-      { x: 2025.1, y: Math.log10(eras["2010"]), yshift: -10, text: "US 2010 Occupy / Tea Party (0.28x)", showarrow: false, xanchor: "left", font: { size: 10.5, color: "#666" } },
-      { x: 2025.1, y: Math.log10(eras["2000"]), yshift: -10, text: "US 2000 (0.08x; calm 1980 = 0.02x)", showarrow: false, xanchor: "left", font: { size: 10.5, color: "#666" } },
-      { x: 2032.1, y: Math.log10(26), text: "2032: AI permits start<br>(Race breaks model)", showarrow: false, xanchor: "left", font: { size: 10.5, color: "#666" } },
-    ];
-
+    const eras = DATA.benchmarks.us_era_psi_x2025;
     const layout = {
       paper_bgcolor: "#ffffff",
       plot_bgcolor: "#ffffff",
-      font: { family: SANS, color: "#14202e", size: 12 },
-      margin: { l: 64, r: 20, t: 24, b: 86 },
-      height: 455,
+      font: { family: SANS, color: "#14202e", size: 11.5 },
+      margin: { l: 62, r: 16, t: 18, b: 68 },
+      height: 410,
       hovermode: "x unified",
-      shapes,
-      annotations,
-      legend: { orientation: "h", y: -0.22, x: 0, font: { size: 11 } },
-      xaxis: { range: [2024.8, 2035.3], tickvals: [2025, 2027, 2029, 2031, 2033, 2035], title: "Year", showgrid: false },
+      legend: { orientation: "h", y: -0.2, x: 0, font: { size: 11 } },
+      shapes: [
+        { type: "line", x0: 2025, x1: 2035, y0: 1.0, y1: 1.0, line: { color: "#d0d0d0", width: 1 } },
+        { type: "line", x0: 2025, x1: 2035, y0: eras["2020"], y1: eras["2020"], line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+        { type: "line", x0: 2025, x1: 2035, y0: eras["2010"], y1: eras["2010"], line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+        { type: "line", x0: 2025, x1: 2035, y0: eras["2000"], y1: eras["2000"], line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+        { type: "line", x0: 2032, x1: 2032, y0: 0.04, y1: 36, line: { color: "#e5e5e5", width: 1, dash: "dot" } },
+      ],
+      annotations: [
+        { x: 2025.1, y: Math.log10(eras["2020"]), yshift: -9, text: "US 2020 (0.67x)", showarrow: false, xanchor: "left", font: { size: 10, color: "#737373" } },
+        { x: 2025.1, y: Math.log10(eras["2010"]), yshift: -9, text: "US 2010 (0.28x)", showarrow: false, xanchor: "left", font: { size: 10, color: "#737373" } },
+        { x: 2025.1, y: Math.log10(eras["2000"]), yshift: -9, text: "US 2000 (0.08x)", showarrow: false, xanchor: "left", font: { size: 10, color: "#737373" } },
+        { x: 2032.12, y: Math.log10(27), text: "2032 permits", showarrow: false, xanchor: "left", font: { size: 10, color: "#737373" } },
+      ],
+      xaxis: { range: [2024.8, 2035.3], tickvals: [2025, 2027, 2029, 2031, 2033, 2035], showgrid: false },
       yaxis: {
         type: "log",
         range: [Math.log10(0.04), Math.log10(38)],
         tickvals: [0.1, 0.5, 1, 5, 20],
         ticktext: ["0.1x", "0.5x", "1x", "5x", "20x"],
-        title: "Unrest pressure (multiple of 2025; up = worse)",
+        title: "Multiple of 2025 PSI (log, up = worse)",
         gridcolor: "#f0f0f0",
       },
     };
@@ -282,110 +242,200 @@
     Plotly.newPlot(el, traces, layout, PLOTLY_CFG);
   }
 
-  function renderCampante(data) {
+  // --- 3. Model 2 detail (Campante & Chor) ---
+  function renderCampante() {
     const el = document.getElementById("chart-cognitive");
-    if (!el) return;
-    clearFallback(el);
+    if (!el || !DATA) return;
+    el.innerHTML = "";
 
-    const traces = data.campante_chor.map((s) => ({
-      type: "scatter",
-      mode: "lines+markers",
-      name: s.name,
-      x: s.years,
-      y: s.loss_pct,
-      line: { color: s.color, width: 2.7, dash: s.dash === "dash" ? "dash" : "solid" },
-      marker: { size: 6, color: s.color },
-      hovertemplate: `<b>${s.name}</b><br>Year: %{x}<br>Loss of educated premium: <b>%{y:.1f}%</b><extra></extra>`,
-    }));
+    const traces = DATA.campante_chor
+      .filter((s) => s.id !== "us_no_div" || ACTIVE_ID === "us_no_div")
+      .map((s) => ({
+        type: "scatter",
+        mode: "lines+markers",
+        name: s.name,
+        x: s.years,
+        y: s.loss_pct,
+        opacity: lineOpacity(s.id),
+        line: { color: s.color, width: lineWidth(s.id, 2.5), dash: dashStyle(s.dash) },
+        marker: { size: 6, color: s.color },
+        hovertemplate: `<b>${s.name}</b><br>Educated-pay loss: <b>%{y:.1f}%</b><extra></extra>`,
+      }));
 
-    const parity = data.benchmarks.us_parity_loss_pct;
+    const parity = DATA.benchmarks.us_parity_loss_pct;
+    const glut = DATA.benchmarks.us_1970s_glut_loss_pct;
     const layout = {
       paper_bgcolor: "#ffffff",
       plot_bgcolor: "#ffffff",
-      font: { family: SANS, color: "#14202e", size: 12 },
-      margin: { l: 64, r: 20, t: 24, b: 80 },
-      height: 430,
+      font: { family: SANS, color: "#14202e", size: 11.5 },
+      margin: { l: 62, r: 16, t: 18, b: 68 },
+      height: 390,
       hovermode: "x unified",
-      legend: { orientation: "h", y: -0.22, x: 0, font: { size: 11 } },
+      legend: { orientation: "h", y: -0.2, x: 0, font: { size: 11 } },
       shapes: [
-        { type: "line", x0: 2025, x1: 2035, y0: parity, y1: parity, line: { color: "#c8c8c8", width: 1.2, dash: "dot" } },
+        { type: "line", x0: 2025, x1: 2035, y0: glut, y1: glut, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+        { type: "line", x0: 2025, x1: 2035, y0: parity, y1: parity, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
       ],
       annotations: [
-        { x: 2025.1, y: parity + 4.5, text: "US breaking point (45%): educated pay falls below manual pay", showarrow: false, xanchor: "left", font: { size: 10.5, color: "#666" } },
+        { x: 2034.9, y: glut + 3.8, text: "1970s US glut (10%)", showarrow: false, xanchor: "right", font: { size: 10, color: "#737373" } },
+        { x: 2025.1, y: parity + 3.8, text: "US parity (45%)", showarrow: false, xanchor: "left", font: { size: 10, color: "#737373" } },
       ],
-      xaxis: { range: [2024.8, 2035.3], tickvals: [2025, 2027, 2029, 2031, 2033, 2035], title: "Year", showgrid: false },
-      yaxis: { range: [-3, 104], tickvals: [0, 25, 50, 75, 100], ticksuffix: "%", title: "Loss of educated wage advantage (up = worse)", gridcolor: "#f0f0f0" },
+      xaxis: { range: [2024.8, 2035.3], tickvals: [2025, 2027, 2029, 2031, 2033, 2035], showgrid: false },
+      yaxis: { range: [-3, 104], tickvals: [0, 25, 50, 75, 100], ticksuffix: "%", title: "Educated wage-advantage loss (%, up = worse)", gridcolor: "#f0f0f0" },
     };
 
     Plotly.newPlot(el, traces, layout, PLOTLY_CFG);
   }
 
-  function renderRentier(data) {
+  // --- 4. Model 3 detail (Rentier State) ---
+  function renderRentier() {
     const el = document.getElementById("chart-rentier");
-    if (!el) return;
-    clearFallback(el);
+    if (!el || !DATA) return;
+    el.innerHTML = "";
 
-    const traces = data.rentier.map((s) => ({
-      type: "scatter",
-      mode: "lines+markers",
-      name: s.name,
-      x: s.years,
-      y: s.nonhuman_pct,
-      line: { color: s.color, width: 2.7, dash: s.dash === "dash" ? "dash" : "solid" },
-      marker: { size: 6, color: s.color },
-      hovertemplate: `<b>${s.name}</b><br>Year: %{x}<br>Non-human share of GDP: <b>%{y:.1f}%</b><extra></extra>`,
-    }));
+    const traces = DATA.rentier
+      .filter((s) => s.id !== "us_no_div" || ACTIVE_ID === "us_no_div")
+      .map((s) => ({
+        type: "scatter",
+        mode: "lines+markers",
+        name: s.name,
+        x: s.years,
+        y: s.nonhuman_pct,
+        opacity: lineOpacity(s.id),
+        line: { color: s.color, width: lineWidth(s.id, 2.5), dash: dashStyle(s.dash) },
+        marker: { size: 6, color: s.color },
+        hovertemplate: `<b>${s.name}</b><br>Non-human GDP: <b>%{y:.1f}%</b><extra></extra>`,
+      }));
 
-    const countryRefs = [
-      { y: 41.8, text: "Australia today (42% - taxpayer democracy)", dy: -3.6 },
-      { y: 54.2, text: "Norway today (54% - oil + broad taxes)", dy: 2.1 },
-      { y: 63.2, text: "UAE today (63% - Gulf rentier)", dy: 2.1 },
-      { y: 72.5, text: "Qatar today (73% - extreme rentier)", dy: 2.1 },
-      { y: 90.3, text: "Venezuela today (90% - petrostate)", dy: 2.1 },
+    const refs = [
+      { y: 41.8, text: "Australia (42%)", dy: -3.4 },
+      { y: 54.2, text: "Norway (54%)", dy: 2.2 },
+      { y: 63.2, text: "UAE (63%)", dy: 2.2 },
+      { y: 72.5, text: "Qatar (73%)", dy: 2.2 },
+      { y: 90.3, text: "Venezuela (90%)", dy: 2.2 },
     ];
-    const shapes = countryRefs.map((c) => ({
-      type: "line",
-      x0: 2025,
-      x1: 2035,
-      y0: c.y,
-      y1: c.y,
-      line: { color: "#d8d8d8", width: 1, dash: "dot" },
-    }));
-    shapes.push({ type: "line", x0: 2032, x1: 2032, y0: 36, y1: 100, line: { color: "#e0e0e0", width: 1, dash: "dot" } });
+    const shapes = refs.map((r) => ({ type: "line", x0: 2025, x1: 2035, y0: r.y, y1: r.y, line: { color: "#dcdcdc", width: 1, dash: "dot" } }));
+    shapes.push({ type: "line", x0: 2032, x1: 2032, y0: 36, y1: 100, line: { color: "#e5e5e5", width: 1, dash: "dot" } });
 
-    const annotations = countryRefs.map((c) => ({
-      x: 2025.1,
-      y: c.y + c.dy,
-      text: c.text,
-      showarrow: false,
-      xanchor: "left",
-      font: { size: 10.5, color: "#666" },
-    }));
-    annotations.push({
-      x: 2032.15,
-      y: 38.5,
-      text: "2032 (Plan A): US federal revenue<br>crosses 80% AI permits (~100% by 2034)",
-      showarrow: false,
-      xanchor: "left",
-      yanchor: "bottom",
-      font: { size: 10, color: "#666" },
-    });
+    const annotations = refs.map((r) => ({ x: 2025.1, y: r.y + r.dy, text: r.text, showarrow: false, xanchor: "left", font: { size: 10, color: "#737373" } }));
+    annotations.push({ x: 2032.12, y: 37.5, text: "2032: 80% AI permits", showarrow: false, xanchor: "left", font: { size: 10, color: "#737373" } });
 
     const layout = {
       paper_bgcolor: "#ffffff",
       plot_bgcolor: "#ffffff",
-      font: { family: SANS, color: "#14202e", size: 12 },
-      margin: { l: 64, r: 20, t: 24, b: 80 },
-      height: 455,
+      font: { family: SANS, color: "#14202e", size: 11.5 },
+      margin: { l: 62, r: 16, t: 18, b: 68 },
+      height: 410,
       hovermode: "x unified",
-      legend: { orientation: "h", y: -0.22, x: 0, font: { size: 11 } },
+      legend: { orientation: "h", y: -0.2, x: 0, font: { size: 11 } },
       shapes,
       annotations,
-      xaxis: { range: [2024.8, 2035.3], tickvals: [2025, 2027, 2029, 2031, 2033, 2035], title: "Year", showgrid: false },
-      yaxis: { range: [35, 104], tickvals: [40, 60, 80, 100], ticksuffix: "%", title: "Non-human share of GDP (up = less citizen leverage)", gridcolor: "#f0f0f0" },
+      xaxis: { range: [2024.8, 2035.3], tickvals: [2025, 2027, 2029, 2031, 2033, 2035], showgrid: false },
+      yaxis: { range: [35, 104], tickvals: [40, 60, 80, 100], ticksuffix: "%", title: "Non-human GDP share (%, up = worse)", gridcolor: "#f0f0f0" },
     };
 
     Plotly.newPlot(el, traces, layout, PLOTLY_CFG);
+  }
+
+  // --- 5. Interactive sortable & searchable scenario/sensitivity table ---
+  function renderTable() {
+    const host = document.getElementById("scenario-table-host");
+    if (!host || !DATA) return;
+
+    const cols = [
+      { key: "scenario", label: "Scenario" },
+      { key: "year", label: "Year" },
+      { key: "psi_x2025", label: "PSI (vs 2025)" },
+      { key: "psi_central", label: "PSI score" },
+      { key: "psi_2025_fiscal", label: "2025 debt" },
+      { key: "psi_const_debt", label: "$37T debt" },
+      { key: "cog_peak_loss", label: "Ed. pay loss" },
+      { key: "nonhuman_gdp_pct", label: "Non-human GDP" },
+    ];
+
+    const q = SEARCH_Q.trim().toLowerCase();
+    const filtered = DATA.table_rows.filter((r) => {
+      if (!q) return true;
+      return r.scenario.toLowerCase().includes(q) || r.note.toLowerCase().includes(q);
+    });
+
+    const sorted = filtered.slice().sort((a, b) => {
+      const va = a[SORT_COL];
+      const vb = b[SORT_COL];
+      if (va === null || va === undefined) return 1;
+      if (vb === null || vb === undefined) return -1;
+      if (typeof va === "string") return SORT_ASC ? va.localeCompare(vb) : vb.localeCompare(va);
+      return SORT_ASC ? va - vb : vb - va;
+    });
+
+    const fmt = (v, suffix = "") => (v === null || v === undefined ? "—" : `${v}${suffix}`);
+    const arrow = (k) => (k === SORT_COL ? (SORT_ASC ? " ▲" : " ▼") : "");
+
+    const thead = `<thead><tr>${cols
+      .map((c) => `<th data-col="${c.key}">${c.label}${arrow(c.key)}</th>`)
+      .join("")}</tr></thead>`;
+
+    const tbody = `<tbody>${sorted
+      .map((r) => {
+        const cls = ACTIVE_ID === "all" ? "" : r.id === ACTIVE_ID ? "highlighted" : "dimmed";
+        const rng = `${r.psi_lo_x2025}x–${r.psi_hi_x2025}x`;
+        return `<tr class="${cls}" title="${r.note.replace(/"/g, "&quot;")}">
+          <td>${r.scenario}</td>
+          <td>${r.year}</td>
+          <td title="Full range: ${rng}"><b>${r.psi_x2025}x</b></td>
+          <td>${fmt(r.psi_central)}</td>
+          <td>${fmt(r.psi_2025_fiscal)}</td>
+          <td>${fmt(r.psi_const_debt)}</td>
+          <td>${fmt(r.cog_peak_loss, "%")}</td>
+          <td>${fmt(r.nonhuman_gdp_pct, "%")}</td>
+        </tr>`;
+      })
+      .join("")}</tbody>`;
+
+    host.innerHTML = `<table class="interactive-table">${thead}${tbody}</table>`;
+
+    host.querySelectorAll("th[data-col]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const col = th.getAttribute("data-col");
+        if (SORT_COL === col) {
+          SORT_ASC = !SORT_ASC;
+        } else {
+          SORT_COL = col;
+          SORT_ASC = col === "scenario";
+        }
+        renderTable();
+      });
+    });
+  }
+
+  function renderScenarioBar() {
+    const bar = document.getElementById("scenario-bar");
+    if (!bar || !DATA) return;
+    bar.innerHTML =
+      '<span class="scenario-bar-label">Highlight path:</span>' +
+      DATA.scenarios
+        .map((s) => {
+          const active = s.id === ACTIVE_ID ? " active" : "";
+          const dot = s.id === "all" ? "" : `<span class="scenario-dot" style="background:${s.color}"></span>`;
+          return `<button type="button" class="scenario-pill${active}" data-sid="${s.id}">${dot}${s.label}</button>`;
+        })
+        .join("");
+
+    bar.querySelectorAll("button[data-sid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ACTIVE_ID = btn.getAttribute("data-sid");
+        renderScenarioBar();
+        renderAllViews();
+      });
+    });
+  }
+
+  function renderAllViews() {
+    renderSmallMultiples();
+    renderTurchin();
+    renderCampante();
+    renderRentier();
+    renderTable();
   }
 
   async function init() {
@@ -393,13 +443,19 @@
     try {
       const resp = await fetch("./data/chart_data.json");
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const data = await resp.json();
-      renderAgreement(data);
-      renderTurchin(data);
-      renderCampante(data);
-      renderRentier(data);
+      DATA = await resp.json();
+      renderScenarioBar();
+      renderAllViews();
+
+      const search = document.getElementById("table-search");
+      if (search) {
+        search.addEventListener("input", (ev) => {
+          SEARCH_Q = ev.target.value || "";
+          renderTable();
+        });
+      }
     } catch (err) {
-      console.error("Interactive chart load failed; keeping static PNG fallback.", err);
+      console.error("Interactive viewer load failed; keeping static PNG fallback.", err);
     }
   }
 

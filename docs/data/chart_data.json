@@ -1,70 +1,39 @@
 {
-  "agreement": [
+  "scenarios": [
     {
-      "key": "plan_d_race_us",
-      "label": "US Race / Default World (2031\u201332)",
-      "color": "#d97706",
-      "psi_central": 3.791,
-      "psi_low": 0.6996,
-      "psi_high": 4.6691,
-      "cog_peak_loss": 96.64,
-      "nonhuman_gdp_pct": 99.99,
-      "tag": "All 3 agree"
+      "id": "all",
+      "label": "All paths",
+      "color": "#14202e"
     },
     {
-      "key": "plan_a_us_no_reform",
-      "label": "US without dividend (2035)",
-      "color": "#b91c1c",
-      "psi_central": 21.4876,
-      "psi_low": 1.1971,
-      "psi_high": 28.2094,
-      "cog_peak_loss": 60.74,
-      "nonhuman_gdp_pct": 91.52,
-      "tag": "All 3 agree"
+      "id": "us_race",
+      "label": "US Race",
+      "color": "#d97706"
     },
     {
-      "key": "plan_a_row_aid_only",
-      "label": "Service-heavy non-hubs (foreign aid only, 2035)",
-      "color": "#7c3aed",
-      "psi_central": 5.3309,
-      "psi_low": 3.5781,
-      "psi_high": 7.5068,
-      "cog_peak_loss": 90.97,
-      "nonhuman_gdp_pct": 77.21,
-      "tag": "All 3 agree"
+      "id": "us_no_div",
+      "label": "US no dividend",
+      "color": "#b91c1c"
     },
     {
-      "key": "plan_a_resource_exporter",
-      "label": "Resource exporter (e.g., Australia, illustrative)",
-      "color": "#0f766e",
-      "psi_central": 1.9485,
-      "psi_low": 0.8969,
-      "psi_high": 4.2218,
-      "cog_peak_loss": 90.97,
-      "nonhuman_gdp_pct": 77.21,
-      "tag": "Fiscal cushion only"
+      "id": "non_us_services",
+      "label": "Non-US (services)",
+      "color": "#7c3aed"
     },
     {
-      "key": "plan_a_us_total",
-      "label": "US Plan A + Dividend (2035)",
-      "color": "#1d4ed8",
-      "psi_central": 0.1338,
-      "psi_low": 0.0549,
-      "psi_high": 1.3062,
-      "cog_peak_loss": 60.74,
-      "nonhuman_gdp_pct": 91.52,
-      "tag": "Models split"
+      "id": "non_us_resources",
+      "label": "Non-US (resources)",
+      "color": "#0f766e"
     },
     {
-      "key": "baseline_no_ai",
-      "label": "No-AI / Plan S pause (2035)",
-      "color": "#737373",
-      "psi_central": 2.4664,
-      "psi_low": 1.952,
-      "psi_high": 3.1228,
-      "cog_peak_loss": 22.5,
-      "nonhuman_gdp_pct": 54.5,
-      "tag": "Near Norway"
+      "id": "us_plan_a",
+      "label": "US Plan A",
+      "color": "#1d4ed8"
+    },
+    {
+      "id": "plan_s",
+      "label": "Plan S pause",
+      "color": "#737373"
     }
   ],
   "benchmarks": {
@@ -74,6 +43,7 @@
       "2010": 0.2794,
       "2020": 0.6739
     },
+    "us_1970s_glut_loss_pct": 10.0,
     "us_parity_loss_pct": 44.67,
     "ilo_nonhuman_gdp": [
       {
@@ -116,8 +86,9 @@
   },
   "turchin": [
     {
+      "id": "us_no_div",
       "key": "plan_a_us_no_reform",
-      "name": "US without dividend",
+      "name": "US no dividend",
       "color": "#b91c1c",
       "dash": "solid",
       "years": [
@@ -174,8 +145,9 @@
       ]
     },
     {
+      "id": "non_us_services",
       "key": "plan_a_row_aid_only",
-      "name": "Service-heavy non-hubs (aid only)",
+      "name": "Non-US (services)",
       "color": "#7c3aed",
       "dash": "solid",
       "years": [
@@ -232,8 +204,9 @@
       ]
     },
     {
+      "id": "us_race",
       "key": "plan_d_race_us",
-      "name": "US Race / Default World (ends 2031)",
+      "name": "US Race",
       "color": "#d97706",
       "dash": "solid",
       "years": [
@@ -274,8 +247,9 @@
       ]
     },
     {
+      "id": "plan_s",
       "key": "baseline_no_ai",
-      "name": "No-AI trend / Plan S pause",
+      "name": "Plan S pause",
       "color": "#737373",
       "dash": "dash",
       "years": [
@@ -332,8 +306,9 @@
       ]
     },
     {
+      "id": "non_us_resources",
       "key": "plan_a_resource_exporter",
-      "name": "Resource exporter (e.g. Australia, illustrative)",
+      "name": "Non-US (resources)",
       "color": "#0f766e",
       "dash": "dash",
       "years": [
@@ -390,8 +365,9 @@
       ]
     },
     {
+      "id": "us_plan_a",
       "key": "plan_a_us_total",
-      "name": "US Plan A + Dividend",
+      "name": "US Plan A",
       "color": "#1d4ed8",
       "dash": "solid",
       "years": [
@@ -450,7 +426,8 @@
   ],
   "campante_chor": [
     {
-      "name": "US Race / Default World (ends 2031)",
+      "id": "us_race",
+      "name": "US Race",
       "color": "#d97706",
       "dash": "solid",
       "years": [
@@ -473,7 +450,8 @@
       ]
     },
     {
-      "name": "Non-US / RoW Plan A (incl. urban Australia)",
+      "id": "non_us_services",
+      "name": "Non-US (services)",
       "color": "#7c3aed",
       "dash": "solid",
       "years": [
@@ -504,6 +482,39 @@
       ]
     },
     {
+      "id": "non_us_resources",
+      "name": "Non-US (resources)",
+      "color": "#0f766e",
+      "dash": "dash",
+      "years": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032,
+        2033,
+        2034,
+        2035
+      ],
+      "loss_pct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        7.07,
+        27.42,
+        76.32,
+        88.07,
+        90.97
+      ]
+    },
+    {
+      "id": "us_plan_a",
       "name": "US Plan A",
       "color": "#1d4ed8",
       "dash": "solid",
@@ -535,7 +546,40 @@
       ]
     },
     {
-      "name": "US Plan S 2029 pause",
+      "id": "us_no_div",
+      "name": "US no dividend",
+      "color": "#b91c1c",
+      "dash": "dot",
+      "years": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032,
+        2033,
+        2034,
+        2035
+      ],
+      "loss_pct": [
+        0.0,
+        3.39,
+        7.69,
+        13.78,
+        22.26,
+        25.38,
+        39.99,
+        60.74,
+        58.68,
+        60.38,
+        51.17
+      ]
+    },
+    {
+      "id": "plan_s",
+      "name": "Plan S pause",
       "color": "#737373",
       "dash": "dash",
       "years": [
@@ -568,7 +612,8 @@
   ],
   "rentier": [
     {
-      "name": "US Race / Default World (ends 2032)",
+      "id": "us_race",
+      "name": "US Race",
       "color": "#d97706",
       "dash": "solid",
       "years": [
@@ -593,7 +638,8 @@
       ]
     },
     {
-      "name": "US Plan A (with or without dividend)",
+      "id": "us_plan_a",
+      "name": "US Plan A",
       "color": "#1d4ed8",
       "dash": "solid",
       "years": [
@@ -624,7 +670,40 @@
       ]
     },
     {
-      "name": "Non-US / Resource exporters (Plan A)",
+      "id": "us_no_div",
+      "name": "US no dividend",
+      "color": "#b91c1c",
+      "dash": "dot",
+      "years": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032,
+        2033,
+        2034,
+        2035
+      ],
+      "nonhuman_pct": [
+        45.62,
+        45.99,
+        46.56,
+        47.42,
+        48.84,
+        49.1,
+        51.68,
+        55.56,
+        71.16,
+        83.51,
+        91.52
+      ]
+    },
+    {
+      "id": "non_us_services",
+      "name": "Non-US (services)",
       "color": "#7c3aed",
       "dash": "solid",
       "years": [
@@ -655,7 +734,40 @@
       ]
     },
     {
-      "name": "US Plan S 2029 pause",
+      "id": "non_us_resources",
+      "name": "Non-US (resources)",
+      "color": "#0f766e",
+      "dash": "dash",
+      "years": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032,
+        2033,
+        2034,
+        2035
+      ],
+      "nonhuman_pct": [
+        40.13,
+        40.5,
+        41.04,
+        41.85,
+        42.79,
+        43.71,
+        44.69,
+        48.95,
+        57.7,
+        63.12,
+        77.21
+      ]
+    },
+    {
+      "id": "plan_s",
+      "name": "Plan S pause",
       "color": "#737373",
       "dash": "dash",
       "years": [
@@ -684,6 +796,168 @@
         53.55,
         54.5
       ]
+    }
+  ],
+  "table_rows": [
+    {
+      "id": "us_race",
+      "key": "plan_d_race_us",
+      "scenario": "US Race",
+      "year": 2031,
+      "psi_central": 453.2,
+      "psi_x2025": 3.79,
+      "psi_lo_x2025": 0.7,
+      "psi_hi_x2025": 4.67,
+      "psi_2025_fiscal": 349.9,
+      "psi_const_debt": 83.6,
+      "psi_worker_w": 554.2,
+      "cog_peak_loss": 97,
+      "nonhuman_gdp_pct": 100.0,
+      "note": "Evaluated 2031 (same-year control=203; HumShr hits 0.01% in 2032, below w=0.05 cutoff). Deficit prior Debt/GDP=1.45; fixed $37.3T real debt on $139.5T Y gives PSI=84."
+    },
+    {
+      "id": "us_no_div",
+      "key": "plan_a_us_no_reform",
+      "scenario": "US no dividend",
+      "year": 2035,
+      "psi_central": 2568.5,
+      "psi_x2025": 21.49,
+      "psi_lo_x2025": 1.2,
+      "psi_hi_x2025": 28.21,
+      "psi_2025_fiscal": 1392.7,
+      "psi_const_debt": 143.1,
+      "psi_worker_w": 1225.4,
+      "cog_peak_loss": 61,
+      "nonhuman_gdp_pct": 91.5,
+      "note": "Deficit-spiral prior Debt/GDP 1.95 [1.60-2.40], Distrust 0.90 [0.82-0.96]. If real debt stays fixed at $37.3T as GDP grows 11x, Debt/GDP=0.11 and PSI=143."
+    },
+    {
+      "id": "non_us_services",
+      "key": "plan_a_row_aid_only",
+      "scenario": "Non-US (services)",
+      "year": 2035,
+      "psi_central": 123.9,
+      "psi_x2025": 5.33,
+      "psi_lo_x2025": 3.58,
+      "psi_hi_x2025": 7.51,
+      "psi_2025_fiscal": null,
+      "psi_const_debt": null,
+      "psi_worker_w": null,
+      "cog_peak_loss": 91,
+      "nonhuman_gdp_pct": 77.2,
+      "note": "Not US-calibrated; ratio is vs own 2025 baseline (5.33x). Single RoW aggregate with US+CN aid ($14.5K/adult, 10.5% of Y) and Debt/GDP prior 0.65->1.05 [0.80-1.35]."
+    },
+    {
+      "id": "non_us_resources",
+      "key": "plan_a_resource_exporter",
+      "scenario": "Non-US (resources)",
+      "year": 2035,
+      "psi_central": 35.0,
+      "psi_x2025": 1.95,
+      "psi_lo_x2025": 0.9,
+      "psi_hi_x2025": 4.22,
+      "psi_2025_fiscal": null,
+      "psi_const_debt": null,
+      "psi_worker_w": null,
+      "cog_peak_loss": 91,
+      "nonhuman_gdp_pct": 77.2,
+      "note": "Illustrative (not an Explorer region). Ratio vs own 2025 baseline. Commodity boom cushions Debt/GDP 0.45->0.35 [0.20-0.65] and funds 15% GDP royalty transfers, yet non-human GDP still reaches ~77%."
+    },
+    {
+      "id": "us_plan_a",
+      "key": "plan_a_us_total",
+      "scenario": "US Plan A",
+      "year": 2035,
+      "psi_central": 16.0,
+      "psi_x2025": 0.13,
+      "psi_lo_x2025": 0.05,
+      "psi_hi_x2025": 1.31,
+      "psi_2025_fiscal": 156.1,
+      "psi_const_debt": 11.6,
+      "psi_worker_w": null,
+      "cog_peak_loss": 61,
+      "nonhuman_gdp_pct": 91.5,
+      "note": "Assumes permit revenue ($390T in 2035) or GDP growth cuts Debt/GDP to 0.15 [0.08-0.35], Distrust 0.65 [0.50-0.82]; at fixed 2025 Debt/Distrust, PSI is 156."
+    },
+    {
+      "id": "us_plan_a",
+      "key": "plan_a_us_wage_only",
+      "scenario": "US Plan A (earned wages only)",
+      "year": 2035,
+      "psi_central": 142.7,
+      "psi_x2025": 1.19,
+      "psi_lo_x2025": 0.49,
+      "psi_hi_x2025": 11.65,
+      "psi_2025_fiscal": 1392.7,
+      "psi_const_debt": 103.3,
+      "psi_worker_w": 68.1,
+      "cog_peak_loss": 61,
+      "nonhuman_gdp_pct": 91.5,
+      "note": "Same Plan A macro and Debt/Distrust, omitting dividend from RelWage (91% of wages+dividend is state transfer; excludes asset income). Per-worker wage gives 68."
+    },
+    {
+      "id": "non_us_services",
+      "key": "plan_a_row_full_treaty",
+      "scenario": "Non-US (full domestic permit UBI)",
+      "year": 2035,
+      "psi_central": 12.0,
+      "psi_x2025": 0.52,
+      "psi_lo_x2025": 0.25,
+      "psi_hi_x2025": 1.1,
+      "psi_2025_fiscal": null,
+      "psi_const_debt": null,
+      "psi_worker_w": null,
+      "cog_peak_loss": 91,
+      "nonhuman_gdp_pct": 77.2,
+      "note": "Ratio is vs own 2025 baseline (0.52x). Counterfactual assuming full 45% RoW permit pool ($103.6K/adult UBI) is redistributed and Debt/GDP falls to 0.25 [0.15-0.45]."
+    },
+    {
+      "id": "other",
+      "key": "plan_b_sabotage_us",
+      "scenario": "Plan B: Sabotage (prose prior)",
+      "year": 2035,
+      "psi_central": 675.9,
+      "psi_x2025": 5.65,
+      "psi_lo_x2025": 3.21,
+      "psi_hi_x2025": 12.99,
+      "psi_2025_fiscal": 395.0,
+      "psi_const_debt": null,
+      "psi_worker_w": null,
+      "cog_peak_loss": null,
+      "nonhuman_gdp_pct": null,
+      "note": "Conditional prose prior (not in Explorer): RelWage 0.30 [0.40-0.18] with no permit dividend; war/subsidy Debt/GDP 1.85 [1.55-2.25], secrecy Distrust 0.88 [0.80-0.95]."
+    },
+    {
+      "id": "plan_s",
+      "key": "plan_s_shutdown_us",
+      "scenario": "Plan S pause (prose prior)",
+      "year": 2035,
+      "psi_central": 297.5,
+      "psi_x2025": 2.49,
+      "psi_lo_x2025": 1.86,
+      "psi_hi_x2025": 3.44,
+      "psi_2025_fiscal": 244.1,
+      "psi_const_debt": null,
+      "psi_worker_w": null,
+      "cog_peak_loss": 22,
+      "nonhuman_gdp_pct": 54.5,
+      "note": "Prose prior (not in Explorer): RelWage 0.49 [0.53-0.43] (~45.5% implied HumShr), Debt/GDP 1.45 [1.30-1.60], Distrust 0.80 [0.72-0.88]."
+    },
+    {
+      "id": "plan_s",
+      "key": "baseline_no_ai",
+      "scenario": "US No-AI trend (control)",
+      "year": 2035,
+      "psi_central": 294.8,
+      "psi_x2025": 2.47,
+      "psi_lo_x2025": 1.95,
+      "psi_hi_x2025": 3.12,
+      "psi_2025_fiscal": 252.1,
+      "psi_const_debt": null,
+      "psi_worker_w": null,
+      "cog_peak_loss": null,
+      "nonhuman_gdp_pct": 54.5,
+      "note": "Control using fitted linear slopes from 2025: RelWage 0.478 (+/-0.04), Debt/GDP 1.36 (+/-0.10), Distrust 0.82 (+/-0.05)."
     }
   ]
 }

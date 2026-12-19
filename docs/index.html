@@ -140,10 +140,11 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul class="collapse">
-  <li><a href="#where-the-three-models-agree-and-where-they-split" id="toc-where-the-three-models-agree-and-where-they-split" class="nav-link active" data-scroll-target="#where-the-three-models-agree-and-where-they-split">Where the three models agree and where they split</a></li>
+  <li><a href="#three-models-side-by-side" id="toc-three-models-side-by-side" class="nav-link active" data-scroll-target="#three-models-side-by-side">Three models side by side</a></li>
   <li><a href="#turchins-structural-demographic-model" id="toc-turchins-structural-demographic-model" class="nav-link" data-scroll-target="#turchins-structural-demographic-model">1. Turchin's structural-demographic model</a></li>
   <li><a href="#educated-workers-losing-out-campante-chor" id="toc-educated-workers-losing-out-campante-chor" class="nav-link" data-scroll-target="#educated-workers-losing-out-campante-chor">2. Educated workers losing out (Campante &amp; Chor)</a></li>
   <li><a href="#citizens-losing-taxpayer-power-rentier-state-theory" id="toc-citizens-losing-taxpayer-power-rentier-state-theory" class="nav-link" data-scroll-target="#citizens-losing-taxpayer-power-rentier-state-theory">3. Citizens losing taxpayer power (Rentier-State Theory)</a></li>
+  <li><a href="#interactive-scenario-sensitivity-table" id="toc-interactive-scenario-sensitivity-table" class="nav-link" data-scroll-target="#interactive-scenario-sensitivity-table">Interactive scenario &amp; sensitivity table</a></li>
   <li><a href="#see-related-work" id="toc-see-related-work" class="nav-link" data-scroll-target="#see-related-work">See related work</a></li>
   <li><a href="#details-code-and-reproduction" id="toc-details-code-and-reproduction" class="nav-link" data-scroll-target="#details-code-and-reproduction">Details, code, and reproduction</a></li>
   </ul>
@@ -181,21 +182,24 @@ window.Quarto = {
 <p>Source: AI Futures Project, <em>AI 2040: Plan A</em> <span class="citation" data-cites="ai2040">(<a href="#ref-ai2040" role="doc-biblioref">Larsen et al. 2026</a>)</span>, pp. 18-19.</p>
 </blockquote>
 <p>How would that look in practice? Would it cause instability?</p>
-<p>Let's combine the forecasts from <em>AI 2027</em> and <em>AI 2040</em> with three published models of political instability and see how it goes. Every chart below puts worse outcomes toward the right or top, anchors the y-axes against real historical eras and real countries, and shares the same 2025 to 2035 timeline so you can compare them directly.</p>
-<section id="where-the-three-models-agree-and-where-they-split" class="level2">
-<h2 class="anchored" data-anchor-id="where-the-three-models-agree-and-where-they-split">Where the three models agree and where they split</h2>
+<p>Let's combine the forecasts from <em>AI 2027</em> and <em>AI 2040</em> with three published models of political instability and see how it goes. Every chart below runs from 2025 to 2035, points upward for worse outcomes, splits non-US countries into <strong>Non-US (services)</strong> and <strong>Non-US (resources)</strong> (illustrative, e.g. Australia, Canada, Chile), and anchors every axis to real historical eras or countries.</p>
+<div id="scenario-bar" class="scenario-bar" aria-label="Filter scenario across all charts">
+
+</div>
+<section id="three-models-side-by-side" class="level2">
+<h2 class="anchored" data-anchor-id="three-models-side-by-side">Three models side by side</h2>
 <div class="chart-card">
 <div id="chart-agreement" class="plotly-host">
-<p><img class="chart-fallback" src="./figures/model_agreement.png" alt="Side-by-side comparison across Turchin PSI, Campante &amp; Chor educated-premium loss, and Rentier-State non-human GDP share for six AI 2040 scenarios."></p>
+<p><img class="chart-fallback" src="./figures/model_agreement.png" alt="Three side-by-side time charts from 2025 to 2035 (all up = worse) comparing Turchin unrest, Campante &amp; Chor educated-pay loss, and Rentier-State non-human share of GDP."></p>
 </div>
 <div class="chart-caption">
-Hover any dot for exact values and debt-guess ranges. Right = worse in all three columns. Dotted lines mark 2020 US turmoil, US educated-to-manual wage parity (45% loss), Norway (54% non-human GDP), and Qatar (73%).
+Click any path in the bar above to isolate it across all charts and the table below. Hover any line for exact values and debt-guess ranges.
 </div>
 </div>
-<p>All three models agree on the worst paths and the calmest path. An unmanaged race, a United States path without dividends, and service-heavy non-hub countries score badly across every model, while a 2029 pause (Plan S) keeps shocks smallest and stays near present-day Norway.</p>
-<p>The models split sharply on the optimistic United States Plan A with a Citizen's Dividend (shaded blue row). Turchin's model predicts calm streets if compute permits pay down public debt, while the other two models flash red because educated pay drops below manual pay and citizens lose their earned share of the economy.</p>
+<p>All three models agree on the worst paths and the calmest path. <strong>US Race</strong>, <strong>US no dividend</strong>, and <strong>Non-US (services)</strong> climb sharply in every panel, while <strong>Plan S pause</strong> keeps shocks smallest and stays near present-day Norway.</p>
+<p>The models split sharply on <strong>US Plan A</strong> (blue): Turchin's model drops downward if compute permits pay down public debt, while educated pay loss and non-human GDP still shoot upward.</p>
 <div class="policy-note">
-<p><strong>Note for Australian and resource-exporter policy readers:</strong> <em>AI 2040</em> projects global primary energy growing more than eightfold by 2040 alongside heavy demand for iron, copper, lithium, rare earths, uranium, and solar land <span class="citation" data-cites="ai2040">(<a href="#ref-ai2040" role="doc-biblioref">Larsen et al. 2026</a>)</span>. Adding an explicit illustrative resource-exporter track (teal) shows that an export boom cushions public debt and fiscal unrest compared with service-heavy non-hub countries, yet urban white-collar wage inversion (91% drop) and Gulf-style rentier concentration (crossing past Norway and Qatar to 77% non-human GDP) still hit hard.</p>
+<p><strong>Resource vs service economies (e.g. Australia):</strong> <em>AI 2040</em> projects global energy growing more than eightfold by 2040 alongside heavy demand for iron, copper, lithium, rare earths, uranium, and solar land <span class="citation" data-cites="ai2040">(<a href="#ref-ai2040" role="doc-biblioref">Larsen et al. 2026</a>)</span>. Separating <strong>Non-US (resources)</strong> (illustrative teal dashed path) shows that an export boom softens debt stress in Model 1 compared with <strong>Non-US (services)</strong>, yet urban white-collar wage inversion (91% loss) and Gulf-style rentier concentration (crossing Norway and Qatar to 77% non-human GDP) still bite.</p>
 </div>
 </section>
 <section id="turchins-structural-demographic-model" class="level2">
@@ -204,13 +208,13 @@ Hover any dot for exact values and debt-guess ranges. Right = worse in all three
 <p>"The key output variable in the model is the Political Stress Indicator (PSI or <span class="math inline">\(\Psi\)</span>), which summarizes the structural-demographic pressures for instability (or, equivalently, the loss of social resilience of the modeled state)."</p>
 <p>Source: Peter Turchin and Andrey Korotayev <span class="citation" data-cites="turchin2020">(<a href="#ref-turchin2020" role="doc-biblioref">Turchin and Korotayev 2020</a>)</span>.</p>
 </blockquote>
-<p>Turchin and Korotayev's model multiplies declining worker pay relative to the economy, rising competition among elite aspirants, and growing government debt paired with public distrust <span class="citation" data-cites="turchin2020">(<a href="#ref-turchin2020" role="doc-biblioref">Turchin and Korotayev 2020</a>)</span>. Because it was fitted on United States history from 1945 to 2020 (<code>PSI2020.R</code>), applying it to <em>AI 2040</em> requires explicit debt and distrust guesses (shown as shaded bands). Dotted lines anchor the log scale to real United States turmoil eras: 2020 sat at 80.6 (about 31x calmer 1980 levels), so a further 2x to 5x jump above 2025 represents an extreme structural shock, while the race path breaks the model once human wages approach zero.</p>
+<p>Turchin and Korotayev multiply declining worker pay, rising competition among elite aspirants, and rising government debt paired with public distrust <span class="citation" data-cites="turchin2020">(<a href="#ref-turchin2020" role="doc-biblioref">Turchin and Korotayev 2020</a>)</span>. Because it was fitted on United States history from 1945 to 2020 (<code>PSI2020.R</code>), applying it to <em>AI 2040</em> requires explicit debt and distrust guesses (shaded bands). Dotted lines anchor the log scale to past United States turmoil eras: 2020 sat at 80.6 (about 31x calmer 1980 levels), so a further 2x to 5x jump above 2025 is a huge structural shift, while <strong>US Race</strong> breaks the model once human wages near zero in 2032.</p>
 <div class="chart-card">
-<div id="chart-turchin" class="plotly-host tall">
-<p><img class="chart-fallback" src="./figures/psi_instability.png" alt="Turchin PSI unrest pressure from 2025 to 2035 across AI 2040 scenarios, anchored to US 2000, 2010, and 2020 turmoil levels."></p>
+<div id="chart-turchin" class="plotly-host">
+<p><img class="chart-fallback" src="./figures/psi_instability.png" alt="Turchin PSI unrest pressure from 2025 to 2035 (log scale, up = worse), anchored to US 2000, 2010, and 2020."></p>
 </div>
 <div class="chart-caption">
-Click legend items to hide or isolate paths; shaded bands span Low to High debt and distrust guesses plus structural debt-dilution and per-worker wage checks.
+Shaded bands span Low to High debt and distrust guesses plus fixed-debt and per-worker wage checks. Calm 1980 US sits at 0.02x.
 </div>
 </div>
 </section>
@@ -220,13 +224,13 @@ Click legend items to hide or isolate paths; shaded bands span Low to High debt 
 <p>"Using the World Values Survey, we find that individuals with higher levels of schooling, but whose income outcomes fall short of that predicted by their biographical characteristics, in turn display a greater propensity to engage in protest activities."</p>
 <p>Source: Filipe Campante and Davin Chor <span class="citation" data-cites="campante2014 campante2012">(<a href="#ref-campante2014" role="doc-biblioref">Campante and Chor 2014</a>, <a href="#ref-campante2012" role="doc-biblioref">2012</a>)</span>.</p>
 </blockquote>
-<p>Survey studies of the Arab Spring and global protests find that bare joblessness weakly predicts protest, whereas educated workers watching their schooling returns collapse mobilize strongly <span class="citation" data-cites="campante2012 campante2014">(<a href="#ref-campante2012" role="doc-biblioref">Campante and Chor 2012</a>, <a href="#ref-campante2014" role="doc-biblioref">2014</a>)</span>. Because <em>AI 2040</em> models cognitive and physical wages separately, this test needs zero debt or distrust guesses. Across every fast-AI path, the educated wage advantage collapses past the 45% United States breaking point where educated cognitive pay drops below manual pay, including for urban white-collar workers in resource-exporting countries like Australia.</p>
+<p>Survey studies of the Arab Spring and global protests find that bare joblessness weakly predicts protest, whereas educated people watching their schooling returns fall mobilize strongly <span class="citation" data-cites="campante2012 campante2014">(<a href="#ref-campante2012" role="doc-biblioref">Campante and Chor 2012</a>, <a href="#ref-campante2014" role="doc-biblioref">2014</a>)</span>. Because <em>AI 2040</em> models cognitive and manual wages separately, this test needs zero debt or distrust guesses. Historical reference: during the 1970s United States graduate glut, the college wage ratio dropped about 10% <span class="citation" data-cites="katz1992">(<a href="#ref-katz1992" role="doc-biblioref">Katz and Murphy 1992</a>)</span>; across every fast-AI path here, educated pay drops past the 45% United States parity mark where cognitive pay falls below manual pay.</p>
 <div class="chart-card">
 <div id="chart-cognitive" class="plotly-host">
-<p><img class="chart-fallback" src="./figures/cognitive_premium.png" alt="Percentage loss of the educated (cognitive-to-physical) wage advantage from 2025 to 2035 across AI 2040 scenarios."></p>
+<p><img class="chart-fallback" src="./figures/cognitive_premium.png" alt="Loss of educated (cognitive-to-physical) wage advantage from 2025 to 2035 (up = worse), anchored to the 1970s US graduate glut (10%) and US parity (45%)."></p>
 </div>
 <div class="chart-caption">
-Zero debt or distrust guesses. Up = bigger drop in the cognitive-to-physical wage ratio from 2025; crossing 45% in the United States means educated pay falls below manual pay.
+Zero debt or distrust guesses. Both Non-US groups share the same urban white-collar cognitive wage collapse.
 </div>
 </div>
 </section>
@@ -236,28 +240,38 @@ Zero debt or distrust guesses. Up = bigger drop in the cognitive-to-physical wag
 <p>"...a 'rentier effect,' which suggests that resource-rich governments use low tax rates and patronage to dampen democratic pressures..."</p>
 <p>Source: Michael L. Ross <span class="citation" data-cites="ross2001 morrison2009 bdm2010">(<a href="#ref-ross2001" role="doc-biblioref">Ross 2001</a>; <a href="#ref-morrison2009" role="doc-biblioref">Morrison 2009</a>; <a href="#ref-bdm2010" role="doc-biblioref">Bueno de Mesquita and Smith 2010</a>)</span>.</p>
 </blockquote>
-<p>States usually hold stability under stress through either large wealth transfers or authoritarian suppression. Rentier-state and selectorate theory shows that when a state funds itself from concentrated rents instead of broad worker taxes, generous spending can calm streets while citizens lose democratic bargaining power and internal security agencies grow stronger <span class="citation" data-cites="ross2001 morrison2009 bdm2010">(<a href="#ref-ross2001" role="doc-biblioref">Ross 2001</a>; <a href="#ref-morrison2009" role="doc-biblioref">Morrison 2009</a>; <a href="#ref-bdm2010" role="doc-biblioref">Bueno de Mesquita and Smith 2010</a>)</span>. Anchoring the non-human share of GDP to official ILO labor-share data <span class="citation" data-cites="ilostat2026">(<a href="#ref-ilostat2026" role="doc-biblioref">International Labour Organization 2026</a>)</span> makes the shift concrete: Plan S keeps democracies near present-day <strong>Norway (54%)</strong>, while fast AI pushes non-hub countries and resource exporters past <strong>UAE (63%)</strong> and <strong>Qatar (73%)</strong> and pushes United States Plan A past <strong>Venezuela (90%)</strong> as federal revenue flips almost completely to AI permits.</p>
+<p>States usually hold stability under stress through either large wealth transfers or authoritarian suppression. Rentier-state and selectorate theory shows that when a state funds itself from concentrated rents instead of worker taxes, handouts can calm streets while citizens lose democratic leverage and security agencies grow stronger <span class="citation" data-cites="ross2001 morrison2009 bdm2010">(<a href="#ref-ross2001" role="doc-biblioref">Ross 2001</a>; <a href="#ref-morrison2009" role="doc-biblioref">Morrison 2009</a>; <a href="#ref-bdm2010" role="doc-biblioref">Bueno de Mesquita and Smith 2010</a>)</span>. Anchoring non-human GDP share to official ILO labor-share data <span class="citation" data-cites="ilostat2026">(<a href="#ref-ilostat2026" role="doc-biblioref">International Labour Organization 2026</a>)</span> makes the levels concrete: <strong>Plan S pause</strong> stays near <strong>Norway (54%)</strong>, <strong>Non-US</strong> paths cross <strong>UAE (63%)</strong> and <strong>Qatar (73%)</strong>, and <strong>US Plan A</strong> crosses <strong>Venezuela (90%)</strong> as federal revenue shifts to AI permits.</p>
 <div class="chart-card">
-<div id="chart-rentier" class="plotly-host tall">
-<p><img class="chart-fallback" src="./figures/citizen_leverage.png" alt="Non-human share of GDP from 2025 to 2035 across AI 2040 scenarios, benchmarked against ILOSTAT data for Australia, Norway, UAE, Qatar, and Venezuela."></p>
+<div id="chart-rentier" class="plotly-host">
+<p><img class="chart-fallback" src="./figures/citizen_leverage.png" alt="Non-human share of GDP from 2025 to 2035 (up = worse), anchored to ILOSTAT data for Australia, Norway, UAE, Qatar, and Venezuela."></p>
 </div>
 <div class="chart-caption">
-Zero debt or distrust guesses. Up = larger AI, robot, and capital share of GDP (less earned citizen taxpayer leverage). Dotted country lines use official ILOSTAT SDG 10.4.1 labor shares.
+Zero debt or distrust guesses. Country reference lines use official ILOSTAT SDG 10.4.1 labor-share figures (100% minus labor share).
 </div>
 </div>
-<p><em>AI 2040</em> explicitly flags this exact citizen-leverage danger on page 28 (citing <em>The Intelligence Curse</em> <span class="citation" data-cites="drago2025">(<a href="#ref-drago2025" role="doc-biblioref">Drago and Laine 2025</a>)</span>):</p>
+<p><em>AI 2040</em> flags this exact citizen-leverage danger on page 28 (citing <em>The Intelligence Curse</em> <span class="citation" data-cites="drago2025">(<a href="#ref-drago2025" role="doc-biblioref">Drago and Laine 2025</a>)</span>):</p>
 <blockquote class="blockquote">
 <p>"These AIs say that normal people no longer have significant economic leverage over the future; human labor is largely obsolete. This puts their political leverage in jeopardy. There's still a chance that things will trend towards techno-oligarchy as corporations, politicians, and wealthy shareholders get in bed with each other and gradually disempower the common folk."</p>
 <p>Source: AI Futures Project, <em>AI 2040: Plan A</em> <span class="citation" data-cites="ai2040">(<a href="#ref-ai2040" role="doc-biblioref">Larsen et al. 2026</a>)</span>, p. 28 and fn. 70.</p>
 </blockquote>
-<p>Frontier datacenter hubs can fund dividends that make citizens state dependents, while service-heavy non-hub countries face pressure to keep order with emergency rules, oligopolies, or AI restrictions that exempt government, intelligence, military, and defense agencies. Cutting existential risk (<code>P(doom)</code>) must avoid concentrating power in ways that raise authoritarian risk (<code>P(Orwell)</code>).</p>
+<p>Frontier datacenter hubs can fund dividends that leave citizens dependent on the state, while service-heavy non-hub countries face pressure to use emergency rules, oligopolies, or AI restrictions that exempt government, intelligence, military, and defense agencies. Cutting existential risk (<code>P(doom)</code>) must avoid concentrating power in ways that raise authoritarian risk (<code>P(Orwell)</code>).</p>
+</section>
+<section id="interactive-scenario-sensitivity-table" class="level2">
+<h2 class="anchored" data-anchor-id="interactive-scenario-sensitivity-table">Interactive scenario &amp; sensitivity table</h2>
+<p>Click any column header to sort, type to filter assumptions, or use the path bar at the top to highlight matching rows.</p>
+<div class="table-controls">
+<p><span>All numbers exported directly from <code>scripts/main.py</code> and <code>scripts/plot_psi.py</code>.</span> <input id="table-search" class="table-search" type="search" placeholder="Filter scenarios or notes..." aria-label="Filter scenarios"></p>
+</div>
+<div id="scenario-table-host" class="table-wrap">
+
+</div>
 </section>
 <section id="see-related-work" class="level2">
 <h2 class="anchored" data-anchor-id="see-related-work">See related work</h2>
 <ul>
 <li><a href="https://intelligence-curse.ai/"><em>The Intelligence Curse</em></a> <span class="citation" data-cites="drago2025">(<a href="#ref-drago2025" role="doc-biblioref">Drago and Laine 2025</a>)</span> argues that post-AGI states face the same rentier trap as petrostates: <em>"The states and companies that earn rents mostly or entirely from AI won't need to rely on people for revenue. This problem looks a lot like the plague that affects rentier states, or states that predominantly rely on rents from a resource for their wealth instead of taxes from their citizens."</em></li>
 <li><a href="https://ai-2040.com/"><em>AI 2040</em></a> and <a href="https://ai-2027.com/"><em>AI 2027</em></a> <span class="citation" data-cites="ai2040 ai2027">(<a href="#ref-ai2040" role="doc-biblioref">Larsen et al. 2026</a>; <a href="#ref-ai2027" role="doc-biblioref">Kokotajlo et al. 2025</a>)</span> publish the Economic Growth Explorer and scenario trajectories analyzed here.</li>
-<li>Unrest and rentier-state literature <span class="citation" data-cites="turchin2020 campante2012 campante2014 ross2001 morrison2009 bdm2010">(<a href="#ref-turchin2020" role="doc-biblioref">Turchin and Korotayev 2020</a>; <a href="#ref-campante2012" role="doc-biblioref">Campante and Chor 2012</a>, <a href="#ref-campante2014" role="doc-biblioref">2014</a>; <a href="#ref-ross2001" role="doc-biblioref">Ross 2001</a>; <a href="#ref-morrison2009" role="doc-biblioref">Morrison 2009</a>; <a href="#ref-bdm2010" role="doc-biblioref">Bueno de Mesquita and Smith 2010</a>)</span>, alongside our empirical check of Arab Spring unrest models in <a href="https://github.com/wassname/ai_2040_turchin/blob/main/docs/arab_spring_unrest_review.md">arab_spring_unrest_review.md</a>.</li>
+<li>Unrest and rentier-state literature <span class="citation" data-cites="turchin2020 campante2012 campante2014 katz1992 ross2001 morrison2009 bdm2010">(<a href="#ref-turchin2020" role="doc-biblioref">Turchin and Korotayev 2020</a>; <a href="#ref-campante2012" role="doc-biblioref">Campante and Chor 2012</a>, <a href="#ref-campante2014" role="doc-biblioref">2014</a>; <a href="#ref-katz1992" role="doc-biblioref">Katz and Murphy 1992</a>; <a href="#ref-ross2001" role="doc-biblioref">Ross 2001</a>; <a href="#ref-morrison2009" role="doc-biblioref">Morrison 2009</a>; <a href="#ref-bdm2010" role="doc-biblioref">Bueno de Mesquita and Smith 2010</a>)</span>, alongside our empirical check of Arab Spring unrest models in <a href="https://github.com/wassname/ai_2040_turchin/blob/main/docs/arab_spring_unrest_review.md">arab_spring_unrest_review.md</a>.</li>
 </ul>
 </section>
 <section id="details-code-and-reproduction" class="level2">
@@ -287,6 +301,9 @@ Drago, Luke, and Rudolf Laine. 2025. <em>The Intelligence Curse</em>. <a href="h
 </div>
 <div id="ref-ilostat2026" class="csl-entry" role="listitem">
 International Labour Organization. 2026. <em><span class="nocase">ILOSTAT SDG Indicator 10.4.1: Labour income share as a percent of GDP</span></em>. <a href="https://ilostat.ilo.org/topics/labour-income/">https://ilostat.ilo.org/topics/labour-income/</a>.
+</div>
+<div id="ref-katz1992" class="csl-entry" role="listitem">
+Katz, Lawrence F., and Kevin M. Murphy. 1992. <span>“Changes in Relative Wages, 1963–1987: Supply and Demand Factors.”</span> <em>Quarterly Journal of Economics</em> 107 (1): 35–78. <a href="https://doi.org/10.2307/2118323">https://doi.org/10.2307/2118323</a>.
 </div>
 <div id="ref-ai2027" class="csl-entry" role="listitem">
 Kokotajlo, Daniel, Scott Alexander, Thomas Larsen, Eli Lifland, and Romeo Dean. 2025. <em><span>AI 2027</span></em>. AI Futures Project. <a href="https://ai-2027.com/">https://ai-2027.com/</a>.
