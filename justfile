@@ -19,9 +19,10 @@ export-econ:
 data:
     uv run python scripts/data/03_build_processed.py
 
-# Stage 4: compute PSI trajectories, uncertainty bands, ODE sensitivity, and results.md
+# Stage 4: compute PSI trajectories, sensitivity, results.md and dashboard inputs
 run: data
     uv run python scripts/main.py
+    uv run python scripts/render_dashboard.py --data-only
 
 # Stage 5: generate 4 Tufte PNGs + docs/data/chart_data.json for interactive HTML
 plot: run

@@ -8,7 +8,11 @@
       "row_trillion": 65.7,
       "row_wages": 39.33295789749793,
       "dividend": 0,
-      "row_aid": 0.0
+      "row_aid": 0.0,
+      "row_dividend": 0,
+      "row_automation": 0.08704210250206439,
+      "row_capital": 26.28,
+      "row_full_psi": 1.0
     },
     "2026": {
       "trillion": 31.325475452215816,
@@ -18,7 +22,11 @@
       "row_trillion": 67.14787832305062,
       "row_wages": 39.95190059264641,
       "dividend": 0,
-      "row_aid": 0.0
+      "row_aid": 0.0,
+      "row_dividend": 0,
+      "row_automation": 0.22718874691827523,
+      "row_capital": 26.96878898348594,
+      "row_full_psi": 1.0749
     },
     "2027": {
       "trillion": 32.44008462196384,
@@ -28,7 +36,11 @@
       "row_trillion": 67.40054787861527,
       "row_wages": 39.7389800206531,
       "dividend": 0,
-      "row_aid": 0.0
+      "row_aid": 0.0,
+      "row_dividend": 0,
+      "row_automation": 0.5055443060023159,
+      "row_capital": 27.15602355195986,
+      "row_full_psi": 1.156
     },
     "2028": {
       "trillion": 34.06644822290184,
@@ -38,7 +50,11 @@
       "row_trillion": 68.05026306824003,
       "row_wages": 39.5700754000373,
       "dividend": 0,
-      "row_aid": 0.0
+      "row_aid": 0.0,
+      "row_dividend": 0,
+      "row_automation": 0.9722485710217805,
+      "row_capital": 27.507939097180955,
+      "row_full_psi": 1.2459
     },
     "2029": {
       "trillion": 36.41221317433789,
@@ -48,7 +64,11 @@
       "row_trillion": 69.37928428295167,
       "row_wages": 39.69341432069061,
       "dividend": 0,
-      "row_aid": 0.0
+      "row_aid": 0.0,
+      "row_dividend": 0,
+      "row_automation": 1.5416569765031658,
+      "row_capital": 28.144212985757903,
+      "row_full_psi": 1.3451
     },
     "2030": {
       "trillion": 38.069061210894134,
@@ -58,7 +78,11 @@
       "row_trillion": 70.97066207904389,
       "row_wages": 39.948630490345316,
       "dividend": 0,
-      "row_aid": 0.0
+      "row_aid": 0.0,
+      "row_dividend": 0,
+      "row_automation": 2.2015186775477575,
+      "row_capital": 28.820512911150814,
+      "row_full_psi": 1.4532
     },
     "2031": {
       "trillion": 40.378720588911655,
@@ -68,7 +92,11 @@
       "row_trillion": 74.82240440840614,
       "row_wages": 41.384520715263776,
       "dividend": 0,
-      "row_aid": 0.0
+      "row_aid": 0.0,
+      "row_dividend": 0,
+      "row_automation": 2.8553388896810232,
+      "row_capital": 30.582544803461346,
+      "row_full_psi": 1.5722
     },
     "2032": {
       "trillion": 50.40999444618803,
@@ -78,7 +106,11 @@
       "row_trillion": 93.8712237870691,
       "row_wages": 47.91963400344738,
       "dividend": 44599.58601176821,
-      "row_aid": 1989.6972701283855
+      "row_aid": 1989.6972701283855,
+      "row_dividend": 6059.532595390991,
+      "row_automation": 7.533000158109697,
+      "row_capital": 38.41858962551201,
+      "row_full_psi": 1.2052
     },
     "2033": {
       "trillion": 78.38420025899029,
@@ -88,7 +120,11 @@
       "row_trillion": 179.61912779497243,
       "row_wages": 75.97423245961573,
       "dividend": 129961.55298147335,
-      "row_aid": 3476.0154686337983
+      "row_aid": 3476.0154686337983,
+      "row_dividend": 15326.068202612656,
+      "row_automation": 32.450537660727214,
+      "row_capital": 71.19435767462947,
+      "row_full_psi": 0.9866
     },
     "2034": {
       "trillion": 166.17232392993776,
@@ -98,7 +134,11 @@
       "row_trillion": 346.36639726457474,
       "row_wages": 127.74314290122338,
       "dividend": 346991.9732036708,
-      "row_aid": 6624.063934673274
+      "row_aid": 6624.063934673274,
+      "row_dividend": 38238.91453197753,
+      "row_automation": 85.18347562539475,
+      "row_capital": 133.43977873795663,
+      "row_full_psi": 0.7506
     },
     "2035": {
       "trillion": 343.6403082340733,
@@ -108,7 +148,11 @@
       "row_trillion": 582.3399593505839,
       "row_wages": 132.68677095445113,
       "dividend": 977989.169290608,
-      "row_aid": 14515.2079863576
+      "row_aid": 14515.2079863576,
+      "row_dividend": 103585.80244809741,
+      "row_automation": 228.42856252855114,
+      "row_capital": 221.22462586758164,
+      "row_full_psi": 0.5173
     }
   },
   "D": {

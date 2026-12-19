@@ -2,17 +2,19 @@
 # requires-python = ">=3.11"
 # dependencies = ["playwright>=1.50", "numpy>=2", "pillow>=10"]
 # ///
-"""uv run scripts/render_dashboard.py [--serve 8083 | --data-only | --cut A|D].
+"""uv run scripts/render_dashboard.py [--serve 8083 | --data-only | --cut A|R|D].
 
+`just run` refreshes the tracked dashboard data with --data-only.
 Use --vrm, --claudia or --original for separate cuts in outputs/dashboard/watch.
 Run --bake-vrm after changing the local 3D costume or choreography.
-Chrome and FFmpeg render both scenarios by default. An optional 22 s local track at
+Chrome and FFmpeg render all three views by default. An optional 22 s local track at
 outputs/dashboard/dance.wav replaces the built-in loop for preview and export.
 Run with --key slop/chikaYo.mp4 once to prepare the optional local overlay.
 """
 
 import argparse
 import base64
+import csv
 import io
 import json
 import shutil
@@ -24,7 +26,6 @@ from threading import Thread
 
 import numpy as np
 from PIL import Image
-from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / 'docs'
@@ -139,6 +140,10 @@ class Preview(SimpleHTTPRequestHandler):
 
 def export_economy():
     econ = json.loads((ROOT / 'data/interim/econ_explorer_outputs.json').read_text())
+    # The main site lists the full-treaty endpoint but only plots the other two RoW paths.
+    with (ROOT / 'outputs/psi_trajectories.csv').open(newline='') as f:
+        full = {int(r['year']): float(r['psi']) for r in csv.DictReader(f)
+                if r['scenario'] == 'plan_a_row_full_treaty' and r['elite_mode'] == 'exact' and r['band'] == 'central'}
     cuts = {}
     for cut, plan, last in [('A', 'plan_a', 2035), ('D', 'default_world', 2032)]:
         us = {r['year']: r for r in econ[f'{plan}_us']['rows']}
@@ -157,9 +162,14 @@ def export_economy():
                 row_wages=abroad['Y'] / 1e12 * (abroad['human_cog_share'] + abroad['human_phys_share']),
             )
             if cut == 'A':
-                # Match the dashed aid-only PSI path, not the full domestic dividend alternative.
                 aid = abroad['foreign_aid_in_us'] + abroad['foreign_aid_in_china']
-                values.update(dividend=r['ubi_per_person'], row_aid=aid / abroad['WorkingAgePop'])
+                values.update(
+                    dividend=r['ubi_per_person'], row_aid=aid / abroad['WorkingAgePop'],
+                    row_dividend=abroad['ubi_per_person'],
+                    row_automation=values['row_trillion'] * (abroad['ai_share'] + abroad['robot_share']),
+                    row_capital=values['row_trillion'] * abroad['capital_share'],
+                    row_full_psi=round(full[year] / full[2025], 4),
+                )
             else:
                 values.update(participation=r['participation_rate'] * 100)
             cuts[cut][year] = values
@@ -212,15 +222,16 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--data-only', action='store_true')
     mode.add_argument('--bake-vrm', action='store_true')
-    mode.add_argument('--cut', choices=['A', 'D'])
+    mode.add_argument('--cut', choices=['A', 'R', 'D'])
     mode.add_argument('--serve', type=int, metavar='PORT')
     mode.add_argument('--key', type=Path, metavar='GREEN_SCREEN')
     cast = parser.add_mutually_exclusive_group()
     for name in ['original', 'claudia', 'vrm']:
         cast.add_argument(f'--{name}', dest='dancer', action='store_const', const=name)
     args = parser.parse_args()
-    export_economy()
-    if not args.data_only:
+    if args.data_only:
+        export_economy()
+    else:
         OUT.mkdir(exist_ok=True, parents=True)
         if args.key:
             key_dance(args.key)
@@ -230,6 +241,9 @@ if __name__ == '__main__':
             with ThreadingHTTPServer(('127.0.0.1', args.serve), handler) as preview:
                 print(f'http://localhost:{args.serve}/dashboard/', flush=True)
                 preview.serve_forever()
+        # The offline data pipeline and preview server do not need a browser.
+        from playwright.sync_api import sync_playwright
+
         with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server, sync_playwright() as pw:
             Thread(target=server.serve_forever, daemon=True).start()
             browser = pw.chromium.launch(executable_path=shutil.which('google-chrome'))
@@ -237,7 +251,7 @@ if __name__ == '__main__':
             if args.bake_vrm:
                 bake_vrm(browser, url)
             else:
-                for cut in args.cut or 'AD':
+                for cut in args.cut or 'ARD':
                     render(browser, url, cut, args.dancer)
             browser.close()
             server.shutdown()

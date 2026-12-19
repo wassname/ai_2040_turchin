@@ -15,6 +15,7 @@
   canvas {cursor:pointer}
   canvas {display:block; width:100%; box-shadow:0 4px 18px #171b2014; background:#fffcf0}
   nav,section {display:flex; gap:6px; align-items:center; padding:10px 0 0}
+  nav {flex-wrap:wrap} nav button[data-cut] {flex:1; white-space:nowrap}
   button,select {border:1px solid #a6a89e; border-radius:5px; color:inherit; padding:8px 12px; background:#fffcf2; font:600 14px system-ui; cursor:pointer}
   button[aria-pressed=true], #play {background:#151a20; color:white; border-color:#151a20}
   #play {width:80px} #dance {margin-left:auto} input {flex:1; min-width:0; accent-color:#126a52; cursor:pointer}
@@ -32,7 +33,7 @@
     <button id="play">Play</button><input type="range" id="time" min="0" max="659" value="0" aria-label="Video frame"><output></output>
   </section>
   <nav aria-label="Cut and layers">
-    <button id="A">Plan A · Dividend</button><button id="D">Plan D · Race</button>
+    <button data-cut id="A">Plan A · US</button><button data-cut id="R">Plan A · Rest of world</button><button data-cut id="D">Plan D · Race</button>
     <select id="dance" aria-label="Dancer">
       <option value="claudia">Claudia 2D + Hermes</option>
       <option value="original">Purple dancer</option>
@@ -43,11 +44,12 @@
   <details><summary>What do the numbers mean?</summary>
     <p><strong>Can citizens lose power even as the streets get calmer?</strong> In Plan A, US households receive a dividend while the government comes to rely on AI permit fees instead of workers’ taxes. These are scenarios, not probabilities.</p>
     <p><strong>Pressure for unrest.</strong> Turchin’s Political Stress Indicator (PSI) measures pressure, not protests. Each line starts at its own 2025 level. The US decline assumes the dividend counts as income, permit revenue pays down debt relative to GDP and distrust falls.</p>
-    <p><strong>What counts as income?</strong> For unrest, we add the US dividend to US wages. For the rest of the world (RoW, excluding the US and China), the dashed line adds only US and Chinese aid to wages. The bars compare those transfers per working-age adult on a common $0–$1 million scale. The wage grids exclude transfers because they track the value of labour, not household income.</p>
+    <p><strong>What counts as income?</strong> For unrest, we add the US dividend to US wages. For the rest of the world (RoW, excluding the US and China), the dashed line adds only US and Chinese aid to wages. The wage grids exclude transfers because they track the value of labour, not household income.</p>
+    <p><strong>What about Australia?</strong> Select “Plan A · Rest of world” to compare three cases for the same wage path. The resource-exporter case assumes governments distribute mining and energy royalties worth 15% of GDP by 2035. It illustrates one possibility for countries like Australia, not a forecast for Australia. Debt and distrust assumptions also differ between cases, so the lines do not isolate the effect of transfers.</p>
     <p><strong>Why aid only?</strong> This is a counterfactual. We keep the Explorer’s wages and change which transfers count toward unrest. Aid alone is $14,515 per adult in 2035. The Explorer’s full RoW dividend is $103,586 <em>including</em> that aid. Counting the full dividend and assuming a falling debt ratio gives 0.52× the 2025 pressure instead of 5.33×. Neither case forecasts individual countries.</p>
-    <p><strong>Who gets the growth?</strong> Each block represents $5 trillion of annual US GDP in Plan A or $20 trillion in Plan D. People mark wages, chips mark income attributed to AI and robots, and buildings mark other capital income. These are dollars, not jobs. The model does not tell us who owns the capital. Dividends redistribute income and do not add to GDP.</p>
+    <p><strong>Who gets the growth?</strong> Each block represents $5 trillion of annual US GDP or $10 trillion of RoW GDP in Plan A, and $20 trillion of US GDP in Plan D. Annual transfers per working-age adult share a scale within each view ($1 million in the US view, $110,000 in the RoW view). People mark wages, chips mark income attributed to AI and robots, and buildings mark other capital income. These are dollars, not jobs. The model does not tell us who owns the capital. Dividends redistribute income and do not add to GDP.</p>
     <p><strong>Wages / GDP.</strong> Each square is one percentage point of the region’s own GDP. Between 2025 and 2035 in Plan A, total US wages grow from $16.6T to $29.1T, but the economy grows much faster. Workers’ share falls from 54.4% to 8.5%. Participation drops from 62% to 32%, so fewer people earn those wages. In Plan D even total wages collapse in 2032.</p>
-    <p><strong>Why does RoW keep a larger wage share?</strong> In 2035, Plan A assigns 35% of a billion robots to the US and 45% to RoW. Relative to working-age populations, that’s about 11 times as many robots per adult in the US. Physical work still earns 20.9% of RoW GDP versus 4.1% in the US. Those are scenario assumptions and results, not a general rule about automation.</p>
+    <p><strong>Why does RoW keep a larger wage share?</strong> In 2035, Plan A assigns 35% of a billion robots to the US and 45% to RoW. Relative to working-age populations, that’s about 11 times as many robots per adult in the US. Physical work still earns 20.9% of RoW GDP versus 4.1% in the US. That gap is temporary. The animation ends with the unrest study in 2035. In the Explorer, RoW’s wage share drops below the US share in 2037. By 2040 it is 3.2% versus 5.4% in the US.</p>
     <p>In Plan D, relative wages fall below the study’s reporting cutoff in 2032. “PSI = NaN” means we stop reporting PSI after 2031. The clock continues, but economic readings freeze at the break. The flickering symbols are a visual joke. Pause or select “No dancer” to read the numbers without glitches.</p>
     <p><strong>Worker leverage.</strong> Workers can bargain by withholding labour. That matters less if AI can do their jobs. Following Ross’s rentier-state argument, we ask who controls the income instead. Wages/GDP is a proxy for worker bargaining power, not a measure of who owns AI. The study plots the complement: 8.5% in wages means 91.5% outside wages. ILOSTAT covers all workers in Qatar and Venezuela, including migrants, not just citizens.</p>
     <p>The flags replacing company logos are visual commentary, not events predicted by the model.</p>

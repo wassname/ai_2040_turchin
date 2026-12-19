@@ -10,7 +10,8 @@ if (params.has('hd')) {
   canvas.width *= 2; canvas.height *= 2
   ctx.scale(2,2)
 }
-let cut = params.get('cut') === 'D' ? 'D' : 'A'
+const cuts = ['A','R','D']
+let cut = cuts.includes(params.get('cut')) ? params.get('cut') : 'A'
 let frame = 0, playing = false, music = true
 const clock = new AudioContext()
 let source, buffer, start, request, samples, localTrack, localDance, tiles, localRig, renderRig, travel
@@ -136,7 +137,7 @@ function play(on) {
 }
 function choose(id) {
   cut = id
-  for (const key of ['A', 'D']) $('#' + key).setAttribute('aria-pressed', key === cut)
+  for (const key of cuts) $('#' + key).setAttribute('aria-pressed', key === cut)
   paint(frame)
 }
 // Start at the current frame, even when the browser unlocks sound mid-loop.
@@ -145,7 +146,7 @@ $('#tap').onclick = () => clock.resume()
 canvas.onclick = () => $('#tap').hidden ? play(!playing) : clock.resume()
 $('#play').onclick = () => play(!playing)
 slider.oninput = () => { frame = +slider.value; play(false) }
-for (const key of ['A', 'D']) $('#' + key).onclick = () => {
+for (const key of cuts) $('#' + key).onclick = () => {
   choose(key)
   const url = new URL(location.href)
   url.searchParams.set('cut', key)

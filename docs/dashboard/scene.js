@@ -25,6 +25,14 @@ const cues = {
     [9, 'US wages rise, but workers’ share shrinks.'],
     [10, 'US unrest pressure falls. So does workers’ share.'],
   ],
+  R: [
+    [0, 'Who gets the AI dividend outside the US and China?'],
+    [2, 'What if resource exporters share mining royalties?'],
+    [4.5, 'All three cases use the same wage forecast.'],
+    [7, 'The full dividend includes foreign aid.'],
+    [8.5, 'Debt and trust also differ across these cases.'],
+    [10, 'Only the full dividend case ends below 2025 pressure.'],
+  ],
   D: [
     [0, 'Can AI wealth prevent unrest?'],
     [1.5, 'The economy grows. So does political stress.'],
@@ -37,6 +45,11 @@ const cues = {
 export function dashboard(c, data, econ, site) {
   const series = (model, id) => data[model].find(s => s.id === id)
   const outside = series('turchin', 'non_us_services')
+  const rowCases = [
+    ['Aid only',outside.central,red,true],
+    ['Resource exporter',series('turchin','non_us_resources').central,'#91520b',false],
+    ['Full dividend',Object.values(econ.A).map(r=>r.row_full_psi),'#006f68',false],
+  ]
   const pressureColor = v => v.toFixed(2)==='1.00' ? ink : v>1 ? red : '#007353'
   const benchmark = code => 100 - data.benchmarks.ilo_nonhuman_gdp.find(b => b.code === code).nonhuman_pct
   const line = (points, color, width = 1, dashed = false) => {
@@ -82,15 +95,15 @@ export function dashboard(c, data, econ, site) {
     }
     c.restore()
   }
-  function outputStack(left,race,metric,growth) {
-    const unit=race?20:5, columns=race?15:10, pitch=186/columns
+  function outputStack(left,cut,metric,growth) {
+    const race=cut==='D', unit={A:5,R:10,D:20}[cut], columns=race?15:10, pitch=186/columns
     const base=race?585:517, height=race?14:16, gdp=metric('trillion')
     const groups=[
       ['person','Total wages',ink,metric('wages')],
       ['capital','Other capital','#62695f',metric('capital')],
       ['chip','AI + robots','#1d65a2',metric('automation')],
     ]
-    text('US GDP',left,375,19)
+    text(cut==='R'?'RoW GDP':'US GDP',left,375,19)
     text('$'+amount(gdp)+'T',left+185,375,24,ink,'right',false,106)
     text(growth.toFixed(1)+'× 2025',left,396,16,grey,'left',false,88)
     text('$'+unit+'T / block',left+185,396,16,grey,'right',false,91)
@@ -120,15 +133,16 @@ export function dashboard(c, data, econ, site) {
       text('$'+amount(value)+'T',left+185,y,17,color,'right',false,64)
     }
   }
-  function graph(s, offset, dashed=false) {
-    const n = Math.min(offset, s.years.length-1)
-    const points = s.central.slice(0, Math.ceil(n)+1).map((v,i) => [52+44*i, 256-23*v])
-    const [x,y] = points[points.length-1] = [52+44*n, 256-23*sample(s.central,n)]
-    for(const [top,h,color] of [[110,123,red],[233,30,'#007353']]){
+  function graph(values, n, dashed=false, fixedColor=null) {
+    const points = values.slice(0, Math.ceil(n)+1).map((v,i) => [52+44*i, 256-23*v])
+    const current=sample(values,n)
+    const [x,y] = points[points.length-1] = [52+44*n, 256-23*current]
+    if(fixedColor)line(points,fixedColor,4,dashed)
+    else for(const [top,h,color] of [[110,123,red],[233,30,'#007353']]){
       c.save();c.beginPath();c.rect(45,top,455,h);c.clip()
       line(points,color,4,dashed);c.restore()
     }
-    c.beginPath(); c.arc(x,y,6,0,2*Math.PI); c.fillStyle=pressureColor(sample(s.central,n));c.fill()
+    c.beginPath(); c.arc(x,y,6,0,2*Math.PI); c.fillStyle=fixedColor??pressureColor(current);c.fill()
     return [x,y]
   }
   function sample(values, t) {
@@ -166,13 +180,13 @@ export function dashboard(c, data, econ, site) {
     c.restore()
   }
   return (cut, progress, beat, dancer, overlay, hermes, shift=0, animate=true) => {
-    const race = cut === 'D', id = race ? 'us_race' : 'us_plan_a'
-    const s = series('turchin',id)
-    // Both edits hold the final frame; Race lingers on 2031 before the break.
+    const race = cut === 'D', abroad = cut === 'R', plan = race?'D':'A'
+    const s = series('turchin',race?'us_race':'us_plan_a')
+    // Race lingers on 2031 before the break.
     const elapsed = clamp((progress - .025) / .835)
     const year = race ? (elapsed < .86 ? 7*elapsed/.86 : 7+3*(elapsed-.86)/.14) : 10*elapsed
     const broken = race && year >= 7
-    const rows=Object.values(econ[cut])
+    const rows=Object.values(econ[plan])
     const offset = Math.min(year,rows.length-1)
     const t = Math.min(offset, s.years.length-1)
     const metric = key => sample(rows.map(row => row[key]),offset)
@@ -203,7 +217,7 @@ export function dashboard(c, data, econ, site) {
     rect(0,0,730,76,accent)
     text('INSTABILITY',20,57,53,paper,'left',false,343)
     text('AI 2040',382,33,20,paper)
-    text(race ? 'Plan D · Race' : 'Plan A · Dividend',382,56,16,paper,'left',false,151)
+    text(race ? 'Plan D · Race' : abroad ? 'Plan A · Rest of world' : 'Plan A · US dividend',382,56,16,paper,'left',false,151)
     rect(550,17,158,42,paper)
     text(broken ? 'DEC 2032' : date,629,47,25,accent,'center',true)
     text('Pressure for unrest',25,106,23,accent)
@@ -215,21 +229,28 @@ export function dashboard(c, data, econ, site) {
     }
     for (let i=0;i<=10;i+=2) text(2025+i,52+i*44,278,14,grey,'center',true)
     line([[52+44*offset,116],[52+44*offset,256]],'#aaa99e',1,true)
-    if (!race) graph(outside,year,true)
-    const usPoint = graph(s,t)
-    function readPSI(y, name, value, dashed) {
-      const color=pressureColor(value)
+    function readPSI(y,name,value,dashed,color=pressureColor(value)) {
       line([[527,y-6],[550,y-6]],color,4,dashed)
       text(name,560,y,16,ink,'left',false,147)
-      text(multiple(value),525,y+42,42,color)
+      const size=abroad?33:42
+      text(multiple(value),525,y+size,size,color)
     }
-    if (race) {
+    let point
+    if(abroad){
+      for(const [i,[name,values,color,dashed]] of rowCases.entries()){
+        point=graph(values,year,dashed,color)
+        readPSI(107+66*i,name,sample(values,year),dashed,color)
+      }
+    } else if (race) {
+      point=graph(s.central,t)
       readPSI(126,year>6 ? 'US · 2031' : 'United States',psi,false)
       const participation=metric('participation')
       heading('work','US participation',525,211,180)
       text(participation.toFixed(1)+'%',525,250,37,accent)
       participationIcons(participation,accent)
     } else {
+      graph(outside.central,year,true)
+      point=graph(s.central,t)
       readPSI(117,'RoW · aid only',sample(outside.central,year),true)
       readPSI(215,'United States',psi,false)
     }
@@ -256,38 +277,44 @@ export function dashboard(c, data, econ, site) {
     // Move meters out of the dancer's path without stretching their scales.
     const left=25-19*clamp((-shift-35)/60)
     const right=535+19*clamp((shift-35)/42)
-    outputStack(left,race,metric,metric('trillion')/rows[0].trillion)
+    const prefix=abroad?'row_':''
+    const local=key=>metric(prefix+key)
+    outputStack(left,cut,local,local('trillion')/rows[0][prefix+'trillion'])
     if (!race) {
-      heading('cash','Per adult / year',left,601)
-      for(const [i,label,key,color] of [[0,'US dividend','dividend',ink],[1,'RoW aid','row_aid',grey]]){
+      heading('cash',abroad?'RoW / adult / year':'Per adult / year',left,601)
+      const payouts=abroad ? [['Full dividend','row_dividend','#006f68'],['Aid only','row_aid',red]]
+                           : [['US dividend','dividend',ink],['RoW aid','row_aid',grey]]
+      for(const [i,[label,key,color]] of payouts.entries()){
         const cash=metric(key), y=623+i*29
         const value=cash>=1000 ? '$'+(cash/1000).toFixed(cash<20000?1:0)+'k' : '$'+Math.round(cash)
         text(label,left,y,16,color)
         text(value,left+185,y,18,color,'right')
-        meter(left,y+3,cash/1e6,color)
+        meter(left,y+3,cash/(abroad?110000:1e6),color)
       }
     }
-    for(const [i,name,share,cue] of [[0,'US',pct,'us'],[1,'RoW',rowPct,'row']]){
+    const regions=[['US',pct,'us'],['RoW',rowPct,'row']]
+    if(abroad)regions.reverse()
+    for(const [i,[name,share,cue]] of regions.entries()){
       const top=375+115*i, color=share<50?red:ink
       heading('work',name+' wages / GDP',right,top,166)
       const label=share<.01?'<0.01%':share.toFixed(share<1?2:1)+'%'
       text(share<50?corrupt(label,2+i):label,right+166,top+39,36,color,'right',false,124)
-      if(watch)react(hermes,reactions[cut][cue],time,right+22,top+44,-1)
+      if(watch)react(hermes,reactions[plan][cue],time,right+22,top+44,-1)
       for(let j=0;j<100;j++){
         const x=right+j%20*8.4, y=top+49+Math.floor(j/20)*8
         rect(x,y,6.4,6,'#d5d4cb');rect(x,y,6.4*clamp(share-j),6,color)
       }
     }
-    text('Labour share today',right,601,16,grey,'left',false,166)
-    for (const [i,name,code] of [[0,'Qatar','QAT'],[1,'Venezuela','VEN']]) {
-      const v=benchmark(code), color = pct<v ? red : grey
-      text(name,right,627+i*26,17,color)
-      text(v.toFixed(1)+'%',right+166,627+i*26,18,color,'right',true)
+    text('Labour share today',right,596,16,grey,'left',false,166)
+    for (const [i,name,code] of [[0,'Australia','AUS'],[1,'Qatar','QAT'],[2,'Venezuela','VEN']]) {
+      const v=benchmark(code), color = regions[0][1]<v ? red : grey
+      text(name,right,617+i*21,16,color)
+      text(v.toFixed(1)+'%',right+166,617+i*21,17,color,'right',true)
     }
     rect(0,670,730,50,accent)
     if (dancer === 'chika' || dancer === 'vrm') overlay()
-    else if (dancer !== 'none') dance(c,beat,progress,usPoint,broken,dancer === 'claudia' ? hermes : null)
-    const end = broken ? `${date} / NO NEW DATA` : 'AI 2040 / US CENTRAL'
+    else if (dancer !== 'none') dance(c,beat,progress,point,broken,dancer === 'claudia' ? hermes : null)
+    const end = broken ? `${date} / NO NEW DATA` : abroad ? 'RoW / ILLUSTRATIVE' : 'AI 2040 / US CENTRAL'
     // Keep lettering in front of the dancers as they step onto the bar.
     c.strokeStyle=accent; c.lineWidth=5
     c.font='bold 20px monospace'; c.textAlign='left'; c.strokeText(site,25,705,421)
