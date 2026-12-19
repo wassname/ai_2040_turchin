@@ -145,6 +145,7 @@ window.Quarto = {
   <li><a href="#street-unrest-psi-turchin-2020" id="toc-street-unrest-psi-turchin-2020" class="nav-link" data-scroll-target="#street-unrest-psi-turchin-2020">1. Street unrest (PSI, Turchin 2020)</a></li>
   <li><a href="#lost-human-economic-power-non-labor-gdp-ross-2001" id="toc-lost-human-economic-power-non-labor-gdp-ross-2001" class="nav-link" data-scroll-target="#lost-human-economic-power-non-labor-gdp-ross-2001">2. Lost human economic power (Non-labor GDP, Ross 2001)</a></li>
   <li><a href="#who-controls-the-pie-selectorate-theory-bueno-de-mesquita-2010" id="toc-who-controls-the-pie-selectorate-theory-bueno-de-mesquita-2010" class="nav-link" data-scroll-target="#who-controls-the-pie-selectorate-theory-bueno-de-mesquita-2010">3. Who controls the pie (Selectorate theory, Bueno de Mesquita 2010)</a></li>
+  <li><a href="#the-authors-own-trade-off-between-pdoom-and-porwell" id="toc-the-authors-own-trade-off-between-pdoom-and-porwell" class="nav-link" data-scroll-target="#the-authors-own-trade-off-between-pdoom-and-porwell">4. The authors' own trade-off between <code>P(doom)</code> and <code>P(Orwell)</code></a></li>
   <li><a href="#interactive-scenario-sensitivity-table" id="toc-interactive-scenario-sensitivity-table" class="nav-link" data-scroll-target="#interactive-scenario-sensitivity-table">Interactive scenario &amp; sensitivity table</a></li>
   <li><a href="#see-related-work" id="toc-see-related-work" class="nav-link" data-scroll-target="#see-related-work">See related work</a></li>
   <li><a href="#details-code-and-reproduction" id="toc-details-code-and-reproduction" class="nav-link" data-scroll-target="#details-code-and-reproduction">Details, code, and reproduction</a></li>
@@ -181,7 +182,7 @@ window.Quarto = {
 </div>
 <div class="chart-card">
 <div id="chart-agreement" class="plotly-host">
-<p><img class="chart-fallback" src="./figures/model_agreement.png" alt="Two side-by-side linear time charts from 2025 to 2035 (all up = worse, US 2025 baseline pinned to one height) comparing Street unrest (PSI, Turchin 2020) and Lost human economic power (Non-labor GDP, Ross 2001)."></p>
+<p><img class="chart-fallback" src="./figures/model_agreement.png" alt="Two side-by-side linear time charts from 2025 to 2040 (all up = worse, US 2025 baseline pinned to one height) comparing Street unrest (PSI, Turchin 2020) and Lost human economic power (Non-labor GDP, Ross 2001)."></p>
 </div>
 </div>
 <section id="key-findings" class="level2">
@@ -190,7 +191,7 @@ window.Quarto = {
 <blockquote class="blockquote">
 <p>"The states and companies that earn rents mostly or entirely from AI <strong>won't need to rely on people for revenue</strong>... like the plague that affects <strong>rentier states</strong>." (<em>The Intelligence Curse</em>, <span class="citation" data-cites="drago2025">Drago and Laine (<a href="#ref-drago2025" role="doc-biblioref">2025</a>)</span>)</p>
 </blockquote>
-<p>Both models agree on the worst paths (<strong>US Race</strong>, <strong>US no dividend</strong>, <strong>Non-US (services)</strong>) and the calmest (<strong>Plan S pause</strong>, near present-day Norway). Only <strong>US Plan A</strong> (blue) splits them: huge Citizen's Dividends and permit-funded debt paydown push modeled street unrest down to 0.13x, while human economic power (worker share of GDP) still collapses past Venezuela.</p>
+<p>Both models agree on the worst paths (<strong>US Race</strong>, <strong>US no dividend</strong>, <strong>Non-US (services)</strong>) and the calmest (<strong>Plan S pause</strong>, staying near present-day Norway). Only <strong>US Plan A</strong> (blue) splits them: permit-funded debt paydown and Citizen's Dividends push modeled street unrest down to 0.14x through 2040, while human economic power still collapses past Venezuela (95% non-human GDP in the US, and 97% overseas as non-US wages crash past the US in 2037).</p>
 <p>Since I am Australian and work in the resources sector, I also separate non-US countries into <strong>Non-US (resources)</strong> and <strong>Non-US (services)</strong>. <em>AI 2040</em> projects global primary energy climbing more than eightfold by 2040 <span class="citation" data-cites="ai2040">(<a href="#ref-ai2040" role="doc-biblioref">Larsen et al. 2026</a>)</span>, giving resource-rich exporters like Australia (my home) a big edge in both <strong>size</strong> and <strong>reliability</strong> over service-heavy non-hubs like New Zealand (my birth country): foreign charity ($1,200 to $10k/yr) hinges on US voter goodwill, whereas even a conservative 4x Australian export boom (assuming automated mining does not crash prices) could scale Australia's existing ~$27,230/yr welfare baseline roughly 4x to ~$109k/yr under domestic control, easing Model 1's budget crunch while leaving lost human economic power (Model 2) untouched.</p>
 </section>
 <section id="model-assumptions-and-limits" class="level2">
@@ -207,11 +208,11 @@ window.Quarto = {
 <blockquote class="blockquote">
 <p>"The Political Stress Indicator (PSI or <span class="math inline">\(\Psi\)</span>)... summarizes the <strong>structural-demographic pressures for instability</strong> (or, equivalently, the <strong>loss of social resilience</strong> of the modeled state)." (<span class="citation" data-cites="turchin2020">Turchin and Korotayev (<a href="#ref-turchin2020" role="doc-biblioref">2020</a>)</span>)</p>
 </blockquote>
-<p>Turchin and Korotayev's stress score rises when worker pay falls behind the economy, elites crowd over top jobs, and government debt and public distrust climb <span class="citation" data-cites="turchin2020">(<a href="#ref-turchin2020" role="doc-biblioref">Turchin and Korotayev 2020</a>)</span>. Assuming calm post-war America (1980) had roughly the same low baseline stress as calm Antebellum America (1830) on the exact same two-term structural formula (<code>MMP x EMP</code>, omitting debt and distrust which lacked pre-1958 polling), <span class="citation" data-cites="turchin2013">Turchin (<a href="#ref-turchin2013" role="doc-biblioref">2013</a>)</span>'s 1860 Civil War buildup (~30x to 45x above 1830) rescales to roughly <strong>3x</strong> of 2025 (2.9x to 4.3x; naive full-PSI rescaling puts 1860 even lower at 0.7x to 1.3x because modern debt and distrust already quadrupled since 1980).</p>
-<p>Technical details and code: reproduces upstream <code>PSI2020.R</code> verbatim in <a href="https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/turchin.py">turchin.py</a>, maps <em>AI 2040</em> Economic Growth Explorer series and explicit Low/Central/High debt priors in <a href="https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/scenarios.py">scenarios.py</a>, and audits fixed-2025 debt, fixed <code>$37T</code> real debt, and per-worker wages in <a href="https://github.com/wassname/instability-2040/blob/main/results.md">results.md</a>.</p>
+<p>Turchin and Korotayev's stress score rises when worker pay falls behind the economy, elites crowd over top jobs, and government debt and public distrust climb <span class="citation" data-cites="turchin2020">(<a href="#ref-turchin2020" role="doc-biblioref">Turchin and Korotayev 2020</a>)</span>. Fitting historical crises onto this axis requires assuming calm eras match: assuming calm 1980 US had roughly the same low stress as calm 1830 US on Turchin's worker-and-elite formula places the <strong>US 1860 Civil War</strong> band at <strong>2.9x to 4.3x</strong> of 2025 <span class="citation" data-cites="turchin2013">(<a href="#ref-turchin2013" role="doc-biblioref">Turchin 2013</a>)</span>, right above <strong>US 2020 (0.67x)</strong> and other modern Western turmoil peaks (UK 2016 Brexit, France 2018–2023, Chile 2019; full cross-country benchmark audit in <a href="https://github.com/wassname/instability-2040/blob/main/RESEARCH_JOURNAL.md">RESEARCH_JOURNAL.md</a>).</p>
+<p>Technical details and code: reproduces upstream <code>PSI2020.R</code> verbatim in <a href="https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/turchin.py">turchin.py</a>, maps <em>AI 2040</em> Economic Growth Explorer series through 2040 and explicit Low/Central/High debt priors in <a href="https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/scenarios.py">scenarios.py</a>, and audits fixed-2025 debt, fixed <code>$37T</code> real debt, and per-worker wages in <a href="https://github.com/wassname/instability-2040/blob/main/results.md">results.md</a>.</p>
 <div class="chart-card">
 <div id="chart-turchin" class="plotly-host">
-<p><img class="chart-fallback" src="./figures/psi_instability.png" alt="Turchin PSI unrest pressure from 2025 to 2035 (linear scale, up = worse), anchored to US 2010 and 2020."></p>
+<p><img class="chart-fallback" src="./figures/psi_instability.png" alt="Turchin PSI unrest pressure from 2025 to 2040 (linear scale, up = worse), anchored to US 2010, US 2020, and the rescaled US 1860 Civil War band."></p>
 </div>
 <div class="chart-caption">
 Calm 1980 US sits at 0.02x; full fiscal and wage sensitivity checks are in the table below.
@@ -223,11 +224,11 @@ Calm 1980 US sits at 0.02x; full fiscal and wage sensitivity checks are in the t
 <blockquote class="blockquote">
 <p>"...a <strong>'rentier effect,'</strong> which suggests that resource-rich governments use <strong>low tax rates and patronage to dampen democratic pressures</strong>..." (<span class="citation" data-cites="ross2001">Ross (<a href="#ref-ross2001" role="doc-biblioref">2001</a>)</span>; <span class="citation" data-cites="morrison2009">Morrison (<a href="#ref-morrison2009" role="doc-biblioref">2009</a>)</span>; <span class="citation" data-cites="bdm2010">Bueno de Mesquita and Smith (<a href="#ref-bdm2010" role="doc-biblioref">2010</a>)</span>)</p>
 </blockquote>
-<p>When human labor shrinks as a share of economic activity and states fund themselves from concentrated rents instead of worker taxes, handouts can calm streets while citizens lose democratic bargaining power and security agencies grow stronger <span class="citation" data-cites="ross2001 morrison2009 bdm2010">(<a href="#ref-ross2001" role="doc-biblioref">Ross 2001</a>; <a href="#ref-morrison2009" role="doc-biblioref">Morrison 2009</a>; <a href="#ref-bdm2010" role="doc-biblioref">Bueno de Mesquita and Smith 2010</a>)</span>. Anchoring non-human GDP share to official ILO labor-share data <span class="citation" data-cites="ilostat2026">(<a href="#ref-ilostat2026" role="doc-biblioref">International Labour Organization 2026</a>)</span> makes the shift concrete: <strong>Plan S pause</strong> stays near <strong>Norway (54%)</strong>, <strong>Non-US</strong> crosses <strong>UAE (63%)</strong> and <strong>Qatar (73%)</strong>, and <strong>US Plan A</strong> crosses <strong>Venezuela (90%)</strong> as federal revenue shifts to AI permits.</p>
+<p>When human labor shrinks as a share of economic activity and states fund themselves from concentrated rents instead of worker taxes, handouts can calm streets while citizens lose democratic bargaining power and security agencies grow stronger <span class="citation" data-cites="ross2001 morrison2009 bdm2010">(<a href="#ref-ross2001" role="doc-biblioref">Ross 2001</a>; <a href="#ref-morrison2009" role="doc-biblioref">Morrison 2009</a>; <a href="#ref-bdm2010" role="doc-biblioref">Bueno de Mesquita and Smith 2010</a>)</span>. Anchoring non-human GDP share to official ILO labor-share data <span class="citation" data-cites="ilostat2026">(<a href="#ref-ilostat2026" role="doc-biblioref">International Labour Organization 2026</a>)</span> makes the shift concrete: <strong>Plan S pause</strong> stays near <strong>Norway (54%)</strong>, while both <strong>US Plan A (95%)</strong> and <strong>Non-US (97%)</strong> cross <strong>Venezuela (90%)</strong> by 2040 as overseas human wages fall below the US in 2037.</p>
 <p>Technical details and code: plots <code>100% - (human_cog_share + human_phys_share)</code> directly from <a href="https://github.com/wassname/instability-2040/blob/main/data/interim/econ_explorer_outputs.json">econ_explorer_outputs.json</a> via <a href="https://github.com/wassname/instability-2040/blob/main/scripts/data/03_build_processed.py">03_build_processed.py</a> and <a href="https://github.com/wassname/instability-2040/blob/main/scripts/plot_psi.py">plot_psi.py</a>, with verified ILOSTAT SDG 10.4.1 country anchors stored in <a href="https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/scenarios.py">scenarios.py</a>.</p>
 <div class="chart-card">
 <div id="chart-rentier" class="plotly-host">
-<p><img class="chart-fallback" src="./figures/citizen_leverage.png" alt="Non-human share of GDP from 2025 to 2035 (up = worse), anchored to ILOSTAT data for Australia, Norway, UAE, Qatar, and Venezuela."></p>
+<p><img class="chart-fallback" src="./figures/citizen_leverage.png" alt="Non-human share of GDP from 2025 to 2040 (up = worse), anchored to ILOSTAT data for Australia, Norway, UAE, Qatar, and Venezuela."></p>
 </div>
 <div class="chart-caption">
 Country benchmarks use official ILOSTAT SDG 10.4.1 labor shares (100% minus labor share).
@@ -236,13 +237,13 @@ Country benchmarks use official ILOSTAT SDG 10.4.1 labor shares (100% minus labo
 </section>
 <section id="who-controls-the-pie-selectorate-theory-bueno-de-mesquita-2010" class="level2">
 <h2 class="anchored" data-anchor-id="who-controls-the-pie-selectorate-theory-bueno-de-mesquita-2010">3. Who controls the pie (Selectorate theory, Bueno de Mesquita 2010)</h2>
-<p>Selectorate theory <span class="citation" data-cites="bdm2010 morrison2009">(<a href="#ref-bdm2010" role="doc-biblioref">Bueno de Mesquita and Smith 2010</a>; <a href="#ref-morrison2009" role="doc-biblioref">Morrison 2009</a>)</span> asks whether rulers still depend on working taxpayers for revenue. Splitting every dollar of GDP into <strong>earned human wages</strong>, <strong>state or aid handouts</strong>, and <strong>unshared AI and capital rents</strong> separates both <code>P(Orwell)</code> traps at once: <strong>US Plan A</strong> shifts from taxpayer democracy to <strong>85% state handouts</strong> (state rentierism), while <strong>US no dividend</strong> (91.5%) and <strong>US Race</strong> (100%) concentrate output in <strong>private AI and capital</strong> (techno-oligarchy). Private household wealth Gini actually falls under Plan A (0.80 to 0.66 by 2035) because <em>AI 2040</em>'s Explorer assumes households save dividends, yet control over the underlying AI-producing economy still concentrates (logged in <a href="https://github.com/wassname/instability-2040/blob/main/RESEARCH_JOURNAL.md">RESEARCH_JOURNAL.md</a>).</p>
+<p>Selectorate theory <span class="citation" data-cites="bdm2010 morrison2009">(<a href="#ref-bdm2010" role="doc-biblioref">Bueno de Mesquita and Smith 2010</a>; <a href="#ref-morrison2009" role="doc-biblioref">Morrison 2009</a>)</span> asks whether rulers still depend on working taxpayers for revenue. Splitting every dollar of GDP into <strong>earned human wages</strong>, <strong>state or aid handouts</strong>, and <strong>unshared AI and capital rents</strong> exposes both <code>P(Orwell)</code> traps and what happens after 2035: <strong>US Plan A</strong> peaks at <strong>85% state handouts</strong> in 2035, then drops in half to <strong>42% handouts</strong> by 2040 as permit caps loosen and <strong>private AI &amp; capital rents rebound to 53%</strong> while human wages sink to <strong>5.4%</strong> (<strong>3.2%</strong> overseas). Private household wealth Gini still falls under Plan A (0.80 to 0.54 by 2040) because <em>AI 2040</em>'s Explorer assumes households save dividends, yet control over the underlying AI-producing economy still concentrates (logged in <a href="https://github.com/wassname/instability-2040/blob/main/RESEARCH_JOURNAL.md">RESEARCH_JOURNAL.md</a>).</p>
 <div class="chart-card">
 <div id="chart-statedep" class="plotly-host">
-<p><img class="chart-fallback" src="./figures/state_dependence.png" alt="Horizontal stacked bar chart splitting 100% of GDP into Earned human wages, State/aid handouts, and Unshared AI &amp; capital rents: US today 54%/0%/46%, Plan S 46%/0%/54%, US Plan A 8.5%/85%/6.4%, US no dividend 8.5%/0%/91.5%, US Race 0%/0%/100%."></p>
+<p><img class="chart-fallback" src="./figures/state_dependence.png" alt="Horizontal stacked bar chart splitting 100% of GDP into Earned human wages, State/aid handouts, and Private AI &amp; capital rents through 2040."></p>
 </div>
 <div class="chart-caption">
-Each bar sums to 100% of GDP at the evaluation year (2035; 2032 for US Race). Earned wages represent independent citizen leverage; handouts represent state or foreign-aid patronage; unshared capital represents private AI and asset concentration.
+Each bar sums to 100% of GDP (2040, plus 2035 US Plan A peak and 2032 US Race). Earned wages represent independent citizen leverage; handouts represent state or aid patronage; private rents represent unshared AI and capital concentration.
 </div>
 </div>
 <p><em>AI 2040</em> flags this exact citizen-leverage danger on page 28 (citing <em>The Intelligence Curse</em> <span class="citation" data-cites="drago2025">(<a href="#ref-drago2025" role="doc-biblioref">Drago and Laine 2025</a>)</span>):</p>
@@ -250,6 +251,67 @@ Each bar sums to 100% of GDP at the evaluation year (2035; 2032 for US Race). Ea
 <p>"Normal people <strong>no longer have significant economic leverage</strong> over the future; human labor is largely obsolete. This <strong>puts their political leverage in jeopardy</strong>... things will trend towards <strong>techno-oligarchy</strong>..." (<em>AI 2040: Plan A</em>, <span class="citation" data-cites="ai2040">Larsen et al. (<a href="#ref-ai2040" role="doc-biblioref">2026</a>)</span>, p. 28 &amp; fn. 70)</p>
 </blockquote>
 <p>Frontier datacenter hubs can fund dividends that leave citizens dependent on the state, while service-heavy non-hub countries face pressure to use emergency rules, oligopolies, or AI restrictions that exempt government, intelligence, military, and defense agencies. Cutting existential risk (<code>P(doom)</code>) must avoid concentrating power in ways that raise authoritarian risk (<code>P(Orwell)</code>).</p>
+</section>
+<section id="the-authors-own-trade-off-between-pdoom-and-porwell" class="level2">
+<h2 class="anchored" data-anchor-id="the-authors-own-trade-off-between-pdoom-and-porwell">4. The authors' own trade-off between <code>P(doom)</code> and <code>P(Orwell)</code></h2>
+<p>The <em>AI 2040</em> supplement "Comparing possible plans" <span class="citation" data-cites="ai2040">(<a href="#ref-ai2040" role="doc-biblioref">Larsen et al. 2026</a>)</span> gives the authors' own estimates for each plan, assuming a typical rather than a competent implementation. It covers the race to superintelligence, not the economy, so it has no wage or dividend numbers for our unrest models. The fourth column multiplies their chance that the AI stays aligned by their chance of "extreme concentration of power" given alignment. They state that second number only for Plans B, C and D.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Plan</th>
+<th style="text-align: left;">Who would control the strongest AI</th>
+<th style="text-align: right;">Misaligned AI takes over</th>
+<th style="text-align: right;">Aligned AI, extreme power concentration</th>
+<th style="text-align: right;">Power spread (1-5)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Plan A: deal</td>
+<td style="text-align: left;">Many companies in many countries</td>
+<td style="text-align: right;">28%</td>
+<td style="text-align: right;">not stated</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Plan B: sabotage</td>
+<td style="text-align: left;">One US project, nationalised or picked by the government</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">17.5%</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plan C+: regulation</td>
+<td style="text-align: left;">A few US companies under domestic regulation</td>
+<td style="text-align: right;">55%</td>
+<td style="text-align: right;">not stated</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Plan C: slowdown</td>
+<td style="text-align: left;">A few companies; the leader pauses briefly</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plan D: race</td>
+<td style="text-align: left;">One company far ahead</td>
+<td style="text-align: right;">75%</td>
+<td style="text-align: right;">8.8%</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Plan B, sabotaging China and nationalising the project, cuts the chance of AI takeover from 75% to 50%. It also doubles the chance of extreme power concentration, from 8.8% to 17.5%. Most of the risk it removes from <code>P(doom)</code> reappears in <code>P(Orwell)</code>: more futures stay under human control, and in those futures a single secret US project holds that control.</p>
+<p>Extreme power concentration here is not a US domestic problem. The authors describe the race outcome as one in which "a tiny group of people, or possibly just a single individual, is effectively in control of the world's only army of superintelligences for some months" before deciding what comes next (<em>AI 2040: Plan A</em>, <span class="citation" data-cites="ai2040">Larsen et al. (<a href="#ref-ai2040" role="doc-biblioref">2026</a>)</span>, p. 3). For readers outside the US, like me in Australia, the table understates the problem. Even when the US stays democratic, Plans B, C and D leave the strongest AI with a US government or a US company that non-US citizens cannot vote for. The Plan B appendix says "some countries put up with this, placing their trust in US leadership, perhaps in return for having some say in what the rules are", while "China, Russia, and several other countries do not" (p. 78). Only Plan A spreads control across many countries.</p>
 </section>
 <section id="interactive-scenario-sensitivity-table" class="level2">
 <h2 class="anchored" data-anchor-id="interactive-scenario-sensitivity-table">Interactive scenario &amp; sensitivity table</h2>

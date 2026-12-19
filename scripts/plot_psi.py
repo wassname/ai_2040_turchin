@@ -1,12 +1,12 @@
-"""Generate four Tufte-minimal, visually uniform figures (all 2025-2035, all UP = WORSE)
+"""Generate Tufte-minimal, visually uniform figures (all 2025-2040, all UP = WORSE)
 and export docs/data/chart_data.json for the interactive Quarto/Plotly GitHub Pages site.
 
-All four figures share one color palette, one scenario vocabulary, and concrete historical
+All figures share one color palette, one scenario vocabulary, and concrete historical
 or real-country reference landmarks on every y-axis:
-  - docs/figures/model_agreement.png  : 3-panel small-multiple overview across all 3 models
-  - docs/figures/psi_instability.png  : Model 1 (Turchin PSI, anchored to US 2000/2010/2020)
-  - docs/figures/cognitive_premium.png: Model 2 (Campante & Chor, anchored to 1970s glut & US parity)
-  - docs/figures/citizen_leverage.png : Model 3 (Rentier State, anchored to Australia..Venezuela ILOSTAT)
+  - docs/figures/model_agreement.png  : 2-panel small-multiple hero (Turchin PSI + Non-labor GDP)
+  - docs/figures/psi_instability.png  : Model 1 detail (Turchin PSI, US 2010/2020 & 1860 Civil War band)
+  - docs/figures/citizen_leverage.png : Model 2 detail (Rentier State, Australia..Venezuela ILOSTAT)
+  - docs/figures/state_dependence.png : Model 3 detail (Selectorate 3-bucket GDP split)
 """
 from __future__ import annotations
 
@@ -57,7 +57,7 @@ def load_hum_share(path: Path) -> dict[str, tuple[np.ndarray, np.ndarray]]:
     with path.open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
             yr = int(r["year"])
-            if 2025 <= yr <= 2035:
+            if 2025 <= yr <= 2040:
                 raw[r["series"]][0].append(yr)
                 raw[r["series"]][1].append(float(r["human_share"]) * 100.0)
     return {k: (np.array(v[0]), np.array(v[1])) for k, v in raw.items()}
@@ -100,7 +100,7 @@ def _full_range_ratio(
     return yrs[mask], c["psi"][mask] / base_2025, stack.min(axis=0), stack.max(axis=0)
 
 
-def _cog_loss_series(econ: dict, key: str, max_yr: int = 2035) -> tuple[np.ndarray, np.ndarray]:
+def _cog_loss_series(econ: dict, key: str, max_yr: int = 2040) -> tuple[np.ndarray, np.ndarray]:
     """Return (years, % drop in cognitive/physical wage ratio from 2025). UP = WORSE."""
     yrs, rats = [], []
     for r in econ[key]["rows"]:
@@ -166,21 +166,23 @@ def make_small_multiples_figure(
     out_png: Path,
     thumb_png: Path,
 ) -> None:
-    """Tufte 2-panel small-multiple hero: identical 2025-2035 x-axes, UP = WORSE, matching colors."""
+    """Tufte 2-panel small-multiple hero: identical 2025-2040 x-axes, UP = WORSE, matching colors."""
     fig, axes = plt.subplots(1, 2, figsize=(11.2, 5.2), dpi=200)
     fig.patch.set_facecolor("#ffffff")
 
-    yrs_s = np.arange(2025, 2036)
-    nonhum_s = 100.0 - np.interp(yrs_s, [2025, 2029, 2035], [54.4, 51.2, 45.5])
+    yrs_s = np.arange(2025, 2041)
+    nonhum_s = 100.0 - np.interp(yrs_s, [2025, 2029, 2035, 2040], [54.4, 51.2, 45.5, 42.8])
 
-    # Panel 1: Turchin PSI (LINEAR 0x-6.5x matching Panel 2; US no dividend climbs off-top to 21x)
+    # Panel 1: Turchin PSI (LINEAR 0x-6.6x matching Panel 2; fast paths climb off top cleanly)
     ax0 = axes[0]
     _style_axis(ax0)
-    ax0.text(2034.85, 0.94, "US 2025", color="#555555", fontsize=8.2, va="top", ha="right")
+    ax0.text(2039.85, 0.94, "US 2025", color="#555555", fontsize=8.2, va="top", ha="right")
     ax0.axhline(us_era_x[2020], color="#dcdcdc", ls=":", lw=0.9, zorder=1)
-    ax0.text(2025.15, us_era_x[2020] - 0.14, "US 2020", color="#737373", fontsize=8.2, va="top")
-    ax0.axhline(2.9, color="#dcdcdc", ls=":", lw=0.9, zorder=1)
-    ax0.text(2025.15, 2.9 + 0.12, "US 1860 (~3x, rescaled)", color="#737373", fontsize=8.0, va="bottom")
+    ax0.text(2025.2, us_era_x[2020] - 0.14, "US 2020", color="#737373", fontsize=8.2, va="top")
+    ax0.axhspan(2.9, 4.3, color="#9ca3af", alpha=0.10, zorder=1)
+    ax0.axhline(2.9, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
+    ax0.axhline(4.3, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
+    ax0.text(2025.2, 4.35, "US 1860 Civil War (2.9x–4.3x)", color="#737373", fontsize=7.9, va="bottom")
 
     for key, col, lw, ls in [
         ("plan_s_shutdown_us", C_GREY, 1.7, "--"),
@@ -195,11 +197,13 @@ def make_small_multiples_figure(
         if key == "plan_d_race_us":
             ax0.scatter([yr[-1]], [c[-1]], facecolor="#ffffff", edgecolor=col, s=40, lw=1.8, zorder=6)
             ax0.plot([yr[-1], 2031.48], [c[-1], 6.65], color=col, lw=2.0, ls=":", zorder=5)
-            ax0.text(2031.52, 6.25, "↑ breaks\n2032", color="#b45309", fontsize=8.4, fontweight="bold", ha="left", va="top")
-        elif key != "plan_a_us_no_reform":
-            ax0.scatter([yr[-1]], [c[-1]], marker="D" if col == C_AUS else "o", color=col, s=24, zorder=5)
+            ax0.text(2031.2, 6.25, "↑ breaks\n2032", color="#b45309", fontsize=8.1, fontweight="bold", ha="right", va="top")
+        elif key in ("plan_s_shutdown_us", "plan_a_us_total"):
+            ax0.scatter([yr[-1]], [c[-1]], color=col, s=24, zorder=5)
 
-    ax0.text(2033.75, 6.25, "↑ 21x", color=C_NORF, fontsize=9.0, fontweight="bold", ha="left", va="top")
+    ax0.text(2033.7, 6.32, "↑ 231x", color=C_NORF, fontsize=8.3, fontweight="bold", ha="left", va="top")
+    ax0.text(2035.8, 6.32, "↑ 16x", color=C_ROW, fontsize=8.3, fontweight="bold", ha="left", va="top")
+    ax0.text(2038.6, 6.32, "↑ 9.4x", color=C_AUS, fontsize=8.3, fontweight="bold", ha="left", va="top")
     ax0.set_ylim(*_overview_limits(1.0, 6.6))
     ax0.set_yticks([0, 2, 4, 6])
     ax0.set_yticklabels(["0x", "2x", "4x", "6x"])
@@ -212,18 +216,17 @@ def make_small_multiples_figure(
     _style_axis(ax1)
     for pct, lbl, dy in [(54.2, "Norway", 1.3), (72.5, "Qatar", 1.3), (90.3, "Venezuela", 1.3)]:
         ax1.axhline(pct, color="#dcdcdc", ls=":", lw=0.9, zorder=1)
-        ax1.text(2025.15, pct + dy, lbl, color="#737373", fontsize=8.2, va="bottom")
+        ax1.text(2025.2, pct + dy, lbl, color="#737373", fontsize=8.2, va="bottom")
 
     yr_hus, val_hus = hum["plan_a_us"]
     yr_hrw, val_hrw = hum["plan_a_row"]
     yr_hd, val_hd = hum["default_world_us"]
     m_d = yr_hd <= 2032
-    gdp_split = _gdp_split_bars(econ)
     ax1.plot(yrs_s, nonhum_s, color=C_GREY, lw=1.7, ls="--", zorder=3)
     ax1.plot(yr_hus, 100.0 - val_hus, color=C_PLANA, lw=3.0, zorder=4)
     ax1.plot(yr_hrw, 100.0 - val_hrw, color=C_ROW, lw=2.4, zorder=5)
     ax1.plot(yr_hd[m_d], 100.0 - val_hd[m_d], color=C_RACE, lw=2.0, zorder=7)
-    ax1.scatter([2035, 2035, 2035], [nonhum_s[-1], 100.0 - val_hus[-1], 100.0 - val_hrw[-1]], color=[C_GREY, C_PLANA, C_ROW], s=24, zorder=8)
+    ax1.scatter([2040, 2040, 2040], [nonhum_s[-1], 100.0 - val_hus[-1], 100.0 - val_hrw[-1]], color=[C_GREY, C_PLANA, C_ROW], s=24, zorder=8)
     ax1.scatter([2032], [100.0 - val_hd[m_d][-1]], facecolor="#ffffff", edgecolor=C_RACE, s=40, lw=1.8, zorder=8)
 
     ax1.set_ylim(*_overview_limits(100.0 - val_hus[0], 105))
@@ -235,9 +238,9 @@ def make_small_multiples_figure(
 
     for ax, today in zip(axes, (1, 100 - val_hus[0]), strict=True):
         ax.axhline(today, color="#a2abb5", lw=1, zorder=1)
-        ax.set_xlim(2024.7, 2035.5)
-        ax.set_xticks([2025, 2030, 2035])
-        ax.spines["bottom"].set_bounds(2025, 2035)
+        ax.set_xlim(2024.7, 2040.6)
+        ax.set_xticks([2025, 2030, 2035, 2040])
+        ax.spines["bottom"].set_bounds(2025, 2040)
         ax.tick_params(labelsize=9.4)
 
     # Single shared legend strip across the top (6 short labels, zero on-chart text clutter)
@@ -282,59 +285,45 @@ def make_instability_figure(
     out_png: Path,
     thumb_png: Path,
 ) -> None:
-    """Model 1 detail on linear 0x-6.5x scale (matching Models 2 & 3); US no dividend rises off-top to 21x."""
+    """Model 1 detail on linear 0x-6.6x scale through 2040; fast paths climb off top with end labels."""
     fig, ax = plt.subplots(figsize=(9.8, 5.2), dpi=200)
     fig.patch.set_facecolor("#ffffff")
     _style_axis(ax)
 
-    # Minimal 1-2 word historical US era landmarks (linear scale)
+    # Minimal historical US era landmarks (linear scale)
     ax.axhline(1.0, color="#d0d0d0", lw=0.8, zorder=1)
     ax.axhline(us_era_x[2020], color="#dcdcdc", ls=":", lw=0.9, zorder=1)
-    ax.text(2025.15, us_era_x[2020] - 0.12, "US 2020 (0.67x)", color="#737373", fontsize=8.4, va="top")
+    ax.text(2025.2, us_era_x[2020] - 0.12, "US 2020 (0.67x)", color="#737373", fontsize=8.4, va="top")
     ax.axhline(us_era_x[2010], color="#dcdcdc", ls=":", lw=0.9, zorder=1)
-    ax.text(2025.15, us_era_x[2010] - 0.10, "US 2010 (0.28x)", color="#737373", fontsize=8.4, va="top")
-    ax.axhline(2.9, color="#dcdcdc", ls=":", lw=0.9, zorder=1)
-    ax.text(2025.15, 2.9 + 0.12, "US 1860 Civil War (~3x, rescaled)", color="#737373", fontsize=8.4, va="bottom")
+    ax.text(2025.2, us_era_x[2010] - 0.10, "US 2010 (0.28x)", color="#737373", fontsize=8.4, va="top")
+    ax.axhspan(2.9, 4.3, color="#9ca3af", alpha=0.10, zorder=1)
+    ax.axhline(2.9, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
+    ax.axhline(4.3, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
+    ax.text(2025.2, 4.36, "US 1860 Civil War (2.9x–4.3x, rescaled)", color="#737373", fontsize=8.3, va="bottom")
 
     ax.plot([2032, 2032], [0, 6.2], color="#e5e5e5", ls=":", lw=1.0, zorder=1)
-    ax.text(2032.12, 6.15, "2032 permits", color="#737373", fontsize=8.3, va="top", ha="left")
+    ax.text(2032.15, 0.92, "2032 permits", color="#737373", fontsize=8.2, va="bottom", ha="left")
 
-    # Series with crisp 2-3 word direct labels
-    specs = [
-        ("plan_s_shutdown_us", C_GREY, 1.8, "--", "Plan S pause", 0.06, False),
-        ("plan_a_resource_exporter", C_AUS, 2.2, (0, (3.5, 1.8)), "Non-US (resources)", -0.08, True),
-        ("plan_a_row_aid_only", C_ROW, 2.5, "-", "Non-US (services)", 0.0, True),
-        ("plan_a_us_total", C_PLANA, 2.6, "-", "US Plan A", 0.02, True),
-    ]
-    for key, col, lw, ls, lbl, yoff, bold in specs:
+    # Series remaining inside 0-6.6x through 2040
+    for key, col, lw, ls, lbl, yoff, bold in [
+        ("plan_s_shutdown_us", C_GREY, 1.8, "--", "Plan S pause", 0.0, False),
+        ("plan_a_us_total", C_PLANA, 2.6, "-", "US Plan A", 0.04, True),
+    ]:
         yr, c, _, _ = _full_range_ratio(runs_exact, sens, key)
         ax.plot(yr, c, color=col, lw=lw, ls=ls, zorder=4)
-        ax.scatter([yr[-1]], [c[-1]], marker="D" if col == C_AUS else "o", color=col, s=26, zorder=5)
+        ax.scatter([yr[-1]], [c[-1]], color=col, s=26, zorder=5)
         val_s = f"{c[-1]:.2f}x" if c[-1] < 1 else f"{c[-1]:.1f}x"
-        ax.text(
-            2035.3,
-            c[-1] + yoff,
-            f"{lbl} · {val_s}",
-            color=col,
-            fontsize=9.8,
-            fontweight="bold" if bold else "normal",
-            va="center",
-        )
+        ax.text(2040.35, c[-1] + yoff, f"{lbl} · {val_s}", color=col, fontsize=9.8, fontweight="bold" if bold else "normal", va="center")
 
-    # US no dividend climbs cleanly off the linear 6.5x cap to 21x in 2035
-    y_nr, c_nr, _, _ = _full_range_ratio(runs_exact, sens, "plan_a_us_no_reform")
-    ax.plot(y_nr, c_nr, color=C_NORF, lw=2.4, zorder=4)
-    ax.annotate(
-        "US no dividend · ↑ 21x\n(climbs off scale after 2033)",
-        xy=(2033.6, 6.35),
-        xytext=(2035.3, 6.1),
-        color=C_NORF,
-        fontsize=9.6,
-        fontweight="bold",
-        va="center",
-        ha="left",
-        arrowprops={"arrowstyle": "->", "color": C_NORF, "lw": 1.3},
-    )
+    # Series climbing off the 6.6x cap before 2040 (staggered so zero labels touch lines or each other)
+    for key, col, lw, ls, x_lbl, y_lbl, ha, lbl_txt in [
+        ("plan_a_us_no_reform", C_NORF, 2.4, "-", 2033.7, 6.52, "left", "US no dividend\n↑ 231x (2040)"),
+        ("plan_a_row_aid_only", C_ROW, 2.5, "-", 2036.05, 5.42, "left", "Non-US (services)\n↑ 16x (2040)"),
+        ("plan_a_resource_exporter", C_AUS, 2.2, (0, (3.5, 1.8)), 2038.65, 6.52, "left", "Non-US (resources)\n↑ 9.4x (2040)"),
+    ]:
+        yr, c, _, _ = _full_range_ratio(runs_exact, sens, key)
+        ax.plot(yr, c, color=col, lw=lw, ls=ls, zorder=4)
+        ax.text(x_lbl, y_lbl, lbl_txt, color=col, fontsize=8.5, fontweight="bold", ha=ha, va="top")
 
     # US Race (ends 2031, dotted line shoots off top in 2032 as human wages -> 0.01% of GDP)
     y_d, c_d, _, _ = _full_range_ratio(runs_exact, sens, "plan_d_race_us")
@@ -344,25 +333,25 @@ def make_instability_figure(
     ax.annotate(
         f"US Race · {c_d[-1]:.1f}x\n(↑ breaks 2032)",
         xy=(2030.92, c_d[-1] + 0.14),
-        xytext=(2028.7, 5.25),
+        xytext=(2028.7, 5.45),
         color="#b45309",
-        fontsize=9.6,
+        fontsize=9.4,
         fontweight="bold",
         ha="center",
         va="center",
         arrowprops={"arrowstyle": "->", "color": C_RACE, "lw": 1.3, "connectionstyle": "arc3,rad=-0.12"},
     )
 
-    ax.set_xlim(2024.7, 2040.2)
+    ax.set_xlim(2024.7, 2045.2)
     ax.set_ylim(-0.25, 6.65)
-    ax.set_xticks([2025, 2027, 2029, 2031, 2033, 2035])
+    ax.set_xticks([2025, 2028, 2031, 2034, 2037, 2040])
     ax.set_yticks([0, 1, 2, 3, 4, 5, 6])
     ax.set_yticklabels(["0x", "1x", "2x", "3x", "4x", "5x", "6x"])
     ax.spines["left"].set_bounds(0, 6)
-    ax.spines["bottom"].set_bounds(2025, 2035)
+    ax.spines["bottom"].set_bounds(2025, 2040)
 
     ax.set_ylabel("Multiple of 2025 PSI (linear, up = worse)", fontsize=10.0, color="#222222", labelpad=8)
-    ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2040.2 - 2024.7))
+    ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2032.5 - 2024.7) / (2045.2 - 2024.7))
     ax.set_title("1. Street unrest (PSI, Turchin 2020)", loc="left", fontsize=12.0, fontweight="bold", color="#111111", pad=12)
 
     fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
@@ -447,33 +436,33 @@ def make_leverage_figure(
         (72.5, "Qatar (73%)", "bottom", 0.9),
         (90.3, "Venezuela (90%)", "bottom", 0.9),
     ]:
-        ax.plot([2025, 2035], [pct, pct], color="#d8d8d8", ls=":", lw=0.9, zorder=1)
-        ax.text(2025.15, pct + dy, lbl, color="#737373", fontsize=8.4, va=va)
+        ax.plot([2025, 2040], [pct, pct], color="#d8d8d8", ls=":", lw=0.9, zorder=1)
+        ax.text(2025.2, pct + dy, lbl, color="#737373", fontsize=8.4, va=va)
 
     ax.plot([2032, 2032], [35, 100], color="#e5e5e5", ls=":", lw=1.0, zorder=1)
-    ax.text(2032.12, 36.2, "2032: 80% AI permits", color="#737373", fontsize=8.2, va="bottom")
+    ax.text(2032.15, 36.2, "2032: 80% AI permits", color="#737373", fontsize=8.2, va="bottom")
 
-    yrs_s = np.arange(2025, 2036)
-    nonhum_s = 100.0 - np.interp(yrs_s, [2025, 2029, 2035], [54.4, 51.2, 45.5])
+    yrs_s = np.arange(2025, 2041)
+    nonhum_s = 100.0 - np.interp(yrs_s, [2025, 2029, 2035, 2040], [54.4, 51.2, 45.5, 42.8])
     yr_hrw, val_hrw = hum["plan_a_row"]
     yr_hus, val_hus = hum["plan_a_us"]
     yr_hd, val_hd = hum["default_world_us"]
     m_d = yr_hd <= 2032
 
     ax.plot(yrs_s, nonhum_s, color=C_GREY, lw=1.8, ls="--", zorder=3)
-    ax.scatter([2035], [nonhum_s[-1]], color=C_GREY, s=22, zorder=4)
-    ax.text(2035.3, nonhum_s[-1], f"Plan S pause · {nonhum_s[-1]:.0f}%", color=C_GREY, fontsize=9.8, va="center")
+    ax.scatter([2040], [nonhum_s[-1]], color=C_GREY, s=22, zorder=4)
+    ax.text(2040.35, nonhum_s[-1], f"Plan S pause · {nonhum_s[-1]:.0f}%", color=C_GREY, fontsize=9.8, va="center")
 
     nonhum_rw = 100.0 - val_hrw
     ax.plot(yr_hrw, nonhum_rw, color=C_ROW, lw=2.8, zorder=5)
-    ax.scatter([2035], [nonhum_rw[-1]], color=C_ROW, s=28, zorder=7)
-    ax.text(2035.3, nonhum_rw[-1], f"Non-US · {nonhum_rw[-1]:.0f}%\n(services & resources)",
-            color=C_ROW, fontsize=9.8, fontweight="bold", va="center")
+    ax.scatter([2040], [nonhum_rw[-1]], color=C_ROW, s=28, zorder=7)
+    ax.text(2040.35, nonhum_rw[-1] + 2.2, f"Non-US · {nonhum_rw[-1]:.0f}% (services & res.)",
+            color=C_ROW, fontsize=9.4, fontweight="bold", va="center")
 
     nonhum_us = 100.0 - val_hus
     ax.plot(yr_hus, nonhum_us, color=C_PLANA, lw=3.4, zorder=4)
-    ax.scatter([2035], [nonhum_us[-1]], color=C_PLANA, s=28, zorder=6)
-    ax.text(2035.3, nonhum_us[-1], f"US Plan A · {nonhum_us[-1]:.0f}%", color=C_PLANA, fontsize=9.8, fontweight="bold", va="center")
+    ax.scatter([2040], [nonhum_us[-1]], color=C_PLANA, s=28, zorder=6)
+    ax.text(2040.35, nonhum_us[-1] - 2.6, f"US Plan A · {nonhum_us[-1]:.0f}%", color=C_PLANA, fontsize=9.6, fontweight="bold", va="center")
 
     nonhum_d = 100.0 - val_hd[m_d]
     ax.plot(yr_hd[m_d], nonhum_d, color=C_RACE, lw=1.9, zorder=7)
@@ -490,16 +479,16 @@ def make_leverage_figure(
         arrowprops={"arrowstyle": "->", "color": C_RACE, "lw": 1.3, "connectionstyle": "arc3,rad=-0.14"},
     )
 
-    ax.set_xlim(2024.7, 2039.8)
+    ax.set_xlim(2024.7, 2046.8)
     ax.set_ylim(34, 105)
-    ax.set_xticks([2025, 2027, 2029, 2031, 2033, 2035])
+    ax.set_xticks([2025, 2028, 2031, 2034, 2037, 2040])
     ax.set_yticks([40, 60, 80, 100])
     ax.set_yticklabels(["40%", "60%", "80%", "100%"])
     ax.spines["left"].set_bounds(40, 100)
-    ax.spines["bottom"].set_bounds(2025, 2035)
+    ax.spines["bottom"].set_bounds(2025, 2040)
 
     ax.set_ylabel("Non-human GDP share (%, up = worse)", fontsize=10.0, color="#222222", labelpad=8)
-    ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2039.8 - 2024.7))
+    ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2032.5 - 2024.7) / (2046.8 - 2024.7))
     ax.set_title("2. Lost human economic power (Non-labor GDP, Ross 2001)", loc="left", fontsize=12.0, fontweight="bold", color="#111111", pad=12)
 
     fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
@@ -513,18 +502,19 @@ def _gdp_split_bars(econ: dict) -> list[dict]:
 
     specs = [
         ("other", "US today (2025)", "plan_a_us", 2025, "none"),
-        ("plan_s", "Plan S pause (2035)", "plan_a_us", 2025, "plan_s"),
-        ("non_us_resources", "Non-US resources (2035)", "plan_a_row", 2035, "res"),
-        ("non_us_services", "Non-US services (2035)", "plan_a_row", 2035, "aid"),
-        ("us_plan_a", "US Plan A (2035)", "plan_a_us", 2035, "ubi"),
-        ("us_no_div", "US no dividend (2035)", "plan_a_us", 2035, "none"),
+        ("plan_s", "Plan S pause (2040)", "plan_a_us", 2025, "plan_s"),
+        ("us_plan_a", "US Plan A (2035 peak)", "plan_a_us", 2035, "ubi"),
+        ("us_plan_a", "US Plan A (2040)", "plan_a_us", 2040, "ubi"),
+        ("non_us_services", "Non-US services (2040)", "plan_a_row", 2040, "aid"),
+        ("non_us_resources", "Non-US resources (2040)", "plan_a_row", 2040, "res"),
+        ("us_no_div", "US no dividend (2040)", "plan_a_us", 2040, "none"),
         ("us_race", "US Race (2032)", "default_world_us", 2032, "none"),
     ]
     out = []
     for sid, label, sc, yr, mode in specs:
         r = row(sc, yr)
         if mode == "plan_s":
-            wages, handouts = 45.5, 0.0
+            wages, handouts = 42.8, 0.0
         else:
             wages = 100.0 * (r["human_cog_share"] + r["human_phys_share"])
             if mode == "ubi":
@@ -617,12 +607,12 @@ def export_chart_json(
             "high": [round(float(v), 4) for v in hi],
         }
 
-    yr_pa, loss_pa = _cog_loss_series(econ, "plan_a_us", 2035)
-    yr_rw, loss_rw = _cog_loss_series(econ, "plan_a_row", 2035)
+    yr_pa, loss_pa = _cog_loss_series(econ, "plan_a_us", 2040)
+    yr_rw, loss_rw = _cog_loss_series(econ, "plan_a_row", 2040)
     yr_d, loss_d = _cog_loss_series(econ, "default_world_us", 2031)
-    yrs_s = np.arange(2025, 2036)
-    loss_s = np.interp(yrs_s, [2025, 2029, 2035], [0.0, 22.5, 22.5])
-    nonhum_s = 100.0 - np.interp(yrs_s, [2025, 2029, 2035], [54.4, 51.2, 45.5])
+    yrs_s = np.arange(2025, 2041)
+    loss_s = np.interp(yrs_s, [2025, 2029, 2040], [0.0, 22.5, 22.5])
+    nonhum_s = 100.0 - np.interp(yrs_s, [2025, 2029, 2035, 2040], [54.4, 51.2, 45.5, 42.8])
 
     yr_hus, val_hus = hum["plan_a_us"]
     yr_hrw, val_hrw = hum["plan_a_row"]
@@ -647,8 +637,8 @@ def export_chart_json(
         ("plan_a_us_wage_only", "us_plan_a", "US Plan A (earned wages only)", 61, round(100.0 - float(val_hus[-1]), 1)),
         ("plan_a_row_full_treaty", "non_us_services", "Non-US (full domestic permit UBI)", 91, round(100.0 - float(val_hrw[-1]), 1)),
         ("plan_b_sabotage_us", "other", "Plan B: Sabotage (prose prior)", None, None),
-        ("plan_s_shutdown_us", "plan_s", "Plan S pause (prose prior)", 22, 54.5),
-        ("baseline_no_ai", "plan_s", "US No-AI trend (control)", None, 54.5),
+        ("plan_s_shutdown_us", "plan_s", "Plan S pause (prose prior)", 22, 57.2),
+        ("baseline_no_ai", "plan_s", "US No-AI trend (control)", None, 57.2),
     ]
     table_rows = []
     for key, sid, short_name, cog_pk, nonhum_end in table_specs:
@@ -731,6 +721,33 @@ def export_chart_json(
     print(f"Wrote {out_json}")
 
 
+CONTROLLERS = {
+    # Short paraphrases of the authors' "Distribution of power" rationale (plans_comparison.xlsx).
+    "a": ("Plan A: deal", "Many companies in many countries"),
+    "b": ("Plan B: sabotage", "One US project, nationalised or picked by the government"),
+    "cplus": ("Plan C+: regulation", "A few US companies under domestic regulation"),
+    "c": ("Plan C: slowdown", "A few companies; the leader pauses briefly"),
+    "d": ("Plan D: race", "One company far ahead"),
+}
+
+
+def write_plan_risks(csv_path: Path, out_md: Path) -> None:
+    """Markdown table of the authors' own P(doom) and power-concentration estimates."""
+    pct = lambda v: "not stated" if v == "" else f"{100 * float(v):.0f}%".replace(".0%", "%")
+    with csv_path.open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    lines = [
+        "| Plan | Who would control the strongest AI | Misaligned AI takes over | Aligned AI, extreme power concentration | Power spread (1-5) |",
+        "|:--|:--|--:|--:|--:|",
+    ]
+    for r in rows:
+        name, who = CONTROLLERS[r["plan"]]
+        cop = "" if r["p_extreme_cop"] == "" else f"{100 * float(r['p_extreme_cop']):.1f}%".replace(".0%", "%")
+        lines.append(f"| {name} | {who} | {pct(r['p_misaligned'])} | {cop or 'not stated'} | {r['power_score']} |")
+    out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Wrote {out_md}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw-xlsx", type=Path, default=DEFAULT_RAW_XLSX)
@@ -801,6 +818,7 @@ def main() -> None:
         args.fig_dir / "state_dependence.png",
         args.thumb_dir / "state_dependence.thumb.png",
     )
+    write_plan_risks(ROOT / "data" / "processed" / "plan_risks.csv", args.chart_json.parent / "plan_risks.md")
     export_chart_json(
         scenarios,
         runs_exact,

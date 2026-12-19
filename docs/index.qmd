@@ -58,13 +58,13 @@ What happens to political stability and citizen power if fast AI turns workers f
 ::: {.content-visible when-format="html"}
 ::: {.chart-card}
 <div id="chart-agreement" class="plotly-host">
-<img class="chart-fallback" src="./figures/model_agreement.png" alt="Two side-by-side linear time charts from 2025 to 2035 (all up = worse, US 2025 baseline pinned to one height) comparing Street unrest (PSI, Turchin 2020) and Lost human economic power (Non-labor GDP, Ross 2001)." />
+<img class="chart-fallback" src="./figures/model_agreement.png" alt="Two side-by-side linear time charts from 2025 to 2040 (all up = worse, US 2025 baseline pinned to one height) comparing Street unrest (PSI, Turchin 2020) and Lost human economic power (Non-labor GDP, Ross 2001)." />
 </div>
 :::
 :::
 
 ::: {.content-visible when-format="gfm"}
-![Two side-by-side linear time charts from 2025 to 2035 (US 2025 baseline aligned): Street unrest (PSI, Turchin 2020) and Lost human economic power (Non-labor GDP, Ross 2001).](figures/model_agreement.png){fig-alt="Two-panel linear small-multiple time chart from 2025 to 2035 with US 2025 aligned horizontally across both panels: Street unrest (PSI, Turchin 2020) and Lost human economic power (Non-labor GDP, Ross 2001)."}
+![Two side-by-side linear time charts from 2025 to 2040 (US 2025 baseline aligned): Street unrest (PSI, Turchin 2020) and Lost human economic power (Non-labor GDP, Ross 2001).](figures/model_agreement.png){fig-alt="Two-panel linear small-multiple time chart from 2025 to 2040 with US 2025 aligned horizontally across both panels: Street unrest (PSI, Turchin 2020) and Lost human economic power (Non-labor GDP, Ross 2001)."}
 :::
 
 ## Key findings
@@ -74,7 +74,7 @@ AI alignment faces two dangers: misaligned AI taking power (`P(doom)`), and obed
 <!-- provenance: verbatim excerpt from Luke Drago & Rudolf Laine (2025), The Intelligence Curse, https://intelligence-curse.ai/, bolding added -->
 > "The states and companies that earn rents mostly or entirely from AI **won't need to rely on people for revenue**... like the plague that affects **rentier states**." (*The Intelligence Curse*, @drago2025)
 
-Both models agree on the worst paths (**US Race**, **US no dividend**, **Non-US (services)**) and the calmest (**Plan S pause**, near present-day Norway). Only **US Plan A** (blue) splits them: huge Citizen's Dividends and permit-funded debt paydown push modeled street unrest down to 0.13x, while human economic power (worker share of GDP) still collapses past Venezuela.
+Both models agree on the worst paths (**US Race**, **US no dividend**, **Non-US (services)**) and the calmest (**Plan S pause**, staying near present-day Norway). Only **US Plan A** (blue) splits them: permit-funded debt paydown and Citizen's Dividends push modeled street unrest down to 0.14x through 2040, while human economic power still collapses past Venezuela (95% non-human GDP in the US, and 97% overseas as non-US wages crash past the US in 2037).
 
 Since I am Australian and work in the resources sector, I also separate non-US countries into **Non-US (resources)** and **Non-US (services)**. *AI 2040* projects global primary energy climbing more than eightfold by 2040 [@ai2040], giving resource-rich exporters like Australia (my home) a big edge in both **size** and **reliability** over service-heavy non-hubs like New Zealand (my birth country): foreign charity ($1,200 to $10k/yr) hinges on US voter goodwill, whereas even a conservative 4x Australian export boom (assuming automated mining does not crash prices) could scale Australia's existing ~$27,230/yr welfare baseline roughly 4x to ~$109k/yr under domestic control, easing Model 1's budget crunch while leaving lost human economic power (Model 2) untouched.
 
@@ -91,22 +91,22 @@ All models are wrong, and some are useful (George Box). Extrapolating historical
 <!-- provenance: verbatim excerpt from Turchin & Korotayev (2020, PLoS ONE 15(8): e0237458), bolding added -->
 > "The Political Stress Indicator (PSI or $\Psi$)... summarizes the **structural-demographic pressures for instability** (or, equivalently, the **loss of social resilience** of the modeled state)." (@turchin2020)
 
-Turchin and Korotayev's stress score rises when worker pay falls behind the economy, elites crowd over top jobs, and government debt and public distrust climb [@turchin2020]. Assuming calm post-war America (1980) had roughly the same low baseline stress as calm Antebellum America (1830) on the exact same two-term structural formula (`MMP x EMP`, omitting debt and distrust which lacked pre-1958 polling), @turchin2013's 1860 Civil War buildup (~30x to 45x above 1830) rescales to roughly **3x** of 2025 (2.9x to 4.3x; naive full-PSI rescaling puts 1860 even lower at 0.7x to 1.3x because modern debt and distrust already quadrupled since 1980).
+Turchin and Korotayev's stress score rises when worker pay falls behind the economy, elites crowd over top jobs, and government debt and public distrust climb [@turchin2020]. Fitting historical crises onto this axis requires assuming calm eras match: assuming calm 1980 US had roughly the same low stress as calm 1830 US on Turchin's worker-and-elite formula places the **US 1860 Civil War** band at **2.9x to 4.3x** of 2025 [@turchin2013], right above **US 2020 (0.67x)** and other modern Western turmoil peaks (UK 2016 Brexit, France 2018–2023, Chile 2019; full cross-country benchmark audit in [RESEARCH_JOURNAL.md](https://github.com/wassname/instability-2040/blob/main/RESEARCH_JOURNAL.md)).
 
-Technical details and code: reproduces upstream `PSI2020.R` verbatim in [turchin.py](https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/turchin.py), maps *AI 2040* Economic Growth Explorer series and explicit Low/Central/High debt priors in [scenarios.py](https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/scenarios.py), and audits fixed-2025 debt, fixed `$37T` real debt, and per-worker wages in [results.md](https://github.com/wassname/instability-2040/blob/main/results.md).
+Technical details and code: reproduces upstream `PSI2020.R` verbatim in [turchin.py](https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/turchin.py), maps *AI 2040* Economic Growth Explorer series through 2040 and explicit Low/Central/High debt priors in [scenarios.py](https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/scenarios.py), and audits fixed-2025 debt, fixed `$37T` real debt, and per-worker wages in [results.md](https://github.com/wassname/instability-2040/blob/main/results.md).
 
 <!-- provenance: exact PSI2020.R reproduction + forward runs via src/ai_2040_turchin/turchin.py & scenarios.py -->
 ::: {.content-visible when-format="html"}
 ::: {.chart-card}
 <div id="chart-turchin" class="plotly-host">
-<img class="chart-fallback" src="./figures/psi_instability.png" alt="Turchin PSI unrest pressure from 2025 to 2035 (linear scale, up = worse), anchored to US 2010 and 2020." />
+<img class="chart-fallback" src="./figures/psi_instability.png" alt="Turchin PSI unrest pressure from 2025 to 2040 (linear scale, up = worse), anchored to US 2010, US 2020, and the rescaled US 1860 Civil War band." />
 </div>
 <div class="chart-caption">Calm 1980 US sits at 0.02x; full fiscal and wage sensitivity checks are in the table below.</div>
 :::
 :::
 
 ::: {.content-visible when-format="gfm"}
-![Turchin structural unrest pressure from 2025 to 2035 relative to 2025 (linear scale), anchored to US 2010 and 2020.](figures/psi_instability.png){fig-alt="Linear-scale line chart of Turchin PSI from 2025 to 2035 (up = worse, capped at 6x). US no dividend climbs off scale to 21x, Non-US (services) reaches 5.3x, US Race hits 3.8x in 2031 before breaking in 2032, Plan S pause 2.5x, Non-US (resources) 1.9x, and US Plan A drops to 0.13x if debt drops."}
+![Turchin structural unrest pressure from 2025 to 2040 relative to 2025 (linear scale), anchored to US 2010, US 2020, and the rescaled US 1860 Civil War band.](figures/psi_instability.png){fig-alt="Linear-scale line chart of Turchin PSI from 2025 to 2040 (up = worse, capped at 6x). US Race breaks in 2032, US no dividend climbs off scale to 231x, Non-US (services) to 16x, Non-US (resources) to 9.4x, Plan S pause reaches 3.8x, and US Plan A stays at 0.14x if debt drops."}
 :::
 
 ## 2. Lost human economic power (Non-labor GDP, Ross 2001)
@@ -114,7 +114,7 @@ Technical details and code: reproduces upstream `PSI2020.R` verbatim in [turchin
 <!-- provenance: verbatim excerpt from Michael L. Ross (2001, World Politics 53(3): 325-361), bolding added -->
 > "...a **'rentier effect,'** which suggests that resource-rich governments use **low tax rates and patronage to dampen democratic pressures**..." (@ross2001; @morrison2009; @bdm2010)
 
-When human labor shrinks as a share of economic activity and states fund themselves from concentrated rents instead of worker taxes, handouts can calm streets while citizens lose democratic bargaining power and security agencies grow stronger [@ross2001; @morrison2009; @bdm2010]. Anchoring non-human GDP share to official ILO labor-share data [@ilostat2026] makes the shift concrete: **Plan S pause** stays near **Norway (54%)**, **Non-US** crosses **UAE (63%)** and **Qatar (73%)**, and **US Plan A** crosses **Venezuela (90%)** as federal revenue shifts to AI permits.
+When human labor shrinks as a share of economic activity and states fund themselves from concentrated rents instead of worker taxes, handouts can calm streets while citizens lose democratic bargaining power and security agencies grow stronger [@ross2001; @morrison2009; @bdm2010]. Anchoring non-human GDP share to official ILO labor-share data [@ilostat2026] makes the shift concrete: **Plan S pause** stays near **Norway (54%)**, while both **US Plan A (95%)** and **Non-US (97%)** cross **Venezuela (90%)** by 2040 as overseas human wages fall below the US in 2037.
 
 Technical details and code: plots `100% - (human_cog_share + human_phys_share)` directly from [econ_explorer_outputs.json](https://github.com/wassname/instability-2040/blob/main/data/interim/econ_explorer_outputs.json) via [03_build_processed.py](https://github.com/wassname/instability-2040/blob/main/scripts/data/03_build_processed.py) and [plot_psi.py](https://github.com/wassname/instability-2040/blob/main/scripts/plot_psi.py), with verified ILOSTAT SDG 10.4.1 country anchors stored in [scenarios.py](https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/scenarios.py).
 
@@ -122,33 +122,33 @@ Technical details and code: plots `100% - (human_cog_share + human_phys_share)` 
 ::: {.content-visible when-format="html"}
 ::: {.chart-card}
 <div id="chart-rentier" class="plotly-host">
-<img class="chart-fallback" src="./figures/citizen_leverage.png" alt="Non-human share of GDP from 2025 to 2035 (up = worse), anchored to ILOSTAT data for Australia, Norway, UAE, Qatar, and Venezuela." />
+<img class="chart-fallback" src="./figures/citizen_leverage.png" alt="Non-human share of GDP from 2025 to 2040 (up = worse), anchored to ILOSTAT data for Australia, Norway, UAE, Qatar, and Venezuela." />
 </div>
 <div class="chart-caption">Country benchmarks use official ILOSTAT SDG 10.4.1 labor shares (100% minus labor share).</div>
 :::
 :::
 
 ::: {.content-visible when-format="gfm"}
-![Non-human share of GDP from 2025 to 2035 anchored to ILOSTAT data for Australia, Norway, UAE, Qatar, and Venezuela.](figures/citizen_leverage.png){fig-alt="Line chart of non-human share of GDP from 2025 to 2035 (up = worse). Plan S pause stays near Norway at 54%, Non-US reaches 77% past UAE and Qatar, US Plan A reaches 92% past Venezuela, and US Race hits 100% in 2032."}
+![Non-human share of GDP from 2025 to 2040 anchored to ILOSTAT data for Australia, Norway, UAE, Qatar, and Venezuela.](figures/citizen_leverage.png){fig-alt="Line chart of non-human share of GDP from 2025 to 2040 (up = worse). Plan S pause stays near Norway at 57%, US Plan A reaches 95% past Venezuela, Non-US overtakes the US in 2037 to reach 97%, and US Race hits 100% in 2032."}
 :::
 
 ## 3. Who controls the pie (Selectorate theory, Bueno de Mesquita 2010)
 
 <!-- provenance: selectorate theory (Bueno de Mesquita & Smith 2010; Morrison 2009) evaluated directly on data/interim/econ_explorer_outputs.json -->
-Selectorate theory [@bdm2010; @morrison2009] asks whether rulers still depend on working taxpayers for revenue. Splitting every dollar of GDP into **earned human wages**, **state or aid handouts**, and **unshared AI and capital rents** separates both `P(Orwell)` traps at once: **US Plan A** shifts from taxpayer democracy to **85% state handouts** (state rentierism), while **US no dividend** (91.5%) and **US Race** (100%) concentrate output in **private AI and capital** (techno-oligarchy). Private household wealth Gini actually falls under Plan A (0.80 to 0.66 by 2035) because *AI 2040*'s Explorer assumes households save dividends, yet control over the underlying AI-producing economy still concentrates (logged in [RESEARCH_JOURNAL.md](https://github.com/wassname/instability-2040/blob/main/RESEARCH_JOURNAL.md)).
+Selectorate theory [@bdm2010; @morrison2009] asks whether rulers still depend on working taxpayers for revenue. Splitting every dollar of GDP into **earned human wages**, **state or aid handouts**, and **unshared AI and capital rents** exposes both `P(Orwell)` traps and what happens after 2035: **US Plan A** peaks at **85% state handouts** in 2035, then drops in half to **42% handouts** by 2040 as permit caps loosen and **private AI & capital rents rebound to 53%** while human wages sink to **5.4%** (**3.2%** overseas). Private household wealth Gini still falls under Plan A (0.80 to 0.54 by 2040) because *AI 2040*'s Explorer assumes households save dividends, yet control over the underlying AI-producing economy still concentrates (logged in [RESEARCH_JOURNAL.md](https://github.com/wassname/instability-2040/blob/main/RESEARCH_JOURNAL.md)).
 
 <!-- provenance: data/interim/econ_explorer_outputs.json via scripts/plot_psi.py -->
 ::: {.content-visible when-format="html"}
 ::: {.chart-card}
 <div id="chart-statedep" class="plotly-host">
-<img class="chart-fallback" src="./figures/state_dependence.png" alt="Horizontal stacked bar chart splitting 100% of GDP into Earned human wages, State/aid handouts, and Unshared AI & capital rents: US today 54%/0%/46%, Plan S 46%/0%/54%, US Plan A 8.5%/85%/6.4%, US no dividend 8.5%/0%/91.5%, US Race 0%/0%/100%." />
+<img class="chart-fallback" src="./figures/state_dependence.png" alt="Horizontal stacked bar chart splitting 100% of GDP into Earned human wages, State/aid handouts, and Private AI & capital rents through 2040." />
 </div>
-<div class="chart-caption">Each bar sums to 100% of GDP at the evaluation year (2035; 2032 for US Race). Earned wages represent independent citizen leverage; handouts represent state or foreign-aid patronage; unshared capital represents private AI and asset concentration.</div>
+<div class="chart-caption">Each bar sums to 100% of GDP (2040, plus 2035 US Plan A peak and 2032 US Race). Earned wages represent independent citizen leverage; handouts represent state or aid patronage; private rents represent unshared AI and capital concentration.</div>
 :::
 :::
 
 ::: {.content-visible when-format="gfm"}
-![Three-bucket GDP split into earned human wages, state/aid handouts, and unshared AI & capital rents: US Plan A flips to 85% state handouts while US Race hits 100% private capture.](figures/state_dependence.png){fig-alt="Horizontal stacked bar chart splitting 100% of GDP into Earned human wages, State/aid handouts, and Unshared AI & capital rents across US today, Plan S pause, Non-US resources, Non-US services, US Plan A, US no dividend, and US Race."}
+![Three-bucket GDP split into earned human wages, state/aid handouts, and private AI & capital rents through 2040.](figures/state_dependence.png){fig-alt="Horizontal stacked bar chart splitting 100% of GDP into Earned human wages, State/aid handouts, and Private AI & capital rents across US today, Plan S pause (2040), US Plan A (2035 peak), US Plan A (2040), Non-US services (2040), Non-US resources (2040), US no dividend (2040), and US Race (2032)."}
 :::
 
 *AI 2040* flags this exact citizen-leverage danger on page 28 (citing *The Intelligence Curse* [@drago2025]):
@@ -157,6 +157,17 @@ Selectorate theory [@bdm2010; @morrison2009] asks whether rulers still depend on
 > "Normal people **no longer have significant economic leverage** over the future; human labor is largely obsolete. This **puts their political leverage in jeopardy**... things will trend towards **techno-oligarchy**..." (*AI 2040: Plan A*, @ai2040, p. 28 & fn. 70)
 
 Frontier datacenter hubs can fund dividends that leave citizens dependent on the state, while service-heavy non-hub countries face pressure to use emergency rules, oligopolies, or AI restrictions that exempt government, intelligence, military, and defense agencies. Cutting existential risk (`P(doom)`) must avoid concentrating power in ways that raise authoritarian risk (`P(Orwell)`).
+
+## 4. The authors' own trade-off between `P(doom)` and `P(Orwell)`
+
+<!-- provenance: data/raw/ai2040/plans_comparison.xlsx ("All info (for scraping)", median-implementation column) via scripts/data/03_build_processed.py and scripts/plot_psi.py; drafted by Claude Opus 5.5 -->
+The *AI 2040* supplement "Comparing possible plans" [@ai2040] gives the authors' own estimates for each plan, assuming a typical rather than a competent implementation. It covers the race to superintelligence, not the economy, so it has no wage or dividend numbers for our unrest models. The fourth column multiplies their chance that the AI stays aligned by their chance of "extreme concentration of power" given alignment. They state that second number only for Plans B, C and D.
+
+{{< include data/plan_risks.md >}}
+
+Plan B, sabotaging China and nationalising the project, cuts the chance of AI takeover from 75% to 50%. It also doubles the chance of extreme power concentration, from 8.8% to 17.5%. Most of the risk it removes from `P(doom)` reappears in `P(Orwell)`: more futures stay under human control, and in those futures a single secret US project holds that control.
+
+Extreme power concentration here is not a US domestic problem. The authors describe the race outcome as one in which "a tiny group of people, or possibly just a single individual, is effectively in control of the world's only army of superintelligences for some months" before deciding what comes next (*AI 2040: Plan A*, @ai2040, p. 3). For readers outside the US, like me in Australia, the table understates the problem. Even when the US stays democratic, Plans B, C and D leave the strongest AI with a US government or a US company that non-US citizens cannot vote for. The Plan B appendix says "some countries put up with this, placing their trust in US leadership, perhaps in return for having some say in what the rules are", while "China, Russia, and several other countries do not" (p. 78). Only Plan A spreads control across many countries.
 
 ::: {.content-visible when-format="html"}
 ## Interactive scenario & sensitivity table

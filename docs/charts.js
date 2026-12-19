@@ -95,19 +95,16 @@
       "Panel 1: 1.0x stress · Panel 2: 45.6% non-labor GDP (54.4% human wages).<br>" +
       "Curves rising above this line worsen relative to today's United States.",
     us2020:
-      "<b>US 2020 turmoil (0.67x of 2025 PSI)</b><br>" +
-      "Turchin's 2020 peak (PSI 80.6) already jumped ~31x above calm 1980<br>" +
-      "(similar to UK 2016 Brexit in Ortmans et al. 2017).<br>" +
-      "2x–5x above 2025 sits ~90x–240x above calm 1980.",
+      "<b>US 2020 turmoil (0.67x of 2025)</b><br>" +
+      "Already ~31x above calm 1980 US, right beside UK 2016 Brexit (~0.7x),<br>" +
+      "France Yellow Vests (~0.7x), and Chile 2019 (~0.8x). More in Section 1.",
     us2010:
-      "<b>US 2010 post-GFC (0.28x of 2025 PSI)</b><br>" +
+      "<b>US 2010 post-GFC (0.28x of 2025)</b><br>" +
       "Post-2008 financial crisis baseline (PSI 33.4), before the 2010s polarization surge.",
     us1860:
-      "<b>US 1860 Civil War (~3x, rescaled)</b><br>" +
-      "Assumes calm 1980 US ≈ calm 1830 US on Turchin's 2-term<br>" +
-      "MMP×EMP formula (Turchin 2013, Fig. 6: ~30x–45x above trough;<br>" +
-      "2025 sits at 10.4x → 2.9x–4.3x of 2025). Naive full-PSI<br>" +
-      "rescaling puts 1860 even lower (~0.7x–1.3x).",
+      "<b>US 1860 Civil War (2.9x–4.3x)</b><br>" +
+      "Fitted assuming calm 1980 US ≈ calm 1830 US on Turchin's worker-and-elite<br>" +
+      "formula (Bleeding Kansas to outbreak). More in Section 1.",
     stateDep50:
       "<b>50% majority state-funded</b><br>" +
       "Above this line, more than half of adult wage-plus-dividend<br>" +
@@ -149,7 +146,7 @@
       "leaving ordinary citizens with minimal economic bargaining power.",
   };
 
-  // --- 1. Small-multiples 2-panel interactive hero (all 2025-2035, all UP = WORSE) ---
+  // --- 1. Small-multiples 2-panel interactive hero (all 2025-2040, all UP = WORSE) ---
   function renderSmallMultiples() {
     const el = document.getElementById("chart-agreement");
     if (!el || !DATA) return;
@@ -211,24 +208,28 @@
 
     const shapes = [
       { type: "line", xref: "paper", yref: "paper", x0: 0, x1: 1, y0: 1/6, y1: 1/6, layer: "below", line: { color: "#9ca6af", width: 1.3 } },
-      { type: "line", xref: "x", yref: "y", x0: 2025, x1: 2035, y0: eras["2020"], y1: eras["2020"], line: { color: "#dcdcdc", width: 1, dash: "dot" } },
-      { type: "line", xref: "x", yref: "y", x0: 2025, x1: 2035, y0: 2.9, y1: 2.9, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
-      { type: "line", xref: "x2", yref: "y2", x0: 2025, x1: 2035, y0: 54.2, y1: 54.2, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
-      { type: "line", xref: "x2", yref: "y2", x0: 2025, x1: 2035, y0: 72.5, y1: 72.5, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
-      { type: "line", xref: "x2", yref: "y2", x0: 2025, x1: 2035, y0: 90.3, y1: 90.3, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+      { type: "line", xref: "x", yref: "y", x0: 2025, x1: 2040, y0: eras["2020"], y1: eras["2020"], line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+      { type: "rect", xref: "x", yref: "y", x0: 2025, x1: 2040, y0: 2.9, y1: 4.3, layer: "below", fillcolor: "rgba(156,163,175,0.11)", line: { width: 0 } },
+      { type: "line", xref: "x", yref: "y", x0: 2025, x1: 2040, y0: 2.9, y1: 2.9, line: { color: "#d4d4d4", width: 0.9, dash: "dot" } },
+      { type: "line", xref: "x", yref: "y", x0: 2025, x1: 2040, y0: 4.3, y1: 4.3, line: { color: "#d4d4d4", width: 0.9, dash: "dot" } },
+      { type: "line", xref: "x2", yref: "y2", x0: 2025, x1: 2040, y0: 54.2, y1: 54.2, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+      { type: "line", xref: "x2", yref: "y2", x0: 2025, x1: 2040, y0: 72.5, y1: 72.5, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+      { type: "line", xref: "x2", yref: "y2", x0: 2025, x1: 2040, y0: 90.3, y1: 90.3, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
     ];
 
     const annotations = [
       { xref: "x domain", yref: "paper", x: 0, y: 1.15, align: "left", text: "<b>1. Street unrest</b><br><span style='font-size:10.5px;color:#555555'>(PSI, Turchin 2020)</span>", showarrow: false, xanchor: "left", font: { size: 12 } },
       { xref: "x2 domain", yref: "paper", x: 0, y: 1.15, align: "left", text: "<b>2. Lost human economic power</b><br><span style='font-size:10.5px;color:#555555'>(Non-labor GDP, Ross 2001)</span>", showarrow: false, xanchor: "left", font: { size: 12 } },
-      refNote({ xref: "x", yref: "paper", x: 2034.9, y: 1/6, yshift: -7, text: "US 2025 ⓘ", xanchor: "right", font: { size: 10, color: "#555555" } }, TIPS.us2025),
-      refNote({ xref: "x", yref: "y", x: 2025.1, y: eras["2020"] - 0.25, text: "US 2020 ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us2020),
-      refNote({ xref: "x", yref: "y", x: 2025.1, y: 3.12, text: "US 1860 Civil War (~3x) ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.us1860),
-      refNote({ xref: "x", yref: "y", x: 2031.25, y: 5.95, text: "<b>↑ breaks 2032 ⓘ</b>", xanchor: "right", font: { size: 9.5, color: "#b45309" } }, TIPS.raceBreak),
-      { xref: "x", yref: "y", x: 2033.7, y: 6.2, text: "<b>↑ 21x</b>", showarrow: false, xanchor: "left", font: { size: 10, color: "#b91c1c" } },
-      refNote({ xref: "x2", yref: "y2", x: 2025.1, y: 57.5, text: "Norway ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.norway),
-      refNote({ xref: "x2", yref: "y2", x: 2025.1, y: 75.8, text: "Qatar ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.qatar),
-      refNote({ xref: "x2", yref: "y2", x: 2025.1, y: 93.6, text: "Venezuela ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.venezuela),
+      refNote({ xref: "x", yref: "paper", x: 2039.8, y: 1/6, yshift: -7, text: "US 2025 ⓘ", xanchor: "right", font: { size: 10, color: "#555555" } }, TIPS.us2025),
+      refNote({ xref: "x", yref: "y", x: 2025.2, y: eras["2020"] - 0.25, text: "US 2020 ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us2020),
+      refNote({ xref: "x", yref: "y", x: 2025.2, y: 4.52, text: "US 1860 Civil War ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.us1860),
+      refNote({ xref: "x", yref: "y", x: 2031.1, y: 5.95, text: "<b>↑ breaks<br>2032 ⓘ</b>", xanchor: "right", font: { size: 9.2, color: "#b45309" } }, TIPS.raceBreak),
+      { xref: "x", yref: "y", x: 2033.7, y: 6.22, text: "<b>↑ 231x</b>", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#b91c1c" } },
+      { xref: "x", yref: "y", x: 2035.8, y: 6.22, text: "<b>↑ 16x</b>", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#7c3aed" } },
+      { xref: "x", yref: "y", x: 2038.6, y: 6.22, text: "<b>↑ 9.4x</b>", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#0f766e" } },
+      refNote({ xref: "x2", yref: "y2", x: 2025.2, y: 57.5, text: "Norway ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.norway),
+      refNote({ xref: "x2", yref: "y2", x: 2025.2, y: 75.8, text: "Qatar ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.qatar),
+      refNote({ xref: "x2", yref: "y2", x: 2025.2, y: 93.6, text: "Venezuela ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.venezuela),
     ];
 
     const layout = {
@@ -240,9 +241,9 @@
       hovermode: "closest",
       shapes,
       annotations,
-      xaxis: { domain: [0.0, 0.44], range: [2024.7, 2035.4], tickvals: [2025, 2030, 2035], showgrid: false },
+      xaxis: { domain: [0.0, 0.44], range: [2024.7, 2040.6], tickvals: [2025, 2030, 2035, 2040], showgrid: false },
       yaxis: { range: DATA.overview_limits[0], zeroline: false, tickvals: [0, 2, 4, 6], ticktext: ["0x", "2x", "4x", "6x"], gridcolor: "#f0f0f0" },
-      xaxis2: { domain: [0.56, 1.0], range: [2024.7, 2035.4], tickvals: [2025, 2030, 2035], showgrid: false },
+      xaxis2: { domain: [0.56, 1.0], range: [2024.7, 2040.6], tickvals: [2025, 2030, 2035, 2040], showgrid: false },
       yaxis2: { anchor: "x2", range: DATA.overview_limits[2], tickvals: [40, 60, 80, 100], ticktext: ["40%", "60%", "80%", "100%"], gridcolor: "#f0f0f0" },
     };
 
@@ -281,21 +282,25 @@
       hovermode: "x unified",
       legend: { orientation: "h", y: -0.12, x: 0, font: { size: 11 } },
       shapes: [
-        { type: "line", x0: 2025, x1: 2035, y0: 1.0, y1: 1.0, line: { color: "#d0d0d0", width: 1 } },
-        { type: "line", x0: 2025, x1: 2035, y0: eras["2020"], y1: eras["2020"], line: { color: "#dcdcdc", width: 1, dash: "dot" } },
-        { type: "line", x0: 2025, x1: 2035, y0: eras["2010"], y1: eras["2010"], line: { color: "#dcdcdc", width: 1, dash: "dot" } },
-        { type: "line", x0: 2025, x1: 2035, y0: 2.9, y1: 2.9, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+        { type: "line", x0: 2025, x1: 2040, y0: 1.0, y1: 1.0, line: { color: "#d0d0d0", width: 1 } },
+        { type: "line", x0: 2025, x1: 2040, y0: eras["2020"], y1: eras["2020"], line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+        { type: "line", x0: 2025, x1: 2040, y0: eras["2010"], y1: eras["2010"], line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+        { type: "rect", x0: 2025, x1: 2040, y0: 2.9, y1: 4.3, layer: "below", fillcolor: "rgba(156,163,175,0.11)", line: { width: 0 } },
+        { type: "line", x0: 2025, x1: 2040, y0: 2.9, y1: 2.9, line: { color: "#d4d4d4", width: 0.9, dash: "dot" } },
+        { type: "line", x0: 2025, x1: 2040, y0: 4.3, y1: 4.3, line: { color: "#d4d4d4", width: 0.9, dash: "dot" } },
         { type: "line", x0: 2032, x1: 2032, y0: 0, y1: 6.4, line: { color: "#e5e5e5", width: 1, dash: "dot" } },
       ],
       annotations: [
-        refNote({ x: 2025.1, y: eras["2020"] - 0.16, text: "US 2020 (0.67x) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us2020),
-        refNote({ x: 2025.1, y: eras["2010"] - 0.15, text: "US 2010 (0.28x) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us2010),
-        refNote({ x: 2025.1, y: 3.12, text: "US 1860 Civil War (~3x, rescaled) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us1860),
-        refNote({ x: 2031.32, y: 5.5, text: "<b>↑ US Race breaks 2032 ⓘ</b>", xanchor: "right", font: { size: 10, color: "#b45309" } }, TIPS.raceBreak),
-        refNote({ x: 2031.88, y: 6.2, text: "2032 permits ⓘ", xanchor: "right", font: { size: 10, color: "#737373" } }, TIPS.permits2032),
-        { x: 2035.2, y: 6.2, text: el.clientWidth < 720 ? "<b>↑ 21x</b>" : "<b>US no dividend ↑ 21x</b>", showarrow: false, xanchor: "right", font: { size: 10, color: "#b91c1c" } },
+        refNote({ x: 2025.2, y: eras["2020"] - 0.16, text: "US 2020 (0.67x) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us2020),
+        refNote({ x: 2025.2, y: eras["2010"] - 0.15, text: "US 2010 (0.28x) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us2010),
+        refNote({ x: 2025.2, y: 4.48, text: "US 1860 Civil War (2.9x–4.3x) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us1860),
+        refNote({ x: 2031.2, y: 5.55, text: "<b>↑ US Race breaks 2032 ⓘ</b>", xanchor: "right", font: { size: 10, color: "#b45309" } }, TIPS.raceBreak),
+        refNote({ x: 2032.15, y: 0.35, text: "2032 permits ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.permits2032),
+        { x: 2033.7, y: 6.25, text: "<b>↑ 231x</b>", showarrow: false, xanchor: "left", font: { size: 10, color: "#b91c1c" } },
+        { x: 2035.8, y: 6.25, text: "<b>↑ 16x</b>", showarrow: false, xanchor: "left", font: { size: 10, color: "#7c3aed" } },
+        { x: 2038.6, y: 6.25, text: "<b>↑ 9.4x</b>", showarrow: false, xanchor: "left", font: { size: 10, color: "#0f766e" } },
       ],
-      xaxis: { range: [2024.8, 2035.3], tickvals: [2025, 2027, 2029, 2031, 2033, 2035], showgrid: false },
+      xaxis: { range: [2024.8, 2040.5], tickvals: [2025, 2028, 2031, 2034, 2037, 2040], showgrid: false },
       yaxis: {
         range: [-0.25, 6.6],
         tickvals: [0, 1, 2, 3, 4, 5, 6],
@@ -356,11 +361,11 @@
       { y: 72.5, text: "Qatar (73%) ⓘ", dy: 2.2, tip: TIPS.qatar },
       { y: 90.3, text: "Venezuela (90%) ⓘ", dy: 2.2, tip: TIPS.venezuela },
     ];
-    const shapes = refs.map((r) => ({ type: "line", x0: 2025, x1: 2035, y0: r.y, y1: r.y, line: { color: "#dcdcdc", width: 1, dash: "dot" } }));
+    const shapes = refs.map((r) => ({ type: "line", x0: 2025, x1: 2040, y0: r.y, y1: r.y, line: { color: "#dcdcdc", width: 1, dash: "dot" } }));
     shapes.push({ type: "line", x0: 2032, x1: 2032, y0: 36, y1: 100, line: { color: "#e5e5e5", width: 1, dash: "dot" } });
 
-    const annotations = refs.map((r) => refNote({ x: 2025.1, y: r.y + r.dy, text: r.text, xanchor: "left", font: { size: 10, color: "#737373" } }, r.tip));
-    annotations.push(refNote({ x: 2035, y: 37.5, text: "2032: 80% AI permits ⓘ", xanchor: "right", font: { size: 10, color: "#737373" } }, TIPS.permits2032));
+    const annotations = refs.map((r) => refNote({ x: 2025.2, y: r.y + r.dy, text: r.text, xanchor: "left", font: { size: 10, color: "#737373" } }, r.tip));
+    annotations.push(refNote({ x: 2032.2, y: 37.5, text: "2032: 80% AI permits ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.permits2032));
 
     const layout = {
       paper_bgcolor: "#ffffff",
@@ -372,7 +377,7 @@
       legend: { orientation: "h", y: -0.12, x: 0, font: { size: 11 } },
       shapes,
       annotations,
-      xaxis: { range: [2024.8, 2035.3], tickvals: [2025, 2027, 2029, 2031, 2033, 2035], showgrid: false },
+      xaxis: { range: [2024.8, 2040.5], tickvals: [2025, 2028, 2031, 2034, 2037, 2040], showgrid: false },
       yaxis: { range: [35, 104], tickvals: [40, 60, 80, 100], ticktext: ["40%", "60%", "80%", "100%"], title: "Non-human GDP share (%, up = worse)", gridcolor: "#f0f0f0" },
     };
 
@@ -419,8 +424,8 @@
       paper_bgcolor: "#ffffff",
       plot_bgcolor: "#ffffff",
       font: { family: SANS, color: "#14202e", size: 11.5 },
-      margin: { l: 175, r: 16, t: 44, b: 44 },
-      height: 410,
+      margin: { l: 185, r: 16, t: 44, b: 44 },
+      height: 445,
       legend: { orientation: "h", y: 1.13, x: 0, font: { size: 11 } },
       xaxis: { range: [0, 100], tickvals: [0, 25, 50, 75, 100], ticktext: ["0%", "25%", "50%", "75%", "100%"], title: "Share of GDP (%)", showgrid: false },
       yaxis: { showgrid: false },

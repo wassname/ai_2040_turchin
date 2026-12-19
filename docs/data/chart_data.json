@@ -102,7 +102,12 @@
         2032,
         2033,
         2034,
-        2035
+        2035,
+        2036,
+        2037,
+        2038,
+        2039,
+        2040
       ],
       "central": [
         1.0,
@@ -115,7 +120,12 @@
         2.447,
         4.0017,
         8.1541,
-        21.4876
+        21.4876,
+        36.8306,
+        57.1564,
+        83.9171,
+        125.7325,
+        231.0632
       ],
       "low": [
         1.0,
@@ -128,7 +138,12 @@
         1.1397,
         1.1146,
         1.001,
-        1.1971
+        1.1971,
+        1.0558,
+        0.8292,
+        0.6311,
+        0.5019,
+        0.4639
       ],
       "high": [
         1.0,
@@ -141,7 +156,12 @@
         2.9262,
         4.9589,
         10.4204,
-        28.2094
+        28.2094,
+        48.313,
+        74.9082,
+        109.8728,
+        164.4492,
+        301.8782
       ]
     },
     {
@@ -161,7 +181,12 @@
         2032,
         2033,
         2034,
-        2035
+        2035,
+        2036,
+        2037,
+        2038,
+        2039,
+        2040
       ],
       "central": [
         1.0,
@@ -174,7 +199,12 @@
         2.4652,
         3.0294,
         3.7138,
-        5.3309
+        5.3309,
+        7.2478,
+        8.6057,
+        9.2125,
+        10.9,
+        15.9522
       ],
       "low": [
         1.0,
@@ -187,7 +217,12 @@
         1.8271,
         2.169,
         2.5727,
-        3.5781
+        3.5781,
+        4.7837,
+        5.59,
+        5.8938,
+        6.8727,
+        9.9194
       ],
       "high": [
         1.0,
@@ -200,7 +235,12 @@
         3.2324,
         4.0754,
         5.1159,
-        7.5068
+        7.5068,
+        10.1653,
+        12.0231,
+        12.8225,
+        15.1157,
+        22.043
       ]
     },
     {
@@ -263,7 +303,12 @@
         2032,
         2033,
         2034,
-        2035
+        2035,
+        2036,
+        2037,
+        2038,
+        2039,
+        2040
       ],
       "central": [
         1.0,
@@ -276,7 +321,12 @@
         1.8668,
         2.0534,
         2.26,
-        2.4889
+        2.4889,
+        2.7053,
+        2.9391,
+        3.1915,
+        3.4641,
+        3.7583
       ],
       "low": [
         1.0,
@@ -289,7 +339,12 @@
         1.5804,
         1.6714,
         1.7659,
-        1.8638
+        1.8638,
+        1.9842,
+        2.111,
+        2.2445,
+        2.385,
+        2.5328
       ],
       "high": [
         1.0,
@@ -302,7 +357,12 @@
         2.241,
         2.5744,
         2.9698,
-        3.4412
+        3.4412,
+        3.8389,
+        4.2805,
+        4.7709,
+        5.3157,
+        5.9209
       ]
     },
     {
@@ -322,7 +382,12 @@
         2032,
         2033,
         2034,
-        2035
+        2035,
+        2036,
+        2037,
+        2038,
+        2039,
+        2040
       ],
       "central": [
         1.0,
@@ -335,7 +400,12 @@
         1.2712,
         1.397,
         1.5229,
-        1.9485
+        1.9485,
+        3.0446,
+        4.5976,
+        5.8482,
+        7.3158,
+        9.3491
       ],
       "low": [
         1.0,
@@ -348,7 +418,12 @@
         0.791,
         0.7942,
         0.7836,
-        0.8969
+        0.8969,
+        1.3916,
+        2.0865,
+        2.6351,
+        3.2726,
+        4.1517
       ],
       "high": [
         1.0,
@@ -361,7 +436,12 @@
         2.2108,
         2.6163,
         3.0688,
-        4.2218
+        4.2218,
+        6.7011,
+        10.2832,
+        13.2966,
+        16.9145,
+        21.9889
       ]
     },
     {
@@ -381,7 +461,12 @@
         2032,
         2033,
         2034,
-        2035
+        2035,
+        2036,
+        2037,
+        2038,
+        2039,
+        2040
       ],
       "central": [
         1.0,
@@ -394,7 +479,12 @@
         0.5866,
         0.417,
         0.2712,
-        0.1338
+        0.1338,
+        0.1282,
+        0.1216,
+        0.1158,
+        0.1151,
+        0.1409
       ],
       "low": [
         1.0,
@@ -407,7 +497,12 @@
         0.3403,
         0.2261,
         0.1337,
-        0.0549
+        0.0549,
+        0.0507,
+        0.0267,
+        0.0142,
+        0.0081,
+        0.0054
       ],
       "high": [
         1.0,
@@ -420,7 +515,12 @@
         1.3311,
         1.3135,
         1.325,
-        1.3062
+        1.3062,
+        1.3035,
+        1.2905,
+        1.2842,
+        1.3374,
+        1.7193
       ]
     }
   ],
@@ -483,7 +583,12 @@
         2032,
         2033,
         2034,
-        2035
+        2035,
+        2036,
+        2037,
+        2038,
+        2039,
+        2040
       ],
       "loss_pct": [
         0.0,
@@ -496,7 +601,12 @@
         27.42,
         76.32,
         88.07,
-        90.97
+        90.97,
+        80.96,
+        42.42,
+        30.83,
+        16.25,
+        2.21
       ],
       "low": [
         0.0,
@@ -509,7 +619,12 @@
         7.07,
         27.42,
         76.32,
-        88.07
+        80.96,
+        42.42,
+        30.83,
+        16.25,
+        2.21,
+        2.21
       ],
       "high": [
         0.0,
@@ -522,7 +637,12 @@
         76.32,
         88.07,
         90.97,
-        90.97
+        90.97,
+        90.97,
+        80.96,
+        42.42,
+        30.83,
+        16.25
       ]
     },
     {
@@ -541,7 +661,12 @@
         2032,
         2033,
         2034,
-        2035
+        2035,
+        2036,
+        2037,
+        2038,
+        2039,
+        2040
       ],
       "loss_pct": [
         0.0,
@@ -554,7 +679,12 @@
         27.42,
         76.32,
         88.07,
-        90.97
+        90.97,
+        80.96,
+        42.42,
+        30.83,
+        16.25,
+        2.21
       ],
       "low": [
         0.0,
@@ -567,7 +697,12 @@
         7.07,
         27.42,
         76.32,
-        88.07
+        80.96,
+        42.42,
+        30.83,
+        16.25,
+        2.21,
+        2.21
       ],
       "high": [
         0.0,
@@ -580,7 +715,12 @@
         76.32,
         88.07,
         90.97,
-        90.97
+        90.97,
+        90.97,
+        80.96,
+        42.42,
+        30.83,
+        16.25
       ]
     },
     {
@@ -599,7 +739,12 @@
         2032,
         2033,
         2034,
-        2035
+        2035,
+        2036,
+        2037,
+        2038,
+        2039,
+        2040
       ],
       "loss_pct": [
         0.0,
@@ -612,7 +757,12 @@
         60.74,
         58.68,
         60.38,
-        51.17
+        51.17,
+        44.52,
+        35.73,
+        23.71,
+        8.67,
+        0.0
       ],
       "low": [
         0.0,
@@ -625,7 +775,12 @@
         39.99,
         58.68,
         51.17,
-        51.17
+        44.52,
+        35.73,
+        23.71,
+        8.67,
+        0.0,
+        0.0
       ],
       "high": [
         0.0,
@@ -638,7 +793,12 @@
         60.74,
         60.74,
         60.38,
-        60.38
+        60.38,
+        51.17,
+        44.52,
+        35.73,
+        23.71,
+        8.67
       ]
     },
     {
@@ -657,7 +817,12 @@
         2032,
         2033,
         2034,
-        2035
+        2035,
+        2036,
+        2037,
+        2038,
+        2039,
+        2040
       ],
       "loss_pct": [
         0.0,
@@ -670,7 +835,12 @@
         60.74,
         58.68,
         60.38,
-        51.17
+        51.17,
+        44.52,
+        35.73,
+        23.71,
+        8.67,
+        0.0
       ],
       "low": [
         0.0,
@@ -683,7 +853,12 @@
         39.99,
         58.68,
         51.17,
-        51.17
+        44.52,
+        35.73,
+        23.71,
+        8.67,
+        0.0,
+        0.0
       ],
       "high": [
         0.0,
@@ -696,7 +871,12 @@
         60.74,
         60.74,
         60.38,
-        60.38
+        60.38,
+        51.17,
+        44.52,
+        35.73,
+        23.71,
+        8.67
       ]
     },
     {
@@ -715,13 +895,23 @@
         2032,
         2033,
         2034,
-        2035
+        2035,
+        2036,
+        2037,
+        2038,
+        2039,
+        2040
       ],
       "loss_pct": [
         0.0,
         5.62,
         11.25,
         16.88,
+        22.5,
+        22.5,
+        22.5,
+        22.5,
+        22.5,
         22.5,
         22.5,
         22.5,
@@ -741,12 +931,22 @@
         22.5,
         22.5,
         22.5,
+        22.5,
+        22.5,
+        22.5,
+        22.5,
+        22.5,
         22.5
       ],
       "high": [
         0.0,
         11.25,
         16.88,
+        22.5,
+        22.5,
+        22.5,
+        22.5,
+        22.5,
         22.5,
         22.5,
         22.5,
@@ -821,7 +1021,12 @@
         2032,
         2033,
         2034,
-        2035
+        2035,
+        2036,
+        2037,
+        2038,
+        2039,
+        2040
       ],
       "nonhuman_pct": [
         45.62,
@@ -834,7 +1039,12 @@
         55.56,
         71.16,
         83.51,
-        91.52
+        91.52,
+        91.72,
+        91.79,
+        91.94,
+        92.6,
+        94.58
       ],
       "low": [
         45.62,
@@ -847,7 +1057,12 @@
         51.68,
         55.56,
         71.16,
-        83.51
+        83.51,
+        91.52,
+        91.72,
+        91.79,
+        91.94,
+        92.6
       ],
       "high": [
         45.62,
@@ -860,7 +1075,12 @@
         71.16,
         83.51,
         91.52,
-        91.52
+        91.72,
+        91.79,
+        91.94,
+        92.6,
+        94.58,
+        94.58
       ]
     },
     {
@@ -879,7 +1099,12 @@
         2032,
         2033,
         2034,
-        2035
+        2035,
+        2036,
+        2037,
+        2038,
+        2039,
+        2040
       ],
       "nonhuman_pct": [
         45.62,
@@ -892,7 +1117,12 @@
         55.56,
         71.16,
         83.51,
-        91.52
+        91.52,
+        91.72,
+        91.79,
+        91.94,
+        92.6,
+        94.58
       ],
       "low": [
         45.62,
@@ -905,7 +1135,12 @@
         51.68,
         55.56,
         71.16,
-        83.51
+        83.51,
+        91.52,
+        91.72,
+        91.79,
+        91.94,
+        92.6
       ],
       "high": [
         45.62,
@@ -918,7 +1153,12 @@
         71.16,
         83.51,
         91.52,
-        91.52
+        91.72,
+        91.79,
+        91.94,
+        92.6,
+        94.58,
+        94.58
       ]
     },
     {
@@ -937,7 +1177,12 @@
         2032,
         2033,
         2034,
-        2035
+        2035,
+        2036,
+        2037,
+        2038,
+        2039,
+        2040
       ],
       "nonhuman_pct": [
         40.13,
@@ -950,7 +1195,12 @@
         48.95,
         57.7,
         63.12,
-        77.21
+        77.21,
+        90.18,
+        95.62,
+        95.5,
+        95.69,
+        96.77
       ],
       "low": [
         40.13,
@@ -963,7 +1213,12 @@
         44.69,
         48.95,
         57.7,
-        63.12
+        63.12,
+        77.21,
+        90.18,
+        95.5,
+        95.5,
+        95.69
       ],
       "high": [
         40.13,
@@ -976,7 +1231,12 @@
         57.7,
         63.12,
         77.21,
-        77.21
+        90.18,
+        95.62,
+        95.62,
+        95.69,
+        96.77,
+        96.77
       ]
     },
     {
@@ -995,7 +1255,12 @@
         2032,
         2033,
         2034,
-        2035
+        2035,
+        2036,
+        2037,
+        2038,
+        2039,
+        2040
       ],
       "nonhuman_pct": [
         40.13,
@@ -1008,7 +1273,12 @@
         48.95,
         57.7,
         63.12,
-        77.21
+        77.21,
+        90.18,
+        95.62,
+        95.5,
+        95.69,
+        96.77
       ],
       "low": [
         40.13,
@@ -1021,7 +1291,12 @@
         44.69,
         48.95,
         57.7,
-        63.12
+        63.12,
+        77.21,
+        90.18,
+        95.5,
+        95.5,
+        95.69
       ],
       "high": [
         40.13,
@@ -1034,7 +1309,12 @@
         57.7,
         63.12,
         77.21,
-        77.21
+        90.18,
+        95.62,
+        95.62,
+        95.69,
+        96.77,
+        96.77
       ]
     },
     {
@@ -1053,7 +1333,12 @@
         2032,
         2033,
         2034,
-        2035
+        2035,
+        2036,
+        2037,
+        2038,
+        2039,
+        2040
       ],
       "nonhuman_pct": [
         45.6,
@@ -1066,7 +1351,12 @@
         51.65,
         52.6,
         53.55,
-        54.5
+        54.5,
+        55.04,
+        55.58,
+        56.12,
+        56.66,
+        57.2
       ],
       "low": [
         45.6,
@@ -1079,7 +1369,12 @@
         50.7,
         51.65,
         52.6,
-        53.55
+        53.55,
+        54.5,
+        55.04,
+        55.58,
+        56.12,
+        56.66
       ],
       "high": [
         45.6,
@@ -1092,7 +1387,12 @@
         52.6,
         53.55,
         54.5,
-        54.5
+        55.04,
+        55.58,
+        56.12,
+        56.66,
+        57.2,
+        57.2
       ]
     }
   ],
@@ -1106,38 +1406,45 @@
     },
     {
       "id": "plan_s",
-      "label": "Plan S pause (2035)",
-      "wages": 45.5,
+      "label": "Plan S pause (2040)",
+      "wages": 42.8,
       "handouts": 0.0,
-      "private": 54.5
-    },
-    {
-      "id": "non_us_resources",
-      "label": "Non-US resources (2035)",
-      "wages": 22.8,
-      "handouts": 15.0,
-      "private": 62.2
-    },
-    {
-      "id": "non_us_services",
-      "label": "Non-US services (2035)",
-      "wages": 22.8,
-      "handouts": 10.5,
-      "private": 66.7
+      "private": 57.2
     },
     {
       "id": "us_plan_a",
-      "label": "US Plan A (2035)",
+      "label": "US Plan A (2035 peak)",
       "wages": 8.5,
       "handouts": 85.1,
       "private": 6.4
     },
     {
+      "id": "us_plan_a",
+      "label": "US Plan A (2040)",
+      "wages": 5.4,
+      "handouts": 41.5,
+      "private": 53.1
+    },
+    {
+      "id": "non_us_services",
+      "label": "Non-US services (2040)",
+      "wages": 3.2,
+      "handouts": 22.3,
+      "private": 74.5
+    },
+    {
+      "id": "non_us_resources",
+      "label": "Non-US resources (2040)",
+      "wages": 3.2,
+      "handouts": 15.0,
+      "private": 81.8
+    },
+    {
       "id": "us_no_div",
-      "label": "US no dividend (2035)",
-      "wages": 8.5,
+      "label": "US no dividend (2040)",
+      "wages": 5.4,
       "handouts": 0.0,
-      "private": 91.5
+      "private": 94.6
     },
     {
       "id": "us_race",
@@ -1168,145 +1475,145 @@
       "id": "us_no_div",
       "key": "plan_a_us_no_reform",
       "scenario": "US no dividend",
-      "year": 2035,
-      "psi_central": 2568.5,
-      "psi_x2025": 21.49,
-      "psi_lo_x2025": 1.2,
-      "psi_hi_x2025": 28.21,
-      "psi_2025_fiscal": 1392.7,
-      "psi_const_debt": 143.1,
-      "psi_worker_w": 1225.4,
+      "year": 2040,
+      "psi_central": 27620.3,
+      "psi_x2025": 231.06,
+      "psi_lo_x2025": 0.46,
+      "psi_hi_x2025": 301.88,
+      "psi_2025_fiscal": 12421.3,
+      "psi_const_debt": 55.4,
+      "psi_worker_w": 1788.3,
       "cog_peak_loss": 61,
-      "nonhuman_gdp_pct": 91.5,
-      "note": "Deficit-spiral prior Debt/GDP 1.95 [1.60-2.40], Distrust 0.90 [0.82-0.96]. If real debt stays fixed at $37.3T as GDP grows 11x, Debt/GDP=0.11 and PSI=143."
+      "nonhuman_gdp_pct": 94.6,
+      "note": "Deficit-spiral prior Debt/GDP 1.95 (2035) -> 2.30 (2040) [1.85-2.85], Distrust 0.92 [0.85-0.97]. Fixed $37.3T real debt dilutes to ~0% on $8,085T GDP."
     },
     {
       "id": "non_us_services",
       "key": "plan_a_row_aid_only",
       "scenario": "Non-US (services)",
-      "year": 2035,
-      "psi_central": 123.9,
-      "psi_x2025": 5.33,
-      "psi_lo_x2025": 3.58,
-      "psi_hi_x2025": 7.51,
+      "year": 2040,
+      "psi_central": 370.7,
+      "psi_x2025": 15.95,
+      "psi_lo_x2025": 9.92,
+      "psi_hi_x2025": 22.04,
       "psi_2025_fiscal": null,
       "psi_const_debt": null,
       "psi_worker_w": null,
       "cog_peak_loss": 91,
-      "nonhuman_gdp_pct": 77.2,
-      "note": "Not US-calibrated; ratio is vs own 2025 baseline (5.33x). Single RoW aggregate with US+CN aid ($14.5K/adult, 10.5% of Y) and Debt/GDP prior 0.65->1.05 [0.80-1.35]."
+      "nonhuman_gdp_pct": 96.8,
+      "note": "Not US-calibrated; ratio is vs own 2025 baseline. Single RoW aggregate with US+CN aid (10.5% of Y in 2035, 22.3% in 2040) as earned wages fall to 3.2%; Debt/GDP 0.65->1.25 [0.90-1.60]."
     },
     {
       "id": "non_us_resources",
       "key": "plan_a_resource_exporter",
       "scenario": "Non-US (resources)",
-      "year": 2035,
-      "psi_central": 35.0,
-      "psi_x2025": 1.95,
-      "psi_lo_x2025": 0.9,
-      "psi_hi_x2025": 4.22,
+      "year": 2040,
+      "psi_central": 168.0,
+      "psi_x2025": 9.35,
+      "psi_lo_x2025": 4.15,
+      "psi_hi_x2025": 21.99,
       "psi_2025_fiscal": null,
       "psi_const_debt": null,
       "psi_worker_w": null,
       "cog_peak_loss": 91,
-      "nonhuman_gdp_pct": 77.2,
-      "note": "Illustrative (not an Explorer region). Ratio vs own 2025 baseline. Commodity boom cushions Debt/GDP 0.45->0.35 [0.20-0.65] and funds 15% GDP royalty transfers, yet non-human GDP still reaches ~77%."
+      "nonhuman_gdp_pct": 96.8,
+      "note": "Illustrative (not an Explorer region). Ratio vs own 2025 baseline. Commodity boom cushions Debt/GDP 0.45->0.32 [0.18-0.65] and funds 15% GDP royalty transfers, yet earned wages still drop to 3.2% by 2040."
     },
     {
       "id": "us_plan_a",
       "key": "plan_a_us_total",
       "scenario": "US Plan A",
-      "year": 2035,
-      "psi_central": 16.0,
-      "psi_x2025": 0.13,
-      "psi_lo_x2025": 0.05,
-      "psi_hi_x2025": 1.31,
-      "psi_2025_fiscal": 156.1,
-      "psi_const_debt": 11.6,
+      "year": 2040,
+      "psi_central": 16.8,
+      "psi_x2025": 0.14,
+      "psi_lo_x2025": 0.01,
+      "psi_hi_x2025": 1.72,
+      "psi_2025_fiscal": 205.5,
+      "psi_const_debt": 0.6,
       "psi_worker_w": null,
       "cog_peak_loss": 61,
-      "nonhuman_gdp_pct": 91.5,
-      "note": "Assumes permit revenue ($390T in 2035) or GDP growth cuts Debt/GDP to 0.15 [0.08-0.35], Distrust 0.65 [0.50-0.82]; at fixed 2025 Debt/Distrust, PSI is 156."
+      "nonhuman_gdp_pct": 94.6,
+      "note": "Assumes permit revenue or GDP growth cuts Debt/GDP to 0.12 [0.05-0.30] by 2040 (0.15 in 2035), Distrust 0.65 [0.50-0.84]; UBI/GDP peaks 89.5% in 2036 then slips to 41.5% in 2040."
     },
     {
       "id": "us_plan_a",
       "key": "plan_a_us_wage_only",
       "scenario": "US Plan A (earned wages only)",
-      "year": 2035,
-      "psi_central": 142.7,
-      "psi_x2025": 1.19,
-      "psi_lo_x2025": 0.49,
-      "psi_hi_x2025": 11.65,
-      "psi_2025_fiscal": 1392.7,
-      "psi_const_debt": 103.3,
-      "psi_worker_w": 68.1,
+      "year": 2040,
+      "psi_central": 1018.1,
+      "psi_x2025": 8.52,
+      "psi_lo_x2025": 0.33,
+      "psi_hi_x2025": 103.91,
+      "psi_2025_fiscal": 12421.3,
+      "psi_const_debt": 39.2,
+      "psi_worker_w": 65.9,
       "cog_peak_loss": 61,
-      "nonhuman_gdp_pct": 91.5,
-      "note": "Same Plan A macro and Debt/Distrust, omitting dividend from RelWage (91% of wages+dividend is state transfer; excludes asset income). Per-worker wage gives 68."
+      "nonhuman_gdp_pct": 94.6,
+      "note": "Same Plan A macro and Debt/Distrust, omitting dividend from RelWage (earned wages fall to 5.4% of GDP by 2040)."
     },
     {
       "id": "non_us_services",
       "key": "plan_a_row_full_treaty",
       "scenario": "Non-US (full domestic permit UBI)",
-      "year": 2035,
-      "psi_central": 12.0,
-      "psi_x2025": 0.52,
-      "psi_lo_x2025": 0.25,
-      "psi_hi_x2025": 1.1,
+      "year": 2040,
+      "psi_central": 11.3,
+      "psi_x2025": 0.49,
+      "psi_lo_x2025": 0.21,
+      "psi_hi_x2025": 1.07,
       "psi_2025_fiscal": null,
       "psi_const_debt": null,
       "psi_worker_w": null,
       "cog_peak_loss": 91,
-      "nonhuman_gdp_pct": 77.2,
-      "note": "Ratio is vs own 2025 baseline (0.52x). Counterfactual assuming full 45% RoW permit pool ($103.6K/adult UBI) is redistributed and Debt/GDP falls to 0.25 [0.15-0.45]."
+      "nonhuman_gdp_pct": 96.8,
+      "note": "Ratio is vs own 2025 baseline. Counterfactual assuming full 45% RoW permit pool is redistributed and Debt/GDP falls to 0.22 [0.12-0.40] by 2040."
     },
     {
       "id": "other",
       "key": "plan_b_sabotage_us",
       "scenario": "Plan B: Sabotage (prose prior)",
-      "year": 2035,
-      "psi_central": 675.9,
-      "psi_x2025": 5.65,
-      "psi_lo_x2025": 3.21,
-      "psi_hi_x2025": 12.99,
-      "psi_2025_fiscal": 395.0,
+      "year": 2040,
+      "psi_central": 1759.8,
+      "psi_x2025": 14.72,
+      "psi_lo_x2025": 6.14,
+      "psi_hi_x2025": 66.55,
+      "psi_2025_fiscal": 907.6,
       "psi_const_debt": null,
       "psi_worker_w": null,
       "cog_peak_loss": null,
       "nonhuman_gdp_pct": null,
-      "note": "Conditional prose prior (not in Explorer): RelWage 0.30 [0.40-0.18] with no permit dividend; war/subsidy Debt/GDP 1.85 [1.55-2.25], secrecy Distrust 0.88 [0.80-0.95]."
+      "note": "Conditional prose prior (not in Explorer): RelWage 0.30 (2035) -> 0.24 (2040) [0.35-0.12] with no permit dividend; Debt/GDP 2.05 [1.70-2.55], Distrust 0.90 [0.82-0.96]."
     },
     {
       "id": "plan_s",
       "key": "plan_s_shutdown_us",
       "scenario": "Plan S pause (prose prior)",
-      "year": 2035,
-      "psi_central": 297.5,
-      "psi_x2025": 2.49,
-      "psi_lo_x2025": 1.86,
-      "psi_hi_x2025": 3.44,
-      "psi_2025_fiscal": 244.1,
+      "year": 2040,
+      "psi_central": 449.3,
+      "psi_x2025": 3.76,
+      "psi_lo_x2025": 2.53,
+      "psi_hi_x2025": 5.92,
+      "psi_2025_fiscal": 343.0,
       "psi_const_debt": null,
       "psi_worker_w": null,
       "cog_peak_loss": 22,
-      "nonhuman_gdp_pct": 54.5,
-      "note": "Prose prior (not in Explorer): RelWage 0.49 [0.53-0.43] (~45.5% implied HumShr), Debt/GDP 1.45 [1.30-1.60], Distrust 0.80 [0.72-0.88]."
+      "nonhuman_gdp_pct": 57.2,
+      "note": "Prose prior (not in Explorer): RelWage 0.49 (2035) -> 0.46 (2040) [0.51-0.39] (~42.8% implied HumShr), Debt/GDP 1.52 [1.34-1.72], Distrust 0.82 [0.72-0.90]."
     },
     {
       "id": "plan_s",
       "key": "baseline_no_ai",
       "scenario": "US No-AI trend (control)",
-      "year": 2035,
-      "psi_central": 294.8,
-      "psi_x2025": 2.47,
-      "psi_lo_x2025": 1.95,
-      "psi_hi_x2025": 3.12,
-      "psi_2025_fiscal": 252.1,
+      "year": 2040,
+      "psi_central": 475.5,
+      "psi_x2025": 3.98,
+      "psi_lo_x2025": 2.87,
+      "psi_hi_x2025": 5.6,
+      "psi_2025_fiscal": 377.9,
       "psi_const_debt": null,
       "psi_worker_w": null,
       "cog_peak_loss": null,
-      "nonhuman_gdp_pct": 54.5,
-      "note": "Control using fitted linear slopes from 2025: RelWage 0.478 (+/-0.04), Debt/GDP 1.36 (+/-0.10), Distrust 0.82 (+/-0.05)."
+      "nonhuman_gdp_pct": 57.2,
+      "note": "Control using fitted linear slopes from 2025 to 2040: RelWage 0.425 (+/-0.05), Debt/GDP 1.43 (+/-0.12), Distrust 0.84 (+/-0.06)."
     }
   ],
   "overview_limits": [
