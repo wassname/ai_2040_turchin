@@ -6,7 +6,8 @@ authors:
   - family-names: Clark
     given-names: Michael J.
     alias: wassname
-repository-code: "https://github.com/wassname/ai_2040_turchin"
+repository-code: "https://github.com/wassname/instability-2040"
+url: "https://wassname.github.io/instability-2040/"
 license: MIT
 abstract: >-
   Reproduces Peter Turchin and Andrey Korotayev's (2020, PLoS ONE) Political Stress
