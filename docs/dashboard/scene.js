@@ -3,11 +3,11 @@ import { seconds } from './sound.js'
 
 const ink = '#151b24', grey = '#505861', paper = '#fffdf2', red = '#ac0924'
 const icons = {
-  person: 'M9 4A3 3 0 1 0 15 4A3 3 0 1 0 9 4 M6 16V10Q6 8 9 8H15Q18 8 18 10V16H16V23H13V16H11V23H8V16Z',
-  capital: 'M1 22V9H8V2H21V22Z M4 12H7V15H4Z M4 17H7V20H4Z M11 5H14V8H11Z M16 5H19V8H16Z M11 11H14V14H11Z M16 11H19V14H16Z M13 17H17V22H13Z',
+  person: 'M6.5 6.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0 M1 23Q1 14 12 14Q23 14 23 23Z',
+  capital: 'M2 22V10H9V2H22V22Z M12 5H19V9H12Z M12 12H19V16H12Z',
   cash: 'M2 5H22V19H2Z M8 12A4 4 0 1 0 16 12A4 4 0 1 0 8 12 M5 12H5.1 M19 12H19.1',
   work: 'M2 8H22V20H2Z M8 8V4H16V8 M2 12Q12 17 22 12 M12 13V16',
-  chip: 'M5 5H19V19H5Z M9 9H15V15H9Z M9 2V5 M15 2V5 M9 19V22 M15 19V22 M2 9H5 M2 15H5 M19 9H22 M19 15H22',
+  robot: 'M10 1H14V6H23V21H1V6H10Z M5 11H10V16H5Z M14 11H19V16H14Z',
 }
 for(const key in icons)icons[key]=new Path2D(icons[key])
 const months = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ')
@@ -88,49 +88,43 @@ export function dashboard(c, data, econ, site) {
   }
   function symbol(key,x,y,size,color) {
     c.save();c.translate(x,y);c.scale(size/24,size/24)
-    if(key==='chip'){
-      c.strokeStyle=color;c.lineWidth=2.7;c.stroke(icons.chip)
-    }else{
-      c.fillStyle=color;c.fill(icons[key],'evenodd')
-    }
+    c.fillStyle=color;c.fill(icons[key],'evenodd')
     c.restore()
   }
   function outputStack(left,cut,metric,growth) {
-    const race=cut==='D', unit={A:5,R:10,D:20}[cut], columns=race?15:10, pitch=186/columns
-    const base=race?585:517, height=race?14:16, gdp=metric('trillion')
+    const race=cut==='D', unit={A:10,R:20,D:40}[cut], columns=race?10:8, pitch=186/columns
+    const base=race?585:517, height=race?19:22, gdp=metric('trillion')
     const groups=[
       ['person','Total wages',ink,metric('wages')],
       ['capital','Other capital','#62695f',metric('capital')],
-      ['chip','AI + robots','#1d65a2',metric('automation')],
+      ['robot','AI + robots','#155caa',metric('automation')],
     ]
     text(cut==='R'?'RoW GDP':'US GDP',left,375,19)
     text('$'+amount(gdp)+'T',left+185,375,24,ink,'right',false,106)
     text(growth.toFixed(1)+'× 2025',left,396,16,grey,'left',false,88)
     text('$'+unit+'T / block',left+185,396,16,grey,'right',false,91)
-    // Leave the next milestones visible until the stack reaches their labels.
-    for(const row of race?[4,8,12]:[2,4,6]){
-      if(Math.ceil(gdp/(unit*columns))>=row)continue
+    // Give each partial block its own silhouette rather than splicing two icons together.
+    let slot=0
+    for(const [j,[key,name,color,value]] of groups.entries()){
+      for(let i=0;i<value/unit;i++,slot++){
+        const x=left+slot%columns*pitch, y=base-(1+Math.floor(slot/columns))*height
+        const size=Math.min(pitch,height)-1.5, dx=x+(pitch-size)/2, fraction=clamp(value/unit-i)
+        if(fraction<1)symbol(key,dx,y,size,color+'30')
+        c.save();c.beginPath();c.rect(dx,y,size*fraction,size);c.clip()
+        rect(dx,y,size,size,color+'21')
+        symbol(key,dx,y,size,color)
+        c.restore()
+      }
+      const y=base+18+21*j
+      symbol(key,left,y-16,19,color)
+      text(name,left+23,y,16,color,'left',false,98)
+      text('$'+amount(value)+'T',left+185,y,17,color,'right',false,64)
+    }
+    for(const row of race?[3,6,9]:[2,4]){
+      if(Math.ceil(slot/columns)>=row)continue
       const y=base-row*height
       line([[left,y],[left+117,y]],'#babdb5',1,true)
       text('$'+row*columns*unit+'T',left+185,y+5,14,grey,'right')
-    }
-    // Clip the boundary tiles so even a fraction of a block goes to the correct category.
-    let start=0
-    for(const [j,[key,name,color,value]] of groups.entries()){
-      const end=start+value/unit
-      for(let i=Math.floor(start);i<end;i++){
-        const x=left+i%columns*pitch, y=base-(1+Math.floor(i/columns))*height
-        const w=pitch-1.5, h=height-1.5, size=Math.min(w,h)
-        c.save();c.beginPath();c.rect(x+w*clamp(start-i),y,w*(clamp(end-i)-clamp(start-i)),h);c.clip()
-        rect(x,y,w,h,color)
-        symbol(key,x+(w-size)/2,y+(h-size)/2,size,paper)
-        c.restore()
-      }
-      start=end
-      const y=base+18+21*j
-      symbol(key,left,y-15,17,color)
-      text(name,left+21,y,16,color,'left',false,100)
-      text('$'+amount(value)+'T',left+185,y,17,color,'right',false,64)
     }
   }
   function graph(values, n, dashed=false, fixedColor=null) {
