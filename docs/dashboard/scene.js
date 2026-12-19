@@ -82,10 +82,10 @@ export function dashboard(c, data, econ, site) {
     text(label,x+27,y,17,ink,'left',false,width-27)
   }
   function incomeMix(left,abroad,metric) {
-    const cash=v=>v<1000?'$'+Math.round(v):'$'+(v/1000).toFixed(v<20000?1:0)+'k'
+    const cash=v=>v<1000?'$'+Math.round(v):v<1e6?'$'+(v/1000).toFixed(v<20000?1:0)+'k':'$'+(v/1e6).toFixed(1)+'M'
     text('Adult / yr',left,601,15,grey,'left',false,54)
-    text('Wages',left+109,601,15,ink,'right',false,48)
-    text('Handouts',left+185,601,16,transfer,'right',false,70)
+    text('Earned',left+109,601,15,ink,'right',false,48)
+    text('From state',left+185,601,16,transfer,'right',false,72)
     const cases=abroad ? [['Full','row_typical_pay','row_dividend'],['Aid only','row_typical_pay','row_aid']]
                        : [['US','typical_pay','dividend'],['RoW aid','row_typical_pay','row_aid']]
     for(const [i,[name,payKey,cashKey]] of cases.entries()){
@@ -121,14 +121,14 @@ export function dashboard(c, data, econ, site) {
     // Dividends are paid out of AI and capital income, so those owners keep only the remainder.
     const kept=(gdp-wages-handouts)/owned
     const groups=[
-      ['person','Wages',ink,wages],
-      ...race?[]:[['coin','Handouts',transfer,handouts]],
-      ['robot','AI + robots','#155caa',metric('automation')*kept],
-      ['capital','Other capital','#62695f',metric('capital')*kept],
+      ['person','Workers',ink,wages],
+      ...race?[]:[['coin','The state',transfer,handouts]],
+      ['robot','AI owners','#155caa',metric('automation')*kept],
+      ['capital','Other owners','#62695f',metric('capital')*kept],
     ]
-    text(cut==='R'?'RoW GDP':'US GDP',left,375,19)
-    text('$'+amount(gdp)+'T',left+185,375,gdp<1000?24:21,ink,'right',false,96)
-    text(growth.toFixed(growth<100?1:0)+'× 2025',left,396,16,grey,'left',false,82)
+    // Who decides where each dollar goes: workers, the state (handouts) or owners (selectorate view).
+    text('Who controls '+(cut==='R'?'RoW':'US')+' GDP',left,375,19,ink,'left',false,185)
+    text('$'+amount(gdp)+'T · '+growth.toFixed(growth<100?1:0)+'× 2025',left,396,16,grey,'left',false,120)
     text('■ = 1%',left+185,396,16,grey,'right',false,70)
     // Largest-remainder rounding keeps exactly 100 squares.
     const raw=groups.map(g=>100*g[3]/gdp), counts=raw.map(Math.floor)
@@ -279,10 +279,21 @@ export function dashboard(c, data, econ, site) {
       text(participation.toFixed(1)+'%',525,250,37,accent)
       participationIcons(participation,accent)
     } else {
-      graph(outside.central,year,span,true)
+      // The same US economy without the dividend: calm streets depend on the handout continuing.
+      const noDiv=series('turchin','us_no_div').central
+      graph(outside.central,year,span,true,red)
+      graph(noDiv,year,span,false,'#7a1022')
       point=graph(s.central,t,span)
-      readPSI(117,'RoW · aid only',sample(outside.central,year),true)
-      readPSI(215,'United States',psi,false)
+      const size=33
+      for(const [i,[name,value,color,dashed]] of [
+        ['US with dividend',psi,pressureColor(psi),false],
+        ['US if dividend stops',sample(noDiv,year),'#7a1022',false],
+        ['RoW · aid only',sample(outside.central,year),red,true],
+      ].entries()){
+        line([[527,101+66*i],[550,101+66*i]],color,4,dashed)
+        text(name,560,107+66*i,16,ink,'left',false,147)
+        text(multiple(value),525,107+66*i+size,size,color)
+      }
     }
     if (broken) {
       text('2032',428,144,15,grey,'center',true)
@@ -326,7 +337,7 @@ export function dashboard(c, data, econ, site) {
       heading('work',name+' workers’ share',right,top,166)
       text('of GDP',right,top+37,15,grey,'left',false,48)
       const label=share<.01?'<0.01%':share.toFixed(share<1?2:1)+'%'
-      text(share<50?corrupt(label,2+i):label,right+166,top+39,36,color,'right',false,124)
+      text(share<50?corrupt(label,2+i):label,right+166,top+39,36,color,'right',false,112)
       if(watch)react(hermes,reactions[plan][cue],time,right+22,top+44,-1)
       for(let j=0;j<100;j++){
         const x=right+j%20*8.4, y=top+49+Math.floor(j/20)*8
