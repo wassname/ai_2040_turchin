@@ -48,27 +48,13 @@ format:
 *Interactive HTML site with linked scenario filters, hoverable charts, sortable table, and full BibTeX citations: [wassname.github.io/instability-2040](https://wassname.github.io/instability-2040/)*
 :::
 
-AI alignment faces two dangers: misaligned AI taking power (`P(doom)`), and obedient AI concentrating power in the hands of authoritarians ([`P(Orwell)`](https://wassname.com/agenda-character.html)). What happens to political stability and citizen power if fast AI turns workers from taxpayers into dependents, especially outside United States datacenter hubs?
+AI alignment faces two dangers: misaligned AI taking power (`P(doom)`), and obedient AI concentrating power in authoritarian hands ([`P(Orwell)`](https://wassname.com/agenda-character.html)). What happens to stability and citizen power if fast AI turns workers from taxpayers into dependents, especially outside US datacenter hubs?
 
-<!-- provenance: verbatim quote from Luke Drago & Rudolf Laine (2025), The Intelligence Curse, https://intelligence-curse.ai/ -->
-> "The states and companies that earn rents mostly or entirely from AI won't need to rely on people for revenue. This problem looks a lot like the plague that affects rentier states, or states that predominantly rely on rents from a resource for their wealth instead of taxes from their citizens."
->
-> Source: Luke Drago and Rudolf Laine, *The Intelligence Curse* [@drago2025].
+<!-- provenance: verbatim excerpt from Luke Drago & Rudolf Laine (2025), The Intelligence Curse, https://intelligence-curse.ai/, bolding added -->
+> "The states and companies that earn rents mostly or entirely from AI **won't need to rely on people for revenue**... like the plague that affects **rentier states**." (*The Intelligence Curse*, @drago2025)
 
-*AI 2027* [@ai2027] by the superforecasters at the AI Futures Project has tracked reality closely so far, so I use their *AI 2040* [@ai2040] forecasts here to test what three published models of political instability predict.
-
-<!-- provenance: verbatim quotes from data/raw/ai2040/ai-2040-plan-a.md (pp. 18-19), bolding added for emphasis -->
-In *AI 2040*, they say:
-
-> "The rest of the world's allocation primarily goes to nuclear powers and countries with datacenters or semiconductor manufacturing..."
->
-> "In 2032 they begin distributing an average of **$1,200 per person per year** to the rest of the world's adult population... This reaches **$10k by 2035**."
->
-> Source: AI Futures Project, *AI 2040: Plan A* [@ai2040], pp. 18-19 (emphasis added).
-
-How would that look in practice? Would it cause instability?
-
-Since I am Australian and work in the resources sector, I noticed that a big slice of AI buildout spending flows straight to energy and mineral exporters, with global primary energy projected to climb more than eightfold by 2040 [@ai2040]. That means resource-rich countries like Australia (my home) differ from service-heavy non-hubs like New Zealand (my birth country) in both the **size** and the **reliability** of household support. Foreign charity ($1,200 to $10k per year) depends on American voter goodwill, whereas even a conservative 4x Australian export boom (under half *AI 2040*'s 8.9x Rest of World GDP growth, assuming automated mining does not crash commodity prices) could scale Australia's existing ~$27,230/yr welfare baseline roughly 4x to ~$109k/yr under domestic control, cushioning Model 1's budget crunch while leaving urban white-collar wage collapse (Model 2) and rentier dependence (Model 3) untouched. To help policy planners in both countries, I separate non-US countries into **Non-US (resources)** and **Non-US (services)** below.
+<!-- provenance: verbatim numbers from data/raw/ai2040/ai-2040-plan-a.md (pp. 18-19 & fn. 51) -->
+Using the AI Futures Project's *AI 2040* [@ai2040] forecasts (which follow *AI 2027* [@ai2027], and pay non-US adults **"$1,200 per person per year... reaching $10k by 2035"** against **$1M** in the US), here is what two unrest models and one power-concentration model predict.
 
 ::: {.content-visible when-format="html"}
 <div id="scenario-bar" class="scenario-bar" aria-label="Filter scenario across all charts"></div>
@@ -90,9 +76,9 @@ Since I am Australian and work in the resources sector, I noticed that a big sli
 ![Three side-by-side linear time charts from 2025 to 2035 (two unrest models plus one power-concentration model, US 2025 baseline aligned): US Plan A lowers modeled unrest while white-collar pay loss and non-human GDP share still climb.](figures/model_agreement.png){fig-alt="Three-panel linear small-multiple time chart from 2025 to 2035 with US 2025 aligned horizontally across all three panels: Turchin unrest (0x to 6x, US no dividend climbs to 21x), Campante & Chor educated pay loss (0% to 100%), and Ross Rentier non-human GDP share (40% to 100%)."}
 :::
 
-All three models agree on the worst paths and the calmest path. **US Race**, **US no dividend**, and **Non-US (services)** climb sharply in every panel, while **Plan S pause** stays closest to today and near present-day Norway.
+All three models agree on the worst paths (**US Race**, **US no dividend**, **Non-US (services)**) and the calmest (**Plan S pause**, near present-day Norway). Only **US Plan A** (blue) splits the models: huge Citizen's Dividends and permit-funded debt paydown push Turchin street unrest down to 0.13x, while white-collar pay and citizen taxpayer share still collapse.
 
-The models split sharply on **US Plan A** (blue), the only path that diverges across panels. Huge Citizen's Dividends plus permit-funded debt paydown push Turchin's street-unrest score down to 0.13x, whereas white-collar pay and citizen taxpayer share still collapse.
+Since I am Australian and work in the resources sector, I also separate non-US countries into **Non-US (resources)** and **Non-US (services)**. *AI 2040* projects global primary energy climbing more than eightfold by 2040 [@ai2040], giving resource-rich exporters like Australia (my home) a big edge in both **size** and **reliability** over service-heavy non-hubs like New Zealand (my birth country): foreign charity ($1,200 to $10k/yr) hinges on US voter goodwill, whereas even a conservative 4x Australian export boom (assuming automated mining does not crash prices) could scale Australia's existing ~$27,230/yr welfare baseline roughly 4x to ~$109k/yr under domestic control, easing Model 1's budget crunch while leaving urban white-collar wage collapse (Model 2) and rentier dependence (Model 3) untouched.
 
 ## Model assumptions and limits
 
@@ -105,10 +91,8 @@ All models are wrong, and some are useful (George Box). Extrapolating historical
 
 ## 1. Unrest: Turchin & Korotayev (2020)
 
-<!-- provenance: verbatim quote from Turchin & Korotayev (2020, PLoS ONE 15(8): e0237458) -->
-> "The key output variable in the model is the Political Stress Indicator (PSI or $\Psi$), which summarizes the structural-demographic pressures for instability (or, equivalently, the loss of social resilience of the modeled state)."
->
-> Source: Peter Turchin and Andrey Korotayev [@turchin2020].
+<!-- provenance: verbatim excerpt from Turchin & Korotayev (2020, PLoS ONE 15(8): e0237458), bolding added -->
+> "The Political Stress Indicator (PSI or $\Psi$)... summarizes the **structural-demographic pressures for instability** (or, equivalently, the **loss of social resilience** of the modeled state)." (@turchin2020)
 
 Turchin and Korotayev's stress score rises when worker pay falls behind the economy, elites crowd over top jobs, and government debt and public distrust climb [@turchin2020]. Past United States turmoil eras anchor the linear scale (2020 sat at 80.6, about 31x calmer 1980 levels), showing severe stress in unmanaged paths and service-heavy non-hubs, a softer debt cushion in resource exporters, and a drop in **US Plan A** only if compute permits pay down debt.
 
@@ -130,10 +114,8 @@ Technical details and code: reproduces upstream `PSI2020.R` verbatim in [turchin
 
 ## 2. Educated pay loss: Campante & Chor (2014)
 
-<!-- provenance: verbatim quote from Campante & Chor (2014, Journal of Comparative Economics 42(3): 495-517) -->
-> "Using the World Values Survey, we find that individuals with higher levels of schooling, but whose income outcomes fall short of that predicted by their biographical characteristics, in turn display a greater propensity to engage in protest activities."
->
-> Source: Filipe Campante and Davin Chor [@campante2014; @campante2012].
+<!-- provenance: verbatim excerpt from Campante & Chor (2014, Journal of Comparative Economics 42(3): 495-517), bolding added -->
+> "...individuals with **higher levels of schooling**, but whose **income outcomes fall short** of that predicted... display a **greater propensity to engage in protest** activities." (@campante2014; @campante2012)
 
 Survey research finds that bare joblessness weakly predicts protest, whereas educated workers watching their schooling returns fall mobilize strongly [@campante2012; @campante2014]. Compared with the 1970s United States graduate glut (about a 10% drop in the college wage ratio [@katz1992]), every fast-AI path pushes educated cognitive pay past the 45% parity mark where cognitive work earns less than manual labor.
 
@@ -155,10 +137,8 @@ Technical details and code: computes the percentage drop in `wc / wp` from 2025 
 
 ## 3. Rentier GDP share: Ross (2001)
 
-<!-- provenance: verbatim quote from Michael L. Ross (2001, World Politics 53(3): 325-361) -->
-> "...a 'rentier effect,' which suggests that resource-rich governments use low tax rates and patronage to dampen democratic pressures..."
->
-> Source: Michael L. Ross [@ross2001; @morrison2009; @bdm2010].
+<!-- provenance: verbatim excerpt from Michael L. Ross (2001, World Politics 53(3): 325-361), bolding added -->
+> "...a **'rentier effect,'** which suggests that resource-rich governments use **low tax rates and patronage to dampen democratic pressures**..." (@ross2001; @morrison2009; @bdm2010)
 
 When a state funds itself from concentrated rents instead of worker taxes, handouts can calm streets while citizens lose democratic bargaining power and security agencies grow stronger [@ross2001; @morrison2009; @bdm2010]. Anchoring non-human GDP share to official ILO labor-share data [@ilostat2026] makes the shift concrete: **Plan S pause** stays near **Norway (54%)**, **Non-US** crosses **UAE (63%)** and **Qatar (73%)**, and **US Plan A** crosses **Venezuela (90%)** as federal revenue shifts to AI permits.
 
@@ -180,10 +160,8 @@ Technical details and code: plots `100% - (human_cog_share + human_phys_share)` 
 
 *AI 2040* flags this exact citizen-leverage danger on page 28 (citing *The Intelligence Curse* [@drago2025]):
 
-<!-- provenance: verbatim quote from data/raw/ai2040/ai-2040-plan-a.md p. 28 and fn. 70 -->
-> "These AIs say that normal people no longer have significant economic leverage over the future; human labor is largely obsolete. This puts their political leverage in jeopardy. There's still a chance that things will trend towards techno-oligarchy as corporations, politicians, and wealthy shareholders get in bed with each other and gradually disempower the common folk."
->
-> Source: AI Futures Project, *AI 2040: Plan A* [@ai2040], p. 28 and fn. 70.
+<!-- provenance: verbatim excerpt from data/raw/ai2040/ai-2040-plan-a.md p. 28 and fn. 70, bolding added -->
+> "Normal people **no longer have significant economic leverage** over the future; human labor is largely obsolete. This **puts their political leverage in jeopardy**... things will trend towards **techno-oligarchy**..." (*AI 2040: Plan A*, @ai2040, p. 28 & fn. 70)
 
 Frontier datacenter hubs can fund dividends that leave citizens dependent on the state, while service-heavy non-hub countries face pressure to use emergency rules, oligopolies, or AI restrictions that exempt government, intelligence, military, and defense agencies. Cutting existential risk (`P(doom)`) must avoid concentrating power in ways that raise authoritarian risk (`P(Orwell)`).
 

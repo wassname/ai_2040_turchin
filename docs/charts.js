@@ -166,8 +166,8 @@
       paper_bgcolor: "#ffffff",
       plot_bgcolor: "#ffffff",
       font: { family: SANS, color: "#14202e", size: 11 },
-      margin: { l: 42, r: 18, t: 50, b: 36 },
-      height: 500,
+      margin: { l: 42, r: 18, t: 40, b: 32 },
+      height: 390,
       hovermode: "closest",
       shapes,
       annotations,
@@ -370,7 +370,7 @@
     const bar = document.getElementById("scenario-bar");
     if (!bar || !DATA) return;
     bar.innerHTML =
-      '<span class="scenario-bar-label">Highlight path:</span>' +
+      '<span class="scenario-bar-label">Filter:</span>' +
       DATA.scenarios
         .map((s) => {
           const active = s.id === ACTIVE_ID ? " active" : "";
