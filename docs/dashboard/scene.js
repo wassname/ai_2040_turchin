@@ -336,7 +336,7 @@ export function dashboard(c, data, econ, site) {
     for(const [i,[name,share,cue]] of regions.entries()){
       const top=375+115*i, color=share<50?red:ink
       // The main study's second model: human economic power, read as wages / GDP (Ross 2001).
-      heading('work',name+' workers’ share',right,top,166)
+      heading('work',name+' labour share',right,top,166)
       text('of GDP',right,top+37,15,grey,'left',false,48)
       const label=share<.01?'<0.01%':share.toFixed(share<1?2:1)+'%'
       text(share<50?corrupt(label,2+i):label,right+166,top+39,36,color,'right',false,112)
