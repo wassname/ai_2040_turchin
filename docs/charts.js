@@ -35,8 +35,8 @@
   // In models 2 and 3 the two fiscal variants share the same economic inputs.
   function sharedPaths(series) {
     const pairs = [
-      ["non_us_services", "non_us_resources", "Non-US (services & resources)"],
-      ["us_plan_a", "us_no_div", "US Plan A (both variants)"],
+      ["non_us_services", "non_us_resources", "Plan A: Non-US (services & resources)"],
+      ["us_plan_a", "us_no_div", "Plan A: US (with & without dividend)"],
     ];
     return series.flatMap((s) => {
       const pair = pairs.find(([a, b]) => s.id === a || s.id === b);
@@ -105,6 +105,10 @@
       "<b>US 1860 Civil War (2.9x–4.3x)</b><br>" +
       "Fitted assuming calm 1980 US ≈ calm 1830 US on Turchin's worker-and-elite<br>" +
       "formula (Bleeding Kansas to outbreak). More in Section 1.",
+    earlyModern:
+      "<b>England 1640 & France 1789 (~2.7x)</b><br>" +
+      "Fitted assuming early-modern revolution rarity (+3.5 SD in Goldstone 1991)<br>" +
+      "matches +3.5 SD on US log-stress. More in Section 1.",
     stateDep50:
       "<b>50% majority state-funded</b><br>" +
       "Above this line, more than half of adult wage-plus-dividend<br>" +
@@ -212,6 +216,7 @@
       { type: "rect", xref: "x", yref: "y", x0: 2025, x1: 2040, y0: 2.9, y1: 4.3, layer: "below", fillcolor: "rgba(156,163,175,0.11)", line: { width: 0 } },
       { type: "line", xref: "x", yref: "y", x0: 2025, x1: 2040, y0: 2.9, y1: 2.9, line: { color: "#d4d4d4", width: 0.9, dash: "dot" } },
       { type: "line", xref: "x", yref: "y", x0: 2025, x1: 2040, y0: 4.3, y1: 4.3, line: { color: "#d4d4d4", width: 0.9, dash: "dot" } },
+      { type: "line", xref: "x", yref: "y", x0: 2025, x1: 2040, y0: 2.7, y1: 2.7, line: { color: "#d4d4d4", width: 0.9, dash: "dot" } },
       { type: "line", xref: "x2", yref: "y2", x0: 2025, x1: 2040, y0: 54.2, y1: 54.2, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
       { type: "line", xref: "x2", yref: "y2", x0: 2025, x1: 2040, y0: 72.5, y1: 72.5, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
       { type: "line", xref: "x2", yref: "y2", x0: 2025, x1: 2040, y0: 90.3, y1: 90.3, line: { color: "#dcdcdc", width: 1, dash: "dot" } },
@@ -223,6 +228,7 @@
       refNote({ xref: "x", yref: "paper", x: 2039.8, y: 1/6, yshift: -7, text: "US 2025 ⓘ", xanchor: "right", font: { size: 10, color: "#555555" } }, TIPS.us2025),
       refNote({ xref: "x", yref: "y", x: 2025.2, y: eras["2020"] - 0.25, text: "US 2020 ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us2020),
       refNote({ xref: "x", yref: "y", x: 2025.2, y: 4.52, text: "US 1860 Civil War ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.us1860),
+      refNote({ xref: "x", yref: "y", x: 2025.2, y: 2.52, text: "England 1640 / France 1789 ⓘ", xanchor: "left", font: { size: 9.0, color: "#737373" } }, TIPS.earlyModern),
       refNote({ xref: "x", yref: "y", x: 2031.1, y: 5.95, text: "<b>↑ breaks<br>2032 ⓘ</b>", xanchor: "right", font: { size: 9.2, color: "#b45309" } }, TIPS.raceBreak),
       { xref: "x", yref: "y", x: 2033.7, y: 6.22, text: "<b>↑ 231x</b>", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#b91c1c" } },
       { xref: "x", yref: "y", x: 2035.8, y: 6.22, text: "<b>↑ 16x</b>", showarrow: false, xanchor: "left", font: { size: 9.5, color: "#7c3aed" } },
@@ -288,13 +294,15 @@
         { type: "rect", x0: 2025, x1: 2040, y0: 2.9, y1: 4.3, layer: "below", fillcolor: "rgba(156,163,175,0.11)", line: { width: 0 } },
         { type: "line", x0: 2025, x1: 2040, y0: 2.9, y1: 2.9, line: { color: "#d4d4d4", width: 0.9, dash: "dot" } },
         { type: "line", x0: 2025, x1: 2040, y0: 4.3, y1: 4.3, line: { color: "#d4d4d4", width: 0.9, dash: "dot" } },
+        { type: "line", x0: 2025, x1: 2040, y0: 2.7, y1: 2.7, line: { color: "#d4d4d4", width: 0.9, dash: "dot" } },
         { type: "line", x0: 2032, x1: 2032, y0: 0, y1: 6.4, line: { color: "#e5e5e5", width: 1, dash: "dot" } },
       ],
       annotations: [
         refNote({ x: 2025.2, y: eras["2020"] - 0.16, text: "US 2020 (0.67x) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us2020),
         refNote({ x: 2025.2, y: eras["2010"] - 0.15, text: "US 2010 (0.28x) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us2010),
         refNote({ x: 2025.2, y: 4.48, text: "US 1860 Civil War (2.9x–4.3x) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us1860),
-        refNote({ x: 2031.2, y: 5.55, text: "<b>↑ US Race breaks 2032 ⓘ</b>", xanchor: "right", font: { size: 10, color: "#b45309" } }, TIPS.raceBreak),
+        refNote({ x: 2025.2, y: 2.52, text: "England 1640 / France 1789 (~2.7x) ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.earlyModern),
+        refNote({ x: 2031.2, y: 5.55, text: "<b>↑ Plan D (Race) breaks 2032 ⓘ</b>", xanchor: "right", font: { size: 10, color: "#b45309" } }, TIPS.raceBreak),
         refNote({ x: 2032.15, y: 0.35, text: "2032 permits ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.permits2032),
         { x: 2033.7, y: 6.25, text: "<b>↑ 231x</b>", showarrow: false, xanchor: "left", font: { size: 10, color: "#b91c1c" } },
         { x: 2035.8, y: 6.25, text: "<b>↑ 16x</b>", showarrow: false, xanchor: "left", font: { size: 10, color: "#7c3aed" } },
@@ -424,10 +432,10 @@
       paper_bgcolor: "#ffffff",
       plot_bgcolor: "#ffffff",
       font: { family: SANS, color: "#14202e", size: 11.5 },
-      margin: { l: 185, r: 16, t: 44, b: 44 },
+      margin: { l: 215, r: 16, t: 44, b: 48 },
       height: 445,
       legend: { orientation: "h", y: 1.13, x: 0, font: { size: 11 } },
-      xaxis: { range: [0, 100], tickvals: [0, 25, 50, 75, 100], ticktext: ["0%", "25%", "50%", "75%", "100%"], title: "Share of GDP (%)", showgrid: false },
+      xaxis: { range: [0, 100], tickvals: [0, 25, 50, 75, 100], ticktext: ["0%", "25%", "50%", "75%", "100%"], title: "Share of available output (GDP, plus external aid for Non-US services)", showgrid: false },
       yaxis: { showgrid: false },
     };
 

@@ -182,7 +182,9 @@ def make_small_multiples_figure(
     ax0.axhspan(2.9, 4.3, color="#9ca3af", alpha=0.10, zorder=1)
     ax0.axhline(2.9, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
     ax0.axhline(4.3, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
-    ax0.text(2025.2, 4.35, "US 1860 Civil War (2.9x–4.3x)", color="#737373", fontsize=7.9, va="bottom")
+    ax0.text(2025.2, 4.36, "US 1860 Civil War (2.9x–4.3x)", color="#737373", fontsize=7.9, va="bottom")
+    ax0.axhline(2.7, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
+    ax0.text(2025.2, 2.58, "England 1640 / France 1789 (~2.7x)", color="#737373", fontsize=7.6, va="top")
 
     for key, col, lw, ls in [
         ("plan_s_shutdown_us", C_GREY, 1.7, "--"),
@@ -243,38 +245,38 @@ def make_small_multiples_figure(
         ax.spines["bottom"].set_bounds(2025, 2040)
         ax.tick_params(labelsize=9.4)
 
-    # Single shared legend strip across the top (6 short labels, zero on-chart text clutter)
+    # Single shared legend strip across the top (consistent Plan: Region labels, 2 clean rows of 3)
     handles = [
-        plt.Line2D([0], [0], color=C_RACE, lw=2.4, label="US Race"),
-        plt.Line2D([0], [0], color=C_NORF, lw=2.4, label="US no dividend"),
-        plt.Line2D([0], [0], color=C_ROW, lw=2.4, label="Non-US (services)"),
-        plt.Line2D([0], [0], color=C_AUS, lw=2.2, ls=(0, (3.5, 1.8)), marker="D", ms=4, label="Non-US (resources)"),
-        plt.Line2D([0], [0], color=C_PLANA, lw=2.6, label="US Plan A"),
-        plt.Line2D([0], [0], color=C_GREY, lw=1.9, ls="--", label="Plan S pause"),
+        plt.Line2D([0], [0], color=C_RACE, lw=2.4, label="Plan D (Race): US"),
+        plt.Line2D([0], [0], color=C_NORF, lw=2.4, label="Plan A: US (no dividend)"),
+        plt.Line2D([0], [0], color=C_ROW, lw=2.4, label="Plan A: Non-US (services)"),
+        plt.Line2D([0], [0], color=C_AUS, lw=2.2, ls=(0, (3.5, 1.8)), marker="D", ms=4, label="Plan A: Non-US (resources)"),
+        plt.Line2D([0], [0], color=C_PLANA, lw=2.6, label="Plan A: US"),
+        plt.Line2D([0], [0], color=C_GREY, lw=1.9, ls="--", label="Plan S (Pause): US"),
     ]
     fig.legend(
         handles=handles,
         loc="upper left",
-        bbox_to_anchor=(0.055, 0.895),
-        ncol=6,
+        bbox_to_anchor=(0.055, 0.905),
+        ncol=3,
         frameon=False,
-        fontsize=9.1,
+        fontsize=9.0,
         handlelength=2.2,
-        columnspacing=1.0,
+        columnspacing=1.5,
     )
     fig.suptitle(
-        "US Plan A calms modeled street unrest while human economic power still collapses",
+        "Plan A: US calms modeled street unrest while human economic power still collapses",
         x=0.06,
-        y=0.96,
+        y=0.965,
         ha="left",
-        fontsize=12.2,
+        fontsize=12.0,
         fontweight="bold",
         color="#111111",
     )
 
-    fig.subplots_adjust(left=0.075, right=0.975, top=0.74, bottom=0.15, wspace=0.26)
-    fig.text(0.075, 0.035, "Panel 2: Non-US paths share purple; US Plan A and US no dividend share blue. Dotted orange = US Race blows up in 2032.",
-             fontsize=9.0, color="#444444")
+    fig.subplots_adjust(left=0.075, right=0.975, top=0.71, bottom=0.145, wspace=0.26)
+    fig.text(0.075, 0.032, "Panel 2: Plan A Non-US paths share purple; Plan A US variants share blue. Dotted orange = Plan D (Race) blows up in 2032.",
+             fontsize=8.9, color="#444444")
     _save_with_thumb(fig, out_png, thumb_png)
 
 
@@ -299,31 +301,33 @@ def make_instability_figure(
     ax.axhspan(2.9, 4.3, color="#9ca3af", alpha=0.10, zorder=1)
     ax.axhline(2.9, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
     ax.axhline(4.3, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
-    ax.text(2025.2, 4.36, "US 1860 Civil War (2.9x–4.3x, rescaled)", color="#737373", fontsize=8.3, va="bottom")
+    ax.text(2025.2, 4.36, "US 1860 Civil War (2.9x–4.3x)", color="#737373", fontsize=8.3, va="bottom")
+    ax.axhline(2.7, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
+    ax.text(2025.2, 2.58, "England 1640 / France 1789 (~2.7x)", color="#737373", fontsize=8.0, va="top")
 
     ax.plot([2032, 2032], [0, 6.2], color="#e5e5e5", ls=":", lw=1.0, zorder=1)
     ax.text(2032.15, 0.92, "2032 permits", color="#737373", fontsize=8.2, va="bottom", ha="left")
 
     # Series remaining inside 0-6.6x through 2040
     for key, col, lw, ls, lbl, yoff, bold in [
-        ("plan_s_shutdown_us", C_GREY, 1.8, "--", "Plan S pause", 0.0, False),
-        ("plan_a_us_total", C_PLANA, 2.6, "-", "US Plan A", 0.04, True),
+        ("plan_s_shutdown_us", C_GREY, 1.8, "--", "Plan S (Pause): US", 0.0, False),
+        ("plan_a_us_total", C_PLANA, 2.6, "-", "Plan A: US", 0.04, True),
     ]:
         yr, c, _, _ = _full_range_ratio(runs_exact, sens, key)
         ax.plot(yr, c, color=col, lw=lw, ls=ls, zorder=4)
         ax.scatter([yr[-1]], [c[-1]], color=col, s=26, zorder=5)
         val_s = f"{c[-1]:.2f}x" if c[-1] < 1 else f"{c[-1]:.1f}x"
-        ax.text(2040.35, c[-1] + yoff, f"{lbl} · {val_s}", color=col, fontsize=9.8, fontweight="bold" if bold else "normal", va="center")
+        ax.text(2040.35, c[-1] + yoff, f"{lbl} · {val_s}", color=col, fontsize=9.4, fontweight="bold" if bold else "normal", va="center")
 
     # Series climbing off the 6.6x cap before 2040 (staggered so zero labels touch lines or each other)
     for key, col, lw, ls, x_lbl, y_lbl, ha, lbl_txt in [
-        ("plan_a_us_no_reform", C_NORF, 2.4, "-", 2033.7, 6.52, "left", "US no dividend\n↑ 231x (2040)"),
-        ("plan_a_row_aid_only", C_ROW, 2.5, "-", 2036.05, 5.42, "left", "Non-US (services)\n↑ 16x (2040)"),
-        ("plan_a_resource_exporter", C_AUS, 2.2, (0, (3.5, 1.8)), 2038.65, 6.52, "left", "Non-US (resources)\n↑ 9.4x (2040)"),
+        ("plan_a_us_no_reform", C_NORF, 2.4, "-", 2033.7, 6.52, "left", "Plan A: US (no div.)\n↑ 231x (2040)"),
+        ("plan_a_row_aid_only", C_ROW, 2.5, "-", 2036.05, 5.42, "left", "Plan A: Non-US (svc)\n↑ 16x (2040)"),
+        ("plan_a_resource_exporter", C_AUS, 2.2, (0, (3.5, 1.8)), 2038.65, 6.52, "left", "Plan A: Non-US (res)\n↑ 9.4x (2040)"),
     ]:
         yr, c, _, _ = _full_range_ratio(runs_exact, sens, key)
         ax.plot(yr, c, color=col, lw=lw, ls=ls, zorder=4)
-        ax.text(x_lbl, y_lbl, lbl_txt, color=col, fontsize=8.5, fontweight="bold", ha=ha, va="top")
+        ax.text(x_lbl, y_lbl, lbl_txt, color=col, fontsize=8.3, fontweight="bold", ha=ha, va="top")
 
     # US Race (ends 2031, dotted line shoots off top in 2032 as human wages -> 0.01% of GDP)
     y_d, c_d, _, _ = _full_range_ratio(runs_exact, sens, "plan_d_race_us")
@@ -331,18 +335,18 @@ def make_instability_figure(
     ax.plot([y_d[-1], 2031.42], [c_d[-1], 6.65], color=C_RACE, lw=2.2, ls=":", zorder=5)
     ax.scatter([y_d[-1]], [c_d[-1]], facecolor="#ffffff", edgecolor=C_RACE, s=48, lw=2.0, zorder=6)
     ax.annotate(
-        f"US Race · {c_d[-1]:.1f}x\n(↑ breaks 2032)",
+        f"Plan D (Race): US · {c_d[-1]:.1f}x\n(↑ breaks 2032)",
         xy=(2030.92, c_d[-1] + 0.14),
         xytext=(2028.7, 5.45),
         color="#b45309",
-        fontsize=9.4,
+        fontsize=9.1,
         fontweight="bold",
         ha="center",
         va="center",
         arrowprops={"arrowstyle": "->", "color": C_RACE, "lw": 1.3, "connectionstyle": "arc3,rad=-0.12"},
     )
 
-    ax.set_xlim(2024.7, 2045.2)
+    ax.set_xlim(2024.7, 2046.2)
     ax.set_ylim(-0.25, 6.65)
     ax.set_xticks([2025, 2028, 2031, 2034, 2037, 2040])
     ax.set_yticks([0, 1, 2, 3, 4, 5, 6])
@@ -451,28 +455,28 @@ def make_leverage_figure(
 
     ax.plot(yrs_s, nonhum_s, color=C_GREY, lw=1.8, ls="--", zorder=3)
     ax.scatter([2040], [nonhum_s[-1]], color=C_GREY, s=22, zorder=4)
-    ax.text(2040.35, nonhum_s[-1], f"Plan S pause · {nonhum_s[-1]:.0f}%", color=C_GREY, fontsize=9.8, va="center")
+    ax.text(2040.35, nonhum_s[-1], f"Plan S (Pause): US · {nonhum_s[-1]:.0f}%", color=C_GREY, fontsize=9.3, va="center")
 
     nonhum_rw = 100.0 - val_hrw
     ax.plot(yr_hrw, nonhum_rw, color=C_ROW, lw=2.8, zorder=5)
     ax.scatter([2040], [nonhum_rw[-1]], color=C_ROW, s=28, zorder=7)
-    ax.text(2040.35, nonhum_rw[-1] + 2.2, f"Non-US · {nonhum_rw[-1]:.0f}% (services & res.)",
+    ax.text(2040.35, nonhum_rw[-1] + 2.2, f"Plan A: Non-US · {nonhum_rw[-1]:.0f}%",
             color=C_ROW, fontsize=9.4, fontweight="bold", va="center")
 
     nonhum_us = 100.0 - val_hus
     ax.plot(yr_hus, nonhum_us, color=C_PLANA, lw=3.4, zorder=4)
     ax.scatter([2040], [nonhum_us[-1]], color=C_PLANA, s=28, zorder=6)
-    ax.text(2040.35, nonhum_us[-1] - 2.6, f"US Plan A · {nonhum_us[-1]:.0f}%", color=C_PLANA, fontsize=9.6, fontweight="bold", va="center")
+    ax.text(2040.35, nonhum_us[-1] - 2.6, f"Plan A: US · {nonhum_us[-1]:.0f}%", color=C_PLANA, fontsize=9.4, fontweight="bold", va="center")
 
     nonhum_d = 100.0 - val_hd[m_d]
     ax.plot(yr_hd[m_d], nonhum_d, color=C_RACE, lw=1.9, zorder=7)
     ax.scatter([2032], [nonhum_d[-1]], facecolor="#ffffff", edgecolor=C_RACE, s=48, lw=2.0, zorder=8)
     ax.annotate(
-        "US Race · 100%\n(ends 2032)",
+        "Plan D (Race): US · 100%\n(ends 2032)",
         xy=(2031.85, 98.8),
         xytext=(2028.7, 83.5),
         color="#b45309",
-        fontsize=9.6,
+        fontsize=9.3,
         fontweight="bold",
         ha="center",
         va="center",
@@ -496,36 +500,50 @@ def make_leverage_figure(
 
 
 def _gdp_split_bars(econ: dict) -> list[dict]:
-    """Compute exact 3-bucket GDP split (Earned wages + State/aid handouts + Unshared AI/capital = 100%)."""
+    """Compute exact 3-bucket income split (Earned wages + State/aid handouts + Private AI/capital = 100%).
+
+    For Plan A: Non-US (services), external US+China foreign aid comes from outside RoW GDP, so we
+    divide by (RoW GDP + external aid) rather than subtracting external aid from domestic capital.
+    """
     def row(sc: str, yr: int) -> dict:
         return next(r for r in econ[sc]["rows"] if r["year"] == yr)
 
     specs = [
         ("other", "US today (2025)", "plan_a_us", 2025, "none"),
-        ("plan_s", "Plan S pause (2040)", "plan_a_us", 2025, "plan_s"),
-        ("us_plan_a", "US Plan A (2035 peak)", "plan_a_us", 2035, "ubi"),
-        ("us_plan_a", "US Plan A (2040)", "plan_a_us", 2040, "ubi"),
-        ("non_us_services", "Non-US services (2040)", "plan_a_row", 2040, "aid"),
-        ("non_us_resources", "Non-US resources (2040)", "plan_a_row", 2040, "res"),
-        ("us_no_div", "US no dividend (2040)", "plan_a_us", 2040, "none"),
-        ("us_race", "US Race (2032)", "default_world_us", 2032, "none"),
+        ("plan_s", "Plan S (Pause): US (2040)", "plan_a_us", 2025, "plan_s"),
+        ("us_plan_a", "Plan A: US (2035 peak)", "plan_a_us", 2035, "ubi"),
+        ("us_plan_a", "Plan A: US (2040)", "plan_a_us", 2040, "ubi"),
+        ("non_us_services", "Plan A: Non-US services (2040)", "plan_a_row", 2040, "aid"),
+        ("non_us_resources", "Plan A: Non-US resources (2040)", "plan_a_row", 2040, "res"),
+        ("us_no_div", "Plan A: US no dividend (2040)", "plan_a_us", 2040, "none"),
+        ("us_race", "Plan D (Race): US (2032)", "default_world_us", 2032, "none"),
     ]
     out = []
     for sid, label, sc, yr, mode in specs:
         r = row(sc, yr)
         if mode == "plan_s":
-            wages, handouts = 42.8, 0.0
+            wages, handouts, private = 42.8, 0.0, 57.2
         else:
-            wages = 100.0 * (r["human_cog_share"] + r["human_phys_share"])
-            if mode == "ubi":
-                handouts = 100.0 * (r["ubi_per_person"] * r["WorkingAgePop"]) / r["Y"]
-            elif mode == "aid":
-                handouts = 100.0 * (r["foreign_aid_in_us"] + r["foreign_aid_in_china"]) / r["Y"]
+            hum_frac = float(r["human_cog_share"]) + float(r["human_phys_share"])
+            Y = float(r["Y"])
+            if mode == "aid":
+                aid_in = float(r["foreign_aid_in_us"]) + float(r["foreign_aid_in_china"])
+                denom = Y + aid_in
+                wages = 100.0 * (hum_frac * Y) / denom
+                handouts = 100.0 * aid_in / denom
+                private = 100.0 * ((1.0 - hum_frac) * Y) / denom
+            elif mode == "ubi":
+                wages = 100.0 * hum_frac
+                handouts = 100.0 * (float(r["ubi_per_person"]) * float(r["WorkingAgePop"])) / Y
+                private = max(0.0, 100.0 - wages - handouts)
             elif mode == "res":
+                wages = 100.0 * hum_frac
                 handouts = 15.0
+                private = max(0.0, 100.0 - wages - handouts)
             else:
+                wages = 100.0 * hum_frac
                 handouts = 0.0
-        private = max(0.0, 100.0 - wages - handouts)
+                private = 100.0 - wages
         out.append({
             "id": sid,
             "label": label,
@@ -574,11 +592,11 @@ def make_state_dep_figure(
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0, pad=6)
     ax.grid(False)
-    ax.set_xlabel("Share of GDP (%)", fontsize=9.8, color="#222222", labelpad=6)
+    ax.set_xlabel("Share of available output (GDP, plus external aid for Non-US services)", fontsize=9.3, color="#222222", labelpad=6)
     ax.legend(loc="upper left", bbox_to_anchor=(-0.01, 1.13), ncol=3, frameon=False, fontsize=8.8, columnspacing=1.0, handlelength=1.4)
     ax.set_title("3. Who controls the pie (Selectorate theory, Bueno de Mesquita 2010)", loc="left", fontsize=11.8, fontweight="bold", color="#111111", pad=28)
 
-    fig.subplots_adjust(left=0.255, right=0.97, top=0.80, bottom=0.14)
+    fig.subplots_adjust(left=0.31, right=0.97, top=0.80, bottom=0.14)
     _save_with_thumb(fig, out_png, thumb_png)
 
 
@@ -629,16 +647,16 @@ def export_chart_json(
         return round(float(run["psi"][idx]), 1)
 
     table_specs = [
-        ("plan_d_race_us", "us_race", "US Race", 97, 100.0),
-        ("plan_a_us_no_reform", "us_no_div", "US no dividend", 61, round(100.0 - float(val_hus[-1]), 1)),
-        ("plan_a_row_aid_only", "non_us_services", "Non-US (services)", 91, round(100.0 - float(val_hrw[-1]), 1)),
-        ("plan_a_resource_exporter", "non_us_resources", "Non-US (resources)", 91, round(100.0 - float(val_hrw[-1]), 1)),
-        ("plan_a_us_total", "us_plan_a", "US Plan A", 61, round(100.0 - float(val_hus[-1]), 1)),
-        ("plan_a_us_wage_only", "us_plan_a", "US Plan A (earned wages only)", 61, round(100.0 - float(val_hus[-1]), 1)),
-        ("plan_a_row_full_treaty", "non_us_services", "Non-US (full domestic permit UBI)", 91, round(100.0 - float(val_hrw[-1]), 1)),
-        ("plan_b_sabotage_us", "other", "Plan B: Sabotage (prose prior)", None, None),
-        ("plan_s_shutdown_us", "plan_s", "Plan S pause (prose prior)", 22, 57.2),
-        ("baseline_no_ai", "plan_s", "US No-AI trend (control)", None, 57.2),
+        ("plan_d_race_us", "us_race", "Plan D (Race): US", 97, 100.0),
+        ("plan_a_us_no_reform", "us_no_div", "Plan A: US (no dividend)", 61, round(100.0 - float(val_hus[-1]), 1)),
+        ("plan_a_row_aid_only", "non_us_services", "Plan A: Non-US (services)", 91, round(100.0 - float(val_hrw[-1]), 1)),
+        ("plan_a_resource_exporter", "non_us_resources", "Plan A: Non-US (resources)", 91, round(100.0 - float(val_hrw[-1]), 1)),
+        ("plan_a_us_total", "us_plan_a", "Plan A: US", 61, round(100.0 - float(val_hus[-1]), 1)),
+        ("plan_a_us_wage_only", "us_plan_a", "Plan A: US (earned wages only)", 61, round(100.0 - float(val_hus[-1]), 1)),
+        ("plan_a_row_full_treaty", "non_us_services", "Plan A: Non-US (full domestic permit UBI)", 91, round(100.0 - float(val_hrw[-1]), 1)),
+        ("plan_b_sabotage_us", "other", "Plan B (Sabotage): US (prose prior)", None, None),
+        ("plan_s_shutdown_us", "plan_s", "Plan S (Pause): US (prose prior)", 22, 57.2),
+        ("baseline_no_ai", "plan_s", "No-AI trend: US (control)", None, 57.2),
     ]
     table_rows = []
     for key, sid, short_name, cog_pk, nonhum_end in table_specs:
@@ -667,12 +685,12 @@ def export_chart_json(
     payload = {
         "scenarios": [
             {"id": "all", "label": "All paths", "color": "#14202e"},
-            {"id": "us_race", "label": "US Race", "color": C_RACE},
-            {"id": "us_no_div", "label": "US no dividend", "color": C_NORF},
-            {"id": "non_us_services", "label": "Non-US (services)", "color": C_ROW},
-            {"id": "non_us_resources", "label": "Non-US (resources)", "color": C_AUS},
-            {"id": "us_plan_a", "label": "US Plan A", "color": C_PLANA},
-            {"id": "plan_s", "label": "Plan S pause", "color": C_GREY},
+            {"id": "us_race", "label": "Plan D (Race): US", "color": C_RACE},
+            {"id": "us_no_div", "label": "Plan A: US (no dividend)", "color": C_NORF},
+            {"id": "non_us_services", "label": "Plan A: Non-US (services)", "color": C_ROW},
+            {"id": "non_us_resources", "label": "Plan A: Non-US (resources)", "color": C_AUS},
+            {"id": "us_plan_a", "label": "Plan A: US", "color": C_PLANA},
+            {"id": "plan_s", "label": "Plan S (Pause): US", "color": C_GREY},
         ],
         "benchmarks": {
             "us_era_psi_x2025": {str(k): round(v, 4) for k, v in us_era_x.items()},
@@ -681,28 +699,28 @@ def export_chart_json(
             "ilo_nonhuman_gdp": list(ILO_NONHUMAN_GDP_BENCHMARKS),
         },
         "turchin": [
-            pack_psi("plan_a_us_no_reform", "us_no_div", "US no dividend", C_NORF),
-            pack_psi("plan_a_row_aid_only", "non_us_services", "Non-US (services)", C_ROW),
-            pack_psi("plan_d_race_us", "us_race", "US Race", C_RACE),
-            pack_psi("plan_s_shutdown_us", "plan_s", "Plan S pause", C_GREY, "dash"),
-            pack_psi("plan_a_resource_exporter", "non_us_resources", "Non-US (resources)", C_AUS, "dash"),
-            pack_psi("plan_a_us_total", "us_plan_a", "US Plan A", C_PLANA),
+            pack_psi("plan_a_us_no_reform", "us_no_div", "Plan A: US (no dividend)", C_NORF),
+            pack_psi("plan_a_row_aid_only", "non_us_services", "Plan A: Non-US (services)", C_ROW),
+            pack_psi("plan_d_race_us", "us_race", "Plan D (Race): US", C_RACE),
+            pack_psi("plan_s_shutdown_us", "plan_s", "Plan S (Pause): US", C_GREY, "dash"),
+            pack_psi("plan_a_resource_exporter", "non_us_resources", "Plan A: Non-US (resources)", C_AUS, "dash"),
+            pack_psi("plan_a_us_total", "us_plan_a", "Plan A: US", C_PLANA),
         ],
         "campante_chor": [
-            {"id": "us_race", "name": "US Race", "color": C_RACE, "dash": "solid", "years": [int(y) for y in yr_d], "loss_pct": [round(float(v), 2) for v in loss_d]},
-            {"id": "non_us_services", "name": "Non-US (services)", "color": C_ROW, "dash": "solid", "years": [int(y) for y in yr_rw], "loss_pct": [round(float(v), 2) for v in loss_rw]},
-            {"id": "non_us_resources", "name": "Non-US (resources)", "color": C_AUS, "dash": "dash", "years": [int(y) for y in yr_rw], "loss_pct": [round(float(v), 2) for v in loss_rw]},
-            {"id": "us_plan_a", "name": "US Plan A", "color": C_PLANA, "dash": "solid", "years": [int(y) for y in yr_pa], "loss_pct": [round(float(v), 2) for v in loss_pa]},
-            {"id": "us_no_div", "name": "US no dividend", "color": C_NORF, "dash": "dot", "years": [int(y) for y in yr_pa], "loss_pct": [round(float(v), 2) for v in loss_pa]},
-            {"id": "plan_s", "name": "Plan S pause", "color": C_GREY, "dash": "dash", "years": [int(y) for y in yrs_s], "loss_pct": [round(float(v), 2) for v in loss_s]},
+            {"id": "us_race", "name": "Plan D (Race): US", "color": C_RACE, "dash": "solid", "years": [int(y) for y in yr_d], "loss_pct": [round(float(v), 2) for v in loss_d]},
+            {"id": "non_us_services", "name": "Plan A: Non-US (services)", "color": C_ROW, "dash": "solid", "years": [int(y) for y in yr_rw], "loss_pct": [round(float(v), 2) for v in loss_rw]},
+            {"id": "non_us_resources", "name": "Plan A: Non-US (resources)", "color": C_AUS, "dash": "dash", "years": [int(y) for y in yr_rw], "loss_pct": [round(float(v), 2) for v in loss_rw]},
+            {"id": "us_plan_a", "name": "Plan A: US", "color": C_PLANA, "dash": "solid", "years": [int(y) for y in yr_pa], "loss_pct": [round(float(v), 2) for v in loss_pa]},
+            {"id": "us_no_div", "name": "Plan A: US (no dividend)", "color": C_NORF, "dash": "dot", "years": [int(y) for y in yr_pa], "loss_pct": [round(float(v), 2) for v in loss_pa]},
+            {"id": "plan_s", "name": "Plan S (Pause): US", "color": C_GREY, "dash": "dash", "years": [int(y) for y in yrs_s], "loss_pct": [round(float(v), 2) for v in loss_s]},
         ],
         "rentier": [
-            {"id": "us_race", "name": "US Race", "color": C_RACE, "dash": "solid", "years": [int(y) for y in yr_hd[m_d]], "nonhuman_pct": [round(float(100.0 - v), 2) for v in val_hd[m_d]]},
-            {"id": "us_plan_a", "name": "US Plan A", "color": C_PLANA, "dash": "solid", "years": [int(y) for y in yr_hus], "nonhuman_pct": [round(float(100.0 - v), 2) for v in val_hus]},
-            {"id": "us_no_div", "name": "US no dividend", "color": C_NORF, "dash": "dot", "years": [int(y) for y in yr_hus], "nonhuman_pct": [round(float(100.0 - v), 2) for v in val_hus]},
-            {"id": "non_us_services", "name": "Non-US (services)", "color": C_ROW, "dash": "solid", "years": [int(y) for y in yr_hrw], "nonhuman_pct": [round(float(100.0 - v), 2) for v in val_hrw]},
-            {"id": "non_us_resources", "name": "Non-US (resources)", "color": C_AUS, "dash": "dash", "years": [int(y) for y in yr_hrw], "nonhuman_pct": [round(float(100.0 - v), 2) for v in val_hrw]},
-            {"id": "plan_s", "name": "Plan S pause", "color": C_GREY, "dash": "dash", "years": [int(y) for y in yrs_s], "nonhuman_pct": [round(float(v), 2) for v in nonhum_s]},
+            {"id": "us_race", "name": "Plan D (Race): US", "color": C_RACE, "dash": "solid", "years": [int(y) for y in yr_hd[m_d]], "nonhuman_pct": [round(float(100.0 - v), 2) for v in val_hd[m_d]]},
+            {"id": "us_plan_a", "name": "Plan A: US", "color": C_PLANA, "dash": "solid", "years": [int(y) for y in yr_hus], "nonhuman_pct": [round(float(100.0 - v), 2) for v in val_hus]},
+            {"id": "us_no_div", "name": "Plan A: US (no dividend)", "color": C_NORF, "dash": "dot", "years": [int(y) for y in yr_hus], "nonhuman_pct": [round(float(100.0 - v), 2) for v in val_hus]},
+            {"id": "non_us_services", "name": "Plan A: Non-US (services)", "color": C_ROW, "dash": "solid", "years": [int(y) for y in yr_hrw], "nonhuman_pct": [round(float(100.0 - v), 2) for v in val_hrw]},
+            {"id": "non_us_resources", "name": "Plan A: Non-US (resources)", "color": C_AUS, "dash": "dash", "years": [int(y) for y in yr_hrw], "nonhuman_pct": [round(float(100.0 - v), 2) for v in val_hrw]},
+            {"id": "plan_s", "name": "Plan S (Pause): US", "color": C_GREY, "dash": "dash", "years": [int(y) for y in yrs_s], "nonhuman_pct": [round(float(v), 2) for v in nonhum_s]},
         ],
         "gdp_split": gdp_split,
         "table_rows": table_rows,
