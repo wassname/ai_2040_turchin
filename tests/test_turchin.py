@@ -1,0 +1,62 @@
+"""End-to-end verification of Turchin PSI2020.R reproduction and AI 2040/2027 scenario DAG."""
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+
+from ai_2040_turchin.scenarios import build_scenarios, evaluate_all
+from ai_2040_turchin.turchin import load_turchin_historical
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW_XLSX = ROOT / "data" / "raw" / "turchin2020" / "PSImodel2020.xlsx"
+INTERIM_ECON = ROOT / "data" / "interim" / "econ_explorer_outputs.json"
+
+
+def test_exact_turchin_2020_reproduction():
+    """Reproduce Turchin & Korotayev (2020, PLoS ONE, Fig. 2) historical PSI anchors."""
+    hist = load_turchin_historical(RAW_XLSX)
+    by_year = {int(y): float(p) for y, p in zip(hist["year"], hist["psi"])}
+    expected = {1960: 2.0, 1965: 1.5, 1980: 2.6, 2000: 9.6, 2010: 33.4, 2020: 80.6}
+    for yr, target in expected.items():
+        assert abs(by_year[yr] - target) < 0.1, f"{yr}: got {by_year[yr]:.3f}, expected {target}"
+
+
+def test_scenario_ordering_and_uncertainty_bands():
+    """Verify low <= central <= high PSI bands, Plan D domain break, and Plan A transfer divergence."""
+    hist = load_turchin_historical(RAW_XLSX)
+    scenarios = build_scenarios(hist, INTERIM_ECON)
+    runs = evaluate_all(hist, scenarios, elite_mode="exact")
+    by_key = {s.key: s for s in scenarios}
+
+    for sc in scenarios:
+        yr = sc.eval_year
+        idx = int(np.where(runs[sc.key]["central"]["year"] == yr)[0][0])
+        lo = float(runs[sc.key]["low"]["psi"][idx])
+        cen = float(runs[sc.key]["central"]["psi"][idx])
+        hi = float(runs[sc.key]["high"]["psi"][idx])
+        assert lo <= cen <= hi, f"{sc.key} band out of order: {lo}, {cen}, {hi}"
+
+    # Plan D (default_world_us) must flag domain_broken by 2032 when human wage share hits 0.01%
+    d_run = runs["plan_d_race_us"]["central"]
+    idx_2032 = int(np.where(d_run["year"] == 2032)[0][0])
+    assert bool(d_run["domain_broken"][idx_2032]), "Expected Plan D domain_broken=True in 2032"
+
+    # Plan A US total income (with Citizen's Dividend) must have lower PSI than earned-wage-only and no-reform
+    idx_2035 = int(np.where(runs["plan_a_us_total"]["central"]["year"] == 2035)[0][0])
+    psi_total = float(runs["plan_a_us_total"]["central"]["psi"][idx_2035])
+    psi_wage_only = float(runs["plan_a_us_wage_only"]["central"]["psi"][idx_2035])
+    psi_no_reform = float(runs["plan_a_us_no_reform"]["central"]["psi"][idx_2035])
+    assert psi_total < psi_wage_only < psi_no_reform
+    assert by_key["plan_a_us_total"].transfer_share_eval > 0.85
+
+
+def test_ode_damping_preserves_qualitative_signal():
+    """Even when elite accumulation is damped, no-reform and Plan D remain well above Plan A total income."""
+    hist = load_turchin_historical(RAW_XLSX)
+    scenarios = build_scenarios(hist, INTERIM_ECON)
+    runs_damped = evaluate_all(hist, scenarios, elite_mode="damped")
+    idx_2035 = int(np.where(runs_damped["plan_a_us_total"]["central"]["year"] == 2035)[0][0])
+    idx_2031 = int(np.where(runs_damped["plan_d_race_us"]["central"]["year"] == 2031)[0][0])
+    assert runs_damped["plan_a_us_no_reform"]["central"]["psi"][idx_2035] > runs_damped["baseline_no_ai"]["central"]["psi"][idx_2035] * 3
+    assert runs_damped["plan_d_race_us"]["central"]["psi"][idx_2031] > runs_damped["plan_a_us_total"]["central"]["psi"][idx_2035] * 10

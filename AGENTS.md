@@ -2,22 +2,40 @@
 
 ## Goal
 
-Show quantitatively (using Peter Turchin's published Political Stress Indicator, PSI) why AI governance and pauses must aim for maximum stability and broad citizen participation without undoing the balance of power between citizens and government as citizens' economic power is removed.
-
-In wassname's words: reduce `P(doom)` without increasing `P(Orwell)`, which naive government power concentration or emergency measures would do.
+Evaluate Peter Turchin's published Political Stress Indicator (PSI) directly on published *AI 2040* and *AI 2027* forecasts, with minimum ad-libbing, to test what structural instability looks like across scenarios and inform why AI governance must reduce `P(doom)` without increasing `P(Orwell)` through power concentration, oligopoly, emergency measures, or creeping restrictions that carve out government/intelligence/military actors.
 
 ## Modeling rules
 
-- **Use published *AI 2040* and *AI 2027* scenarios directly, with minimum ad-libbing.** Do not invent custom country scenarios where published numbers exist; map directly from *AI 2040* (Plan A US vs Rest-of-World, Plan S Shutdown, Plan B Sabotage/Government Consolidation, Plan C Slowdown, Plan D Race / *AI 2027*) and the `ai-2040.com` economics supplement.
-- **Explicit priors and visible uncertainty:** When a variable (e.g. government distrust or debt/GDP in a branch) is not published, state the assumption explicitly and show sensitivity ranges rather than hiding uncertainty or refusing to estimate.
-- **Keep raw upstream data immutable** under `data/`.
-- **Flag countervailing forces honestly:** PSI is a structural stress index, not a calibrated coup probability; keep AI deflation, aging demographics, profit leakage, and power-concentration risks explicit.
-- **Python stack:** `uv` (`just run`), never bare `pip`.
+- **Use published *AI 2040* and *AI 2027* data directly:** economic inputs (`RelWage`, human wage share, Citizen's Dividend, permit tax revenue, foreign aid) come straight from `data/interim/econ_explorer_outputs.json` (exported from `ai-2040.com/econ-explorer`). Prose-only branches (Plan B, Plan S) are separated and labeled explicitly.
+- **Explicit priors and visible uncertainty:** every unpublished parameter (`Debt/GDP`, `Distrust`, and prose-branch wage paths) has explicit Low / Central / High paths and is audited under Exact, Damped (`|de/dt| <= 0.15/yr`), and Frozen-elite ODE variants.
+- **Immutable raw data and executable DAG:** raw upstream files stay untouched in `data/raw/`; `just all` rebuilds `data/processed/`, `outputs/`, `results.md`, and `docs/figures/psi_ai2040.png` deterministically offline.
+- **Flag model limits honestly:** PSI is a structural stress index, not a calibrated coup probability; flag domain breaks (`w < 0.05` in Plan D 2032), countervailing forces (deflation, aging, pacification), and the distinction between material transfers and citizen political leverage.
+- **Python stack:** `uv` (`just run`, `just test`), never bare `pip`. Supply-chain hold `exclude-newer = "8 days"` in `pyproject.toml` stays intact.
 
-## Layout
+## Repository layout (`repo-setup` + `data-dag`)
 
-- `data/turchin2020/`: immutable upstream files (`PSI2020.R`, `PSImodel2020.xlsx`) from [Turchin & Korotayev (2020, PLoS ONE)](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0237458) S1 File.
-- `data/ai2040/`: extracted text of [AI 2040: Plan A](https://ai-2040.com/AI-2040.pdf) (`ai-2040-plan-a.md`, 90 pages).
-- `docs/arab_spring_unrest_review.md`: literature review of youth unemployment, food prices, elite overproduction, and unrest (from `gpt-6.2-sol`).
-- `scripts/calc_psi.py`: exact Python reproduction of `PSI2020.R` plus scenario projections (currently contains first-pass ad-hoc trajectories — see `HANDOVER.md` for refactoring plan).
-- `HANDOVER.md`: current state and exact next steps for a fresh agent.
+At most 8 code/doc files per directory (`just layout` checks this).
+
+| Kind | Place |
+|:--|:--|
+| Reusable model & formatting code | `src/ai_2040_turchin/` (`turchin.py`, `scenarios.py`, `tables.py`) |
+| Data DAG scripts | `scripts/data/` (`01_fetch_sources.py`, `02_export_econ_explorer.mjs`, `03_build_processed.py`) |
+| Primary entry points | `scripts/main.py`, `scripts/plot_psi.py` |
+| Maintained tests | `tests/test_turchin.py` |
+| One-off scripts & tests (gitignored) | `scripts/scratch/`, `tests/tdd/` |
+| Immutable raw upstream sources | `data/raw/` (`turchin2020/`, `manifest.json` tracked; bulky downloads gitignored) |
+| Exported model trajectories | `data/interim/econ_explorer_outputs.json` (tracked for offline rebuilds) |
+| Processed tables & run outputs (gitignored) | `data/processed/`, `outputs/` |
+| Figures & literature notes | `docs/figures/`, `docs/arab_spring_unrest_review.md` |
+| Agent drafts & handovers (gitignored) | `slop/handovers/` |
+
+## Commands
+
+```bash
+just data     # rebuild data/processed/ from tracked raw + interim inputs
+just run      # run PSI scenarios + ODE sensitivity -> outputs/ + results.md
+just plot     # render docs/figures/psi_ai2040.png
+just test     # run pytest verification suite
+just layout   # check <= 8 files per directory
+just all      # run full offline pipeline + tests + layout check
+```

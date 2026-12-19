@@ -1,6 +1,59 @@
-.venv/
+# Adapted from repo-setup/templates/research.gitignore
+/.pi/*
+!/.pi/goals/
+!/.pi/plans/
+!/.pi/specs/
+!/.pi/agents/
+/slop/*
+!/slop/goals/
+!/slop/plans/
+!/slop/specs/
+/.local/
+/.env
+/.env.*
+!/.env.example
+
+# Data DAG: keep small immutable fixtures and manifests tracked; ignore bulky downloads and regenerated outputs.
+/data/*
+!/data/README.md
+!/data/raw/
+/data/raw/*
+!/data/raw/manifest.json
+!/data/raw/turchin2020/
+!/data/interim/
+/data/interim/*
+!/data/interim/econ_explorer_outputs.json
+
+/output/*
+!/output/README.md
+/outputs/*
+!/outputs/README.md
+/wandb/
+/.cache/
+
+# Temporary tests and scripts
+/tests/tdd/
+/tests/temporary/
+/tests/scratch/
+/scripts/scratch/
+
+# Routine agent artifacts
+reviews/
+audits/
+audit/
+logs/
+*.log
+*.log.*
+log.md
+run.md
+
+# Language and editor caches
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+.vscode/
+.idea/
 .DS_Store
-slop/
-.local/
+*.egg-info/

@@ -1,0 +1,65 @@
+{
+  "generated_utc": "2026-12-19T05:46:50+00:00",
+  "files": [
+    {
+      "path": "data/raw/turchin2020/PSI2020.R",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0237458 (S1 File)",
+      "bytes": 3800,
+      "sha256": "3e8c621c9775e250bd2b1d43d72e1e36c8dd3943ebb180f0698d9ff45b366356"
+    },
+    {
+      "path": "data/raw/turchin2020/PSImodel2020.xlsx",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0237458 (S1 File)",
+      "bytes": 30297,
+      "sha256": "a3268708dc1191f3ff113ec3fd9b19241849da7c313d78f1f7d56c4d1d393574"
+    },
+    {
+      "path": "data/raw/ai2040/ai-2040-plan-a.md",
+      "url": "https://ai-2040.com/AI-2040.pdf (extracted text)",
+      "bytes": 291078,
+      "sha256": "abff1bfabe5ec1ae9ef30f0324780887019104bad1deae174fda1dfcdc8590d7"
+    },
+    {
+      "path": "data/raw/ai2040/economics-of-plan-a.md",
+      "url": "https://ai-2040.com/supplements/economics-of-plan-a",
+      "bytes": 77593,
+      "sha256": "9586428f451a21a83987bbe4114ecfea6eba8d7eb9a0223cbae66edb47aca682"
+    },
+    {
+      "path": "data/raw/ai2040/comparing-possible-plans.md",
+      "url": "https://ai-2040.com/supplements/comparing-possible-plans",
+      "bytes": 20517,
+      "sha256": "26d77454c1b69ee1f80c66753142842d4227455ae91a05734848d9e0ef23913d"
+    },
+    {
+      "path": "data/raw/ai2040/plans_comparison.xlsx",
+      "url": "https://docs.google.com/spreadsheets/d/1FDyYPky6VeIs81ujssgQKyv-yIZc8iOZQrZv6KlJCNk/export?format=xlsx",
+      "bytes": 2453412,
+      "sha256": "5160aa74586260844e7b451d998999e08dc723bebde35b55a9eae9553934df03"
+    },
+    {
+      "path": "data/raw/ai2027/ai-2027-main.md",
+      "url": "https://ai-2027.com/",
+      "bytes": 97378,
+      "sha256": "c40f845e5e052c90d4b6aff6ce9a684e6f228c2c0cfad5e558850e5d1f1564ba"
+    },
+    {
+      "path": "data/raw/ai2027/ai-2027-race.md",
+      "url": "https://ai-2027.com/race",
+      "bytes": 127299,
+      "sha256": "bc744543dcae933c975ab49595ba1b17bdbb59414ee6194ab04e55ebd0301808"
+    },
+    {
+      "path": "data/raw/ai2027/ai-2027-slowdown.md",
+      "url": "https://ai-2027.com/slowdown",
+      "bytes": 150185,
+      "sha256": "f8f2fadb512e518dbc7b4816171a4fe1b17791cdcb97e30696eea7291b292017"
+    },
+    {
+      "path": "data/interim/econ_explorer_outputs.json",
+      "url": "https://ai-2040.com/econ-explorer/index.html (exported via scripts/data/02_export_econ_explorer.mjs)",
+      "bytes": 101156,
+      "sha256": "382c405e4793347e63d1d35a5a774742e77800c615a9155e47bd0e87849d4f39"
+    }
+  ]
+}
