@@ -13,6 +13,17 @@ if (params.has('hd')) {
 const cuts = ['A','R','D']
 let cut = cuts.includes(params.get('cut')) ? params.get('cut') : 'A'
 let frame = 0, playing = false, music = true
+const musicKey = 'instability-2040.music'
+function showMusic() {
+  $('#audio').setAttribute('aria-pressed', music)
+  $('#audio').textContent = music ? 'Music on' : 'Music off'
+}
+try {
+  music = localStorage.getItem(musicKey) !== 'off'
+} catch (error) {
+  console.warn('Music preference unavailable:', error)
+}
+showMusic()
 const clock = new AudioContext()
 let source, buffer, start, request, samples, localTrack, localDance, tiles, localRig, renderRig, travel
 const sheet = new Image()
@@ -161,8 +172,13 @@ cast.onchange = async () => {
 }
 $('#audio').onclick = () => {
   music = !music
-  $('#audio').setAttribute('aria-pressed', music)
+  showMusic()
   play(playing)
+  try {
+    localStorage.setItem(musicKey, music ? 'on' : 'off')
+  } catch (error) {
+    console.warn('Music preference applies only to this page:', error)
+  }
 }
 choose(cut)
 if (!params.has('paused') && !matchMedia('(prefers-reduced-motion: reduce)').matches) play(true)
