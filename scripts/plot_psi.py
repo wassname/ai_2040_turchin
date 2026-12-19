@@ -88,9 +88,9 @@ def make_figure(hist_csv: Path, traj_csv: Path, out_png: Path, thumb_png: Path) 
     ax.axhline(psi_2020, color="#d4d4d4", linestyle=":", linewidth=1.0, zorder=1)
     ax.text(1961, psi_2020 * 1.13, f"US 2020 benchmark ({psi_2020:.0f})", color="#666666", fontsize=9.2, va="bottom")
 
-    # Vertical divider at 2025 (start of AI 2040 Economic Growth Explorer horizon)
-    ax.axvline(2025, color="#e5e5e5", linestyle="-", linewidth=1.0, zorder=1)
-    ax.text(2025.4, 1.35, "AI 2040 model\nstarts (2025)", color="#777777", fontsize=8.8, va="bottom")
+    # Vertical divider at 2025 (bounded to match left y-spine height)
+    ax.plot([2025, 2025], [1.1, 3000], color="#e5e5e5", linestyle="-", linewidth=1.0, zorder=1)
+    ax.text(2025.5, 1.35, "AI 2040 model\nstarts (2025)", color="#777777", fontsize=8.8, va="bottom")
 
     # Historical US PSI (1960-2020)
     ax.plot(h_yr, h_psi, color="#222222", linewidth=2.2, zorder=4)
@@ -133,7 +133,7 @@ def make_figure(hist_csv: Path, traj_csv: Path, out_png: Path, thumb_png: Path) 
     y_end_base, p_end_base = plot_series("baseline_no_ai", "#888888", lw=1.7, ls="--", band_alpha=0.0, zorder=3)
     ax.scatter([y_end_base], [p_end_base], color="#888888", s=20, zorder=4)
     ax.text(
-        2035.5,
+        2036.5,
         p_end_base * 1.02,
         f"No-AI trend & Plan S pause ({p_end_base:.0f})",
         color="#555555",
@@ -145,7 +145,7 @@ def make_figure(hist_csv: Path, traj_csv: Path, out_png: Path, thumb_png: Path) 
     y_end_nr, p_end_nr = plot_series("plan_a_us_no_reform", "#b91c1c", lw=2.5, band_alpha=0.22, zorder=5)
     ax.scatter([y_end_nr], [p_end_nr], color="#b91c1c", s=26, zorder=6)
     ax.text(
-        2035.5,
+        2036.5,
         p_end_nr,
         f"Plan A without tax reform ({p_end_nr:,.0f})",
         color="#991b1b",
@@ -173,7 +173,7 @@ def make_figure(hist_csv: Path, traj_csv: Path, out_png: Path, thumb_png: Path) 
     y_end_w, p_end_w = plot_series("plan_a_us_wage_only", "#1d4ed8", lw=1.7, ls=":", band_alpha=0.0, zorder=4)
     ax.scatter([y_end_w], [p_end_w], color="#1d4ed8", s=20, zorder=5)
     ax.text(
-        2035.5,
+        2036.5,
         p_end_w * 0.96,
         f"Plan A: earned wage share only ({p_end_w:.0f})",
         color="#1e40af",
@@ -184,7 +184,7 @@ def make_figure(hist_csv: Path, traj_csv: Path, out_png: Path, thumb_png: Path) 
     y_end_tot, p_end_tot = plot_series("plan_a_us_total", "#1d4ed8", lw=2.6, ls="-", band_alpha=0.20, zorder=5)
     ax.scatter([y_end_tot], [p_end_tot], color="#1d4ed8", s=26, zorder=6)
     ax.text(
-        2035.5,
+        2036.5,
         p_end_tot,
         f"Plan A + Dividend ({p_end_tot:.0f})\n91% of adult income is state transfer",
         color="#1e3a8a",
@@ -194,9 +194,9 @@ def make_figure(hist_csv: Path, traj_csv: Path, out_png: Path, thumb_png: Path) 
     )
 
     ax.set_yscale("log")
-    ax.set_xlim(1959, 2069)
+    ax.set_xlim(1959, 2070)
     ax.set_ylim(1.1, 5500)
-    ax.set_xticks([1960, 1970, 1980, 1990, 2000, 2010, 2020, 2025, 2030, 2035])
+    ax.set_xticks([1960, 1970, 1980, 1990, 2000, 2010, 2020, 2030, 2035])
     ax.set_yticks([2, 10, 100, 1000])
     ax.set_yticklabels(["2", "10", "100", "1,000"])
     ax.minorticks_off()
@@ -208,7 +208,7 @@ def make_figure(hist_csv: Path, traj_csv: Path, out_png: Path, thumb_png: Path) 
     ax.grid(axis="y", color="#f0f0f0", linewidth=0.7, zorder=0)
 
     ax.set_ylabel("Political Stress Indicator (PSI, log scale)", fontsize=10.8, color="#222222", labelpad=8)
-    ax.set_xlabel("Year", fontsize=10.5, color="#222222", labelpad=6)
+    ax.set_xlabel("Year", fontsize=10.5, color="#222222", labelpad=6, x=(1997.5 - 1959) / (2070 - 1959))
 
     fig.suptitle(
         "AI displacement drives Turchin stress up; Plan A cuts it only via 91% state transfers",
