@@ -8,7 +8,7 @@ Evaluate Peter Turchin's published Political Stress Indicator (PSI) directly on 
 
 - **Use published *AI 2040* and *AI 2027* data directly:** economic inputs (`RelWage`, human wage share, Citizen's Dividend, permit tax revenue, foreign aid) come straight from `data/interim/econ_explorer_outputs.json` (exported from `ai-2040.com/econ-explorer`). Prose-only branches (Plan B, Plan S) are separated and labeled explicitly.
 - **Explicit priors and visible uncertainty:** every unpublished parameter (`Debt/GDP`, `Distrust`, and prose-branch wage paths) has explicit Low / Central / High paths and is audited under Exact, Damped (`|de/dt| <= 0.15/yr`), and Frozen-elite ODE variants.
-- **Immutable raw data and executable DAG:** raw upstream files stay untouched in `data/raw/`; `just all` rebuilds `data/processed/`, `outputs/`, `results.md`, `docs/figures/psi_instability.png`, and `docs/figures/citizen_leverage.png` deterministically offline.
+- **Immutable raw data and executable DAG:** raw upstream files stay untouched in `data/raw/`; `just all` rebuilds `data/processed/`, `outputs/`, `results.md`, and the three figures in `docs/figures/` deterministically offline.
 - **Flag model limits honestly:** PSI is a structural stress index, not a calibrated coup probability; flag domain breaks (`w < 0.05` in Plan D 2032), countervailing forces (deflation, aging, pacification), and the distinction between material transfers and citizen political leverage.
 - **Python stack:** `uv` (`just run`, `just test`), never bare `pip`. Supply-chain hold `exclude-newer = "8 days"` in `pyproject.toml` stays intact.
 
@@ -34,7 +34,7 @@ At most 8 code/doc files per directory (`just layout` checks this).
 ```bash
 just data     # rebuild data/processed/ from tracked raw + interim inputs
 just run      # run PSI scenarios + ODE sensitivity -> outputs/ + results.md
-just plot     # render docs/figures/psi_instability.png and citizen_leverage.png
+just plot     # render psi_instability.png, cognitive_premium.png, and citizen_leverage.png
 just test     # run pytest verification suite
 just layout   # check <= 8 files per directory
 just all      # run full offline pipeline + tests + layout check
