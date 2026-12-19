@@ -72,6 +72,30 @@ function sponsors(skirt,n){
     polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2}))
   print.frustumCulled=false;print.renderOrder=1;skirt.parent.add(print)
 }
+// The costume changes on musical beats, not on model thresholds.
+function agencyPatch(parent,label,width,height){
+  const canvas=document.createElement('canvas');canvas.width=512;canvas.height=192
+  const c=canvas.getContext('2d')
+  if(label==='US'){
+    c.fillStyle='#ceddf6';c.fillRect(27,23,458,146)
+    c.fillStyle='#c34856'
+    for(let i=0;i<13;i+=2)c.fillRect(27,23+i*146/13,458,146/13)
+    c.fillStyle='#173e87';c.fillRect(27,23,184,79)
+    c.fillStyle='white'
+    for(let j=0;j<9;j++)for(let i=0;i<6-j%2;i++)c.fillRect(38+30*i+15*(j%2),27+j*8,6,6)
+  }else{
+    c.fillStyle=label==='CIA'?'#75a6ff':'#5279ad'
+    c.textAlign='center';c.font='bold 182px monospace'
+    c.fillText(label,256,160,451)
+  }
+  const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
+  const panel=new T.PlaneGeometry(width,height,12)
+  const p=panel.attributes.position
+  for(let i=0;i<p.count;i++)p.setZ(i,-3*p.getX(i)**2)
+  const patch=new T.Mesh(panel,new T.MeshBasicMaterial({map,alphaTest:.5}))
+  parent.add(patch)
+  return patch
+}
 function cheeks(m){
   // Paint on the face map so the tint follows the mouth and cheek blend shapes.
   const canvas=document.createElement('canvas'), image=m.map.image
@@ -104,6 +128,9 @@ export function costume(vrm,bone){
       if(m.name.startsWith('Hair'))m.visible=false
       if(m.name==='Body_00_SKIN'){
         const g=o.geometry, p=g.attributes.position, skin=[], tights=[]
+        // Tuck the base mesh under the fitted shirt at the waist.
+        for(let i=0;i<p.count;i++)if(p.getY(i)>.9 && p.getY(i)<1.12)p.setX(i,p.getX(i)*.78)
+        p.needsUpdate=true
         for(let i=0;i<g.index.count;i+=3){
           const a=g.index.getX(i),b=g.index.getX(i+1),c=g.index.getX(i+2)
           const part=p.getY(a)<.91?tights:skin
@@ -155,6 +182,11 @@ export function costume(vrm,bone){
     tail.rotation.z=s*.54
   }
   ball(neck,0xff8e18,0,-.04,.134,.022,.022,.021)
+  const agency=agencyPatch(atRest(bone('chest'),[0,1.103,.139]),'CIA',.113,.05)
+  const flag=agencyPatch(face,'US',.081,.047)
+  flag.position.set(.024,.058,.138);flag.rotation.z=.09
+  const nsa=agencyPatch(face,'NSA',.105,.045)
+  nsa.position.set(.008,.097,.115);nsa.rotation.x=-.43
   const skirt=cloth(hips,128,10,(u,j)=>{
     if(j===0||j===1||j===9)return ink
     if(j===7)return milk
@@ -167,6 +199,10 @@ export function costume(vrm,bone){
   face.scale.setScalar(1.16);face.position.multiplyScalar(1.16)
   let previous=0, swing=0, speed=0, lag=0, velocity=0, lastYaw=0
   return (t,delta)=>{
+    const beat=t*178/60
+    flag.visible=beat>=16
+    agency.visible=beat>=32
+    nsa.visible=beat>=48
     const phi=hips.rotation.y, change=Math.atan2(Math.sin(phi-previous),Math.cos(phi-previous))
     previous=phi
     if(delta<=0||delta>.15){speed=0;swing=0}
