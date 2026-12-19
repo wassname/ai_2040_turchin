@@ -1,12 +1,13 @@
 import { dance } from './dancer.js'
 import { seconds } from './sound.js'
 
-const ink = '#151b24', grey = '#505861', paper = '#fffdf2', red = '#ac0924'
+const ink = '#151b24', grey = '#505861', paper = '#fffdf2', red = '#ac0924', transfer = '#78389b'
 const icons = {
   person: 'M6.5 6.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0 M1 23Q1 14 12 14Q23 14 23 23Z',
   capital: 'M2 22V10H9V2H22V22Z M12 5H19V9H12Z M12 12H19V16H12Z',
   work: 'M2 8H22V20H2Z M8 8V4H16V8 M2 12Q12 17 22 12 M12 13V16',
   robot: 'M10 1H14V6H23V21H1V6H10Z M5 11H10V16H5Z M14 11H19V16H14Z',
+  coin: 'M1 12a11 11 0 1 0 22 0a11 11 0 1 0 -22 0Z M5 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z M10.5 6H13.5V18H10.5Z',
 }
 for(const key in icons)icons[key]=new Path2D(icons[key])
 const months = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ')
@@ -70,11 +71,10 @@ export function dashboard(c, data, econ, site) {
     text(label,x+27,y,17,ink,'left',false,width-27)
   }
   function incomeMix(left,abroad,metric) {
-    const transfer='#78389b'
     const cash=v=>v<1000?'$'+Math.round(v):'$'+(v/1000).toFixed(v<20000?1:0)+'k'
     text('Adult / yr',left,601,15,grey,'left',false,54)
     text('Wages',left+109,601,15,ink,'right',false,48)
-    text('Transfer',left+185,601,16,transfer,'right')
+    text('Handouts',left+185,601,16,transfer,'right',false,70)
     const cases=abroad ? [['Full','row_pay_per_adult','row_dividend'],['Aid only','row_pay_per_adult','row_aid']]
                        : [['US','pay_per_adult','dividend'],['RoW aid','row_pay_per_adult','row_aid']]
     for(const [i,[name,payKey,cashKey]] of cases.entries()){
@@ -105,11 +105,15 @@ export function dashboard(c, data, econ, site) {
   }
   function outputStack(left,cut,metric,growth) {
     const race=cut==='D', unit={A:10,R:20,D:40}[cut], columns=race?10:8, pitch=186/columns
-    const base=race?585:517, height=race?19:22, gdp=metric('trillion')
+    const base=race?585:508, height=race?19:21, gdp=metric('trillion')
+    // Dividends are paid out of AI and capital income, so those owners keep only the remainder.
+    const wages=metric('wages'), handouts=race?0:metric('handouts'), owned=metric('automation')+metric('capital')
+    const kept=(gdp-wages-handouts)/owned
     const groups=[
-      ['person','Wages',ink,metric('wages')],
-      ['capital','Other capital','#62695f',metric('capital')],
-      ['robot','AI + robots','#155caa',metric('automation')],
+      ['person','Wages',ink,wages],
+      ...race?[]:[['coin','Handouts',transfer,handouts]],
+      ['robot','AI + robots','#155caa',metric('automation')*kept],
+      ['capital','Other capital','#62695f',metric('capital')*kept],
     ]
     text(cut==='R'?'RoW GDP':'US GDP',left,375,19)
     text('$'+amount(gdp)+'T',left+185,375,24,ink,'right',false,106)
@@ -127,8 +131,8 @@ export function dashboard(c, data, econ, site) {
         symbol(key,dx,y,size,color)
         c.restore()
       }
-      const y=base+18+21*j
-      symbol(key,left,y-16,19,color)
+      const y=race?base+18+21*j:base+15+19*j
+      symbol(key,left,y-15,17,color)
       text(name,left+23,y,16,color,'left',false,98)
       text('$'+amount(value)+'T',left+185,y,17,color,'right',false,64)
     }
@@ -231,8 +235,10 @@ export function dashboard(c, data, econ, site) {
     for (const v of [0,1,3,6]) {
       const y = 256-v*23
       text(v+'×',42,y+5,14,grey,'right',true)
-      line([[52,y],[492,y]],v===1 ? '#858980' : '#d2d2c7',1,v===1)
+      line([[52,y],[492,y]],v===1||v===3 ? '#858980' : '#d2d2c7',1,v===1||v===3)
     }
+    // Same anchor as the main study: Turchin (2013) rescaled to the 2025 level.
+    text('US 1860 Civil War ≈ 3×',58,256-3*23-5,13,grey,'left',false,190)
     for (let i=0;i<=10;i+=2) text(2025+i,52+i*44,278,14,grey,'center',true)
     line([[52+44*offset,116],[52+44*offset,256]],'#aaa99e',1,true)
     function readPSI(y,name,value,dashed,color=pressureColor(value)) {

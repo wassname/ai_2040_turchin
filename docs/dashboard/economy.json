@@ -14,7 +14,11 @@
       "row_dividend": 0,
       "row_automation": 0.08704210250206439,
       "row_capital": 26.28,
-      "row_full_psi": 1.0
+      "participation": 62.28297007757665,
+      "row_participation": 70.05173803395472,
+      "row_full_psi": 1.0,
+      "handouts": 0.0,
+      "row_handouts": 0.0
     },
     "2026": {
       "trillion": 31.325475452215816,
@@ -30,7 +34,11 @@
       "row_dividend": 0,
       "row_automation": 0.22718874691827523,
       "row_capital": 26.96878898348594,
-      "row_full_psi": 1.0749
+      "participation": 62.10235263512358,
+      "row_participation": 68.77973607485002,
+      "row_full_psi": 1.0749,
+      "handouts": 0.0,
+      "row_handouts": 0.0
     },
     "2027": {
       "trillion": 32.44008462196384,
@@ -46,7 +54,11 @@
       "row_dividend": 0,
       "row_automation": 0.5055443060023159,
       "row_capital": 27.15602355195986,
-      "row_full_psi": 1.156
+      "participation": 62.22225458606376,
+      "row_participation": 68.7010581277145,
+      "row_full_psi": 1.156,
+      "handouts": 0.0,
+      "row_handouts": 0.0
     },
     "2028": {
       "trillion": 34.06644822290184,
@@ -62,7 +74,11 @@
       "row_dividend": 0,
       "row_automation": 0.9722485710217805,
       "row_capital": 27.507939097180955,
-      "row_full_psi": 1.2459
+      "participation": 62.398759250229155,
+      "row_participation": 68.63186834496958,
+      "row_full_psi": 1.2459,
+      "handouts": 0.0,
+      "row_handouts": 0.0
     },
     "2029": {
       "trillion": 36.41221317433789,
@@ -78,7 +94,11 @@
       "row_dividend": 0,
       "row_automation": 1.5416569765031658,
       "row_capital": 28.144212985757903,
-      "row_full_psi": 1.3451
+      "participation": 62.635115615860094,
+      "row_participation": 68.60145625588525,
+      "row_full_psi": 1.3451,
+      "handouts": 0.0,
+      "row_handouts": 0.0
     },
     "2030": {
       "trillion": 38.069061210894134,
@@ -94,7 +114,11 @@
       "row_dividend": 0,
       "row_automation": 2.2015186775477575,
       "row_capital": 28.820512911150814,
-      "row_full_psi": 1.4532
+      "participation": 62.88240646834146,
+      "row_participation": 68.59202172578793,
+      "row_full_psi": 1.4532,
+      "handouts": 0.0,
+      "row_handouts": 0.0
     },
     "2031": {
       "trillion": 40.378720588911655,
@@ -110,7 +134,11 @@
       "row_dividend": 0,
       "row_automation": 2.8553388896810232,
       "row_capital": 30.582544803461346,
-      "row_full_psi": 1.5722
+      "participation": 62.85064065658202,
+      "row_participation": 68.72803054431112,
+      "row_full_psi": 1.5722,
+      "handouts": 0.0,
+      "row_handouts": 0.0
     },
     "2032": {
       "trillion": 50.40999444618803,
@@ -126,7 +154,11 @@
       "row_dividend": 6059.532595390991,
       "row_automation": 7.533000158109697,
       "row_capital": 38.41858962551201,
-      "row_full_psi": 1.2052
+      "participation": 63.88506246266129,
+      "row_participation": 69.52053533884819,
+      "row_full_psi": 1.2052,
+      "handouts": 12.942799860615136,
+      "row_handouts": 24.776216876034688
     },
     "2033": {
       "trillion": 78.38420025899029,
@@ -142,7 +174,11 @@
       "row_dividend": 15326.068202612656,
       "row_automation": 32.450537660727214,
       "row_capital": 71.19435767462947,
-      "row_full_psi": 0.9866
+      "participation": 52.31711311245846,
+      "row_participation": 62.800436117225985,
+      "row_full_psi": 0.9866,
+      "handouts": 38.091731178869836,
+      "row_handouts": 63.341107274577844
     },
     "2034": {
       "trillion": 166.17232392993776,
@@ -158,7 +194,11 @@
       "row_dividend": 38238.91453197753,
       "row_automation": 85.18347562539475,
       "row_capital": 133.43977873795663,
-      "row_full_psi": 0.7506
+      "participation": 43.894843538260744,
+      "row_participation": 57.68178656406202,
+      "row_full_psi": 0.7506,
+      "handouts": 102.70962406828656,
+      "row_handouts": 159.72394600007013
     },
     "2035": {
       "trillion": 343.6403082340733,
@@ -174,7 +214,11 @@
       "row_dividend": 103585.80244809741,
       "row_automation": 228.42856252855114,
       "row_capital": 221.22462586758164,
-      "row_full_psi": 0.5173
+      "participation": 31.883696001999436,
+      "row_participation": 45.323899362622974,
+      "row_full_psi": 0.5173,
+      "handouts": 292.4187616178918,
+      "row_handouts": 437.2356721334192
     }
   },
   "D": {

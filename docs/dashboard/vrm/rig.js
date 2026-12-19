@@ -97,18 +97,18 @@ function pose(time){
   face.setValue('blink',Math.max(value('blendShape.Blink'),value('blendShape.Blink Happy'))/100)
   face.setValue('happy',.18)
 }
-let last=-1
-function frame(n){
+let last=-1, lastRace=false
+function frame(n,race){
   const time=n/30
   pose(time)
-  animateClothes(time,(n-last)/30)
+  animateClothes(time,(n-last)/30,race)
   if(last<0||n<last||n-last>4){
     vrm.humanoid.update();vrm.scene.updateMatrixWorld(true);vrm.springBoneManager.reset()
   }
-  vrm.update(T.MathUtils.clamp((n-last)/30,0,1/30));last=n
+  vrm.update(T.MathUtils.clamp((n-last)/30,0,1/30));last=n;lastRace=race
   gl.render(scene,camera)
 }
-export function renderRig(ctx,n){
-  if(last!==n) frame(n)
+export function renderRig(ctx,n,race=false){
+  if(last!==n||lastRace!==race) frame(n,race)
   ctx.drawImage(gl.domElement,210+travel(n),347,310,342)
 }

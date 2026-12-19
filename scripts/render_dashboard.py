@@ -38,8 +38,7 @@ VRM = OUT / 'watch/vrm'
 VRM_ASSETS = ('motion.json', 'sample.vrm', 'lib/three.module.js', 'lib/three.core.js',
               'lib/three-vrm.js', 'lib/GLTFLoader.js', 'utils/BufferGeometryUtils.js', 'utils/SkeletonUtils.js')
 VRM_READY = TRACK.exists() and all((VRM / name).is_file() for name in VRM_ASSETS)
-CACHE = VRM / 'dance.webp'
-POSITIONS = VRM / 'dance.json'
+BAKED = [VRM / f'dance-{path}.{ext}' for path in ('slow', 'race') for ext in ('webp', 'json')]
 
 
 def key_dance(source):
@@ -77,11 +76,17 @@ def key_dance(source):
 
 
 def bake_vrm(browser, url):
+    for path in ('slow', 'race'):
+        bake_path(browser, url, path)
+
+
+def bake_path(browser, url, path):
     # Crop each transparent frame before packing to keep the decoded sheet small.
+    cache, positions = VRM / f'dance-{path}.webp', VRM / f'dance-{path}.json'
     page = browser.new_page()
     page.goto(f'{url}/dashboard/?paused&dancer=none')
     page.wait_for_function('!!window.movie')
-    count = page.evaluate('''async () => {
+    count = page.evaluate('''async race => {
       const {renderRig, travel} = await import('./vrm/rig.js')
       const layer = document.createElement('canvas')
       layer.width=730; layer.height=342
@@ -89,11 +94,11 @@ def bake_vrm(browser, url):
       window.snap = i => {
         ctx.setTransform(1,0,0,1,0,-347)
         ctx.clearRect(0,347,730,342)
-        renderRig(ctx,i)
+        renderRig(ctx,i,race)
         return [travel(i),layer.toDataURL().split(',')[1]]
       }
       return movie.frames
-    }''')
+    }''', path == 'race')
     atlas = Image.new('RGBA', (6144, 6144))
     frames = []
     x = y = 0
@@ -111,10 +116,10 @@ def bake_vrm(browser, url):
         frames.append([x,y,w,left,shift])
         x += w+2
     page.close()
-    atlas.crop((0,0,atlas.width,y+342)).save(CACHE.with_suffix('.tmp.webp'), quality=94, method=3)
-    CACHE.with_suffix('.tmp.webp').replace(CACHE)
-    POSITIONS.write_text(json.dumps(frames)+'\n')
-    print(f'{count} frames, {CACHE.stat().st_size/1e6:.1f} MB, {CACHE}', flush=True)
+    atlas.crop((0,0,atlas.width,y+342)).save(cache.with_suffix('.tmp.webp'), quality=94, method=3)
+    cache.with_suffix('.tmp.webp').replace(cache)
+    positions.write_text(json.dumps(frames)+'\n')
+    print(f'{count} frames, {cache.stat().st_size/1e6:.1f} MB, {cache}', flush=True)
 
 
 class Preview(SimpleHTTPRequestHandler):
@@ -125,7 +130,7 @@ class Preview(SimpleHTTPRequestHandler):
             self.send_header('X-Local-Dance', 'overlay.json')
         if VRM_READY:
             sources = [VRM / 'motion.json', VRM / 'sample.vrm', *(DOCS / 'dashboard/vrm').glob('*.js')]
-            cached = CACHE.exists() and POSITIONS.exists() and all(p.stat().st_mtime <= CACHE.stat().st_mtime for p in sources)
+            cached = all(b.exists() for b in BAKED) and all(p.stat().st_mtime <= b.stat().st_mtime for p in sources for b in BAKED)
             self.send_header('X-Local-VRM', 'cached' if cached else 'live')
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()
@@ -133,7 +138,7 @@ class Preview(SimpleHTTPRequestHandler):
     def translate_path(self, path):
         if path.startswith('/dashboard/vrm/') and (name := path.removeprefix('/dashboard/vrm/')) in VRM_ASSETS:
             return str(VRM / name)
-        for file in (TRACK, SHEET, INDEX, CACHE, POSITIONS):
+        for file in (TRACK, SHEET, INDEX, *BAKED):
             if path == f'/dashboard/{file.name}':
                 return str(file)
         return super().translate_path(path)
@@ -171,8 +176,15 @@ def export_economy():
                     row_dividend=abroad['ubi_per_person'],
                     row_automation=values['row_trillion'] * (abroad['ai_share'] + abroad['robot_share']),
                     row_capital=values['row_trillion'] * abroad['capital_share'],
+                    participation=r['participation_rate'] * 100,
+                    row_participation=abroad['participation_rate'] * 100,
                     row_full_psi=round(full[year] / full[2025], 4),
+                    # Dividends are redistributed GDP, so the stack shows them instead of the AI and capital income that funds them.
+                    handouts=r['ubi_per_person'] * r['WorkingAgePop'] / 1e12,
+                    row_handouts=abroad['ubi_per_person'] * abroad['WorkingAgePop'] / 1e12,
                 )
+                for p in ['', 'row_']:
+                    assert values[p + 'wages'] + values[p + 'handouts'] <= values[p + 'trillion'], (year, p)
             else:
                 values.update(participation=r['participation_rate'] * 100)
             cuts[cut][year] = values

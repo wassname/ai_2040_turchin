@@ -60,12 +60,18 @@ async function loadCast() {
     status.textContent = 'Loading Claudia 3D…'
     try {
       if (localRig === 'cached' && !params.has('hd') && !params.has('live')) {
-        const sprites = new Image()
-        sprites.src = 'dance.webp'
-        const [positions] = await Promise.all([get('dance.json'), sprites.decode()])
-        if (positions.length !== frames) throw Error('Incomplete 3D dance')
-        travel = i => positions[i][4]
-        renderRig = (c,i) => {
+        // The race costume differs, so each path has its own baked sheet.
+        const baked = {}
+        for (const path of ['slow', 'race']) {
+          const sprites = new Image()
+          sprites.src = `dance-${path}.webp`
+          const [positions] = await Promise.all([get(`dance-${path}.json`), sprites.decode()])
+          if (positions.length !== frames) throw Error('Incomplete 3D dance')
+          baked[path] = [sprites, positions]
+        }
+        travel = i => baked.slow[1][i][4]
+        renderRig = (c,i,race) => {
+          const [sprites,positions] = baked[race ? 'race' : 'slow']
           const [x,y,w,left] = positions[i]
           c.drawImage(sprites,x,y,w,342,left,347,w,342)
         }
@@ -92,7 +98,7 @@ await loadCast()
 const danceBeats = localTrack ? seconds * 178 / 60 : beats
 
 function drawClip() {
-  if (cast.value === 'vrm') return renderRig?.(ctx, frame)
+  if (cast.value === 'vrm') return renderRig?.(ctx, frame, cut === 'D')
   if (!tiles) return
   const [x,y,w,left] = tiles.frames[Math.floor(frame * 12 / fps)]
   const scale = width / tiles.width
