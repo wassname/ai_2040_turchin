@@ -139,6 +139,7 @@ class Preview(SimpleHTTPRequestHandler):
 
 def export_economy():
     econ = json.loads((ROOT / 'data/interim/econ_explorer_outputs.json').read_text())
+    row_dividends = {r['year']: r['ubi_per_person'] for r in econ['plan_a_row']['rows']}
     cuts = {}
     for cut, path, last in [('A', 'plan_a_us', 2035), ('D', 'default_world_us', 2032)]:
         rows = {r['year']: r for r in econ[path]['rows']}
@@ -148,8 +149,10 @@ def export_economy():
             cuts[cut][year] = dict(
                 trillion=r['Y'] / 1e12,
                 dividend=r['ubi_per_person'] if cut == 'A' else 0,
+                row_dividend=row_dividends[year] if cut == 'A' else 0,
                 participation=r['participation_rate'] * 100,
                 automation=(r['ai_share'] + r['robot_share']) * 100,
+                capital=r['capital_share'] * 100,
                 cognitive=r['human_cog_share'] * 100,
             )
     (DOCS / 'dashboard/economy.json').write_text(json.dumps(cuts, indent=2, allow_nan=False) + '\n')
