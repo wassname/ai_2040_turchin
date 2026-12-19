@@ -179,6 +179,8 @@ def make_small_multiples_figure(
     ax0.text(2034.85, 0.94, "US 2025", color="#555555", fontsize=8.2, va="top", ha="right")
     ax0.axhline(us_era_x[2020], color="#dcdcdc", ls=":", lw=0.9, zorder=1)
     ax0.text(2025.15, us_era_x[2020] - 0.14, "US 2020", color="#737373", fontsize=8.2, va="top")
+    ax0.axhline(2.9, color="#dcdcdc", ls=":", lw=0.9, zorder=1)
+    ax0.text(2025.15, 2.9 + 0.12, "US 1860 (~3x, rescaled)", color="#737373", fontsize=8.0, va="bottom")
 
     for key, col, lw, ls in [
         ("plan_s_shutdown_us", C_GREY, 1.7, "--"),
@@ -216,6 +218,7 @@ def make_small_multiples_figure(
     yr_hrw, val_hrw = hum["plan_a_row"]
     yr_hd, val_hd = hum["default_world_us"]
     m_d = yr_hd <= 2032
+    dep = _state_dep_series(econ)
     ax1.plot(yrs_s, nonhum_s, color=C_GREY, lw=1.7, ls="--", zorder=3)
     ax1.plot(yr_hus, 100.0 - val_hus, color=C_PLANA, lw=3.0, zorder=4)
     ax1.plot(yr_hrw, 100.0 - val_hrw, color=C_ROW, lw=2.4, zorder=5)
@@ -290,6 +293,8 @@ def make_instability_figure(
     ax.text(2025.15, us_era_x[2020] - 0.12, "US 2020 (0.67x)", color="#737373", fontsize=8.4, va="top")
     ax.axhline(us_era_x[2010], color="#dcdcdc", ls=":", lw=0.9, zorder=1)
     ax.text(2025.15, us_era_x[2010] - 0.10, "US 2010 (0.28x)", color="#737373", fontsize=8.4, va="top")
+    ax.axhline(2.9, color="#dcdcdc", ls=":", lw=0.9, zorder=1)
+    ax.text(2025.15, 2.9 + 0.12, "US 1860 Civil War (~3x, rescaled)", color="#737373", fontsize=8.4, va="bottom")
 
     ax.plot([2032, 2032], [0, 6.2], color="#e5e5e5", ls=":", lw=1.0, zorder=1)
     ax.text(2032.12, 6.15, "2032 permits", color="#737373", fontsize=8.3, va="top", ha="left")
@@ -362,8 +367,6 @@ def make_instability_figure(
 
     fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
     _save_with_thumb(fig, out_png, thumb_png)
-
-
 def make_cognitive_premium_figure(
     econ: dict,
     us_parity_loss: float,
@@ -427,8 +430,6 @@ def make_cognitive_premium_figure(
 
     fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
     _save_with_thumb(fig, out_png, thumb_png)
-
-
 def make_leverage_figure(
     hum: dict[str, tuple[np.ndarray, np.ndarray]],
     out_png: Path,
@@ -505,6 +506,88 @@ def make_leverage_figure(
     _save_with_thumb(fig, out_png, thumb_png)
 
 
+def _state_dep_series(econ: dict) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    """Compute adult transfer dependence = transfer / (earned_wage + transfer) in % (2025-2035)."""
+    def rows_25_35(key: str) -> list[dict]:
+        return [r for r in econ[key]["rows"] if 2025 <= r["year"] <= 2035]
+
+    us_rows = rows_25_35("plan_a_us")
+    yrs = np.array([r["year"] for r in us_rows])
+    us_dep = np.array([
+        100.0 * r.get("ubi_per_person", 0.0) / (r["wage_per_worker"] + r.get("ubi_per_person", 0.0))
+        if (r["wage_per_worker"] + r.get("ubi_per_person", 0.0)) > 0 else 0.0
+        for r in us_rows
+    ])
+
+    row_rows = rows_25_35("plan_a_row")
+    row_aid_dep = []
+    row_res_dep = []
+    for r in row_rows:
+        aid_pc = (r.get("foreign_aid_in_us", 0.0) + r.get("foreign_aid_in_china", 0.0)) / r["WorkingAgePop"]
+        w_pc = r["wage_per_worker"]
+        row_aid_dep.append(100.0 * aid_pc / (w_pc + aid_pc) if (w_pc + aid_pc) > 0 else 0.0)
+        # Illustrative resource exporter: domestic commodity royalty transfer ramps 0% -> 15% of GDP (2032-2035)
+        yr = r["year"]
+        roy_share = 0.0 if yr < 2032 else 0.15 * min(1.0, (yr - 2031) / 4.0)
+        hum_share = r["human_cog_share"] + r["human_phys_share"]
+        row_res_dep.append(100.0 * roy_share / (hum_share + roy_share) if (hum_share + roy_share) > 0 else 0.0)
+
+    zeros = np.zeros_like(yrs, dtype=float)
+    return {
+        "us_plan_a": (yrs, us_dep),
+        "non_us_services": (yrs, np.array(row_aid_dep)),
+        "non_us_resources": (yrs, np.array(row_res_dep)),
+        "us_race": (yrs[yrs <= 2032], np.zeros(int(np.sum(yrs <= 2032)))),
+        "us_no_div": (yrs, zeros),
+        "plan_s": (yrs, zeros),
+    }
+
+
+def make_state_dep_figure(
+    econ: dict,
+    out_png: Path,
+    thumb_png: Path,
+) -> None:
+    """Model 3 detail: Selectorate state dependence (dividend share of adult wage+dividend income)."""
+    fig, ax = plt.subplots(figsize=(9.8, 5.2), dpi=200)
+    fig.patch.set_facecolor("#ffffff")
+    _style_axis(ax)
+
+    dep = _state_dep_series(econ)
+    ax.plot([2025, 2035], [50, 50], color="#dcdcdc", ls=":", lw=0.9, zorder=1)
+    ax.text(2025.15, 51.8, "50% (majority state-funded)", color="#737373", fontsize=8.4, va="bottom")
+
+    for key, col, lw, ls, lbl, yoff, bold in [
+        ("us_plan_a", C_PLANA, 3.0, "-", "US Plan A · 91%", 0.0, True),
+        ("non_us_resources", C_AUS, 2.3, (0, (3.5, 1.8)), "Non-US (resources) · 40%", 2.2, True),
+        ("non_us_services", C_ROW, 2.5, "-", "Non-US (services, aid) · 32%", -2.4, True),
+    ]:
+        yr, val = dep[key]
+        ax.plot(yr, val, color=col, lw=lw, ls=ls, zorder=4)
+        ax.scatter([yr[-1]], [val[-1]], marker="D" if col == C_AUS else "o", color=col, s=28, zorder=6)
+        ax.text(2035.3, val[-1] + yoff, lbl, color=col, fontsize=9.8, fontweight="bold" if bold else "normal", va="center")
+
+    # US Race / no dividend / Plan S sit at 0% state dividend (opposite trap: private capture, not state checks)
+    yr0, val0 = dep["us_no_div"]
+    ax.plot(yr0, val0, color=C_GREY, lw=1.8, ls="--", zorder=3)
+    ax.scatter([2035], [0.0], color=C_GREY, s=22, zorder=4)
+    ax.text(2035.3, 1.5, "US Race / no div / Plan S · 0%\n(private capture, not state checks)", color="#555555", fontsize=9.1, va="center")
+
+    ax.set_xlim(2024.7, 2040.6)
+    ax.set_ylim(-5, 104)
+    ax.set_xticks([2025, 2027, 2029, 2031, 2033, 2035])
+    ax.set_yticks([0, 25, 50, 75, 100])
+    ax.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
+    ax.spines["left"].set_bounds(0, 100)
+    ax.spines["bottom"].set_bounds(2025, 2035)
+    ax.set_ylabel("State transfer share of adult wages + dividend (%)", fontsize=9.8, color="#222222", labelpad=8)
+    ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2030 - 2024.7) / (2040.6 - 2024.7))
+    ax.set_title("3. State dependence (Selectorate theory, Bueno de Mesquita 2010)", loc="left", fontsize=11.8, fontweight="bold", color="#111111", pad=12)
+
+    fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
+    _save_with_thumb(fig, out_png, thumb_png)
+
+
 def export_chart_json(
     scenarios: list,
     runs_exact: dict,
@@ -541,6 +624,7 @@ def export_chart_json(
     yr_hrw, val_hrw = hum["plan_a_row"]
     yr_hd, val_hd = hum["default_world_us"]
     m_d = yr_hd <= 2032
+    dep = _state_dep_series(econ)
 
     # Interactive table rows (every scenario with numeric columns for clean client-side sorting)
     by_key = {s.key: s for s in scenarios}
@@ -626,13 +710,21 @@ def export_chart_json(
             {"id": "non_us_resources", "name": "Non-US (resources)", "color": C_AUS, "dash": "dash", "years": [int(y) for y in yr_hrw], "nonhuman_pct": [round(float(100.0 - v), 2) for v in val_hrw]},
             {"id": "plan_s", "name": "Plan S pause", "color": C_GREY, "dash": "dash", "years": [int(y) for y in yrs_s], "nonhuman_pct": [round(float(v), 2) for v in nonhum_s]},
         ],
+        "state_dep": [
+            {"id": "us_plan_a", "name": "US Plan A (Citizen's Dividend)", "color": C_PLANA, "dash": "solid", "years": [int(y) for y in dep["us_plan_a"][0]], "dep_pct": [round(float(v), 1) for v in dep["us_plan_a"][1]]},
+            {"id": "non_us_resources", "name": "Non-US (resources, royalty UBI)", "color": C_AUS, "dash": "dash", "years": [int(y) for y in dep["non_us_resources"][0]], "dep_pct": [round(float(v), 1) for v in dep["non_us_resources"][1]]},
+            {"id": "non_us_services", "name": "Non-US (services, foreign aid)", "color": C_ROW, "dash": "solid", "years": [int(y) for y in dep["non_us_services"][0]], "dep_pct": [round(float(v), 1) for v in dep["non_us_services"][1]]},
+            {"id": "us_race", "name": "US Race (0% state dividend)", "color": C_RACE, "dash": "dot", "years": [int(y) for y in dep["us_race"][0]], "dep_pct": [round(float(v), 1) for v in dep["us_race"][1]]},
+            {"id": "us_no_div", "name": "US no dividend (0%)", "color": C_NORF, "dash": "dot", "years": [int(y) for y in dep["us_no_div"][0]], "dep_pct": [round(float(v), 1) for v in dep["us_no_div"][1]]},
+            {"id": "plan_s", "name": "Plan S pause (0%)", "color": C_GREY, "dash": "dash", "years": [int(y) for y in dep["plan_s"][0]], "dep_pct": [round(float(v), 1) for v in dep["plan_s"][1]]},
+        ],
         "table_rows": table_rows,
     }
 
     payload["overview_limits"] = [
         _overview_limits(1.0, 6.6), _overview_limits(0, 105), _overview_limits(100 - val_hus[0], 105),
     ]
-    for model, metric in [("campante_chor", "loss_pct"), ("rentier", "nonhuman_pct")]:
+    for model, metric in [("campante_chor", "loss_pct"), ("rentier", "nonhuman_pct"), ("state_dep", "dep_pct")]:
         for series in payload[model]:
             low, high = _timing_range(np.array(series[metric]))
             series.update(low=low.tolist(), high=high.tolist())
@@ -706,6 +798,11 @@ def main() -> None:
         hum,
         args.fig_dir / "citizen_leverage.png",
         args.thumb_dir / "citizen_leverage.thumb.png",
+    )
+    make_state_dep_figure(
+        econ,
+        args.fig_dir / "state_dependence.png",
+        args.thumb_dir / "state_dependence.thumb.png",
     )
     export_chart_json(
         scenarios,

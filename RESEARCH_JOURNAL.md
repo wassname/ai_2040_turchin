@@ -37,3 +37,47 @@
 
 **Rejected suggestions (keeping project scope):**
 - Rejected replacing `PSI2020.R`'s `1/w` functional form or re-calibrating `e` on degree holders / Gulf rentier panels (Claude #2/#3): our objective is testing Turchin's exact published model with minimum ad-libbing, not inventing a new cliodynamics index.
+
+
+## 2026-12-19 19:15 -- Testing wealth Gini, Selectorate state dependence, and rescaled 1860 Civil War benchmarks
+
+We tested two additional power-concentration models directly on AI 2040 Economic Growth Explorer outputs (`gini_wealth` for Boix 2003 / Acemoglu and Robinson 2006, and adult state-transfer dependence for Selectorate theory, Bueno de Mesquita and Smith 2010 / Morrison 2009), alongside rescaling Turchin (2013) 1830-to-1860 Civil War stress onto our modern US axis. Under Explorer assumptions, `gini_wealth` actually declines in Plan A while remaining null in Race; Selectorate state dependence separates Plan A (90.9% state-dependent) from Race (0% dividends, private capital capture); and matching Turchin's two-term structural formula (`MMP x EMP`) places the 1860 Civil War peak around 2.9x to 4.3x of 2025.
+
+Context. Commit `122d223`, command `uv run python scripts/data/02_export_econ_explorer.py --no-sandbox --output outputs/econ_explorer_gini_check.json`, plus comparison against `data/processed/turchin_historical.csv`, `outputs/psi_trajectories.csv`, and Turchin (2013, Cliodynamics 4.2, Fig. 6). Exploring candidate third-panel metrics and historical revolution anchors.
+
+No prediction was recorded before the export.
+
+Evidence.
+
+| Scenario | Year | `gini_wealth` | `gini_income` | State dep. (`ubi / (w + ubi)`) | `permit_rev_to_gdp` | Non-human GDP |
+|:---|---:|---:|---:|---:|---:|---:|
+| `plan_a_us` | 2025 | 0.797 | 0.713 | 0.0% | 0.00 | 45.6% |
+| `plan_a_us` | 2032 | 0.757 | 0.585 | 36.6% | 0.60 | 55.6% |
+| `plan_a_us` | 2035 | 0.658 | 0.324 | 90.9% | 0.76 | 91.5% |
+| `plan_a_us` | 2040 | 0.544 | 0.482 | 88.4% | 0.60 | 94.6% |
+| `plan_a_row` | 2025 | 0.828 | 0.789 | 0.0% | 0.00 | 40.1% |
+| `plan_a_row` | 2035 | 0.703 | 0.399 | 76.7% (full) / 32% (aid) | 0.76 | 77.2% |
+| `default_world_us` | 2031 | null | null | 0.0% | 0.00 | 78.8% |
+| `default_world_us` | 2032 | null | null | 0.0% | 0.00 | 100.0% |
+
+Source: `outputs/econ_explorer_gini_check.json` (exported live from `ai-2040.com/econ-explorer`). Here `gini_wealth` and `gini_income` are household Gini coefficients computed by Explorer's `distribution.js`; state dependence is `ubi_per_person / (wage_per_worker + ubi_per_person)` where `wage_per_worker` divides aggregate human wages by working-age population; non-human GDP is `100% - (human_cog_share + human_phys_share)`.
+
+Rescaling check for US 1860 Civil War (`MMP x EMP = PSI / (debt * distrust)` in `data/processed/turchin_historical.csv` and `outputs/psi_trajectories.csv`):
+- 1965 trough: `PSI = 1.51`, `MMP x EMP = 10.37` (1.0x 1965)
+- 1967-1968 (Summer of Love / riots): `PSI = 1.63 to 1.68` (0.014x 2025); low because wages, elites, and debt stayed healthy
+- 1980 trough: `PSI = 2.64`, `MMP x EMP = 12.13` (1.0x 1980)
+- 2020 peak: `PSI = 80.56` (30.5x 1980), `MMP x EMP = 91.72` (7.6x 1980)
+- 2025 baseline: `PSI = 119.5`, `MMP x EMP = 125.6` (10.4x 1980)
+- 2031 US Race: `PSI = 453.2`, `MMP x EMP = 367.7` (30.3x 1980)
+- Turchin (2013, Fig. 6) Antebellum `MMP x EMP` (holding state fiscal distress constant) rises from 1 in calm 1830 to roughly 30 to 45 in 1855-1860; assuming calm 1980 equals calm 1830 places 1860 at 2.9x to 4.3x of 2025 on `MMP x EMP` (or 0.7x to 1.3x under naive full-PSI rescaling because modern debt times distrust quadrupled after 1980).
+
+Interpretation (mine, Gemini). To explain why `gini_wealth` falls in Plan A while non-human GDP and state dependence climb past 90%.
+- 70% Explorer's distribution module assumes households save a share of the $978k/yr Citizen's Dividend into broadly held wealth, flattening private Gini while leaving citizens dependent on state permit policy. For: `gini_wealth` drops 0.797 to 0.658 in 2035 and 0.544 in 2040 while `permit_rev_to_gdp` hits 0.76 and state dependence hits 90.9%. Against: untested whether real politics would actually distribute 76% of GDP equally as unconditional dividends.
+- 20% Explorer omits political-power concentration of compute owners and state agencies from household `gini_wealth`, so household Gini misses the `P(Orwell)` mechanism even if private consumption is equalized. For: AI 2040 p. 28 itself warns of "techno-oligarchy" despite Plan A's dividends. Against: broad citizen asset savings could partly restore leverage if legally irrevocable.
+- 10% another cause not listed (such as Explorer's household-bin discretization in `distribution.js`).
+Test that separates the first two: inspect `distribution.js` savings and capital-ownership assumptions for whether households own AI compute directly or only receive taxed dividends.
+Credence that `gini_wealth` is a useful Plan A warning chart: 55% before export, 15% now. Credence that Selectorate state dependence adds real clarity if separated from `UP = WORSE` hero symmetry: 60% before export, 75% now.
+
+Decision (wassname): "can't we please try em; btw you can start /arj if you need as an outlet for notes you can't put in readme". Next: present empirical findings to Michael before deciding whether to keep the lean two-panel hero (plus rescaled 1860 Civil War line) or add Selectorate state dependence as a separate detail view below the hero.
+
+-- AGY/Gemini

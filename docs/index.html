@@ -144,6 +144,7 @@ window.Quarto = {
   <li><a href="#model-assumptions-and-limits" id="toc-model-assumptions-and-limits" class="nav-link" data-scroll-target="#model-assumptions-and-limits">Model assumptions and limits</a></li>
   <li><a href="#street-unrest-psi-turchin-2020" id="toc-street-unrest-psi-turchin-2020" class="nav-link" data-scroll-target="#street-unrest-psi-turchin-2020">1. Street unrest (PSI, Turchin 2020)</a></li>
   <li><a href="#lost-human-economic-power-non-labor-gdp-ross-2001" id="toc-lost-human-economic-power-non-labor-gdp-ross-2001" class="nav-link" data-scroll-target="#lost-human-economic-power-non-labor-gdp-ross-2001">2. Lost human economic power (Non-labor GDP, Ross 2001)</a></li>
+  <li><a href="#state-dependence-selectorate-theory-bueno-de-mesquita-2010" id="toc-state-dependence-selectorate-theory-bueno-de-mesquita-2010" class="nav-link" data-scroll-target="#state-dependence-selectorate-theory-bueno-de-mesquita-2010">3. State dependence (Selectorate theory, Bueno de Mesquita 2010)</a></li>
   <li><a href="#interactive-scenario-sensitivity-table" id="toc-interactive-scenario-sensitivity-table" class="nav-link" data-scroll-target="#interactive-scenario-sensitivity-table">Interactive scenario &amp; sensitivity table</a></li>
   <li><a href="#see-related-work" id="toc-see-related-work" class="nav-link" data-scroll-target="#see-related-work">See related work</a></li>
   <li><a href="#details-code-and-reproduction" id="toc-details-code-and-reproduction" class="nav-link" data-scroll-target="#details-code-and-reproduction">Details, code, and reproduction</a></li>
@@ -206,7 +207,7 @@ window.Quarto = {
 <blockquote class="blockquote">
 <p>"The Political Stress Indicator (PSI or <span class="math inline">\(\Psi\)</span>)... summarizes the <strong>structural-demographic pressures for instability</strong> (or, equivalently, the <strong>loss of social resilience</strong> of the modeled state)." (<span class="citation" data-cites="turchin2020">Turchin and Korotayev (<a href="#ref-turchin2020" role="doc-biblioref">2020</a>)</span>)</p>
 </blockquote>
-<p>Turchin and Korotayev's stress score rises when worker pay falls behind the economy, elites crowd over top jobs, and government debt and public distrust climb <span class="citation" data-cites="turchin2020">(<a href="#ref-turchin2020" role="doc-biblioref">Turchin and Korotayev 2020</a>)</span>. Historical revolution models cannot sit on this exact numeric axis because each era drops missing variables (government distrust polling began in 1958) and rescales its own trough, yet trough-to-peak jumps compare cleanly: Turchin's 1830-to-1860 pre-Civil War index rose roughly 30x to 60x from its calm trough, modern US PSI already rose 31x from calm 1980 (2.6) to 2020 (80.6), and a further 2x to 5x jump above 2025 puts unmanaged paths and service-heavy non-hubs roughly 90x to 240x above calm 1980.</p>
+<p>Turchin and Korotayev's stress score rises when worker pay falls behind the economy, elites crowd over top jobs, and government debt and public distrust climb <span class="citation" data-cites="turchin2020">(<a href="#ref-turchin2020" role="doc-biblioref">Turchin and Korotayev 2020</a>)</span>. Assuming calm post-war America (1980) had roughly the same low baseline stress as calm Antebellum America (1830) on the exact same two-term structural formula (<code>MMP x EMP</code>, omitting debt and distrust which lacked pre-1958 polling), <span class="citation" data-cites="turchin2013">Turchin (<a href="#ref-turchin2013" role="doc-biblioref">2013</a>)</span>'s 1860 Civil War buildup (~30x to 45x above 1830) rescales to roughly <strong>3x</strong> of 2025 (2.9x to 4.3x; naive full-PSI rescaling puts 1860 even lower at 0.7x to 1.3x because modern debt and distrust already quadrupled since 1980).</p>
 <p>Technical details and code: reproduces upstream <code>PSI2020.R</code> verbatim in <a href="https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/turchin.py">turchin.py</a>, maps <em>AI 2040</em> Economic Growth Explorer series and explicit Low/Central/High debt priors in <a href="https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/scenarios.py">scenarios.py</a>, and audits fixed-2025 debt, fixed <code>$37T</code> real debt, and per-worker wages in <a href="https://github.com/wassname/instability-2040/blob/main/results.md">results.md</a>.</p>
 <div class="chart-card">
 <div id="chart-turchin" class="plotly-host">
@@ -230,6 +231,18 @@ Calm 1980 US sits at 0.02x; full fiscal and wage sensitivity checks are in the t
 </div>
 <div class="chart-caption">
 Country benchmarks use official ILOSTAT SDG 10.4.1 labor shares (100% minus labor share).
+</div>
+</div>
+</section>
+<section id="state-dependence-selectorate-theory-bueno-de-mesquita-2010" class="level2">
+<h2 class="anchored" data-anchor-id="state-dependence-selectorate-theory-bueno-de-mesquita-2010">3. State dependence (Selectorate theory, Bueno de Mesquita 2010)</h2>
+<p>Selectorate theory <span class="citation" data-cites="bdm2010 morrison2009">(<a href="#ref-bdm2010" role="doc-biblioref">Bueno de Mesquita and Smith 2010</a>; <a href="#ref-morrison2009" role="doc-biblioref">Morrison 2009</a>)</span> tracks how much of citizen livelihoods and public revenue comes from concentrated non-tax rents rather than earned wages. It separates the two <code>P(Orwell)</code> failure modes cleanly: in <strong>US Plan A</strong>, adult dependence on state dividend checks climbs from 0% in 2031 to <strong>91%</strong> in 2035 (while federal AI permits reach 76% of GDP), whereas <strong>US Race</strong> sits at <strong>0%</strong> state dividends because private AI capital captures 100% of output directly. Note that household wealth Gini (<code>gini_wealth</code>) in the <em>AI 2040</em> Explorer actually falls in Plan A (from 0.80 in 2025 to 0.66 in 2035 and 0.54 by 2040, while uncomputed in Race) because Explorer assumes households save dividends, showing why state dependence flags Plan A's leverage risk where private Gini does not (details in <a href="https://github.com/wassname/instability-2040/blob/main/RESEARCH_JOURNAL.md">RESEARCH_JOURNAL.md</a>).</p>
+<div class="chart-card">
+<div id="chart-statedep" class="plotly-host">
+<p><img class="chart-fallback" src="./figures/state_dependence.png" alt="State transfer share of adult wages plus dividend from 2025 to 2035: US Plan A reaches 91%, Non-US resources 40%, Non-US services aid 32%, while US Race and Plan S stay at 0%."></p>
+</div>
+<div class="chart-caption">
+Share of adult wage-plus-dividend income funded by state or foreign-aid transfers (excluding capital/land income). High values mark state rentier dependence (Plan A); 0% in Race marks private capital capture without redistribution.
 </div>
 </div>
 <p><em>AI 2040</em> flags this exact citizen-leverage danger on page 28 (citing <em>The Intelligence Curse</em> <span class="citation" data-cites="drago2025">(<a href="#ref-drago2025" role="doc-biblioref">Drago and Laine 2025</a>)</span>):</p>
@@ -318,6 +331,9 @@ Ross, Michael L. 2001. <span>“Does Oil Hinder Democracy?”</span> <em>World P
 </div>
 <div id="ref-trammell2026" class="csl-entry" role="listitem">
 Trammell, Philip. 2026. <em>Is Labor a Luxury in the Long Run?</em> Forethought. <a href="https://www.forethought.org/research/is-labor-a-luxury-in-the-long-run#typical-wage-share-low-vs-labor-share-zero">https://www.forethought.org/research/is-labor-a-luxury-in-the-long-run#typical-wage-share-low-vs-labor-share-zero</a>.
+</div>
+<div id="ref-turchin2013" class="csl-entry" role="listitem">
+Turchin, Peter. 2013. <span>“Modeling Social Pressures Toward Political Instability.”</span> <em>Cliodynamics</em> 4 (2): 241–80. <a href="https://escholarship.org/uc/item/6qp8x28p">https://escholarship.org/uc/item/6qp8x28p</a>.
 </div>
 <div id="ref-turchin2020" class="csl-entry" role="listitem">
 Turchin, Peter, and Andrey Korotayev. 2020. <span>“The 2010 Structural-Demographic Forecast for the 2010–2020 Decade: A Retrospective Assessment.”</span> <em>PLoS ONE</em> 15 (8): e0237458. <a href="https://doi.org/10.1371/journal.pone.0237458">https://doi.org/10.1371/journal.pone.0237458</a>.
