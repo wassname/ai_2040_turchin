@@ -34,13 +34,13 @@ export function score() {
       // Claves and wood blocks: the "cute" ticks.
       else add(out, start, .25, .16, t => Math.sin(tau * (pitch >= 76 ? 2400 : 1700) * t) * Math.exp(-45 * t))
     } else if (voice === 'bass') {
-      // 8-bit square bass, an octave up so it reaches small speakers.
-      add(out, start, len, .16 + .12 * v, t => square(f * 2, t) * Math.exp(-1.2 * t))
+      // Plucked bass: a sine sub for weight plus a triangle an octave up so small speakers hear it.
+      add(out, start, len, .3 + .15 * v, t => (Math.sin(tau * f * 2 * t) + .6 * triangle(f * 4, t)) * Math.exp(-4 * t))
     } else if (voice === 'triangle') {
       // The 8-bit triangle carries the vocal line; a little vibrato and echo make it sing.
       add(echo, start, len, .3 + .2 * v, t => triangle(f * (1 + .006 * Math.sin(tau * 6 * t) * Math.min(1, t * 5)), t), .03)
     } else if (voice === 'guitar') {
-      add(out, start, len, .04 + .06 * v, t => saw(f, t) * Math.exp(-6 * t))
+      add(out, start, len, .06 + .08 * v, t => (saw(f, t) + .3 * square(2 * f, t)) * Math.exp(-5 * t))
     } else if (voice === 'mallet') {
       // Xylophone, vibraphone and harp: bright, fast-decaying bells.
       add(out, start, Math.max(len, .8), .1 + .1 * v, t => (Math.sin(tau * f * t) + .4 * Math.sin(tau * 4 * f * t) * Math.exp(-18 * t)) * Math.exp(-7 * t))
@@ -50,8 +50,12 @@ export function score() {
       add(out, start, len, .05, t => saw(f, t) * .5, .1)
     }
   }
-  // Light offbeat hats for drive, then mix in the lead with an eighth-note echo and normalise.
-  for (let b = 0; b < Math.floor(beats); b++) add(out, b + .5, .2, .035, t => noise() * Math.exp(-50 * t))
+  // Extra drive the MIDI lacks: a hat on every beat, ticks between, and a clap on every other beat.
+  for (let b = 0; b < Math.floor(beats); b++) {
+    add(out, b, .3, .07, t => noise() * Math.exp(-35 * t))
+    add(out, b + .5, .15, .03, t => noise() * Math.exp(-70 * t))
+    if (b % 4 === 2) add(out, b, .4, .12, t => noise() * (Math.exp(-25 * t) + .6 * Math.exp(-25 * Math.max(0, t - .012))))
+  }
   const delay = Math.round(beat * rate)
   for (let j = 0; j < n; j++) out[j] += echo[j] + (j >= delay ? .25 * echo[j - delay] : 0)
   let peak = 0
