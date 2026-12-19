@@ -100,6 +100,12 @@ def _full_range_ratio(
     return yrs[mask], c["psi"][mask] / base_2025, stack.min(axis=0), stack.max(axis=0)
 
 
+def _trend_to_2040(yr: np.ndarray, c: np.ndarray) -> tuple[list[float], list[float]]:
+    """After a model break, continue the last observed slope to 2040 (drawn dotted)."""
+    slope = float(c[-1] - c[-2])
+    return [float(yr[-1]), 2040.0], [float(c[-1]), float(c[-1]) + slope * (2040.0 - float(yr[-1]))]
+
+
 def _cap_label(runs_exact: dict, sens: dict, key: str, cap: float = 6.6) -> dict:
     """Where a PSI line leaves the 0-6.6x chart, and what to print there."""
     run = runs_exact[key]["central"]
@@ -212,8 +218,8 @@ def make_small_multiples_figure(
         ax0.plot(yr, c, color=col, lw=lw, ls=ls, zorder=4)
         if key == "plan_d_race_us":
             ax0.scatter([yr[-1]], [c[-1]], facecolor="#ffffff", edgecolor=col, s=40, lw=1.8, zorder=6)
-            ax0.plot([yr[-1], 2031.48], [c[-1], 6.65], color=col, lw=2.0, ls=":", zorder=5)
-            ax0.text(2031.2, 6.25, "↑ breaks\n2032", color="#b45309", fontsize=8.1, fontweight="bold", ha="right", va="top")
+            ax0.plot(*_trend_to_2040(yr, c), color=col, lw=2.0, ls=":", zorder=5)
+            ax0.text(2031.2, 6.25, "breaks 2032,\ndotted = trend", color="#b45309", fontsize=8.1, fontweight="bold", ha="right", va="top")
         elif key in ("plan_s_shutdown_us", "plan_a_us_total"):
             ax0.scatter([yr[-1]], [c[-1]], color=col, s=24, zorder=5)
 
@@ -295,7 +301,7 @@ def make_small_multiples_figure(
     )
 
     fig.subplots_adjust(left=0.075, right=0.975, top=0.71, bottom=0.145, wspace=0.26)
-    fig.text(0.075, 0.032, "Panel 2: Plan A Non-US paths share purple; Plan A US variants share blue. Dotted orange = Plan D (Race) blows up in 2032.",
+    fig.text(0.075, 0.032, "Panel 2: Plan A Non-US paths share purple; Plan A US variants share blue. Dotted orange = Plan D (Race) trend after its model breaks in 2032.",
              fontsize=8.9, color="#444444")
     _save_with_thumb(fig, out_png, thumb_png)
 
@@ -356,10 +362,10 @@ def make_instability_figure(
     # US Race (ends 2031, dotted line shoots off top in 2032 as human wages -> 0.01% of GDP)
     y_d, c_d, _, _ = _full_range_ratio(runs_exact, sens, "plan_d_race_us")
     ax.plot(y_d, c_d, color=C_RACE, lw=2.4, zorder=5)
-    ax.plot([y_d[-1], 2031.42], [c_d[-1], 6.65], color=C_RACE, lw=2.2, ls=":", zorder=5)
+    ax.plot(*_trend_to_2040(y_d, c_d), color=C_RACE, lw=2.2, ls=":", zorder=5)
     ax.scatter([y_d[-1]], [c_d[-1]], facecolor="#ffffff", edgecolor=C_RACE, s=48, lw=2.0, zorder=6)
     ax.annotate(
-        f"Plan D (Race): US · {c_d[-1]:.1f}x\n(↑ breaks 2032)",
+        f"Plan D (Race): US · {c_d[-1]:.1f}x in 2031\n(model breaks 2032; dotted = trend)",
         xy=(2030.92, c_d[-1] + 0.14),
         xytext=(2028.7, 5.45),
         color="#b45309",

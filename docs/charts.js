@@ -90,6 +90,12 @@
   }
 
   // Labels where PSI lines leave the 0-6.6x chart, computed in scripts/plot_psi.py.
+  // After a model break, continue the last observed slope to 2040 as a dotted trend.
+  function trendTo2040(s) {
+    const n = s.central.length, slope = s.central[n - 1] - s.central[n - 2], x0 = s.years[n - 1];
+    return { x: [x0, 2040], y: [s.central[n - 1], s.central[n - 1] + slope * (2040 - x0)] };
+  }
+
   function capNotes(xref, yref, size) {
     return DATA.turchin
       .filter((s) => s.cap && s.id !== "us_race")
@@ -134,7 +140,8 @@
     raceBreak:
       "<b>US Race breaks in 2032 (wages → 0.01% of GDP)</b><br>" +
       "Human wages plunge from 21% to 0.01% of GDP in 2032, blowing up<br>" +
-      "Turchin's 1/wage term past thousands of times 2025.",
+      "Turchin's 1/wage term past thousands of times 2025.<br>" +
+      "The dotted line only continues the 2030–31 slope.",
     glut1970s:
       "<b>1970s US graduate glut (~10% pay-advantage loss)</b><br>" +
       "When baby-boomer college grads flooded the market, the US college wage<br>" +
@@ -195,9 +202,8 @@
           mode: "lines",
           xaxis: "x",
           yaxis: "y",
-          name: `${s.name} (${s.cap.broken} break)`,
-          x: [s.years[s.years.length - 1], s.years[s.years.length - 1] + 0.48],
-          y: [s.central[s.central.length - 1], 6.7],
+          name: `${s.name} (trend after ${s.cap.broken - 1})`,
+          ...trendTo2040(s),
           opacity: lineOpacity(s.id),
           line: { color: s.color, width: lineWidth(s.id, 2.1), dash: "dot" },
           hoverinfo: "skip",
@@ -280,9 +286,8 @@
       traces.push({
         type: "scatter",
         mode: "lines",
-        name: "US Race (2032 break)",
-        x: [race.years[race.years.length - 1], 2031.42],
-        y: [race.central[race.central.length - 1], 6.65],
+        name: "US Race (trend after 2031)",
+        ...trendTo2040(race),
         opacity: lineOpacity("us_race"),
         line: { color: race.color, width: lineWidth("us_race", 2.2), dash: "dot" },
         hoverinfo: "skip",
@@ -314,7 +319,7 @@
         refNote({ x: 2025.2, y: eras["2010"] - 0.15, text: "US 2010 (0.28x) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us2010),
         refNote({ x: 2025.2, y: 4.48, text: "US 1860 Civil War (2.9x–4.3x) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us1860),
         refNote({ x: 2025.2, y: 2.52, text: "England 1640 / France 1789 (~2.7x) ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.earlyModern),
-        refNote({ x: 2031.2, y: 5.55, text: "<b>↑ Plan D (Race) breaks 2032 ⓘ</b>", xanchor: "right", font: { size: 10, color: "#b45309" } }, TIPS.raceBreak),
+        refNote({ x: 2031.2, y: 5.55, text: "<b>Plan D (Race) breaks 2032; dotted = trend ⓘ</b>", xanchor: "right", font: { size: 10, color: "#b45309" } }, TIPS.raceBreak),
         refNote({ x: 2032.15, y: 0.35, text: "2032 permits ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.permits2032),
         ...capNotes("x", "y", 10),
       ],

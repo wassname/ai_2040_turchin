@@ -14,37 +14,42 @@ const months = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ')
 const clamp = x => Math.max(0, Math.min(1, x))
 const amount = x => x >= 1000 ? Math.round(x).toLocaleString('en-US') : x.toFixed(x >= 100 ? 0 : 1)
 const multiple = x => x.toFixed(x >= 5 ? 1 : 2) + '×'
+// BREAKING headlines: AI 2040 chapter events and milestones in the Explorer data, keyed by years after 2025.
 const cues = {
   A: [
-    [0, 'Can AI wealth prevent unrest?'],
-    [1.5, 'Pressure for unrest rises at home and abroad.'],
-    [3.5, 'GDP is growing. Who gets the gains?'],
-    [5.5, 'Workers get a smaller share of US GDP.'],
-    [7, 'Dividends begin. US pressure falls.'],
-    [8, 'With aid alone, pressure abroad keeps rising.'],
-    [9, 'US wages rise, but workers’ share shrinks.'],
-    [10, 'A dividend can replace pay, not bargaining power.'],
-    [11.5, 'Wages keep rising, but few people earn them.'],
-    [13, 'Dividends shrink as a share of GDP after 2036.'],
-    [14.5, 'By 2040, 11.5% of US adults still work.'],
+    [0, 'Workers still earn over half of US GDP'],
+    [2, 'Congress asks who will control the AIs'],
+    [3, 'AI tops the ballot in the 2028 election'],
+    [4, 'US and China sign slowdown agreement'],
+    [5, 'Plan A is established'],
+    [7, 'First Citizen’s Dividend: $44,600 per adult'],
+    [7.5, 'US starts sending AI aid abroad'],
+    [9, 'Fewer than half of US adults now work'],
+    [10, 'AI paused at top-expert level; dividend nears $1M'],
+    [11, 'Life after work: dividends hit 90% of GDP'],
+    [12, 'One in five US adults still works'],
+    [13, 'AI alignment is now a science'],
+    [14.5, 'One in eight US adults still works'],
+    [15, 'Passing the torch to AIs'],
   ],
   R: [
-    [0, 'Who gets the AI dividend outside the US and China?'],
-    [2, 'What if resource exporters share mining royalties?'],
-    [3.5, 'A dividend can replace pay, not bargaining power.'],
-    [4.5, 'All three cases use the same wage forecast.'],
-    [7, 'The full dividend includes foreign aid.'],
-    [8.5, 'Debt and trust also differ across these cases.'],
-    [11, 'RoW wages fall until 2037, then recover.'],
-    [12.5, 'Once most adults lose their jobs, aid alone is not enough.'],
-    [14, 'Only the full dividend case ends below 2025 pressure.'],
+    [0, 'Outside the US and China, workers earn 60% of GDP'],
+    [3, 'World fears AI power concentrating in the US'],
+    [4, 'US and China sign slowdown agreement'],
+    [7, 'Smaller nations win bigger shares of robots and chips'],
+    [7.5, 'First US aid payments reach adults abroad'],
+    [10, 'Fewer than half of adults abroad now work'],
+    [11, 'US and Chinese aid passes $40,000 per adult'],
+    [12, 'Wages fall to 4% of GDP outside the US and China'],
+    [14.6, 'Aid passes $500,000 per adult'],
+    [15, 'Passing the torch to AIs'],
   ],
   D: [
-    [0, 'Can AI wealth prevent unrest?'],
-    [1.5, 'The economy grows. So does political stress.'],
-    [3.5, 'GDP is growing. Who gets the gains?'],
-    [5, 'Workers get a smaller share of US GDP.'],
-    [6, 'US GDP surges. Total wages collapse.'],
+    [0, 'Workers still earn over half of US GDP'],
+    [3, 'AI tops the ballot in the 2028 election'],
+    [4, 'No deal: US and China race to superintelligence'],
+    [5, 'AI research is now fully automated'],
+    [6, 'Superintelligence arrives; US GDP quadruples'],
   ],
 }
 
@@ -256,7 +261,18 @@ export function dashboard(c, data, econ, site) {
       }
     } else if (race) {
       point=graph(s.central,t,span)
-      readPSI(126,year>6 ? 'US · 2031' : 'United States',psi,false)
+      if (year>6) {
+        // After 2031 the model has no answer, so continue the 2030-31 slope as a dotted trend.
+        const v=s.central, last=v.length-1, slope=v[last]-v[last-1]
+        const X=i=>52+440*i/span, upto=Math.max(last,year)
+        line([[X(last),256-23*v[last]],[X(upto),256-23*(v[last]+slope*(upto-last))]],red,4,true)
+      }
+      if (broken) {
+        const v=s.central, last=v.length-1, trend=v[last]+(v[last]-v[last-1])*(year-last)
+        line([[527,120],[550,120]],red,4,true)
+        text('US · trend',560,126,16,ink,'left',false,147)
+        text('~'+multiple(trend),525,168,42,red)
+      } else readPSI(126,year>6 ? 'US · 2031' : 'United States',psi,false)
       const participation=metric('participation')
       heading('work','US participation',525,211,180)
       text(participation.toFixed(1)+'%',525,250,37,accent)
@@ -280,12 +296,16 @@ export function dashboard(c, data, econ, site) {
     }
     rect(0,296,730,51,broken ? warning : ink)
     if (broken) {
-      text('2032',25,329,21,paper,'left',true)
-      text('Outside model range: relative wage < 0.05',100,330,24,paper,'left',false,608)
+      // A system alarm, not a headline: the model has no answer once wages reach zero.
+      const flash=Math.floor(time*4)%2 && effects
+      if(flash)rect(0,296,730,51,paper)
+      text('⚠ OUTSIDE MODEL RANGE  /  PSI = NaN',365,330,25,flash?warning:paper,'center',true,690)
     } else {
       const cueTime = !race && year>6 && year<7 ? 7 : year
       const [,caption] = cues[cut].findLast(([i]) => cueTime>=i)
-      text(caption,365,330,26,paper,'center',false,688)
+      rect(14,306,126,31,red)
+      text('BREAKING',77,330,21,paper,'center',true,116)
+      text(caption,154,331,25,paper,'left',false,562)
     }
     // Move meters out of the dancer's path without stretching their scales.
     const left=25-19*clamp((-shift-35)/60)
