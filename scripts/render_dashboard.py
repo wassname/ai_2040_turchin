@@ -139,22 +139,30 @@ class Preview(SimpleHTTPRequestHandler):
 
 def export_economy():
     econ = json.loads((ROOT / 'data/interim/econ_explorer_outputs.json').read_text())
-    row_dividends = {r['year']: r['ubi_per_person'] for r in econ['plan_a_row']['rows']}
     cuts = {}
-    for cut, path, last in [('A', 'plan_a_us', 2035), ('D', 'default_world_us', 2032)]:
-        rows = {r['year']: r for r in econ[path]['rows']}
+    for cut, plan, last in [('A', 'plan_a', 2035), ('D', 'default_world', 2032)]:
+        us = {r['year']: r for r in econ[f'{plan}_us']['rows']}
+        row = {r['year']: r for r in econ[f'{plan}_row']['rows']}
         cuts[cut] = {}
         for year in range(2025, last + 1):
-            r = rows[year]
-            cuts[cut][year] = dict(
-                trillion=r['Y'] / 1e12,
-                dividend=r['ubi_per_person'] if cut == 'A' else 0,
-                row_dividend=row_dividends[year] if cut == 'A' else 0,
-                participation=r['participation_rate'] * 100,
-                automation=(r['ai_share'] + r['robot_share']) * 100,
-                capital=r['capital_share'] * 100,
-                cognitive=r['human_cog_share'] * 100,
+            r, abroad = us[year], row[year]
+            gdp = r['Y'] / 1e12
+            # Interpolate dollar amounts, not GDP times an independently interpolated share.
+            values = dict(
+                trillion=gdp,
+                wages=gdp * (r['human_cog_share'] + r['human_phys_share']),
+                automation=gdp * (r['ai_share'] + r['robot_share']),
+                capital=gdp * r['capital_share'],
+                row_trillion=abroad['Y'] / 1e12,
+                row_wages=abroad['Y'] / 1e12 * (abroad['human_cog_share'] + abroad['human_phys_share']),
             )
+            if cut == 'A':
+                # Match the dashed aid-only PSI path, not the full domestic dividend alternative.
+                aid = abroad['foreign_aid_in_us'] + abroad['foreign_aid_in_china']
+                values.update(dividend=r['ubi_per_person'], row_aid=aid / abroad['WorkingAgePop'])
+            else:
+                values.update(participation=r['participation_rate'] * 100)
+            cuts[cut][year] = values
     (DOCS / 'dashboard/economy.json').write_text(json.dumps(cuts, indent=2, allow_nan=False) + '\n')
 
 
