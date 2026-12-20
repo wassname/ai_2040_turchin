@@ -201,7 +201,7 @@ window.Quarto = {
 <p><img class="chart-fallback" src="./figures/model_agreement.png" alt="Two side-by-side linear time charts from 2025 to 2040 (all up = worse, US 2025 baseline pinned to one height) comparing Street unrest (PSI, Turchin 2020) and Lost human economic power (Non-labor GDP, Ross 2001)."></p>
 </div>
 <div class="chart-caption">
-Handouts calm modeled US street unrest (left, blue) while human economic power collapses past Venezuela across every fast-AI path (right).
+Left: handouts calm US unrest (blue). Right: worker power still collapses past Venezuela.
 </div>
 </div>
 <section id="key-findings" class="level2">
@@ -219,7 +219,7 @@ Handouts calm modeled US street unrest (left, blue) while human economic power c
 <p>The forecasts in <em>AI 2027</em> <span class="citation" data-cites="ai2027">(<a href="#ref-ai2027" role="doc-biblioref">Kokotajlo et al. 2025</a>)</span> tracked reality closely, and the authors' follow-up <em>AI 2040</em> <span class="citation" data-cites="ai2040">(<a href="#ref-ai2040" role="doc-biblioref">Larsen et al. 2026</a>)</span> is strong, yet it leaves a big gap: we want actions that cut P(doom) without raising <a href="https://wassname.com/agenda-character.html">P(Orwell)</a>. Standard models of political stability generalize reasonably well to these scenarios, so I plugged the published <em>AI 2040</em> numbers straight into three of them. Essentially you treat AI as a new class of workers replacing humans and concentrating power into a small slice of elites, or replacing the elites too if misaligned.</p>
 <p>The core mechanism is simple: handouts can keep streets quiet, yet once wages are replaced by state checks, citizens cannot strike and rulers no longer depend on taxpayers. In <em>AI 2040</em>, foreign aid pays non-US adults <strong>"$1,200 per person per year... reaching $10k by 2035"</strong> against <strong>$1M</strong> in the United States, setting up the rentier trap from <em>The Intelligence Curse</em>:</p>
 <blockquote class="blockquote">
-<p>"The states and companies that earn rents mostly or entirely from AI <strong>won't need to rely on people for revenue</strong>... like the plague that affects <strong>rentier states</strong>." (<em>The Intelligence Curse</em>, <span class="citation" data-cites="drago2025">Drago and Laine (<a href="#ref-drago2025" role="doc-biblioref">2025</a>)</span>)</p>
+<p>"The states and companies that earn rents mostly or entirely from AI won't need to rely on people for revenue... like the plague that affects rentier states." (<em>The Intelligence Curse</em>, <span class="citation" data-cites="drago2025">Drago and Laine (<a href="#ref-drago2025" role="doc-biblioref">2025</a>)</span>)</p>
 </blockquote>
 <p>Since I live in Australia and work in resources (and was born in New Zealand), I split non-US countries into <strong>Non-US (resources)</strong> and <strong>Non-US (services)</strong>. With <em>AI 2040</em> projecting global primary energy climbing more than eightfold by 2040 <span class="citation" data-cites="ai2040">(<a href="#ref-ai2040" role="doc-biblioref">Larsen et al. 2026</a>)</span>, resource exporters like Australia can fund far larger, steadier domestic transfers than service economies like New Zealand (a 4x boom could scale Australia's ~$27k welfare baseline toward ~$109k), though we still lose worker leverage.</p>
 <p><a href="https://en.wikipedia.org/wiki/All_models_are_wrong">"All models are wrong, but some are useful"</a> (George Box). Plugging AI forecasts into historical models takes real leaps (see <a href="#model-assumptions-and-limits">Model assumptions and limits</a>), yet an explicit model still beats guessing with hidden assumptions.</p>
@@ -228,7 +228,7 @@ Handouts calm modeled US street unrest (left, blue) while human economic power c
 <h2 class="anchored" data-anchor-id="street-unrest-psi-turchin-2020">1. Street unrest (PSI, Turchin 2020)</h2>
 <p>Large dividends calm modeled street unrest in the United States, while missing dividends or small foreign aid drive severe pressure.</p>
 <blockquote class="blockquote">
-<p>"The Political Stress Indicator (PSI or <span class="math inline">\(\Psi\)</span>)... summarizes the <strong>structural-demographic pressures for instability</strong> (or, equivalently, the <strong>loss of social resilience</strong> of the modeled state)." (<span class="citation" data-cites="turchin2020">Turchin and Korotayev (<a href="#ref-turchin2020" role="doc-biblioref">2020</a>)</span>)</p>
+<p>"The Political Stress Indicator (PSI or <span class="math inline">\(\Psi\)</span>)... summarizes the structural-demographic pressures for instability (or, equivalently, the loss of social resilience of the modeled state)." (<span class="citation" data-cites="turchin2020">Turchin and Korotayev (<a href="#ref-turchin2020" role="doc-biblioref">2020</a>)</span>)</p>
 </blockquote>
 <p>Turchin and Korotayev's score rises when typical adult income falls behind the economy, elites crowd over top roles, and debt and distrust climb <span class="citation" data-cites="turchin2020">(<a href="#ref-turchin2020" role="doc-biblioref">Turchin and Korotayev 2020</a>)</span>. Historical lines are rescaled structural analogies rather than fixed revolution cutoffs: <strong>US 1860 Civil War</strong> sits at 2.9x to 4.3x <span class="citation" data-cites="turchin2013">(<a href="#ref-turchin2013" role="doc-biblioref">Turchin 2013</a>)</span>, and <strong>England 1640 / France 1789</strong> sits underneath at ~2.7x. <strong>Plan S (Pause): US</strong> still climbs to 3.8x because pre-AI wage erosion and rising debt continue without dividends, tracking Turchin's no-AI US trend (4.0x).</p>
 <div class="chart-card">
@@ -236,7 +236,7 @@ Handouts calm modeled US street unrest (left, blue) while human economic power c
 <p><img class="chart-fallback" src="./figures/psi_instability.png" alt="Turchin PSI unrest pressure from 2025 to 2040 (linear scale, up = worse), anchored to US 2010, US 2020, and the rescaled US 1860 Civil War band."></p>
 </div>
 <div class="chart-caption">
-Only US Plan A with dividends (blue) stays calm; every no-dividend or aid-only path crosses Civil War stress levels.
+Blue stays calm with dividends; every other fast-AI line crosses Civil War stress.
 </div>
 </div>
 <details class="tech-note">
@@ -250,7 +250,7 @@ Technical details and code (Model 1)
 <h2 class="anchored" data-anchor-id="lost-human-economic-power-non-labor-gdp-ross-2001">2. Lost human economic power (Non-labor GDP, Ross 2001)</h2>
 <p>Every fast-AI path pushes human labor's share of the economy below modern petrostates, even when dividends keep streets quiet.</p>
 <blockquote class="blockquote">
-<p>"...a <strong>'rentier effect,'</strong> which suggests that resource-rich governments use <strong>low tax rates and patronage to dampen democratic pressures</strong>..." (<span class="citation" data-cites="ross2001">Ross (<a href="#ref-ross2001" role="doc-biblioref">2001</a>)</span>; <span class="citation" data-cites="morrison2009">Morrison (<a href="#ref-morrison2009" role="doc-biblioref">2009</a>)</span>; <span class="citation" data-cites="bdm2010">Bueno de Mesquita and Smith (<a href="#ref-bdm2010" role="doc-biblioref">2010</a>)</span>)</p>
+<p>"...a 'rentier effect,' which suggests that resource-rich governments use low tax rates and patronage to dampen democratic pressures..." (<span class="citation" data-cites="ross2001">Ross (<a href="#ref-ross2001" role="doc-biblioref">2001</a>)</span>; <span class="citation" data-cites="morrison2009">Morrison (<a href="#ref-morrison2009" role="doc-biblioref">2009</a>)</span>; <span class="citation" data-cites="bdm2010">Bueno de Mesquita and Smith (<a href="#ref-bdm2010" role="doc-biblioref">2010</a>)</span>)</p>
 </blockquote>
 <p>When states fund themselves from concentrated AI or resource rents instead of worker taxes, citizens lose taxpayer and strike leverage while security agencies grow stronger <span class="citation" data-cites="ross2001 morrison2009 bdm2010">(<a href="#ref-ross2001" role="doc-biblioref">Ross 2001</a>; <a href="#ref-morrison2009" role="doc-biblioref">Morrison 2009</a>; <a href="#ref-bdm2010" role="doc-biblioref">Bueno de Mesquita and Smith 2010</a>)</span>. Anchoring <em>AI 2040</em> against official ILO labor-share data <span class="citation" data-cites="ilostat2026">(<a href="#ref-ilostat2026" role="doc-biblioref">International Labour Organization 2026</a>)</span> shows <strong>Plan S (Pause): US</strong> staying near <strong>Norway</strong>, while both <strong>Plan A: US</strong> and <strong>Plan A: Non-US</strong> cross <strong>Venezuela</strong> by 2040.</p>
 <div class="chart-card">
@@ -258,7 +258,7 @@ Technical details and code (Model 1)
 <p><img class="chart-fallback" src="./figures/citizen_leverage.png" alt="Non-human share of GDP from 2025 to 2040 (up = worse), anchored to ILOSTAT data for Australia, Norway, UAE, Qatar, and Venezuela."></p>
 </div>
 <div class="chart-caption">
-Non-human GDP share passes Qatar and Venezuela across every fast-AI path, while Plan S pause stays near Norway.
+Every fast-AI line climbs past Qatar and Venezuela; only Pause stays near Norway.
 </div>
 </div>
 <details class="tech-note">
@@ -277,12 +277,12 @@ Technical details and code (Model 2)
 <p><img class="chart-fallback" src="./figures/state_dependence.png" alt="Horizontal stacked bar chart splitting 100% of available output into Earned human wages, State/aid handouts, and Private AI &amp; capital rents through 2040."></p>
 </div>
 <div class="chart-caption">
-Earned wages (dark ink) shrink below 9% across every fast-AI path, shifting control to state checks (terracotta) or private AI owners (slate).
+Watch the dark wage bar vanish: state checks or private AI take over.
 </div>
 </div>
 <p><em>AI 2040</em> notes this exact leverage trap on page 28 (citing <em>The Intelligence Curse</em> <span class="citation" data-cites="drago2025">(<a href="#ref-drago2025" role="doc-biblioref">Drago and Laine 2025</a>)</span>):</p>
 <blockquote class="blockquote">
-<p>"Normal people <strong>no longer have significant economic leverage</strong> over the future; human labor is largely obsolete. This <strong>puts their political leverage in jeopardy</strong>... things will trend towards <strong>techno-oligarchy</strong>..." (<em>AI 2040: Plan A</em>, <span class="citation" data-cites="ai2040">Larsen et al. (<a href="#ref-ai2040" role="doc-biblioref">2026</a>)</span>, p. 28 &amp; fn. 70)</p>
+<p>"Normal people no longer have significant economic leverage over the future; human labor is largely obsolete. This puts their political leverage in jeopardy... things will trend towards techno-oligarchy..." (<em>AI 2040: Plan A</em>, <span class="citation" data-cites="ai2040">Larsen et al. (<a href="#ref-ai2040" role="doc-biblioref">2026</a>)</span>, p. 28 &amp; fn. 70)</p>
 </blockquote>
 <p>We should aim for AI governance that reduces both AI takeover risk (P(doom)) and unrest or authoritarianism (P(Orwell)).</p>
 </section>
@@ -387,7 +387,7 @@ Show the exact one-line code change in turchin.py
 <p><img class="chart-fallback" src="./figures/turchin_separated.png" alt="Appendix 1-to-1 twin of Figure 1 showing the same six scenarios and colors when earned wages drive elite crowding while handouts only calm mass living standards."></p>
 </div>
 <div class="chart-caption">
-Same six scenarios and colors as Figure 1: no-handout curves stay fixed, while all three handout paths rise sharply above their faint dotted Figure 1 baselines.
+Compare solid lines to dotted baselines: purple, teal, and blue all jump sharply.
 </div>
 </div>
 <table class="caption-top table">

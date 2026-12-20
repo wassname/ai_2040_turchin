@@ -77,13 +77,14 @@ p code, li code {
 }
 
 blockquote {
-  background: var(--panel);
-  border-left: 3px solid var(--accent);
-  margin: 0.6rem 0;
-  padding: 0.5rem 0.95rem;
-  color: var(--ink);
-  font-style: normal;
-  border-radius: 0 4px 4px 0;
+  background: transparent;
+  border-left: 2px solid rgba(20, 32, 46, 0.22);
+  margin: 0.75rem 0 0.9rem 0.2rem;
+  padding: 0.1rem 0 0.1rem 1rem;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.96rem;
+  line-height: 1.5;
 }
 
 blockquote p:last-child {
