@@ -515,51 +515,75 @@
     Plotly.newPlot(el, traces, layout, PLOTLY_CFG);
   }
 
-  // --- 4b. Model 3 detail (Selectorate 3-bucket GDP power split) ---
+  // --- 4b. Model 3 detail (Selectorate 3-panel 2025-2040 stacked-area timeline) ---
   function renderStateDep() {
     const el = document.getElementById("chart-statedep");
-    if (!el || !DATA || !DATA.gdp_split) return;
+    if (!el || !DATA || !DATA.gdp_timeline) return;
     el.innerHTML = "";
 
-    const rows = DATA.gdp_split.slice().reverse();
-    const labels = rows.map((r) => r.label);
-    const opacities = rows.map((r) => (ACTIVE_ID === "all" || r.id === ACTIVE_ID || r.id === "other" ? 0.95 : 0.22));
-    const fmtText = (vals) => vals.map((v) => (v >= 8 ? `${v >= 10 ? Math.round(v) : v.toFixed(1)}%` : ""));
+    const panels = DATA.gdp_timeline;
+    const buckets = [
+      { key: "wages", name: "Earned human wages", color: "#1e293b" },
+      { key: "handouts", name: "State / aid handouts", color: "#b8654b" },
+      { key: "private", name: "Private AI & capital rents", color: "#64748b" },
+    ];
+    const domains = [
+      [0.0, 0.295],
+      [0.352, 0.648],
+      [0.705, 1.0],
+    ];
 
-    const traces = [
-      {
-        type: "bar", orientation: "h", name: "Earned human wages",
-        y: labels, x: rows.map((r) => r.wages), text: fmtText(rows.map((r) => r.wages)),
-        textposition: "inside", insidetextanchor: "middle", textfont: { color: "#ffffff", size: 11.5 },
-        marker: { color: "#1e293b", opacity: opacities },
-        hovertemplate: "<b>%{y}</b><br>Earned human wages: <b>%{x:.1f}%</b> of GDP<extra></extra>",
-      },
-      {
-        type: "bar", orientation: "h", name: "State / aid handouts",
-        y: labels, x: rows.map((r) => r.handouts), text: fmtText(rows.map((r) => r.handouts)),
-        textposition: "inside", insidetextanchor: "middle", textfont: { color: "#ffffff", size: 11.5 },
-        marker: { color: "#b8654b", opacity: opacities },
-        hovertemplate: "<b>%{y}</b><br>State / aid handouts: <b>%{x:.1f}%</b> of GDP<extra></extra>",
-      },
-      {
-        type: "bar", orientation: "h", name: "Private AI & capital rents",
-        y: labels, x: rows.map((r) => r.private), text: fmtText(rows.map((r) => r.private)),
-        textposition: "inside", insidetextanchor: "middle", textfont: { color: "#ffffff", size: 11.5 },
-        marker: { color: "#64748b", opacity: opacities },
-        hovertemplate: "<b>%{y}</b><br>Unshared AI & capital rents: <b>%{x:.1f}%</b> of GDP<extra></extra>",
-      },
+    const traces = [];
+    panels.forEach((p, idx) => {
+      const xa = idx === 0 ? "x" : `x${idx + 1}`;
+      const ya = idx === 0 ? "y" : `y${idx + 1}`;
+      const alpha = isFocused(p.id) ? 0.95 : 0.22;
+      buckets.forEach((b) => {
+        traces.push({
+          type: "scatter",
+          mode: "none",
+          stackgroup: `g${idx}`,
+          xaxis: xa,
+          yaxis: ya,
+          name: b.name,
+          legendgroup: b.key,
+          showlegend: idx === 0,
+          x: p.years,
+          y: p[b.key],
+          fillcolor: hexToRgba(b.color, alpha),
+          hovertemplate: `<b>${p.title}</b> (%{x})<br>${b.name}: <b>%{y:.1f}%</b><extra></extra>`,
+        });
+      });
+    });
+
+    const annotations = [
+      { xref: "x domain", yref: "paper", x: 0, y: 1.09, text: `<b>${panels[0].title}</b>`, showarrow: false, xanchor: "left", font: { size: 11.5 } },
+      { xref: "x2 domain", yref: "paper", x: 0, y: 1.09, text: `<b>${panels[1].title}</b>`, showarrow: false, xanchor: "left", font: { size: 11.5 } },
+      { xref: "x3 domain", yref: "paper", x: 0, y: 1.09, text: `<b>${panels[2].title}</b>`, showarrow: false, xanchor: "left", font: { size: 11.5 } },
+      { xref: "x", yref: "y", x: 2035.5, y: 48, text: "<b>State checks<br>85% (2035)</b>", showarrow: false, font: { size: 10, color: "#ffffff" } },
+      { xref: "x2", yref: "y2", x: 2037.5, y: 62, text: "<b>Private AI<br>79%</b>", showarrow: false, font: { size: 10, color: "#ffffff" } },
+      { xref: "x2", yref: "y2", x: 2037.5, y: 13, text: "<b>Aid 18%</b>", showarrow: false, font: { size: 9.5, color: "#ffffff" } },
+      { xref: "x3", yref: "y3", x: 2032.4, y: 52, xanchor: "left", text: "Model ends 2032<br>(100% private AI)", showarrow: false, font: { size: 9.5, color: "#737373" } },
     ];
 
     const layout = {
-      barmode: "stack",
       paper_bgcolor: "#ffffff",
       plot_bgcolor: "#ffffff",
-      font: { family: SANS, color: "#14202e", size: 11.5 },
-      margin: { l: 215, r: 16, t: 44, b: 48 },
-      height: 445,
-      legend: { orientation: "h", y: 1.13, x: 0, font: { size: 11 } },
-      xaxis: { range: [0, 100], tickvals: [0, 25, 50, 75, 100], ticktext: ["0%", "25%", "50%", "75%", "100%"], title: "Share of available output (GDP, plus external aid for Non-US services)", showgrid: false },
-      yaxis: { showgrid: false },
+      font: { family: SANS, color: "#14202e", size: 11 },
+      margin: { l: 48, r: 12, t: 62, b: 36 },
+      height: 360,
+      hovermode: "closest",
+      legend: { orientation: "h", y: 1.24, x: 0, font: { size: 11 } },
+      shapes: [
+        { type: "line", xref: "x3", yref: "y3", x0: 2032, x1: 2032, y0: 0, y1: 100, line: { color: "#d97706", width: 1.5, dash: "dot" } },
+      ],
+      annotations,
+      xaxis: { domain: domains[0], range: [2025, 2040], tickvals: [2025, 2030, 2035, 2040], showgrid: false },
+      yaxis: { range: [0, 100], tickvals: [0, 25, 50, 75, 100], ticktext: ["0%", "25%", "50%", "75%", "100%"], showgrid: false },
+      xaxis2: { domain: domains[1], range: [2025, 2040], tickvals: [2025, 2030, 2035, 2040], showgrid: false },
+      yaxis2: { anchor: "x2", range: [0, 100], showticklabels: false, showgrid: false },
+      xaxis3: { domain: domains[2], range: [2025, 2040], tickvals: [2025, 2030, 2035, 2040], showgrid: false },
+      yaxis3: { anchor: "x3", range: [0, 100], showticklabels: false, showgrid: false },
     };
 
     Plotly.newPlot(el, traces, layout, PLOTLY_CFG);

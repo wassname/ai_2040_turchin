@@ -8,7 +8,7 @@ Michael J. Clark 2026-12-20
 
 How do the plans in [*AI 2040*](https://ai-2040.com/) affect political instability and [P(Orwell)](https://wassname.com/agenda-character.html) when plugged straight into historical models of unrest?
 
-<img src="docs/figures/model_agreement.png" data-fig-alt="Two-panel linear small-multiple time chart from 2025 to 2040 with US 2025 aligned horizontally across both panels: Street unrest (PSI, Turchin 2020) and Lost human economic power (Non-labor GDP, Ross 2001)." alt="Left: US Plan A dividends (blue) calm unrest. Right: worker bargaining power still collapses past petrostates." />
+<img src="docs/figures/model_agreement.png" data-fig-alt="Two side-by-side linear charts from 2025 to 2040 (up = worse). Left (Turchin PSI vs 2025, US 1860 Civil War 2.9x-4.3x): Plan D Race breaks 2032, US no dividend 147x, Non-US services 12x, Non-US resources 7.4x, Plan S pause 3.8x, Plan A US with dividends 0.08x. Right (non-human GDP share vs Norway 54%, Qatar 73%, Venezuela 90%): Plan S 57%, Plan A US 95%, Plan A Non-US 97%, Race 100% in 2032." alt="Left: US Plan A dividends (blue) calm unrest. Right: worker bargaining power still collapses past petrostates." />
 
 ## Key findings
 
@@ -80,7 +80,7 @@ Earned human wages shrink to a sliver everywhere, leaving either state handouts 
 
 Selectorate theory [5, 6] asks whether rulers still need working taxpayers for revenue. Under **Plan A: US**, state handouts peak in 2035 and then fall in half by 2040 as permit caps loosen and private AI owners rebound above half of GDP. Household wealth Gini still drops under Plan A because the Explorer assumes households save dividends, yet control over the underlying AI-producing economy remains concentrated.
 
-<img src="docs/figures/state_dependence.png" data-fig-alt="Horizontal stacked bar chart splitting 100% of GDP into Earned human wages, State/aid handouts, and Private AI &amp; capital rents across US today, Plan S pause (2040), US Plan A (2035 peak), US Plan A (2040), Non-US services (2040), Non-US resources (2040), US no dividend (2040), and US Race (2032)." alt="As earned wages (dark) vanish, citizens depend on state checks or private AI owners instead of their own work." />
+<img src="docs/figures/state_dependence.png" data-fig-alt="Three-panel 2025 to 2040 stacked-area timeline splitting output into earned human wages, state/aid handouts, and private AI rents. Plan A US: wages fall 54% to 5.4%, state checks peak at 85% in 2035 then fall to 42% as private AI rebounds to 53% in 2040. Plan A Non-US services: wages fall 60% to 2.6%, aid 18%, private AI 79%. Plan D Race: 100% private AI and 0% wages by 2032." alt="As earned wages (dark) vanish, citizens depend on state checks or private AI owners instead of their own work." />
 
 *AI 2040* notes this exact leverage trap on page 28 (citing *The Intelligence Curse* [1]):
 
@@ -116,8 +116,9 @@ From the *AI 2040* supplement "Comparing possible plans" [8] (median-implementat
 
 ## Model assumptions and limits
 
-Applying historical models to an AI boom rests on three conceptual leaps:
+Applying historical models to an AI boom rests on four conceptual leaps:
 
+- Every model treats AI either as a new worker class that replaces humans and concentrates power inside a small slice of elites, or as replacing the elites too if misaligned.
 - Model 1 assumes historical stress from falling typical pay and rising debt still signals unrest during an AI boom, even though Turchin never observed mass job loss or AI-scale growth [2].
 - Models 2 and 3 assume rising non-human output drifts toward narrow rent capture without explicit citizen-equity safeguards, even though wealthy democracies historically resisted the oil curse better than autocracies [1, 4–6].
 - Splitting out resource exporters illustrates how energy and mineral royalties can fund domestic handouts without restoring wage-based citizen leverage.

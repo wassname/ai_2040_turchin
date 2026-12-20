@@ -122,14 +122,20 @@ blockquote p:last-child {
   min-height: 430px;
 }
 
-/* Let narrow screens pan across three full-width axes instead of crushing their labels. */
-.chart-card:has(#chart-agreement) {
+/* Let narrow screens pan across multi-panel charts instead of crushing their labels. */
+.chart-card:has(#chart-agreement),
+.chart-card:has(#chart-statedep) {
   overflow-x: auto;
 }
 
 #chart-agreement {
   min-width: 560px;
   min-height: 415px;
+}
+
+#chart-statedep {
+  min-width: 560px;
+  min-height: 360px;
 }
 
 section:first-of-type > h2 {

@@ -199,7 +199,7 @@ window.Quarto = {
 </div>
 <div class="chart-card">
 <div id="chart-agreement" class="plotly-host">
-<p><img class="chart-fallback" src="./figures/model_agreement.png" alt="Two side-by-side linear time charts from 2025 to 2040 (all up = worse, US 2025 baseline pinned to one height) comparing Street unrest (PSI, Turchin 2020) and Lost human economic power (Non-labor GDP, Ross 2001)."></p>
+<p><img class="chart-fallback" src="./figures/model_agreement.png" alt="Two side-by-side linear charts from 2025 to 2040 (up = worse, US 2025 pinned to one height). Left panel (Turchin PSI relative to 2025, US 1860 Civil War band at 2.9x-4.3x): Plan D Race breaks in 2032 (1.7x in 2031), US no dividend hits 147x, Non-US services hits 12x, Non-US resources hits 7.4x, Plan S pause reaches 3.8x, and Plan A US with dividends drops to 0.08x. Right panel (non-human GDP share vs ILO benchmarks Norway 54%, Qatar 73%, Venezuela 90%): Plan S stays near Norway at 57%, Plan A US reaches 95%, Plan A Non-US reaches 97%, and Plan D Race hits 100% in 2032."></p>
 </div>
 <div class="chart-caption">
 Left: US Plan A dividends (blue) calm unrest. Right: worker bargaining power still collapses past petrostates.
@@ -234,7 +234,7 @@ Left: US Plan A dividends (blue) calm unrest. Right: worker bargaining power sti
 <p>Turchin and Korotayev's score rises when typical adult income falls behind the economy, elites crowd over top roles, and debt and distrust climb <span class="citation" data-cites="turchin2020">[<a href="#ref-turchin2020" role="doc-biblioref">2</a>]</span>. Historical lines are rescaled structural analogies rather than fixed revolution cutoffs: <strong>US 1860 Civil War</strong> sits at 2.9x to 4.3x <span class="citation" data-cites="turchin2013">[<a href="#ref-turchin2013" role="doc-biblioref">3</a>]</span>, and <strong>England 1640 / France 1789</strong> sits underneath at ~2.7x. <strong>Plan S (Pause): US</strong> still climbs to 3.8x because pre-AI wage erosion and rising debt continue without dividends, tracking Turchin's no-AI US trend (4.0x).</p>
 <div class="chart-card">
 <div id="chart-turchin" class="plotly-host">
-<p><img class="chart-fallback" src="./figures/psi_instability.png" alt="Turchin PSI unrest pressure from 2025 to 2040 (linear scale, up = worse), anchored to US 2010, US 2020, and the rescaled US 1860 Civil War band."></p>
+<p><img class="chart-fallback" src="./figures/psi_instability.png" alt="Turchin PSI structural unrest from 2025 to 2040 relative to 2025 (linear 0x-6x scale, up = worse). Landmarks: US 2010 (0.28x), US 2020 (0.67x), England 1640 / France 1789 (~2.7x), US 1860 Civil War (2.9x-4.3x). Trajectories: Plan D Race breaks in 2032 (1.7x in 2031), Plan A US no dividend climbs to 147x by 2040, Plan A Non-US services to 12x, Plan A Non-US resources to 7.4x, Plan S pause to 3.8x, and Plan A US with dividends falls to 0.08x."></p>
 </div>
 <div class="chart-caption">
 US Plan A with dividends (blue) stays calm, while every other fast-AI path reaches Civil War-level unrest.
@@ -256,7 +256,7 @@ Technical details and code (Model 1)
 <p>When states fund themselves from concentrated AI or resource rents instead of worker taxes, citizens lose taxpayer and strike leverage while security agencies grow stronger <span class="citation" data-cites="ross2001 morrison2009 bdm2010">[<a href="#ref-ross2001" role="doc-biblioref">4</a>–<a href="#ref-bdm2010" role="doc-biblioref">6</a>]</span>. Anchoring <em>AI 2040</em> against official ILO labor-share data <span class="citation" data-cites="ilostat2026">[<a href="#ref-ilostat2026" role="doc-biblioref">7</a>]</span> shows <strong>Plan S (Pause): US</strong> staying near <strong>Norway</strong>, while both <strong>Plan A: US</strong> and <strong>Plan A: Non-US</strong> cross <strong>Venezuela</strong> by 2040.</p>
 <div class="chart-card">
 <div id="chart-rentier" class="plotly-host">
-<p><img class="chart-fallback" src="./figures/citizen_leverage.png" alt="Non-human share of GDP from 2025 to 2040 (up = worse), anchored to ILOSTAT data for Australia, Norway, UAE, Qatar, and Venezuela."></p>
+<p><img class="chart-fallback" src="./figures/citizen_leverage.png" alt="Non-human share of GDP from 2025 to 2040 (100% minus human labor share, up = worse). ILOSTAT benchmarks: Australia 42%, Norway 54%, UAE 63%, Qatar 73%, Venezuela 90%. Trajectories: Plan S pause stays at 57% near Norway, Plan A US rises from 46% to 95%, Plan A Non-US overtakes US in 2037 to reach 97%, and Plan D Race hits 100% in 2032."></p>
 </div>
 <div class="chart-caption">
 Every fast-AI path drops worker leverage past oil petrostates (Qatar, Venezuela); only Pause keeps Norway-style taxpayer democracy.
@@ -275,7 +275,7 @@ Technical details and code (Model 2)
 <p>Selectorate theory <span class="citation" data-cites="bdm2010 morrison2009">[<a href="#ref-morrison2009" role="doc-biblioref">5</a>, <a href="#ref-bdm2010" role="doc-biblioref">6</a>]</span> asks whether rulers still need working taxpayers for revenue. Under <strong>Plan A: US</strong>, state handouts peak in 2035 and then fall in half by 2040 as permit caps loosen and private AI owners rebound above half of GDP. Household wealth Gini still drops under Plan A because the Explorer assumes households save dividends, yet control over the underlying AI-producing economy remains concentrated.</p>
 <div class="chart-card">
 <div id="chart-statedep" class="plotly-host">
-<p><img class="chart-fallback" src="./figures/state_dependence.png" alt="Horizontal stacked bar chart splitting 100% of available output into Earned human wages, State/aid handouts, and Private AI &amp; capital rents through 2040."></p>
+<p><img class="chart-fallback" src="./figures/state_dependence.png" alt="Three-panel 2025 to 2040 stacked-area timeline splitting 100% of available output into earned human wages (dark ink), state or aid handouts (terracotta), and private AI and capital rents (slate). Panel 1 Plan A US: wages drop from 54% (2025) to 8.5% (2035) and 5.4% (2040), state checks surge from 0% to 85% (2035) then fall to 42% (2040) as private AI rebounds to 53%. Panel 2 Plan A Non-US services: wages fall from 60% to 2.6%, foreign aid is 18%, private AI takes 79%. Panel 3 Plan D Race: wages cliff-drop to 0% by 2032 with 100% private AI and 0% state checks."></p>
 </div>
 <div class="chart-caption">
 As earned wages (dark) vanish, citizens depend on state checks or private AI owners instead of their own work.
@@ -355,8 +355,9 @@ Calculation and source
 </section>
 <section id="model-assumptions-and-limits" class="level2">
 <h2 class="anchored" data-anchor-id="model-assumptions-and-limits">Model assumptions and limits</h2>
-<p>Applying historical models to an AI boom rests on three conceptual leaps:</p>
+<p>Applying historical models to an AI boom rests on four conceptual leaps:</p>
 <ul>
+<li>Every model treats AI either as a new worker class that replaces humans and concentrates power inside a small slice of elites, or as replacing the elites too if misaligned.</li>
 <li>Model 1 assumes historical stress from falling typical pay and rising debt still signals unrest during an AI boom, even though Turchin never observed mass job loss or AI-scale growth <span class="citation" data-cites="turchin2020">[<a href="#ref-turchin2020" role="doc-biblioref">2</a>]</span>.</li>
 <li>Models 2 and 3 assume rising non-human output drifts toward narrow rent capture without explicit citizen-equity safeguards, even though wealthy democracies historically resisted the oil curse better than autocracies <span class="citation" data-cites="ross2001 morrison2009 bdm2010 drago2025">[<a href="#ref-drago2025" role="doc-biblioref">1</a>, <a href="#ref-ross2001" role="doc-biblioref">4</a>–<a href="#ref-bdm2010" role="doc-biblioref">6</a>]</span>.</li>
 <li>Splitting out resource exporters illustrates how energy and mineral royalties can fund domestic handouts without restoring wage-based citizen leverage.</li>
@@ -396,7 +397,7 @@ Show the exact one-line code change in turchin.py
 </details>
 <div class="chart-card">
 <div id="chart-turchin-sep" class="plotly-host">
-<p><img class="chart-fallback" src="./figures/turchin_separated.png" alt="Appendix 1-to-1 twin of Figure 1 showing the same six scenarios and colors when earned wages drive elite crowding while handouts only calm mass living standards."></p>
+<p><img class="chart-fallback" src="./figures/turchin_separated.png" alt="Appendix 1-to-1 twin of Figure 1 (2025-2040, linear 0x-6x scale) when handouts still relieve mass deprivation but earned wages alone drive elite crowding. No-handout paths stay unchanged: Plan D Race breaks 2032, US no dividend 147x, Plan S pause 3.8x. Handout paths all jump sharply above dotted Figure 1 baselines: Non-US services climbs from 12x to 83x, Non-US resources climbs from 7.4x to 37x (leaving 6x in 2037 instead of 2039), and Plan A US rises eightfold from 0.08x to 0.64x (or 7.8x if 2025 debt stays fixed)."></p>
 </div>
 <div class="chart-caption">
 Compare solid lines to dotted baselines: separating handouts from elite crowding pushes every transfer path sharply higher.

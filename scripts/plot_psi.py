@@ -683,50 +683,107 @@ def _gdp_split_bars(econ: dict) -> list[dict]:
     return out
 
 
+def _gdp_timeline_panels(econ: dict) -> list[dict]:
+    """Yearly 2025-2040 3-bucket output split for Plan A: US, Plan A: Non-US (services), and Plan D (Race): US."""
+    specs = [
+        ("us_plan_a", "Plan A: US (dividends)", "plan_a_us", "ubi", 2040),
+        ("non_us_services", "Plan A: Non-US (services)", "plan_a_row", "aid", 2040),
+        ("us_race", "Plan D (Race): US", "default_world_us", "none", 2032),
+    ]
+    panels = []
+    for sid, title, sc_key, mode, max_yr in specs:
+        yrs, wages, handouts, private = [], [], [], []
+        for r in econ[sc_key]["rows"]:
+            yr = int(r["year"])
+            if 2025 <= yr <= max_yr:
+                hum = float(r["human_cog_share"]) + float(r["human_phys_share"])
+                Y = float(r["Y"])
+                if mode == "ubi":
+                    w = 100.0 * hum
+                    h = 100.0 * (float(r.get("ubi_per_person") or 0.0) * float(r["WorkingAgePop"])) / Y
+                    p = max(0.0, 100.0 - w - h)
+                elif mode == "aid":
+                    aid_in = float(r["foreign_aid_in_us"]) + float(r["foreign_aid_in_china"])
+                    denom = Y + aid_in
+                    w = 100.0 * (hum * Y) / denom
+                    h = 100.0 * aid_in / denom
+                    p = 100.0 * ((1.0 - hum) * Y) / denom
+                else:
+                    w = 100.0 * hum
+                    h = 0.0
+                    p = 100.0 - w
+                yrs.append(yr)
+                wages.append(round(w, 1))
+                handouts.append(round(h, 1))
+                private.append(round(p, 1))
+        panels.append({
+            "id": sid,
+            "title": title,
+            "years": yrs,
+            "wages": wages,
+            "handouts": handouts,
+            "private": private,
+        })
+    return panels
+
+
 def make_state_dep_figure(
     econ: dict,
     out_png: Path,
     thumb_png: Path,
 ) -> None:
-    """Model 3 detail: 3-bucket GDP power split (Earned wages vs State handouts vs Unshared AI/capital)."""
-    rows = _gdp_split_bars(econ)
-    fig, ax = plt.subplots(figsize=(9.8, 4.9), dpi=200)
+    """Model 3 detail: 3-panel 2025-2040 stacked-area timeline (Earned wages vs State checks vs Private AI)."""
+    panels = _gdp_timeline_panels(econ)
+    fig, axes = plt.subplots(1, 3, figsize=(10.8, 3.9), dpi=200, sharey=True)
     fig.patch.set_facecolor("#ffffff")
-    _style_axis(ax)
-
-    y = np.arange(len(rows))[::-1]
-    wages = np.array([r["wages"] for r in rows])
-    handouts = np.array([r["handouts"] for r in rows])
-    private = np.array([r["private"] for r in rows])
 
     # Distinct neutral/earth bucket palette (never reuses scenario line colors)
-    c_wage, c_hand, c_priv = "#1e293b", "#b8654b", "#64748b"
-    h = 0.60
-    ax.barh(y, wages, height=h, color=c_wage, label="Earned human wages")
-    ax.barh(y, handouts, left=wages, height=h, color=c_hand, label="State / aid handouts")
-    ax.barh(y, private, left=wages + handouts, height=h, color=c_priv, label="Private AI & capital rents")
+    colors = ["#1e293b", "#b8654b", "#64748b"]
+    labels = ["Earned human wages", "State / aid handouts", "Private AI & capital rents"]
 
-    for yi, w, ho, pr in zip(y, wages, handouts, private, strict=True):
-        if w >= 8.0:
-            ax.text(w / 2, yi, f"{w:.0f}%" if w >= 10 else f"{w:.1f}%", ha="center", va="center", color="#ffffff", fontsize=9.0, fontweight="bold")
-        if ho >= 9.0:
-            ax.text(w + ho / 2, yi, f"{ho:.0f}%", ha="center", va="center", color="#ffffff", fontsize=9.0, fontweight="bold")
-        if pr >= 9.0:
-            ax.text(w + ho + pr / 2, yi, f"{pr:.0f}%", ha="center", va="center", color="#ffffff", fontsize=9.0, fontweight="bold")
+    for idx, (ax, pan) in enumerate(zip(axes, panels, strict=True)):
+        yrs = np.array(pan["years"])
+        ax.stackplot(
+            yrs,
+            np.array(pan["wages"]),
+            np.array(pan["handouts"]),
+            np.array(pan["private"]),
+            colors=colors,
+            labels=labels if idx == 0 else [],
+            alpha=0.95,
+        )
+        ax.set_title(pan["title"], loc="left", fontsize=10.2, fontweight="bold", color="#14202e", pad=8)
+        ax.set_xlim(2025, 2040)
+        ax.set_ylim(0, 100)
+        ax.set_xticks([2025, 2030, 2035, 2040])
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        if idx == 0:
+            ax.set_ylabel("Share of output (%)", fontsize=9.5, color="#222222")
+            ax.set_yticks([0, 25, 50, 75, 100])
+            ax.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
+            ax.text(2035.5, 48, "State checks\n85% (2035)", color="#ffffff", fontsize=8.3, fontweight="bold", ha="center", va="center")
+            ax.text(
+                2039.7,
+                89,
+                "Private\n53%",
+                color="#ffffff",
+                fontsize=7.8,
+                fontweight="bold",
+                ha="right",
+                va="center",
+            )
+        elif idx == 1:
+            ax.text(2037.5, 62, "Private AI\n79%", color="#ffffff", fontsize=8.3, fontweight="bold", ha="center", va="center")
+            ax.text(2037.5, 13, "Aid 18%", color="#ffffff", fontsize=8.0, fontweight="bold", ha="center", va="center")
+        else:
+            ax.axvline(2032, color=C_RACE, ls=":", lw=1.4)
+            ax.text(2032.4, 52, "Model ends 2032\n(100% private AI)", color="#737373", fontsize=8.2, va="center")
 
-    ax.set_yticks(y)
-    ax.set_yticklabels([r["label"] for r in rows], fontsize=9.6, color="#14202e")
-    ax.set_xlim(0, 100)
-    ax.set_xticks([0, 25, 50, 75, 100])
-    ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
-    ax.spines["left"].set_visible(False)
-    ax.tick_params(axis="y", length=0, pad=6)
-    ax.grid(False)
-    ax.set_xlabel("Share of available output (GDP, plus external aid for Non-US services)", fontsize=9.3, color="#222222", labelpad=6)
-    ax.legend(loc="upper left", bbox_to_anchor=(-0.01, 1.13), ncol=3, frameon=False, fontsize=8.8, columnspacing=1.0, handlelength=1.4)
-    ax.set_title("3. Who controls the pie (Selectorate theory, Bueno de Mesquita 2010)", loc="left", fontsize=11.8, fontweight="bold", color="#111111", pad=28)
-
-    fig.subplots_adjust(left=0.31, right=0.97, top=0.80, bottom=0.14)
+    handles, leg_labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, leg_labels, loc="upper left", bbox_to_anchor=(0.06, 0.90), ncol=3, frameon=False, fontsize=9.0, handlelength=1.4)
+    fig.suptitle("3. Who controls the pie over time (Selectorate theory, 2025–2040)", x=0.06, y=0.97, ha="left", fontsize=11.6, fontweight="bold", color="#111111")
+    fig.subplots_adjust(left=0.068, right=0.965, top=0.72, bottom=0.14, wspace=0.18)
     _save_with_thumb(fig, out_png, thumb_png)
 
 
@@ -877,6 +934,7 @@ def export_chart_json(
             {"id": "plan_s", "name": "Plan S (Pause): US", "color": C_GREY, "dash": "dash", "years": [int(y) for y in yrs_s], "nonhuman_pct": [round(float(v), 2) for v in nonhum_s]},
         ],
         "gdp_split": gdp_split,
+        "gdp_timeline": _gdp_timeline_panels(econ),
         "table_rows": table_rows,
     }
 
