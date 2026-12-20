@@ -56,7 +56,7 @@ format:
 *Interactive HTML site with scenario filters, hoverable charts, sortable table, and BibTeX citation: [wassname.github.io/instability-2040](https://wassname.github.io/instability-2040/) · Animated dashboard: [wassname.github.io/instability-2040/dashboard](https://wassname.github.io/instability-2040/dashboard/)*
 :::
 
-What happens to political stability and citizen power if fast AI turns workers from taxpayers into dependents ([P(Orwell)](https://wassname.com/agenda-character.html)), using *AI 2040* [@ai2040] and *AI 2027* [@ai2027] forecasts?
+How do the plans in *AI 2040* [@ai2040] affect political instability and citizen power ([P(Orwell)](https://wassname.com/agenda-character.html)) when plugged straight into historical models of unrest?
 
 ::: {.content-visible when-format="html"}
 <div id="scenario-bar" class="scenario-bar" aria-label="Filter scenario across all charts"></div>
@@ -87,14 +87,16 @@ What happens to political stability and citizen power if fast AI turns workers f
 
 ## Framing
 
-AI safety faces two risks: misaligned AI taking power (P(doom)), and obedient AI concentrating power in authoritarian hands ([P(Orwell)](https://wassname.com/agenda-character.html)). In these models, you treat AI either as a new class of workers replacing humans and concentrating power into a small slice of elites, or as replacing the elites too if misaligned. In *AI 2040* [@ai2040], foreign aid pays non-US adults **"$1,200 per person per year... reaching $10k by 2035"** against **$1M** in the United States, creating the rentier trap described by *The Intelligence Curse*:
+The forecasts in *AI 2027* [@ai2027] tracked reality closely, and the authors' follow-up *AI 2040* [@ai2040] is strong, yet it leaves a big gap: we want actions that cut P(doom) without raising [P(Orwell)](https://wassname.com/agenda-character.html). Standard models of political stability generalize reasonably well to these scenarios, so I plugged the published *AI 2040* numbers straight into three of them. Essentially you treat AI as a new class of workers replacing humans and concentrating power into a small slice of elites, or replacing the elites too if misaligned.
+
+The core mechanism is simple: handouts can keep streets quiet, yet once wages are replaced by state checks, citizens cannot strike and rulers no longer depend on taxpayers. In *AI 2040*, foreign aid pays non-US adults **"$1,200 per person per year... reaching $10k by 2035"** against **$1M** in the United States, setting up the rentier trap from *The Intelligence Curse*:
 
 <!-- provenance: verbatim excerpt from Luke Drago & Rudolf Laine (2025), The Intelligence Curse, https://intelligence-curse.ai/, bolding added -->
 > "The states and companies that earn rents mostly or entirely from AI **won't need to rely on people for revenue**... like the plague that affects **rentier states**." (*The Intelligence Curse*, @drago2025)
 
-Because I am Australian and work in resources, I split non-US countries into **Non-US (resources)** (such as Australia, my home) and **Non-US (services)** (such as New Zealand, my birth country). *AI 2040* projects global primary energy rising more than eightfold by 2040 [@ai2040]. Even a conservative 4x export boom could scale Australia's existing ~$27k welfare baseline to roughly ~$109k under domestic control, instead of relying on US voter goodwill for foreign charity.
+Since I live in Australia and work in resources (and was born in New Zealand), I split non-US countries into **Non-US (resources)** and **Non-US (services)**. With *AI 2040* projecting global primary energy climbing more than eightfold by 2040 [@ai2040], resource exporters like Australia can fund far larger, steadier domestic transfers than service economies like New Zealand (a 4x boom could scale Australia's ~$27k welfare baseline toward ~$109k), though we still lose worker leverage.
 
-["All models are wrong, but some are useful"](https://en.wikipedia.org/wiki/All_models_are_wrong) (George Box). Applying past political models to an AI boom takes real leaps (listed in [Model assumptions and limits](#model-assumptions-and-limits)), yet an explicit model still beats guessing with hidden assumptions.
+["All models are wrong, but some are useful"](https://en.wikipedia.org/wiki/All_models_are_wrong) (George Box). Plugging AI forecasts into historical models takes real leaps (see [Model assumptions and limits](#model-assumptions-and-limits)), yet an explicit model still beats guessing with hidden assumptions.
 
 ## 1. Street unrest (PSI, Turchin 2020)
 
@@ -111,7 +113,7 @@ Turchin and Korotayev's score rises when typical adult income falls behind the e
 <div id="chart-turchin" class="plotly-host">
 <img class="chart-fallback" src="./figures/psi_instability.png" alt="Turchin PSI unrest pressure from 2025 to 2040 (linear scale, up = worse), anchored to US 2010, US 2020, and the rescaled US 1860 Civil War band." />
 </div>
-<div class="chart-caption">Only US Plan A with dividends (blue) stays calm; every no-dividend or aid-only path crosses Civil War stress levels (calm 1980 US sits at 0.02x).</div>
+<div class="chart-caption">Only US Plan A with dividends (blue) stays calm; every no-dividend or aid-only path crosses Civil War stress levels.</div>
 :::
 :::
 
@@ -141,7 +143,7 @@ When states fund themselves from concentrated AI or resource rents instead of wo
 <div id="chart-rentier" class="plotly-host">
 <img class="chart-fallback" src="./figures/citizen_leverage.png" alt="Non-human share of GDP from 2025 to 2040 (up = worse), anchored to ILOSTAT data for Australia, Norway, UAE, Qatar, and Venezuela." />
 </div>
-<div class="chart-caption">Non-human GDP share passes Qatar and Venezuela across all fast-AI paths, while Plan S pause stays near Norway (ILOSTAT SDG 10.4.1 benchmarks).</div>
+<div class="chart-caption">Non-human GDP share passes Qatar and Venezuela across every fast-AI path, while Plan S pause stays near Norway.</div>
 :::
 :::
 
@@ -182,7 +184,7 @@ Selectorate theory [@bdm2010; @morrison2009] asks whether rulers still need work
 <!-- provenance: verbatim excerpt from data/raw/ai2040/ai-2040-plan-a.md p. 28 and fn. 70, bolding added -->
 > "Normal people **no longer have significant economic leverage** over the future; human labor is largely obsolete. This **puts their political leverage in jeopardy**... things will trend towards **techno-oligarchy**..." (*AI 2040: Plan A*, @ai2040, p. 28 & fn. 70)
 
-Cutting existential risk (P(doom)) must avoid concentrating power in frontier labs, emergency agencies, or state monopolies that raise authoritarian risk (P(Orwell)).
+We should aim for AI governance that reduces both AI takeover risk (P(doom)) and unrest or authoritarianism (P(Orwell)).
 
 ## 4. The AI 2040 authors' own trade-off between P(doom) and P(Orwell)
 
