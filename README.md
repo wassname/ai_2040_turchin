@@ -20,7 +20,7 @@ What happens to political stability and citizen power if fast AI turns workers f
 
 ## Framing
 
-AI safety faces two risks: misaligned AI taking power (P(doom)), and obedient AI concentrating power in authoritarian hands ([P(Orwell)](https://wassname.com/agenda-character.html)). In *AI 2040* ([Larsen *et al.*, 2026](<https://ai-2040.com/AI-2040.pdf>)), AI labor forms a new capital class above all human workers, while foreign aid pays non-US adults **"\$1,200 per person per year... reaching \$10k by 2035"** against **\$1M** in the United States. That creates the rentier trap described by *The Intelligence Curse*:
+AI safety faces two risks: misaligned AI taking power (P(doom)), and obedient AI concentrating power in authoritarian hands ([P(Orwell)](https://wassname.com/agenda-character.html)). In these models, you treat AI either as a new class of workers replacing humans and concentrating power into a small slice of elites, or as replacing the elites too if misaligned. In *AI 2040* ([Larsen *et al.*, 2026](<https://ai-2040.com/AI-2040.pdf>)), foreign aid pays non-US adults **"\$1,200 per person per year... reaching \$10k by 2035"** against **\$1M** in the United States, creating the rentier trap described by *The Intelligence Curse*:
 
 > "The states and companies that earn rents mostly or entirely from AI **won't need to rely on people for revenue**... like the plague that affects **rentier states**." (*The Intelligence Curse*, Drago and Laine ([2025](<https://intelligence-curse.ai/>)))
 
