@@ -6,7 +6,7 @@ Michael J. Clark 2026-12-20
 
 *Interactive HTML site with scenario filters, hoverable charts, sortable table, and BibTeX citation: [wassname.github.io/instability-2040](https://wassname.github.io/instability-2040/) · Animated dashboard: [wassname.github.io/instability-2040/dashboard](https://wassname.github.io/instability-2040/dashboard/)*
 
-How do the plans in *AI 2040* ([Larsen *et al.*, 2026](<https://ai-2040.com/AI-2040.pdf>)) affect political instability and citizen power ([P(Orwell)](https://wassname.com/agenda-character.html)) when plugged straight into historical models of unrest?
+How do the plans in [*AI 2040*](https://ai-2040.com/) affect political instability and citizen power ([P(Orwell)](https://wassname.com/agenda-character.html)) when plugged straight into historical models of unrest?
 
 <img src="docs/figures/model_agreement.png" data-fig-alt="Two-panel linear small-multiple time chart from 2025 to 2040 with US 2025 aligned horizontally across both panels: Street unrest (PSI, Turchin 2020) and Lost human economic power (Non-labor GDP, Ross 2001)." alt="Left: handouts calm US unrest (blue). Right: worker power still collapses past Venezuela." />
 
@@ -20,13 +20,13 @@ How do the plans in *AI 2040* ([Larsen *et al.*, 2026](<https://ai-2040.com/AI-2
 
 ## Framing
 
-The forecasts in *AI 2027* ([Kokotajlo *et al.*, 2025](<https://ai-2027.com/>)) tracked reality closely, and the authors' follow-up *AI 2040* ([Larsen *et al.*, 2026](<https://ai-2040.com/AI-2040.pdf>)) is strong, yet it leaves a big gap: we want actions that cut P(doom) without raising [P(Orwell)](https://wassname.com/agenda-character.html). Standard models of political stability generalize reasonably well to these scenarios, so I plugged the published *AI 2040* numbers straight into three of them. Essentially you treat AI as a new class of workers replacing humans and concentrating power into a small slice of elites, or replacing the elites too if misaligned.
+The forecasts in [*AI 2027*](https://ai-2027.com/) tracked reality closely, and the authors' follow-up [*AI 2040*](https://ai-2040.com/) is strong, yet it leaves a big gap: we want actions that cut P(doom) without raising [P(Orwell)](https://wassname.com/agenda-character.html). Standard models of political stability generalize reasonably well to these scenarios, so I plugged the published *AI 2040* numbers straight into three of them. Essentially you treat AI as a new class of workers replacing humans and concentrating power into a small slice of elites, or replacing the elites too if misaligned.
 
 The core mechanism is simple: handouts can keep streets quiet, yet once wages are replaced by state checks, citizens cannot strike and rulers no longer depend on taxpayers. In *AI 2040*, foreign aid pays non-US adults **"\$1,200 per person per year... reaching \$10k by 2035"** against **\$1M** in the United States, setting up the rentier trap from *The Intelligence Curse*:
 
 > "The states and companies that earn rents mostly or entirely from AI won't need to rely on people for revenue... like the plague that affects rentier states." (*The Intelligence Curse*, Drago and Laine ([2025](<https://intelligence-curse.ai/>)))
 
-Since I live in Australia and work in resources (and was born in New Zealand), I split non-US countries into **Non-US (resources)** and **Non-US (services)**. With *AI 2040* projecting global primary energy climbing more than eightfold by 2040 ([Larsen *et al.*, 2026](<https://ai-2040.com/AI-2040.pdf>)), resource exporters like Australia can fund far larger, steadier domestic transfers than service economies like New Zealand (a 4x boom could scale Australia's ~\$27k welfare baseline toward ~\$109k), though we still lose worker leverage.
+Since I live in Australia and work in resources (and was born in New Zealand), I split non-US countries into **Non-US (resources)** and **Non-US (services)**. With *AI 2040* projecting global primary energy climbing more than eightfold by 2040, resource exporters like Australia can fund far larger, steadier domestic transfers than service economies like New Zealand (a 4x boom could scale Australia's ~\$27k welfare baseline toward ~\$109k), though we still lose worker leverage.
 
 ["All models are wrong, but some are useful"](https://en.wikipedia.org/wiki/All_models_are_wrong) (George Box). Plugging AI forecasts into historical models takes real leaps (see [Model assumptions and limits](#model-assumptions-and-limits)), yet an explicit model still beats guessing with hidden assumptions.
 
