@@ -329,7 +329,7 @@ def make_instability_figure(
     ax.axhline(4.3, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
     ax.text(2025.2, 4.36, "US 1860 Civil War (2.9x–4.3x)", color="#737373", fontsize=8.3, va="bottom")
     ax.axhline(2.7, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
-    ax.text(2025.2, 2.58, "England 1640 / France 1789 (~2.7x)", color="#737373", fontsize=8.0, va="top")
+    ax.text(2025.15, 2.58, "England 1640 / France 1789 (~2.7x)", color="#737373", fontsize=7.5, va="top")
 
     ax.plot([2032, 2032], [0, 6.2], color="#e5e5e5", ls=":", lw=1.0, zorder=1)
     ax.text(2032.15, 0.92, "2032 permits", color="#737373", fontsize=8.2, va="bottom", ha="left")
@@ -348,16 +348,16 @@ def make_instability_figure(
     # Series climbing off the 6.6x cap before 2040 (staggered so zero labels touch lines or each other)
     # Lines that leave the chart are labelled in the right margin with their 2040 value or break year.
     for key, col, lw, ls, y_lbl, name in [
-        ("plan_a_row_aid_only", C_ROW, 2.5, "-", 6.3, "Plan A: Non-US (svc)"),
-        ("plan_a_resource_exporter", C_AUS, 2.2, (0, (3.5, 1.8)), 5.75, "Plan A: Non-US (res)"),
-        ("plan_a_us_no_reform", C_NORF, 2.4, "-", 5.2, "Plan A: US (no div.)"),
+        ("plan_a_us_no_reform", C_NORF, 2.4, "-", 6.30, "Plan A: US (no dividend)"),
+        ("plan_a_row_aid_only", C_ROW, 2.5, "-", 5.75, "Plan A: Non-US (services)"),
+        ("plan_a_resource_exporter", C_AUS, 2.2, (0, (3.5, 1.8)), 5.20, "Plan A: Non-US (resources)"),
     ]:
         yr, c, _, _ = _full_range_ratio(runs_exact, sens, key)
         ax.plot(yr, c, color=col, lw=lw, ls=ls, zorder=4)
         lab = _cap_label(runs_exact, sens, key)
         if lab["broken"]:
             ax.plot([yr[-1], yr[-1] + 0.45], [c[-1], 6.65], color=col, lw=2.2, ls=":", zorder=5)
-        ax.text(2040.35, y_lbl, f"{name} · ↑ {lab['text']}", color=col, fontsize=8.6, fontweight="bold", va="center")
+        ax.text(2040.35, y_lbl, f"{name} · ↑ {lab['text']}", color=col, fontsize=8.5, fontweight="bold", va="center")
 
     # US Race (ends 2031, dotted line shoots off top in 2032 as human wages -> 0.01% of GDP)
     y_d, c_d, _, _ = _full_range_ratio(runs_exact, sens, "plan_d_race_us")
@@ -365,18 +365,18 @@ def make_instability_figure(
     ax.plot([y_d[-1], 2031.42], [c_d[-1], 6.65], color=C_RACE, lw=2.2, ls=":", zorder=5)
     ax.scatter([y_d[-1]], [c_d[-1]], facecolor="#ffffff", edgecolor=C_RACE, s=48, lw=2.0, zorder=6)
     ax.annotate(
-        f"Plan D (Race): US · {c_d[-1]:.1f}x in 2031\n(↑ blows up off scale in 2032)",
-        xy=(2030.92, c_d[-1] + 0.14),
-        xytext=(2028.7, 5.45),
+        f"Plan D (Race): US\n{c_d[-1]:.1f}x in 2031, breaks 2032",
+        xy=(2031.32, 5.55),
+        xytext=(2030.45, 5.55),
         color="#b45309",
-        fontsize=9.1,
+        fontsize=8.9,
         fontweight="bold",
-        ha="center",
+        ha="right",
         va="center",
-        arrowprops={"arrowstyle": "->", "color": C_RACE, "lw": 1.3, "connectionstyle": "arc3,rad=-0.12"},
+        arrowprops={"arrowstyle": "->", "color": C_RACE, "lw": 1.3},
     )
 
-    ax.set_xlim(2024.7, 2048.2)
+    ax.set_xlim(2024.7, 2049.8)
     ax.set_ylim(-0.25, 6.65)
     ax.set_xticks([2025, 2028, 2031, 2034, 2037, 2040])
     ax.set_yticks([0, 1, 2, 3, 4, 5, 6])
@@ -422,7 +422,7 @@ def make_turchin_separated_figure(
     ax.axhline(4.3, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
     ax.text(2025.2, 4.36, "US 1860 Civil War (2.9x–4.3x)", color="#737373", fontsize=8.3, va="bottom")
     ax.axhline(2.7, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
-    ax.text(2025.2, 2.58, "England 1640 / France 1789 (~2.7x)", color="#737373", fontsize=8.0, va="top")
+    ax.text(2025.15, 2.58, "England 1640 / France 1789 (~2.7x)", color="#737373", fontsize=7.5, va="top")
     ax.plot([2032, 2032], [0, 6.2], color="#e5e5e5", ls=":", lw=1.0, zorder=1)
     ax.text(2032.15, 0.92, "2032 permits", color="#737373", fontsize=8.2, va="bottom", ha="left")
 
@@ -448,34 +448,36 @@ def make_turchin_separated_figure(
 
     # Off-chart 2040 series ordered strictly top-to-bottom by 2040 value (147x > 83x > 37x)
     off_specs = [
-        ("plan_a_us_no_reform", None, C_NORF, 2.4, "-", 6.30, "Plan A: US (no div.) · ↑ 147x"),
-        ("plan_a_row_aid_only", "separated_elite", C_ROW, 2.5, "-", 5.75, "Plan A: Non-US (svc) · ↑ 83x (was 12x)"),
-        ("plan_a_resource_exporter", "separated_elite", C_AUS, 2.2, (0, (3.5, 1.8)), 5.20, "Plan A: Non-US (res) · ↑ 37x (was 7.4x)"),
+        ("plan_a_us_no_reform", None, C_NORF, 2.4, "-", 6.30, "Plan A: US (no dividend) · ↑ 147x"),
+        ("plan_a_row_aid_only", "separated_elite", C_ROW, 2.5, "-", 5.75, "Plan A: Non-US (services) · ↑ 83x (was 12x)"),
+        ("plan_a_resource_exporter", "separated_elite", C_AUS, 2.2, (0, (3.5, 1.8)), 5.20, "Plan A: Non-US (resources) · ↑ 37x (was 7.4x)"),
     ]
     for key, sname, col, lw, ls, y_lbl, label_text in off_specs:
         run = runs_exact[key]["central"] if sname is None else sens[key][sname]
         yr, c = _ratio_from_run(run)
         ax.plot(yr, c, color=col, lw=lw, ls=ls, zorder=4)
-        ax.text(2040.35, y_lbl, label_text, color=col, fontsize=8.6, fontweight="bold", va="center")
+        ax.text(2040.35, y_lbl, label_text, color=col, fontsize=8.4, fontweight="bold", va="center")
 
-    # Plan D (Race): identical to Figure 1 (zero handouts)
+    # Plan D (Race): identical to Figure 1 (zero handouts); label sits cleanly left of dotted blow-up line
     y_d, c_d = _ratio_from_run(runs_exact["plan_d_race_us"]["central"])
     ax.plot(y_d, c_d, color=C_RACE, lw=2.4, zorder=5)
     ax.plot([y_d[-1], 2031.42], [c_d[-1], 6.65], color=C_RACE, lw=2.2, ls=":", zorder=5)
     ax.scatter([y_d[-1]], [c_d[-1]], facecolor="#ffffff", edgecolor=C_RACE, s=48, lw=2.0, zorder=6)
     ax.annotate(
-        f"Plan D (Race): US · {c_d[-1]:.1f}x in 2031\n(↑ blows up off scale in 2032)",
-        xy=(2030.92, c_d[-1] + 0.14),
-        xytext=(2028.7, 5.45),
+        f"Plan D (Race): US\n{c_d[-1]:.1f}x in 2031, breaks 2032",
+        xy=(2031.32, 5.55),
+        xytext=(2030.45, 5.55),
         color="#b45309",
-        fontsize=9.1,
+        fontsize=8.9,
         fontweight="bold",
-        ha="center",
+        ha="right",
         va="center",
-        arrowprops={"arrowstyle": "->", "color": C_RACE, "lw": 1.3, "connectionstyle": "arc3,rad=-0.12"},
+        arrowprops={"arrowstyle": "->", "color": C_RACE, "lw": 1.3},
     )
 
-    ax.set_xlim(2024.7, 2049.8)
+    ax.text(2040.35, 1.45, "Faint dotted lines:\noriginal Fig. 1 baselines", color="#737373", fontsize=8.0, va="center")
+
+    ax.set_xlim(2024.7, 2051.8)
     ax.set_ylim(-0.25, 6.65)
     ax.set_xticks([2025, 2028, 2031, 2034, 2037, 2040])
     ax.set_yticks([0, 1, 2, 3, 4, 5, 6])
@@ -484,7 +486,7 @@ def make_turchin_separated_figure(
     ax.spines["bottom"].set_bounds(2025, 2040)
 
     ax.set_ylabel("Multiple of 2025 PSI (linear, up = worse)", fontsize=10.0, color="#222222", labelpad=8)
-    ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2032.5 - 2024.7) / (2049.8 - 2024.7))
+    ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2032.5 - 2024.7) / (2051.8 - 2024.7))
     ax.set_title("Appendix: Turchin PSI with wages and handouts separated", loc="left", fontsize=12.0, fontweight="bold", color="#111111", pad=12)
 
     fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
@@ -732,14 +734,13 @@ def make_state_dep_figure(
     out_png: Path,
     thumb_png: Path,
 ) -> None:
-    """Model 3 detail: 3-panel 2025-2040 stacked-area timeline (Earned wages vs State checks vs Private AI)."""
+    """Model 3 detail: 3-panel 2025-2040 stacked-area timeline with direct labels (no redundant legend)."""
     panels = _gdp_timeline_panels(econ)
-    fig, axes = plt.subplots(1, 3, figsize=(10.8, 3.9), dpi=200, sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(10.8, 3.85), dpi=200, sharey=True)
     fig.patch.set_facecolor("#ffffff")
 
     # Distinct neutral/earth bucket palette (never reuses scenario line colors)
     colors = ["#1e293b", "#b8654b", "#64748b"]
-    labels = ["Earned human wages", "State / aid handouts", "Private AI & capital rents"]
 
     for idx, (ax, pan) in enumerate(zip(axes, panels, strict=True)):
         yrs = np.array(pan["years"])
@@ -749,7 +750,6 @@ def make_state_dep_figure(
             np.array(pan["handouts"]),
             np.array(pan["private"]),
             colors=colors,
-            labels=labels if idx == 0 else [],
             alpha=0.95,
         )
         ax.set_title(pan["title"], loc="left", fontsize=10.2, fontweight="bold", color="#14202e", pad=8)
@@ -762,28 +762,21 @@ def make_state_dep_figure(
             ax.set_ylabel("Share of output (%)", fontsize=9.5, color="#222222")
             ax.set_yticks([0, 25, 50, 75, 100])
             ax.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
-            ax.text(2035.5, 48, "State checks\n85% (2035)", color="#ffffff", fontsize=8.3, fontweight="bold", ha="center", va="center")
-            ax.text(
-                2039.7,
-                89,
-                "Private\n53%",
-                color="#ffffff",
-                fontsize=7.8,
-                fontweight="bold",
-                ha="right",
-                va="center",
-            )
+            ax.text(2028.8, 24, "Earned wages\n54% → 5%", color="#ffffff", fontsize=8.2, fontweight="bold", ha="center", va="center")
+            ax.text(2028.8, 77, "Private AI & capital\n46% → 53%", color="#ffffff", fontsize=8.0, fontweight="bold", ha="center", va="center")
+            ax.text(2035.8, 52, "State handouts\n90% (2036)\n→ 42% (2040)", color="#ffffff", fontsize=8.0, fontweight="bold", ha="center", va="center")
         elif idx == 1:
-            ax.text(2037.5, 62, "Private AI\n79%", color="#ffffff", fontsize=8.3, fontweight="bold", ha="center", va="center")
-            ax.text(2037.5, 13, "Aid 18%", color="#ffffff", fontsize=8.0, fontweight="bold", ha="center", va="center")
+            ax.text(2028.8, 26, "Earned wages\n60% → 3%", color="#ffffff", fontsize=8.2, fontweight="bold", ha="center", va="center")
+            ax.text(2035.4, 68, "Private AI & capital\n40% → 79%", color="#ffffff", fontsize=8.1, fontweight="bold", ha="center", va="center")
+            ax.text(2037.6, 13, "Aid 18%\n(2040)", color="#ffffff", fontsize=7.8, fontweight="bold", ha="center", va="center")
         else:
-            ax.axvline(2032, color=C_RACE, ls=":", lw=1.4)
-            ax.text(2032.4, 52, "Model ends 2032\n(100% private AI)", color="#737373", fontsize=8.2, va="center")
+            ax.text(2028.3, 24, "Wages\n54% → 0%", color="#ffffff", fontsize=7.9, fontweight="bold", ha="center", va="center")
+            ax.text(2028.3, 77, "Private AI\n46% → 100%", color="#ffffff", fontsize=7.9, fontweight="bold", ha="center", va="center")
+            ax.axvline(2032, color="#737373", ls=":", lw=1.3)
+            ax.text(2032.45, 52, "Model ends 2032\n(0% wages,\n100% private AI)", color="#555555", fontsize=8.2, va="center")
 
-    handles, leg_labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, leg_labels, loc="upper left", bbox_to_anchor=(0.06, 0.90), ncol=3, frameon=False, fontsize=9.0, handlelength=1.4)
-    fig.suptitle("3. Who controls the pie over time (Selectorate theory, 2025–2040)", x=0.06, y=0.97, ha="left", fontsize=11.6, fontweight="bold", color="#111111")
-    fig.subplots_adjust(left=0.068, right=0.965, top=0.72, bottom=0.14, wspace=0.18)
+    fig.suptitle("3. Earned wages vanish as state handouts or private AI take over (2025–2040)", x=0.068, y=0.955, ha="left", fontsize=11.4, fontweight="bold", color="#111111")
+    fig.subplots_adjust(left=0.068, right=0.965, top=0.80, bottom=0.14, wspace=0.18)
     _save_with_thumb(fig, out_png, thumb_png)
 
 
