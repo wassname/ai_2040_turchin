@@ -44,6 +44,12 @@ h1.title {
   margin-bottom: 1.4rem;
 }
 
+.quarto-title-meta a {
+  text-decoration: underline;
+  text-decoration-color: rgba(20, 32, 46, 0.35);
+  text-underline-offset: 2px;
+}
+
 h2 {
   font-size: 1.45rem;
   border-bottom: 1px solid var(--rule);
