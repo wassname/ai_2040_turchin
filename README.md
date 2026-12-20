@@ -26,7 +26,7 @@ AI safety faces two risks: misaligned AI taking power (P(doom)), and obedient AI
 
 Because I am Australian and work in resources, I split non-US countries into **Non-US (resources)** (such as Australia, my home) and **Non-US (services)** (such as New Zealand, my birth country). *AI 2040* projects global primary energy rising more than eightfold by 2040 ([Larsen *et al.*, 2026](<https://ai-2040.com/AI-2040.pdf>)). Even a conservative 4x export boom could scale Australia's existing ~\$27k welfare baseline to roughly ~\$109k under domestic control, instead of relying on US voter goodwill for foreign charity.
 
-All models are wrong, and some are useful (George Box). Applying historical political models to an AI boom requires leaps, which are listed in [Assumptions and limits](#assumptions-and-limits) below.
+["All models are wrong, but some are useful"](https://en.wikipedia.org/wiki/All_models_are_wrong) (George Box). Applying past political models to an AI boom takes real leaps (listed in [Model assumptions and limits](#model-assumptions-and-limits)), yet an explicit model still beats guessing with hidden assumptions.
 
 ## 1. Street unrest (PSI, Turchin 2020)
 
@@ -102,7 +102,7 @@ The *AI 2040* supplement "Comparing possible plans" ([Larsen *et al.*, 2026](<ht
 
 Sabotaging China and nationalising one US project (**Plan B**) cuts AI takeover risk from 75% to 50%, while doubling extreme power concentration from 8.8% to 17.5%. For readers outside the United States, like me in Australia, the table still understates the problem: Plans B, C, and D leave the strongest AI inside a single US government or company that non-US citizens cannot vote for. Only **Plan A** spreads control across many countries.
 
-## Assumptions and limits
+## Model assumptions and limits
 
 Extrapolating historical models onto an AI boom rests on three explicit leaps:
 
