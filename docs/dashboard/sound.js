@@ -58,8 +58,10 @@ export function score() {
   }
   const delay = Math.round(beat * rate)
   for (let j = 0; j < n; j++) out[j] += echo[j] + (j >= delay ? .25 * echo[j - delay] : 0)
-  let peak = 0
-  for (const x of out) peak = Math.max(peak, Math.abs(x))
-  for (let j = 0; j < n; j++) out[j] = Math.tanh(1.2 * out[j] / peak) * .85
+  // Match the loudness of a mastered pop track: set the RMS, then soft-clip the peaks.
+  let power = 0
+  for (const x of out) power += x * x
+  const gain = .3 / Math.sqrt(power / n)
+  for (let j = 0; j < n; j++) out[j] = Math.tanh(gain * out[j]) * .95
   return out
 }
