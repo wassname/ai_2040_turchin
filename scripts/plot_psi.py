@@ -909,13 +909,17 @@ def write_plan_risks(csv_path: Path, out_md: Path) -> None:
     with csv_path.open(newline="") as f:
         rows = list(csv.DictReader(f))
     lines = [
-        "| Plan | Who would control the strongest AI | Misaligned AI takes over | Aligned AI, extreme power concentration | Power spread (1-5) |",
+        "| Plan | Who controls the strongest AI | P(doom): AI takeover | P(Orwell): extreme power concentration | Power spread (1-5) |",
         "|:--|:--|--:|--:|--:|",
     ]
     for r in rows:
         name, who = CONTROLLERS[r["plan"]]
         cop = "" if r["p_extreme_cop"] == "" else f"{100 * float(r['p_extreme_cop']):.1f}%".replace(".0%", "%")
-        lines.append(f"| {name} | {who} | {pct(r['p_misaligned'])} | {cop or 'not stated'} | {r['power_score']} |")
+        mis = pct(r["p_misaligned"])
+        cop_s = cop or "not stated"
+        if r["plan"] == "b":
+            name, mis, cop_s = f"**{name}**", f"**{mis}**", f"**{cop_s}**"
+        lines.append(f"| {name} | {who} | {mis} | {cop_s} | {r['power_score']} |")
     out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Wrote {out_md}")
 

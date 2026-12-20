@@ -289,8 +289,7 @@ Watch the dark wage bar vanish: state checks or private AI take over.
 </section>
 <section id="the-ai-2040-authors-own-trade-off-between-pdoom-and-porwell" class="level2">
 <h2 class="anchored" data-anchor-id="the-ai-2040-authors-own-trade-off-between-pdoom-and-porwell">4. The AI 2040 authors' own trade-off between P(doom) and P(Orwell)</h2>
-<p>In the <em>AI 2040</em> authors' own plan comparison, centralising AI into one US national project cuts AI takeover risk while doubling extreme power concentration.</p>
-<p>The <em>AI 2040</em> supplement "Comparing possible plans" <span class="citation" data-cites="ai2040">[<a href="#ref-ai2040" role="doc-biblioref">8</a>]</span> scores each plan for the race to superintelligence (without economic series for our unrest models). Column four multiplies the <em>AI 2040</em> authors' chance of aligned AI by their chance of "extreme concentration of power" given alignment (stated only for Plans B, C, and D).</p>
+<p>What the <em>AI 2040</em> authors forecasted for P(doom) and P(Orwell) (see below for calculation):</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 20%">
@@ -302,9 +301,9 @@ Watch the dark wage bar vanish: state checks or private AI take over.
 <thead>
 <tr class="header">
 <th style="text-align: left;">Plan</th>
-<th style="text-align: left;">Who would control the strongest AI</th>
-<th style="text-align: right;">Misaligned AI takes over</th>
-<th style="text-align: right;">Aligned AI, extreme power concentration</th>
+<th style="text-align: left;">Who controls the strongest AI</th>
+<th style="text-align: right;">P(doom): AI takeover</th>
+<th style="text-align: right;">P(Orwell): extreme power concentration</th>
 <th style="text-align: right;">Power spread (1-5)</th>
 </tr>
 </thead>
@@ -317,10 +316,10 @@ Watch the dark wage bar vanish: state checks or private AI take over.
 <td style="text-align: right;">5</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Plan B: sabotage</td>
+<td style="text-align: left;"><strong>Plan B: sabotage</strong></td>
 <td style="text-align: left;">One US project, nationalised or picked by the government</td>
-<td style="text-align: right;">50%</td>
-<td style="text-align: right;">17.5%</td>
+<td style="text-align: right;"><strong>50%</strong></td>
+<td style="text-align: right;"><strong>17.5%</strong></td>
 <td style="text-align: right;">1</td>
 </tr>
 <tr class="odd">
@@ -346,16 +345,28 @@ Watch the dark wage bar vanish: state checks or private AI take over.
 </tr>
 </tbody>
 </table>
-<p>Sabotaging China and nationalising one US project (<strong>Plan B</strong>) cuts AI takeover risk from 75% to 50%, while doubling extreme power concentration from 8.8% to 17.5%. For readers outside the United States, such as in Australia, the table still understates the problem: Plans B, C, and D leave the strongest AI inside a single US government or company that non-US citizens cannot vote for. Only <strong>Plan A</strong> spreads control across many countries.</p>
+<p>Sabotaging China and nationalising one US project (<strong>Plan B</strong>) cuts P(doom) from 75% to 50%, while doubling P(Orwell) from 8.8% to 17.5%. For readers outside the United States, such as in Australia, the table still understates the problem: Plans B, C, and D leave the strongest AI inside a single US government or company that non-US citizens cannot vote for. Only <strong>Plan A</strong> spreads control across many countries.</p>
+<details class="tech-note">
+<summary>
+Calculation and source
+</summary>
+<p>From the <em>AI 2040</em> supplement "Comparing possible plans" <span class="citation" data-cites="ai2040">[<a href="#ref-ai2040" role="doc-biblioref">8</a>]</span> (median-implementation column), which covers the race to superintelligence without economic series for our unrest models. Column four multiplies the <em>AI 2040</em> authors' chance of aligned AI by their chance of "extreme concentration of power" given alignment (stated only for Plans B, C, and D).</p>
+</details>
 </section>
 <section id="model-assumptions-and-limits" class="level2">
 <h2 class="anchored" data-anchor-id="model-assumptions-and-limits">Model assumptions and limits</h2>
-<p>Extrapolating historical models onto an AI boom rests on three explicit leaps:</p>
+<p>Applying historical models to an AI boom rests on three conceptual leaps:</p>
 <ul>
-<li>Model 1 tracks typical adult pay rather than average pay. Turchin and Korotayev <span class="citation" data-cites="turchin2020">[<a href="#ref-turchin2020" role="doc-biblioref">2</a>]</span> fitted their index on 1945–2020 US production and unskilled wages to exclude top earners; because AI leaves a small group of highly paid AI-oversight workers skewing average pay <span class="citation" data-cites="ai2040">[<a href="#ref-ai2040" role="doc-biblioref">8</a>]</span>, we use the share of adults in work times the Explorer's physical-worker wage, plus transfers, relative to GDP per adult. Because Turchin never observed mass job loss or AI hypergrowth, outputs are conditional stress tests rather than revolution probabilities (debt and wage-share checks are in <a href="https://github.com/wassname/instability-2040/blob/main/results.md">results.md</a>).</li>
-<li>Models 2 and 3 extend oil-rent theory to AI rents. Rentier-state studies <span class="citation" data-cites="ross2001 morrison2009 bdm2010">[<a href="#ref-ross2001" role="doc-biblioref">4</a>–<a href="#ref-bdm2010" role="doc-biblioref">6</a>]</span> show non-tax rents reliably entrench existing regimes and block democratization, while wealthy democracies show weaker historical evidence of reversing from oil alone. <em>The Intelligence Curse</em> <span class="citation" data-cites="drago2025">[<a href="#ref-drago2025" role="doc-biblioref">1</a>]</span> mapped this argument onto AI before <em>AI 2040</em> existed; here we attach <em>AI 2040</em>'s numbers and ILO benchmarks, assuming rising non-human GDP drifts toward narrow rent capture without explicit citizen-equity safeguards.</li>
-<li>Resource exporters are an illustrative split of the Rest of World aggregate. Our teal <strong>Non-US (resources)</strong> path (Australia, Canada, Chile) assumes 15% of GDP in domestic royalty transfers and lower debt in Model 1, while sharing the non-US labor curve in Model 2 because national export wealth still leaves citizens without wage-based leverage.</li>
+<li>Model 1 assumes historical stress from falling typical pay and rising debt still signals unrest during an AI boom, even though Turchin never observed mass job loss or AI-scale growth <span class="citation" data-cites="turchin2020">[<a href="#ref-turchin2020" role="doc-biblioref">2</a>]</span>.</li>
+<li>Models 2 and 3 assume rising non-human output drifts toward narrow rent capture without explicit citizen-equity safeguards, even though wealthy democracies historically resisted the oil curse better than autocracies <span class="citation" data-cites="ross2001 morrison2009 bdm2010 drago2025">[<a href="#ref-drago2025" role="doc-biblioref">1</a>, <a href="#ref-ross2001" role="doc-biblioref">4</a>–<a href="#ref-bdm2010" role="doc-biblioref">6</a>]</span>.</li>
+<li>Splitting out resource exporters illustrates how energy and mineral royalties can fund domestic handouts without restoring wage-based citizen leverage.</li>
 </ul>
+<details class="tech-note">
+<summary>
+Exact modeling definitions and sensitivity checks
+</summary>
+<p>Model 1 feeds Turchin's equations typical adult income (employment share times physical-worker wage, plus transfers, over GDP per adult) so highly paid AI-oversight jobs do not skew the average <span class="citation" data-cites="ai2040">[<a href="#ref-ai2040" role="doc-biblioref">8</a>]</span>. The illustrative resource-exporter path assumes 15% of GDP in domestic royalty transfers and lower debt in Model 1 while sharing the non-US labor curve in Model 2. Full debt and wage-share sensitivity checks are in <a href="https://github.com/wassname/instability-2040/blob/main/results.md">results.md</a>.</p>
+</details>
 </section>
 <section id="interactive-scenario-sensitivity-table" class="level2">
 <h2 class="anchored" data-anchor-id="interactive-scenario-sensitivity-table">Scenario table</h2>
@@ -369,8 +380,8 @@ Watch the dark wage bar vanish: state checks or private AI take over.
 </section>
 <section id="appendix-turchin-with-wages-and-handouts-separated" class="level2">
 <h2 class="anchored" data-anchor-id="appendix-turchin-with-wages-and-handouts-separated">Appendix: Turchin with wages and handouts separated</h2>
-<p>What changes here is one rule: handouts still feed ordinary households, but they no longer stop displaced professionals from crowding into elite competition.</p>
-<p>In Turchin and Korotayev's original <code>PSI2020.R</code>, one wage series drives both mass living standards and elite crowding. Under <em>AI 2040</em>, dividends pay for food and rent, yet they do not restore earned careers or status. We keep this variant in the appendix because no past United States period had mass dividends to calibrate a separate elite-growth parameter.</p>
+<p>Turchin's original model does not separate earned wages from state handouts: both enter through one wage term. Yet wages give workers both income and economic power, whereas handouts give income without economic power or career mobility.</p>
+<p>Here we test separating them so handouts still relieve mass deprivation, while earned wages alone drive elite crowding. We keep this in the appendix because no past United States period had mass dividends to calibrate a separate elite-crowding parameter.</p>
 <details class="tech-note">
 <summary>
 Show the exact one-line code change in turchin.py

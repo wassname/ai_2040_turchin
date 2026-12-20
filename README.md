@@ -90,33 +90,55 @@ We should aim for AI governance that reduces both P(doom) and P(Orwell).
 
 ## 4. The AI 2040 authors' own trade-off between P(doom) and P(Orwell)
 
-In the *AI 2040* authors' own plan comparison, centralising AI into one US national project cuts AI takeover risk while doubling extreme power concentration.
+What the *AI 2040* authors forecasted for P(doom) and P(Orwell) (see below for calculation):
 
-The *AI 2040* supplement "Comparing possible plans" [8] scores each plan for the race to superintelligence (without economic series for our unrest models). Column four multiplies the *AI 2040* authors' chance of aligned AI by their chance of "extreme concentration of power" given alignment (stated only for Plans B, C, and D).
-
-| Plan | Who would control the strongest AI | Misaligned AI takes over | Aligned AI, extreme power concentration | Power spread (1-5) |
+| Plan | Who controls the strongest AI | P(doom): AI takeover | P(Orwell): extreme power concentration | Power spread (1-5) |
 |:---|:---|---:|---:|---:|
 | Plan A: deal | Many companies in many countries | 28% | not stated | 5 |
-| Plan B: sabotage | One US project, nationalised or picked by the government | 50% | 17.5% | 1 |
+| **Plan B: sabotage** | One US project, nationalised or picked by the government | **50%** | **17.5%** | 1 |
 | Plan C+: regulation | A few US companies under domestic regulation | 55% | not stated | 2 |
 | Plan C: slowdown | A few companies; the leader pauses briefly | 60% | 10% | 2 |
 | Plan D: race | One company far ahead | 75% | 8.8% | 1 |
 
-Sabotaging China and nationalising one US project (**Plan B**) cuts AI takeover risk from 75% to 50%, while doubling extreme power concentration from 8.8% to 17.5%. For readers outside the United States, such as in Australia, the table still understates the problem: Plans B, C, and D leave the strongest AI inside a single US government or company that non-US citizens cannot vote for. Only **Plan A** spreads control across many countries.
+Sabotaging China and nationalising one US project (**Plan B**) cuts P(doom) from 75% to 50%, while doubling P(Orwell) from 8.8% to 17.5%. For readers outside the United States, such as in Australia, the table still understates the problem: Plans B, C, and D leave the strongest AI inside a single US government or company that non-US citizens cannot vote for. Only **Plan A** spreads control across many countries.
+
+<details class="tech-note">
+
+<summary>
+
+Calculation and source
+
+</summary>
+
+From the *AI 2040* supplement "Comparing possible plans" [8] (median-implementation column), which covers the race to superintelligence without economic series for our unrest models. Column four multiplies the *AI 2040* authors' chance of aligned AI by their chance of "extreme concentration of power" given alignment (stated only for Plans B, C, and D).
+
+</details>
 
 ## Model assumptions and limits
 
-Extrapolating historical models onto an AI boom rests on three explicit leaps:
+Applying historical models to an AI boom rests on three conceptual leaps:
 
-- Model 1 tracks typical adult pay rather than average pay. Turchin and Korotayev [2] fitted their index on 1945–2020 US production and unskilled wages to exclude top earners; because AI leaves a small group of highly paid AI-oversight workers skewing average pay [8], we use the share of adults in work times the Explorer's physical-worker wage, plus transfers, relative to GDP per adult. Because Turchin never observed mass job loss or AI hypergrowth, outputs are conditional stress tests rather than revolution probabilities (debt and wage-share checks are in [results.md](https://github.com/wassname/instability-2040/blob/main/results.md)).
-- Models 2 and 3 extend oil-rent theory to AI rents. Rentier-state studies [4–6] show non-tax rents reliably entrench existing regimes and block democratization, while wealthy democracies show weaker historical evidence of reversing from oil alone. *The Intelligence Curse* [1] mapped this argument onto AI before *AI 2040* existed; here we attach *AI 2040*'s numbers and ILO benchmarks, assuming rising non-human GDP drifts toward narrow rent capture without explicit citizen-equity safeguards.
-- Resource exporters are an illustrative split of the Rest of World aggregate. Our teal **Non-US (resources)** path (Australia, Canada, Chile) assumes 15% of GDP in domestic royalty transfers and lower debt in Model 1, while sharing the non-US labor curve in Model 2 because national export wealth still leaves citizens without wage-based leverage.
+- Model 1 assumes historical stress from falling typical pay and rising debt still signals unrest during an AI boom, even though Turchin never observed mass job loss or AI-scale growth [2].
+- Models 2 and 3 assume rising non-human output drifts toward narrow rent capture without explicit citizen-equity safeguards, even though wealthy democracies historically resisted the oil curse better than autocracies [1, 4–6].
+- Splitting out resource exporters illustrates how energy and mineral royalties can fund domestic handouts without restoring wage-based citizen leverage.
+
+<details class="tech-note">
+
+<summary>
+
+Exact modeling definitions and sensitivity checks
+
+</summary>
+
+Model 1 feeds Turchin's equations typical adult income (employment share times physical-worker wage, plus transfers, over GDP per adult) so highly paid AI-oversight jobs do not skew the average [8]. The illustrative resource-exporter path assumes 15% of GDP in domestic royalty transfers and lower debt in Model 1 while sharing the non-US labor curve in Model 2. Full debt and wage-share sensitivity checks are in [results.md](https://github.com/wassname/instability-2040/blob/main/results.md).
+
+</details>
 
 ## Appendix: Turchin with wages and handouts separated
 
-What changes here is one rule: handouts still feed ordinary households, but they no longer stop displaced professionals from crowding into elite competition.
+Turchin's original model does not separate earned wages from state handouts: both enter through one wage term. Yet wages give workers both income and economic power, whereas handouts give income without economic power or career mobility.
 
-In Turchin and Korotayev's original `PSI2020.R`, one wage series drives both mass living standards and elite crowding. Under *AI 2040*, dividends pay for food and rent, yet they do not restore earned careers or status. We keep this variant in the appendix because no past United States period had mass dividends to calibrate a separate elite-growth parameter.
+Here we test separating them so handouts still relieve mass deprivation, while earned wages alone drive elite crowding. We keep this in the appendix because no past United States period had mass dividends to calibrate a separate elite-crowding parameter.
 
 <details class="tech-note">
 
