@@ -152,7 +152,7 @@ window.Quarto = {
   <li><a href="#interactive-scenario-sensitivity-table" id="toc-interactive-scenario-sensitivity-table" class="nav-link" data-scroll-target="#interactive-scenario-sensitivity-table">Interactive scenario &amp; sensitivity table</a></li>
   <li><a href="#appendix-turchin-with-wages-and-handouts-separated" id="toc-appendix-turchin-with-wages-and-handouts-separated" class="nav-link" data-scroll-target="#appendix-turchin-with-wages-and-handouts-separated">Appendix: Turchin with wages and handouts separated</a></li>
   <li><a href="#see-related-work" id="toc-see-related-work" class="nav-link" data-scroll-target="#see-related-work">See related work</a></li>
-  <li><a href="#details-code-and-reproduction" id="toc-details-code-and-reproduction" class="nav-link" data-scroll-target="#details-code-and-reproduction">Details, code, and reproduction</a></li>
+  <li><a href="#details-code-and-reproduction" id="toc-details-code-and-reproduction" class="nav-link" data-scroll-target="#details-code-and-reproduction">Code and reproduction</a></li>
   </ul>
 </nav>
 </div>
@@ -192,7 +192,7 @@ window.Quarto = {
 <div class="top-links">
 <p><a href="https://github.com/wassname/instability-2040">GitHub repository</a> <a href="./dashboard/">Animated dashboard</a></p>
 </div>
-<p>How do the plans in <a href="https://ai-2040.com/"><em>AI 2040</em></a> affect political instability and citizen power (<a href="https://wassname.com/agenda-character.html">P(Orwell)</a>) when plugged straight into historical models of unrest?</p>
+<p>How do the plans in <a href="https://ai-2040.com/"><em>AI 2040</em></a> affect political instability and <a href="https://wassname.com/agenda-character.html">P(Orwell)</a> when plugged straight into historical models of unrest?</p>
 <div id="scenario-bar" class="scenario-bar" aria-label="Filter scenario across all charts">
 
 </div>
@@ -243,7 +243,7 @@ Blue stays calm with dividends; every other fast-AI line crosses Civil War stres
 <summary>
 Technical details and code (Model 1)
 </summary>
-<p>Reproduces upstream <code>PSI2020.R</code> verbatim in <a href="https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/turchin.py">turchin.py</a>, maps <em>AI 2040</em> Economic Growth Explorer series and Low/Central/High debt priors in <a href="https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/scenarios.py">scenarios.py</a>, tests separating handouts out of elite crowding in the <a href="#appendix-turchin-with-wages-and-handouts-separated">Appendix</a>, and audits fixed-2025 debt, fixed $37T real debt, and the average-adult wage share in <a href="https://github.com/wassname/instability-2040/blob/main/results.md">results.md</a>. Cross-country historical benchmark audit is in <a href="https://github.com/wassname/instability-2040/blob/main/RESEARCH_JOURNAL.md">RESEARCH_JOURNAL.md</a>.</p>
+<p>Reproduces upstream <code>PSI2020.R</code> verbatim in <a href="https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/turchin.py">turchin.py</a>, maps <em>AI 2040</em> Economic Growth Explorer series and Low/Central/High debt priors in <a href="https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/scenarios.py">scenarios.py</a>, tests separating handouts out of elite crowding in the <a href="#appendix-turchin-with-wages-and-handouts-separated">Appendix</a>, and audits fixed-2025 debt, fixed $37T real debt, and the average-adult wage share in <a href="https://github.com/wassname/instability-2040/blob/main/results.md">results.md</a>.</p>
 </details>
 </section>
 <section id="lost-human-economic-power-non-labor-gdp-ross-2001" class="level2">
@@ -284,7 +284,7 @@ Watch the dark wage bar vanish: state checks or private AI take over.
 <blockquote class="blockquote">
 <p>"Normal people no longer have significant economic leverage over the future; human labor is largely obsolete. This puts their political leverage in jeopardy... things will trend towards techno-oligarchy..." (<em>AI 2040: Plan A</em>, <span class="citation" data-cites="ai2040">Larsen et al. (<a href="#ref-ai2040" role="doc-biblioref">2026</a>)</span>, p. 28 &amp; fn. 70)</p>
 </blockquote>
-<p>We should aim for AI governance that reduces both AI takeover risk (P(doom)) and unrest or authoritarianism (P(Orwell)).</p>
+<p>We should aim for AI governance that reduces both P(doom) and P(Orwell).</p>
 </section>
 <section id="the-ai-2040-authors-own-trade-off-between-pdoom-and-porwell" class="level2">
 <h2 class="anchored" data-anchor-id="the-ai-2040-authors-own-trade-off-between-pdoom-and-porwell">4. The AI 2040 authors' own trade-off between P(doom) and P(Orwell)</h2>
@@ -447,12 +447,8 @@ Compare solid lines to dotted baselines: purple, teal, and blue all jump sharply
 </ul>
 </section>
 <section id="details-code-and-reproduction" class="level2">
-<h2 class="anchored" data-anchor-id="details-code-and-reproduction">Details, code, and reproduction</h2>
-<ul>
-<li>Full scenario tables and sensitivity runs: <a href="https://github.com/wassname/instability-2040/blob/main/results.md">results.md</a></li>
-<li>Model code and scenario priors: <a href="https://github.com/wassname/instability-2040/tree/main/src/ai_2040_turchin">src/ai_2040_turchin/</a> and <a href="https://github.com/wassname/instability-2040/tree/main/scripts">scripts/</a></li>
-<li>Research notes, oracle reviews, and data provenance: <a href="https://github.com/wassname/instability-2040/blob/main/RESEARCH_JOURNAL.md">RESEARCH_JOURNAL.md</a>, <a href="https://github.com/wassname/instability-2040/blob/main/data/README.md">data/README.md</a>, <a href="https://github.com/wassname/instability-2040/blob/main/LICENSE">LICENSE</a>, and <a href="https://github.com/wassname/instability-2040/blob/main/CITATION.cff">CITATION.cff</a></li>
-</ul>
+<h2 class="anchored" data-anchor-id="details-code-and-reproduction">Code and reproduction</h2>
+<p>Code and data (MIT licensed): <a href="https://github.com/wassname/instability-2040">github.com/wassname/instability-2040</a>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> sync <span class="kw">&amp;&amp;</span> <span class="ex">just</span> all</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 </section>

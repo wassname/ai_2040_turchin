@@ -6,7 +6,7 @@ Michael J. Clark 2026-12-20
 
 *Interactive HTML site with scenario filters, hoverable charts, sortable table, and BibTeX citation: [wassname.github.io/instability-2040](https://wassname.github.io/instability-2040/) · Animated dashboard: [wassname.github.io/instability-2040/dashboard](https://wassname.github.io/instability-2040/dashboard/)*
 
-How do the plans in [*AI 2040*](https://ai-2040.com/) affect political instability and citizen power ([P(Orwell)](https://wassname.com/agenda-character.html)) when plugged straight into historical models of unrest?
+How do the plans in [*AI 2040*](https://ai-2040.com/) affect political instability and [P(Orwell)](https://wassname.com/agenda-character.html) when plugged straight into historical models of unrest?
 
 <img src="docs/figures/model_agreement.png" data-fig-alt="Two-panel linear small-multiple time chart from 2025 to 2040 with US 2025 aligned horizontally across both panels: Street unrest (PSI, Turchin 2020) and Lost human economic power (Non-labor GDP, Ross 2001)." alt="Left: handouts calm US unrest (blue). Right: worker power still collapses past Venezuela." />
 
@@ -48,7 +48,7 @@ Technical details and code (Model 1)
 
 </summary>
 
-Reproduces upstream `PSI2020.R` verbatim in [turchin.py](https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/turchin.py), maps *AI 2040* Economic Growth Explorer series and Low/Central/High debt priors in [scenarios.py](https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/scenarios.py), tests separating handouts out of elite crowding in the [Appendix](#appendix-turchin-with-wages-and-handouts-separated), and audits fixed-2025 debt, fixed \$37T real debt, and the average-adult wage share in [results.md](https://github.com/wassname/instability-2040/blob/main/results.md). Cross-country historical benchmark audit is in [RESEARCH_JOURNAL.md](https://github.com/wassname/instability-2040/blob/main/RESEARCH_JOURNAL.md).
+Reproduces upstream `PSI2020.R` verbatim in [turchin.py](https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/turchin.py), maps *AI 2040* Economic Growth Explorer series and Low/Central/High debt priors in [scenarios.py](https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/scenarios.py), tests separating handouts out of elite crowding in the [Appendix](#appendix-turchin-with-wages-and-handouts-separated), and audits fixed-2025 debt, fixed \$37T real debt, and the average-adult wage share in [results.md](https://github.com/wassname/instability-2040/blob/main/results.md).
 
 </details>
 
@@ -86,7 +86,7 @@ Selectorate theory ([Morrison, 2009](<https://doi.org/10.1017/S0020818309090043>
 
 > "Normal people no longer have significant economic leverage over the future; human labor is largely obsolete. This puts their political leverage in jeopardy... things will trend towards techno-oligarchy..." (*AI 2040: Plan A*, Larsen *et al.* ([2026](<https://ai-2040.com/AI-2040.pdf>)), p. 28 & fn. 70)
 
-We should aim for AI governance that reduces both AI takeover risk (P(doom)) and unrest or authoritarianism (P(Orwell)).
+We should aim for AI governance that reduces both P(doom) and P(Orwell).
 
 ## 4. The AI 2040 authors' own trade-off between P(doom) and P(Orwell)
 
@@ -160,11 +160,9 @@ Every transfer path rises under both exact and damped elite growth. Full domesti
 - Roko's [*Plan R: AI Safety by ASICs*](https://www.lesswrong.com/posts/n8u3BfqFoGh4jnzpo/plan-r-ai-safety-by-asics) proposes capping lab equity and shipping fixed-function chips to prevent unbounded ownership claims (no economic model to score here).
 - [*AI 2040*](https://ai-2040.com/) and [*AI 2027*](https://ai-2027.com/) ([Kokotajlo *et al.*, 2025](<https://ai-2027.com/>)); ([Larsen *et al.*, 2026](<https://ai-2040.com/AI-2040.pdf>)) publish the forecasts evaluated here; underlying unrest and rentier literature is cited in ([Katz and Murphy, 1992](<https://doi.org/10.2307/2118323>)); ([Ross, 2001](<https://doi.org/10.1353/wp.2001.0011>)); ([Morrison, 2009](<https://doi.org/10.1017/S0020818309090043>)); ([Bueno de Mesquita and Smith, 2010](<https://doi.org/10.1111/j.1540-5907.2010.00463.x>)); ([Campante and Chor, 2012](<https://doi.org/10.1257/jep.26.2.167>)), ([2014](<https://doi.org/10.1016/j.jce.2014.04.010>)); ([Turchin and Korotayev, 2020](<https://doi.org/10.1371/journal.pone.0237458>)).
 
-## Details, code, and reproduction
+## Code and reproduction
 
-- Full scenario tables and sensitivity runs: [results.md](https://github.com/wassname/instability-2040/blob/main/results.md)
-- Model code and scenario priors: [src/ai_2040_turchin/](https://github.com/wassname/instability-2040/tree/main/src/ai_2040_turchin) and [scripts/](https://github.com/wassname/instability-2040/tree/main/scripts)
-- Research notes, oracle reviews, and data provenance: [RESEARCH_JOURNAL.md](https://github.com/wassname/instability-2040/blob/main/RESEARCH_JOURNAL.md), [data/README.md](https://github.com/wassname/instability-2040/blob/main/data/README.md), [LICENSE](https://github.com/wassname/instability-2040/blob/main/LICENSE), and [CITATION.cff](https://github.com/wassname/instability-2040/blob/main/CITATION.cff)
+Code and data (MIT licensed): [github.com/wassname/instability-2040](https://github.com/wassname/instability-2040).
 
 ``` bash
 uv sync && just all
