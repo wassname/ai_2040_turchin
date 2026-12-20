@@ -14,6 +14,7 @@ citation:
 description-meta: "Evaluating Turchin's Political Stress Indicator and Rentier-State Theory on AI 2040 and AI 2027 forecasts."
 from: markdown-smart
 bibliography: refs.bib
+csl: numeric.csl
 filters:
   - strip-comments.lua
 format:
@@ -35,10 +36,8 @@ format:
         <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
         <script src="./charts.js" defer></script>
   gfm:
-    csl: harvard-doi-md.csl
     wrap: none
     toc: false
-    suppress-bibliography: true
 ---
 
 ```{=markdown}
@@ -92,9 +91,9 @@ The forecasts in [*AI 2027*](https://ai-2027.com/) tracked reality closely, and 
 The core mechanism is simple: handouts can keep streets quiet, yet once wages are replaced by state checks, citizens cannot strike and rulers no longer depend on taxpayers. In *AI 2040*, foreign aid pays non-US adults **"$1,200 per person per year... reaching $10k by 2035"** against **$1M** in the United States, setting up the rentier trap from *The Intelligence Curse*:
 
 <!-- provenance: verbatim excerpt from Luke Drago & Rudolf Laine (2025), The Intelligence Curse, https://intelligence-curse.ai/ -->
-> "The states and companies that earn rents mostly or entirely from AI won't need to rely on people for revenue... like the plague that affects rentier states." (*The Intelligence Curse*, @drago2025)
+> "The states and companies that earn rents mostly or entirely from AI won't need to rely on people for revenue... like the plague that affects rentier states." (*The Intelligence Curse* [@drago2025])
 
-Since I live in Australia and work in resources (and was born in New Zealand), I split non-US countries into **Non-US (resources)** and **Non-US (services)**. With *AI 2040* projecting global primary energy climbing more than eightfold by 2040, resource exporters like Australia can fund far larger, steadier domestic transfers than service economies like New Zealand (a 4x boom could scale Australia's ~$27k welfare baseline toward ~$109k), though we still lose worker leverage.
+Because resource and energy exporters will diverge sharply from service economies during an AI buildout, I split non-US countries into **Non-US (resources)** (such as Australia, Canada, and Chile) and **Non-US (services)** (such as New Zealand). With *AI 2040* projecting global primary energy climbing more than eightfold by 2040, resource exporters can fund far larger, steadier domestic transfers than service economies (a 4x boom could scale Australia's ~$27k welfare baseline toward ~$109k), though workers still lose wage-based leverage.
 
 ["All models are wrong, but some are useful"](https://en.wikipedia.org/wiki/All_models_are_wrong) (George Box). Plugging AI forecasts into historical models takes real leaps (see [Model assumptions and limits](#model-assumptions-and-limits)), yet an explicit model still beats guessing with hidden assumptions.
 
@@ -103,7 +102,7 @@ Since I live in Australia and work in resources (and was born in New Zealand), I
 Large dividends calm modeled street unrest in the United States, while missing dividends or small foreign aid drive severe pressure.
 
 <!-- provenance: verbatim excerpt from Turchin & Korotayev (2020, PLoS ONE 15(8): e0237458) -->
-> "The Political Stress Indicator (PSI or $\Psi$)... summarizes the structural-demographic pressures for instability (or, equivalently, the loss of social resilience of the modeled state)." (@turchin2020)
+> "The Political Stress Indicator (PSI or $\Psi$)... summarizes the structural-demographic pressures for instability (or, equivalently, the loss of social resilience of the modeled state)." (Turchin & Korotayev [@turchin2020])
 
 Turchin and Korotayev's score rises when typical adult income falls behind the economy, elites crowd over top roles, and debt and distrust climb [@turchin2020]. Historical lines are rescaled structural analogies rather than fixed revolution cutoffs: **US 1860 Civil War** sits at 2.9x to 4.3x [@turchin2013], and **England 1640 / France 1789** sits underneath at ~2.7x. **Plan S (Pause): US** still climbs to 3.8x because pre-AI wage erosion and rising debt continue without dividends, tracking Turchin's no-AI US trend (4.0x).
 
@@ -133,7 +132,7 @@ Reproduces upstream `PSI2020.R` verbatim in [turchin.py](https://github.com/wass
 Every fast-AI path pushes human labor's share of the economy below modern petrostates, even when dividends keep streets quiet.
 
 <!-- provenance: verbatim excerpt from Michael L. Ross (2001, World Politics 53(3): 325-361) -->
-> "...a 'rentier effect,' which suggests that resource-rich governments use low tax rates and patronage to dampen democratic pressures..." (@ross2001; @morrison2009; @bdm2010)
+> "...a 'rentier effect,' which suggests that resource-rich governments use low tax rates and patronage to dampen democratic pressures..." (Ross [@ross2001])
 
 When states fund themselves from concentrated AI or resource rents instead of worker taxes, citizens lose taxpayer and strike leverage while security agencies grow stronger [@ross2001; @morrison2009; @bdm2010]. Anchoring *AI 2040* against official ILO labor-share data [@ilostat2026] shows **Plan S (Pause): US** staying near **Norway**, while both **Plan A: US** and **Plan A: Non-US** cross **Venezuela** by 2040.
 
@@ -182,7 +181,7 @@ Selectorate theory [@bdm2010; @morrison2009] asks whether rulers still need work
 *AI 2040* notes this exact leverage trap on page 28 (citing *The Intelligence Curse* [@drago2025]):
 
 <!-- provenance: verbatim excerpt from data/raw/ai2040/ai-2040-plan-a.md p. 28 and fn. 70 -->
-> "Normal people no longer have significant economic leverage over the future; human labor is largely obsolete. This puts their political leverage in jeopardy... things will trend towards techno-oligarchy..." (*AI 2040: Plan A*, @ai2040, p. 28 & fn. 70)
+> "Normal people no longer have significant economic leverage over the future; human labor is largely obsolete. This puts their political leverage in jeopardy... things will trend towards techno-oligarchy..." (*AI 2040: Plan A*, p. 28 [@ai2040])
 
 We should aim for AI governance that reduces both P(doom) and P(Orwell).
 
@@ -195,23 +194,22 @@ The *AI 2040* supplement "Comparing possible plans" [@ai2040] scores each plan f
 
 {{< include data/plan_risks.md >}}
 
-Sabotaging China and nationalising one US project (**Plan B**) cuts AI takeover risk from 75% to 50%, while doubling extreme power concentration from 8.8% to 17.5%. For readers outside the United States, like me in Australia, the table still understates the problem: Plans B, C, and D leave the strongest AI inside a single US government or company that non-US citizens cannot vote for. Only **Plan A** spreads control across many countries.
+Sabotaging China and nationalising one US project (**Plan B**) cuts AI takeover risk from 75% to 50%, while doubling extreme power concentration from 8.8% to 17.5%. For readers outside the United States, such as in Australia, the table still understates the problem: Plans B, C, and D leave the strongest AI inside a single US government or company that non-US citizens cannot vote for. Only **Plan A** spreads control across many countries.
 
 ## Model assumptions and limits {#model-assumptions-and-limits}
 
 Extrapolating historical models onto an AI boom rests on three explicit leaps:
 
-- Model 1 tracks typical adult pay rather than average pay. @turchin2020 fitted their index on 1945–2020 US production and unskilled wages to exclude top earners; because AI leaves a small group of highly paid AI-oversight workers skewing average pay [@ai2040], we use the share of adults in work times the Explorer's physical-worker wage, plus transfers, relative to GDP per adult. Because Turchin never observed mass job loss or AI hypergrowth, outputs are conditional stress tests rather than revolution probabilities (debt and wage-share checks are in [results.md](https://github.com/wassname/instability-2040/blob/main/results.md)).
+- Model 1 tracks typical adult pay rather than average pay. Turchin and Korotayev [@turchin2020] fitted their index on 1945–2020 US production and unskilled wages to exclude top earners; because AI leaves a small group of highly paid AI-oversight workers skewing average pay [@ai2040], we use the share of adults in work times the Explorer's physical-worker wage, plus transfers, relative to GDP per adult. Because Turchin never observed mass job loss or AI hypergrowth, outputs are conditional stress tests rather than revolution probabilities (debt and wage-share checks are in [results.md](https://github.com/wassname/instability-2040/blob/main/results.md)).
 - Models 2 and 3 extend oil-rent theory to AI rents. Rentier-state studies [@ross2001; @morrison2009; @bdm2010] show non-tax rents reliably entrench existing regimes and block democratization, while wealthy democracies show weaker historical evidence of reversing from oil alone. *The Intelligence Curse* [@drago2025] mapped this argument onto AI before *AI 2040* existed; here we attach *AI 2040*'s numbers and ILO benchmarks, assuming rising non-human GDP drifts toward narrow rent capture without explicit citizen-equity safeguards.
 - Resource exporters are an illustrative split of the Rest of World aggregate. Our teal **Non-US (resources)** path (Australia, Canada, Chile) assumes 15% of GDP in domestic royalty transfers and lower debt in Model 1, while sharing the non-US labor curve in Model 2 because national export wealth still leaves citizens without wage-based leverage.
 
 ::: {.content-visible when-format="html"}
-## Interactive scenario & sensitivity table
+## Scenario table {#interactive-scenario-sensitivity-table}
 
-Click any column header to sort, type to filter assumptions, or use the top path bar to highlight matching rows.
+Click any column header to sort, or type to filter.
 
 <div class="table-controls">
-  <span>All numbers exported directly from <code>scripts/main.py</code> and <code>scripts/plot_psi.py</code>.</span>
   <input id="table-search" class="table-search" type="search" placeholder="Filter scenarios or notes..." aria-label="Filter scenarios" />
 </div>
 <div id="scenario-table-host" class="table-wrap"></div>
@@ -264,14 +262,17 @@ Every transfer path rises under both exact and damped elite growth. Full domesti
 
 ## See related work
 
-<!-- provenance: verified HTTP 200 quotes from Forethought, 80,000 Hours, and The Intelligence Curse -->
-- [*The Intelligence Curse*](https://intelligence-curse.ai/) [@drago2025] develops the AI rentier-state argument quoted above.
-- Forethought's [*AI-Enabled Coups*](https://www.forethought.org/research/ai-enabled-coups-how-a-small-group-could-use-ai-to-seize-power#42-conventional-coups-and-backsliding) [@davidson2025] warns that taxing AI instead of citizens weakens rulers' incentive to serve the public, and [*Is labor a luxury in the long run?*](https://www.forethought.org/research/is-labor-a-luxury-in-the-long-run#typical-wage-share-low-vs-labor-share-zero) [@trammell2026] models why typical wage shares fall.
-- Forethought's [*Should There Be Just One Western AGI Project?*](https://www.forethought.org/research/should-there-be-just-one-western-agi-project) critiques Plan B centralization, [*Preparing for the Intelligence Explosion*](https://www.forethought.org/research/preparing-for-the-intelligence-explosion) flags capital-rent concentration, and [*Paths to extreme power concentration*](https://newsletter.forethought.org/p/paths-extreme-power-concentration) puts a ~23% chance on fewer than 25 people controlling the future.
-- 80,000 Hours' [*Extreme power concentration*](https://80000hours.org/problem-profiles/extreme-power-concentration/#this-could-lead-to-unprecedented-concentration-of-political-power) [@hadshar2025] and interviews with [Daniel Kokotajlo](https://80000hours.org/podcast/episodes/daniel-kokotajlo-ai-2040-plan-a/#how-plan-a-addresses-concentration-of-power-011218) [@kokotajlo2026], [Rose Hadshar](https://80000hours.org/podcast/episodes/rose-hadshar-ai-extreme-power-concentration/#dynamic-2-when-ai-labour-means-governments-no-longer-need-their-citizens-003206) [@hadshar2026], and [Anton Leicht](https://80000hours.org/podcast/episodes/anton-leicht-middle-powers-agi-left-behind/#policies-to-avoid-mass-ai-layoffs-004747) [@leicht2026] debate redistribution and middle-power tax bases.
-- Kulveit et al.'s [*Gradual Disempowerment*](https://arxiv.org/abs/2501.16946) extends the same loss-of-citizen-leverage dynamic across states, markets, and culture.
-- Roko's [*Plan R: AI Safety by ASICs*](https://www.lesswrong.com/posts/n8u3BfqFoGh4jnzpo/plan-r-ai-safety-by-asics) proposes capping lab equity and shipping fixed-function chips to prevent unbounded ownership claims (no economic model to score here).
-- [*AI 2040*](https://ai-2040.com/) and [*AI 2027*](https://ai-2027.com/) [@ai2040; @ai2027] publish the forecasts evaluated here; underlying unrest and rentier literature is cited in [@turchin2020; @campante2012; @campante2014; @katz1992; @ross2001; @morrison2009; @bdm2010].
+<!-- provenance: verified HTTP 200 links from Forethought, 80,000 Hours, and The Intelligence Curse -->
+- [*The Intelligence Curse*](https://intelligence-curse.ai/) [@drago2025]: AI rentier-state trap.
+- Forethought, [*AI-Enabled Coups*](https://www.forethought.org/research/ai-enabled-coups-how-a-small-group-could-use-ai-to-seize-power#42-conventional-coups-and-backsliding) [@davidson2025]: AI taxes and ruler incentives.
+- Philip Trammell, [*Is labor a luxury in the long run?*](https://www.forethought.org/research/is-labor-a-luxury-in-the-long-run#typical-wage-share-low-vs-labor-share-zero) [@trammell2026]: falling typical wage share.
+- Forethought, [*One Western AGI Project?*](https://www.forethought.org/research/should-there-be-just-one-western-agi-project): Plan B centralization risks.
+- Forethought, [*Preparing for the Intelligence Explosion*](https://www.forethought.org/research/preparing-for-the-intelligence-explosion): capital-rent concentration.
+- Stefan Torges, [*Paths to extreme power concentration*](https://newsletter.forethought.org/p/paths-extreme-power-concentration): ~23% chance of <25 controllers.
+- 80,000 Hours, [*Extreme power concentration*](https://80000hours.org/problem-profiles/extreme-power-concentration/#this-could-lead-to-unprecedented-concentration-of-political-power) [@hadshar2025] ([Kokotajlo](https://80000hours.org/podcast/episodes/daniel-kokotajlo-ai-2040-plan-a/#how-plan-a-addresses-concentration-of-power-011218) [@kokotajlo2026], [Hadshar](https://80000hours.org/podcast/episodes/rose-hadshar-ai-extreme-power-concentration/#dynamic-2-when-ai-labour-means-governments-no-longer-need-their-citizens-003206) [@hadshar2026], [Leicht](https://80000hours.org/podcast/episodes/anton-leicht-middle-powers-agi-left-behind/#policies-to-avoid-mass-ai-layoffs-004747) [@leicht2026]).
+- Kulveit et al., [*Gradual Disempowerment*](https://arxiv.org/abs/2501.16946): citizen leverage loss across institutions.
+- Roko, [*Plan R: AI Safety by ASICs*](https://www.lesswrong.com/posts/n8u3BfqFoGh4jnzpo/plan-r-ai-safety-by-asics): capping lab equity via fixed chips.
+- Forecasts & models: [*AI 2040*](https://ai-2040.com/) [@ai2040], [*AI 2027*](https://ai-2027.com/) [@ai2027], and unrest/rentier studies [@turchin2020; @campante2012; @campante2014; @katz1992; @ross2001; @morrison2009; @bdm2010].
 
 ## Code and reproduction {#details-code-and-reproduction}
 
