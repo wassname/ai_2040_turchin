@@ -12,7 +12,7 @@ How do the plans in [*AI 2040*](https://ai-2040.com/) affect political instabili
 
 ## Key findings
 
-- *AI 2040* plans do reduce street unrest and the resulting authoritarian reaction, mainly for the United States, while leaving the rest of the world increasingly unstable.
+- Compared to a Race, *AI 2040*'s Plan A delays modeled street unrest everywhere, yet only keeps it low through 2040 inside the United States (via massive domestic dividends) while leaving the rest of the world increasingly unstable and power concentration unresolved.
 - Even inside the United States, dividends calm streets while earned worker share collapses below Venezuela, leaving citizens dependent on state checks or private AI owners.
 - Resource exporters like Australia can fund larger domestic transfers than foreign aid, softening budget stress while still losing worker leverage.
 - Only a pause (Plan S) preserves worker leverage, while nationalising one US project (Plan B) doubles extreme power concentration.
