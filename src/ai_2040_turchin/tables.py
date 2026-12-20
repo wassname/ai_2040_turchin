@@ -173,39 +173,41 @@ def build_results_markdown(
         sc = by_key[k]
         yr = sc.eval_year
         ex = runs_exact[k]["central"]
+        dm = runs_damped[k]["central"]
         st = sens_struct[k]
         base25 = _val_at(ex["psi"], ex["year"], 2025)
         orig_x = _val_at(ex["psi"], ex["year"], yr) / base25
+        orig_d_x = _val_at(dm["psi"], dm["year"], yr) / _val_at(dm["psi"], dm["year"], 2025)
         sep_run = st["separated_elite"]
         sep_d_run = st["separated_elite_damped"]
+        orig_ff_run = st["fixed_2025_fiscal"]
         sep_ff_run = st["separated_elite_fixed_fiscal"]
         sep_x = _val_at(sep_run["psi"], sep_run["year"], yr) / _val_at(sep_run["psi"], sep_run["year"], 2025)
         sep_d_x = _val_at(sep_d_run["psi"], sep_d_run["year"], yr) / _val_at(sep_d_run["psi"], sep_d_run["year"], 2025)
-        sep_ff_s = (
-            f"{_val_at(sep_ff_run['psi'], sep_ff_run['year'], yr) / _val_at(sep_ff_run['psi'], sep_ff_run['year'], 2025):.2f}x"
-            if sep_ff_run is not None
-            else "—"
-        )
+        if orig_ff_run is not None and sep_ff_run is not None:
+            orig_ff_x = _val_at(orig_ff_run["psi"], orig_ff_run["year"], yr) / _val_at(orig_ff_run["psi"], orig_ff_run["year"], 2025)
+            sep_ff_x = _val_at(sep_ff_run["psi"], sep_ff_run["year"], yr) / _val_at(sep_ff_run["psi"], sep_ff_run["year"], 2025)
+            ff_s = f"{orig_ff_x:.2f}x → {sep_ff_x:.2f}x"
+        else:
+            ff_s = "—"
         sep_rows.append(
             [
                 sc.label,
-                f"{orig_x:.2f}x",
-                f"{sep_x:.2f}x",
-                f"{sep_d_x:.2f}x",
-                sep_ff_s,
+                f"{orig_x:.2f}x → {sep_x:.2f}x",
+                f"{orig_d_x:.2f}x → {sep_d_x:.2f}x",
+                ff_s,
             ]
         )
     sep_table = tabulate(
         sep_rows,
         headers=[
             "Transfer scenario (2040 vs own 2025)",
-            "Original PSI2020.R↓",
-            "Separated (wages ≠ handouts)↓",
-            "Separated (damped e)↓",
-            "Separated + 2025 debt↓",
+            "Exact (orig → sep)↓",
+            "Damped e (orig → sep)↓",
+            "Fixed 2025 debt (orig → sep)↓",
         ],
         tablefmt="pipe",
-        colalign=("left", "right", "right", "right", "right"),
+        colalign=("left", "right", "right", "right"),
         disable_numparse=True,
     )
 

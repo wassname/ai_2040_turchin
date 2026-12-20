@@ -46,12 +46,12 @@
 
 *Modifies one line of `PSI2020.R`: mass living standards (`MMP = 1/w_total * U * A20`) and post-transfer elite surplus (`1 - 0.5 * w_total`) still include dividends and aid, while elite aspirant crowding (`de/dt = 0.1 * (1 - w_earned) / w_earned`) is driven by earned wages alone (`src/ai_2040_turchin/turchin.py`, `elite_rel_wage`).*
 
-| Transfer scenario (2040 vs own 2025)                      |   Original PSI2020.R↓ |   Separated (wages ≠ handouts)↓ |   Separated (damped e)↓ |   Separated + 2025 debt↓ |
-|:----------------------------------------------------------|----------------------:|--------------------------------:|------------------------:|-------------------------:|
-| Plan A: US (wages + Citizen's Dividend)                   |                 0.08x |                           0.64x |                   0.18x |                    7.82x |
-| Plan A: RoW aggregate (with domestic permit UBI)          |                 0.44x |                           6.07x |                   0.93x |                        — |
-| Plan A: Resource exporter (e.g., Australia, illustrative) |                 7.36x |                          36.64x |                   5.61x |                        — |
-| Plan A: RoW aggregate (counterfactual: foreign aid only)  |                12.36x |                          82.97x |                  12.71x |                        — |
+| Transfer scenario (2040 vs own 2025)                      |   Exact (orig → sep)↓ |   Damped e (orig → sep)↓ |   Fixed 2025 debt (orig → sep)↓ |
+|:----------------------------------------------------------|----------------------:|-------------------------:|--------------------------------:|
+| Plan A: US (wages + Citizen's Dividend)                   |         0.08x → 0.64x |            0.08x → 0.18x |                   1.01x → 7.82x |
+| Plan A: RoW aggregate (with domestic permit UBI)          |         0.44x → 6.07x |            0.44x → 0.93x |                               — |
+| Plan A: Resource exporter (e.g., Australia, illustrative) |        7.36x → 36.64x |            4.97x → 5.61x |                               — |
+| Plan A: RoW aggregate (counterfactual: foreign aid only)  |       12.36x → 82.97x |          11.94x → 12.71x |                               — |
 
 ## Debt-free companion indicators (Campante & Chor; Rentier / Selectorate)
 

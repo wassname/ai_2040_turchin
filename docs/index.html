@@ -189,7 +189,7 @@ window.Quarto = {
 
 
 <div class="top-links">
-<p><a href="https://github.com/wassname/instability-2040">GitHub repository</a></p>
+<p><a href="https://github.com/wassname/instability-2040">GitHub repository</a> <a href="./dashboard/">Animated dashboard</a></p>
 </div>
 <p>What happens to political stability and citizen power if fast AI turns workers from taxpayers into dependents (<a href="https://wassname.com/agenda-character.html">P(Orwell)</a>), using <em>AI 2040</em> <span class="citation" data-cites="ai2040">(<a href="#ref-ai2040" role="doc-biblioref">Larsen et al. 2026</a>)</span> and <em>AI 2027</em> <span class="citation" data-cites="ai2027">(<a href="#ref-ai2027" role="doc-biblioref">Kokotajlo et al. 2025</a>)</span> forecasts?</p>
 <div id="scenario-bar" class="scenario-bar" aria-label="Filter scenario across all charts">
@@ -341,72 +341,66 @@ Each bar sums to 100% of domestic GDP (or domestic GDP plus external aid for Pla
 </section>
 <section id="appendix-turchin-with-wages-and-handouts-separated" class="level2">
 <h2 class="anchored" data-anchor-id="appendix-turchin-with-wages-and-handouts-separated">Appendix: Turchin with wages and handouts separated</h2>
-<p>In Turchin and Korotayev's original <code>PSI2020.R</code>, one relative-wage series drives both mass living standards and elite crowding, because between 1945 and 2020 ordinary households lived on earned wages rather than mass dividends. Under <em>AI 2040</em>, dividends and foreign aid buy food and pay rent, but they do not restore earned careers or stop displaced knowledge workers from competing for elite power and status.</p>
-<p>To test that distinction without altering our exact reproduction in Section 1, <a href="https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/turchin.py">turchin.py</a> adds an optional <code>elite_rel_wage</code> argument that changes one line of <code>simulate_psi</code>:</p>
+<p>What changes here is one rule: handouts still feed ordinary households, but they no longer stop displaced professionals from crowding into elite competition. In Turchin and Korotayev's original <code>PSI2020.R</code>, one relative-wage series drives both mass living standards and elite crowding, because between 1945 and 2020 ordinary households lived on earned wages rather than mass dividends. Under <em>AI 2040</em>, dividends and foreign aid buy food and pay rent, yet they do not restore earned careers or status.</p>
+<p>To test that distinction without altering our exact reproduction in Section 1, <a href="https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/turchin.py">turchin.py</a> adds an optional <code>elite_rel_wage</code> argument that replaces total income with earned wages on one line of <code>simulate_psi</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mass living standards (MMP) and post-transfer elite surplus still include handouts:</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>mmp <span class="op">=</span> (<span class="fl">1.0</span> <span class="op">/</span> w_total) <span class="op">*</span> urb <span class="op">*</span> a20</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>surplus_share <span class="op">=</span> np.maximum(<span class="fl">0.05</span>, <span class="fl">1.0</span> <span class="op">-</span> <span class="fl">0.5</span> <span class="op">*</span> w_total)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Elite aspirant crowding (de/dt) is driven by earned wages alone (no handouts):</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>de <span class="op">=</span> <span class="fl">0.1</span> <span class="op">*</span> (<span class="fl">1.0</span> <span class="op">-</span> w_earned[t <span class="op">-</span> <span class="dv">1</span>]) <span class="op">/</span> w_earned[t <span class="op">-</span> <span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Everything else in <code>PSI2020.R</code> stays identical, and all inputs stay above the <code>w = 0.05</code> domain floor through 2040. We keep this variant in the appendix because no past United States period had mass dividends to calibrate a separate elite-growth parameter.</p>
+<p>Everything else in <code>PSI2020.R</code> stays identical, and all inputs remain above the <code>w = 0.05</code> domain floor through 2040. We keep this variant in the appendix because no past United States period had mass dividends to calibrate a separate elite-growth parameter.</p>
 <div class="chart-card">
 <div id="chart-turchin-sep" class="plotly-host">
-<p><img class="chart-fallback" src="./figures/turchin_separated.png" alt="Appendix chart of Turchin PSI from 2025 to 2040 when earned wages drive elite crowding while handouts only calm mass living standards."></p>
+<p><img class="chart-fallback" src="./figures/turchin_separated.png" alt="Appendix 1-to-1 twin of Figure 1 showing the same six scenarios and colors when earned wages drive elite crowding while handouts only calm mass living standards."></p>
 </div>
 <div class="chart-caption">
-Faint dotted baselines in the static figure mark original Plan A: US (0.08x) and Non-US full UBI (0.44x); hover any curve for original vs. separated 2040 multiples.
+Same six scenarios, colors, and axes as Figure 1. No-handout paths (red, amber, grey) stay unchanged; faint dotted lines show where the three handout paths (purple, teal, blue) sat before separating wages from handouts.
 </div>
 </div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Transfer path (2040 vs. own 2025)</th>
-<th style="text-align: left;">Original <code>PSI2020.R</code></th>
-<th style="text-align: right;">Wages ≠ handouts</th>
-<th style="text-align: right;">Damped elite (<code>|de/dt| &lt;= 0.15</code>)</th>
-<th style="text-align: right;">Wages ≠ handouts + 2025 debt</th>
+<th style="text-align: left;">Exact (<code>orig → sep</code>)</th>
+<th style="text-align: left;">Damped elite (<code>orig → sep</code>)</th>
+<th style="text-align: left;">Fixed 2025 debt (<code>orig → sep</code>)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Plan A: US (debt falls with permits)</td>
-<td style="text-align: left;">0.08x</td>
-<td style="text-align: right;">0.64x</td>
-<td style="text-align: right;">0.18x</td>
-<td style="text-align: right;">7.8x</td>
+<td style="text-align: left;">0.08x → 0.64x</td>
+<td style="text-align: left;">0.08x → 0.18x</td>
+<td style="text-align: left;">1.0x → 7.8x</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Plan A: Non-US (full domestic UBI)</td>
-<td style="text-align: left;">0.44x</td>
-<td style="text-align: right;">6.1x</td>
-<td style="text-align: right;">0.93x</td>
-<td style="text-align: right;">—</td>
+<td style="text-align: left;">0.44x → 6.1x</td>
+<td style="text-align: left;">0.44x → 0.93x</td>
+<td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Plan A: Non-US (resources, e.g. Australia)</td>
-<td style="text-align: left;">7.4x</td>
-<td style="text-align: right;">37x</td>
-<td style="text-align: right;">5.6x</td>
-<td style="text-align: right;">—</td>
+<td style="text-align: left;">7.4x → 37x</td>
+<td style="text-align: left;">5.0x → 5.6x</td>
+<td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Plan A: Non-US (services, aid-only)</td>
-<td style="text-align: left;">12x</td>
-<td style="text-align: right;">83x</td>
-<td style="text-align: right;">13x</td>
-<td style="text-align: right;">—</td>
+<td style="text-align: left;">12x → 83x</td>
+<td style="text-align: left;">12x → 13x</td>
+<td style="text-align: left;">—</td>
 </tr>
 </tbody>
 </table>
-<p>Separating handouts out of elite crowding multiplies 2040 stress five- to fourteenfold across every transfer path. Even <strong>Plan A: Non-US (full domestic UBI)</strong> flips from calm (0.44x) past the Civil War band (6.1x), and <strong>Plan A: US</strong> stays below 1x (0.64x, eight times higher than 0.08x) only because compute permits cut federal debt twelvefold; holding 2025 debt and distrust fixed pushes United States Plan A to 7.8x. Under damped elite growth (<code>|de/dt| &lt;= 0.15/yr</code>), overseas resources still reach 5.6x and fixed-debt United States reaches 1.5x (full tables in <a href="https://github.com/wassname/instability-2040/blob/main/results.md">results.md</a>).</p>
+<p>Separating handouts out of elite crowding pushes every transfer path higher under both exact and damped elite growth. On the chart above, <strong>Plan A: Non-US (resources)</strong> shoots off the 6x top two years earlier (in 2037 on its way from 7.4x to 37x) and <strong>Plan A: Non-US (services)</strong> jumps from 12x to 83x. Even <strong>Plan A: Non-US (full domestic UBI)</strong> flips from calm (0.44x) past the Civil War band (6.1x), while <strong>Plan A: US</strong> stays below 1x (0.64x, eight times higher than 0.08x) only because compute permits cut federal debt twelvefold; holding 2025 debt fixed flips it from 1.0x to 7.8x (full tables in <a href="https://github.com/wassname/instability-2040/blob/main/results.md">results.md</a>).</p>
 </section>
 <section id="see-related-work" class="level2">
 <h2 class="anchored" data-anchor-id="see-related-work">See related work</h2>

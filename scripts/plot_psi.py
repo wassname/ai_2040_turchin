@@ -406,15 +406,17 @@ def make_turchin_separated_figure(
     out_png: Path,
     thumb_png: Path,
 ) -> None:
-    """Appendix chart: Turchin PSI when earned wages drive elite crowding (de/dt) while handouts only calm MMP."""
+    """Appendix 1-to-1 twin of Figure 1: same 6 scenarios, colors, and axes when handouts do not slow elite crowding."""
     fig, ax = plt.subplots(figsize=(9.8, 5.2), dpi=200)
     fig.patch.set_facecolor("#ffffff")
     _style_axis(ax)
 
-    # Same historical landmarks as Figure 1 so readers compare directly
+    # Identical historical landmarks to Figure 1 for direct comparison
     ax.axhline(1.0, color="#d0d0d0", lw=0.8, zorder=1)
     ax.axhline(us_era_x[2020], color="#dcdcdc", ls=":", lw=0.9, zorder=1)
     ax.text(2025.2, us_era_x[2020] - 0.12, "US 2020 (0.67x)", color="#737373", fontsize=8.4, va="top")
+    ax.axhline(us_era_x[2010], color="#dcdcdc", ls=":", lw=0.9, zorder=1)
+    ax.text(2025.2, us_era_x[2010] - 0.10, "US 2010 (0.28x)", color="#737373", fontsize=8.4, va="top")
     ax.axhspan(2.9, 4.3, color="#9ca3af", alpha=0.10, zorder=1)
     ax.axhline(2.9, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
     ax.axhline(4.3, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
@@ -422,31 +424,58 @@ def make_turchin_separated_figure(
     ax.axhline(2.7, color="#d4d4d4", ls=":", lw=0.8, zorder=1)
     ax.text(2025.2, 2.58, "England 1640 / France 1789 (~2.7x)", color="#737373", fontsize=8.0, va="top")
     ax.plot([2032, 2032], [0, 6.2], color="#e5e5e5", ls=":", lw=1.0, zorder=1)
-    ax.text(2032.15, 5.75, "2032 permits", color="#737373", fontsize=8.2, va="bottom", ha="left")
+    ax.text(2032.15, 0.92, "2032 permits", color="#737373", fontsize=8.2, va="bottom", ha="left")
 
-    # Faint dotted original reference for Plan A: US (0.08x) and Non-US full UBI (0.44x)
-    for key, col in [("plan_a_us_total", C_PLANA), ("plan_a_row_full_treaty", "#4d7c0f")]:
+    # Faint dotted Figure 1 baselines behind the 3 handout paths that shift upward
+    for key, col in [
+        ("plan_a_row_aid_only", C_ROW),
+        ("plan_a_resource_exporter", C_AUS),
+        ("plan_a_us_total", C_PLANA),
+    ]:
         yr0, c0 = _ratio_from_run(runs_exact[key]["central"])
-        ax.plot(yr0, c0, color=col, lw=1.2, ls=":", alpha=0.45, zorder=2)
+        ax.plot(yr0, c0, color=col, lw=1.3, ls=":", alpha=0.35, zorder=2)
 
-    # Separated-elite curves on 0-6.6x linear scale
-    specs = [
-        ("plan_a_us_total", "separated_elite", C_PLANA, 2.5, "-", 0.64, "Plan A: US (debt falls) · 0.64x (orig 0.08x)", True),
-        ("plan_a_row_full_treaty", "separated_elite", "#4d7c0f", 2.3, "-", 6.07, "Plan A: Non-US (full UBI) · 6.1x (orig 0.44x)", True),
-        ("plan_a_resource_exporter", "separated_elite", C_AUS, 2.2, (0, (3.5, 1.8)), 5.35, "Plan A: Non-US (res) · ↑ 37x (orig 7.4x)", False),
-        ("plan_a_us_total", "separated_elite_fixed_fiscal", "#1e3a5f", 2.1, "--", 4.70, "Plan A: US (2025 debt) · ↑ 7.8x (orig 1.0x)", False),
-        ("plan_a_row_aid_only", "separated_elite", C_ROW, 2.4, "-", 6.52, "Plan A: Non-US (svc) · ↑ 83x (orig 12x)", False),
+    # On-chart 2040 series (exact same colors and styles as Figure 1)
+    yr_s, c_s = _ratio_from_run(runs_exact["plan_s_shutdown_us"]["central"])
+    ax.plot(yr_s, c_s, color=C_GREY, lw=1.8, ls="--", zorder=4)
+    ax.scatter([yr_s[-1]], [c_s[-1]], color=C_GREY, s=26, zorder=5)
+    ax.text(2040.35, c_s[-1], f"Plan S (Pause): US · {c_s[-1]:.1f}x", color=C_GREY, fontsize=9.2, va="center")
+
+    yr_pa, c_pa = _ratio_from_run(sens["plan_a_us_total"]["separated_elite"])
+    ax.plot(yr_pa, c_pa, color=C_PLANA, lw=2.6, ls="-", zorder=4)
+    ax.scatter([yr_pa[-1]], [c_pa[-1]], color=C_PLANA, s=26, zorder=5)
+    ax.text(2040.35, c_pa[-1] + 0.04, f"Plan A: US · {c_pa[-1]:.2f}x (was 0.08x)", color=C_PLANA, fontsize=9.2, fontweight="bold", va="center")
+
+    # Off-chart 2040 series ordered strictly top-to-bottom by 2040 value (147x > 83x > 37x)
+    off_specs = [
+        ("plan_a_us_no_reform", None, C_NORF, 2.4, "-", 6.30, "Plan A: US (no div.) · ↑ 147x"),
+        ("plan_a_row_aid_only", "separated_elite", C_ROW, 2.5, "-", 5.75, "Plan A: Non-US (svc) · ↑ 83x (was 12x)"),
+        ("plan_a_resource_exporter", "separated_elite", C_AUS, 2.2, (0, (3.5, 1.8)), 5.20, "Plan A: Non-US (res) · ↑ 37x (was 7.4x)"),
     ]
-    for key, sname, col, lw, ls, y_lbl, label_text, on_chart in specs:
-        yr, c = _ratio_from_run(sens[key][sname])
+    for key, sname, col, lw, ls, y_lbl, label_text in off_specs:
+        run = runs_exact[key]["central"] if sname is None else sens[key][sname]
+        yr, c = _ratio_from_run(run)
         ax.plot(yr, c, color=col, lw=lw, ls=ls, zorder=4)
-        if on_chart:
-            ax.scatter([yr[-1]], [c[-1]], color=col, s=26, zorder=5)
-            ax.text(2040.35, y_lbl, label_text, color=col, fontsize=8.5, fontweight="bold", va="center")
-        else:
-            ax.text(2040.35, y_lbl, label_text, color=col, fontsize=8.4, fontweight="bold", va="center")
+        ax.text(2040.35, y_lbl, label_text, color=col, fontsize=8.6, fontweight="bold", va="center")
 
-    ax.set_xlim(2024.7, 2050.2)
+    # Plan D (Race): identical to Figure 1 (zero handouts)
+    y_d, c_d = _ratio_from_run(runs_exact["plan_d_race_us"]["central"])
+    ax.plot(y_d, c_d, color=C_RACE, lw=2.4, zorder=5)
+    ax.plot([y_d[-1], 2031.42], [c_d[-1], 6.65], color=C_RACE, lw=2.2, ls=":", zorder=5)
+    ax.scatter([y_d[-1]], [c_d[-1]], facecolor="#ffffff", edgecolor=C_RACE, s=48, lw=2.0, zorder=6)
+    ax.annotate(
+        f"Plan D (Race): US · {c_d[-1]:.1f}x in 2031\n(↑ blows up off scale in 2032)",
+        xy=(2030.92, c_d[-1] + 0.14),
+        xytext=(2028.7, 5.45),
+        color="#b45309",
+        fontsize=9.1,
+        fontweight="bold",
+        ha="center",
+        va="center",
+        arrowprops={"arrowstyle": "->", "color": C_RACE, "lw": 1.3, "connectionstyle": "arc3,rad=-0.12"},
+    )
+
+    ax.set_xlim(2024.7, 2049.8)
     ax.set_ylim(-0.25, 6.65)
     ax.set_xticks([2025, 2028, 2031, 2034, 2037, 2040])
     ax.set_yticks([0, 1, 2, 3, 4, 5, 6])
@@ -455,7 +484,7 @@ def make_turchin_separated_figure(
     ax.spines["bottom"].set_bounds(2025, 2040)
 
     ax.set_ylabel("Multiple of 2025 PSI (linear, up = worse)", fontsize=10.0, color="#222222", labelpad=8)
-    ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2032.5 - 2024.7) / (2050.2 - 2024.7))
+    ax.set_xlabel("Year", fontsize=10.0, color="#222222", labelpad=6, x=(2032.5 - 2024.7) / (2049.8 - 2024.7))
     ax.set_title("Appendix: Turchin PSI with wages and handouts separated", loc="left", fontsize=12.0, fontweight="bold", color="#111111", pad=12)
 
     fig.subplots_adjust(left=0.09, right=0.98, top=0.88, bottom=0.13)
@@ -670,7 +699,8 @@ def make_state_dep_figure(
     handouts = np.array([r["handouts"] for r in rows])
     private = np.array([r["private"] for r in rows])
 
-    c_wage, c_hand, c_priv = "#0f766e", "#2563eb", "#b91c1c"
+    # Distinct neutral/earth bucket palette (never reuses scenario line colors)
+    c_wage, c_hand, c_priv = "#1e293b", "#b8654b", "#64748b"
     h = 0.60
     ax.barh(y, wages, height=h, color=c_wage, label="Earned human wages")
     ax.barh(y, handouts, left=wages, height=h, color=c_hand, label="State / aid handouts")
@@ -814,17 +844,20 @@ def export_chart_json(
                 "name": name,
                 "color": color,
                 "dash": dash,
-                "years": [int(y) for y in _ratio_from_run(sens[key][sname])[0]],
-                "central": [round(float(v), 4) for v in _ratio_from_run(sens[key][sname])[1]],
+                "changed": sname is not None,
+                "years": [int(y) for y in _ratio_from_run(runs_exact[key]["central"] if sname is None else sens[key][sname])[0]],
+                "central": [round(float(v), 4) for v in _ratio_from_run(runs_exact[key]["central"] if sname is None else sens[key][sname])[1]],
+                "orig": [round(float(v), 4) for v in _ratio_from_run(runs_exact[key]["central"])[1]],
                 "orig_2040": round(float(_ratio_from_run(runs_exact[key]["central"])[1][-1]), 2),
-                "sep_2040": round(float(_ratio_from_run(sens[key][sname])[1][-1]), 2),
+                "sep_2040": round(float(_ratio_from_run(runs_exact[key]["central"] if sname is None else sens[key][sname])[1][-1]), 2),
             }
             for key, sname, sid, name, color, dash in [
-                ("plan_a_row_aid_only", "separated_elite", "non_us_services", "Plan A: Non-US (services, separated)", C_ROW, "solid"),
-                ("plan_a_resource_exporter", "separated_elite", "non_us_resources", "Plan A: Non-US (resources, separated)", C_AUS, "dash"),
-                ("plan_a_us_total", "separated_elite_fixed_fiscal", "us_plan_a", "Plan A: US (separated, fixed 2025 debt)", "#1e3a5f", "dash"),
-                ("plan_a_row_full_treaty", "separated_elite", "non_us_services", "Plan A: Non-US (full domestic UBI, separated)", "#4d7c0f", "solid"),
-                ("plan_a_us_total", "separated_elite", "us_plan_a", "Plan A: US (separated, debt falls)", C_PLANA, "solid"),
+                ("plan_a_us_no_reform", None, "us_no_div", "Plan A: US (no dividend)", C_NORF, "solid"),
+                ("plan_a_row_aid_only", "separated_elite", "non_us_services", "Plan A: Non-US (services)", C_ROW, "solid"),
+                ("plan_d_race_us", None, "us_race", "Plan D (Race): US", C_RACE, "solid"),
+                ("plan_s_shutdown_us", None, "plan_s", "Plan S (Pause): US", C_GREY, "dash"),
+                ("plan_a_resource_exporter", "separated_elite", "non_us_resources", "Plan A: Non-US (resources)", C_AUS, "dash"),
+                ("plan_a_us_total", "separated_elite", "us_plan_a", "Plan A: US", C_PLANA, "solid"),
             ]
         ],
         "campante_chor": [

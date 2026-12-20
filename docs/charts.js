@@ -341,36 +341,81 @@
     Plotly.newPlot(el, traces, layout, PLOTLY_CFG);
   }
 
-  // --- 2b. Appendix: Turchin with wages and handouts separated ---
+  // --- 2b. Appendix: 1-to-1 twin of Turchin PSI with wages and handouts separated ---
   function renderTurchinSeparated() {
     const el = document.getElementById("chart-turchin-sep");
     if (!el || !DATA || !DATA.turchin_separated) return;
     el.innerHTML = "";
 
-    const traces = DATA.turchin_separated.map((s) => ({
-      type: "scatter",
-      mode: "lines+markers",
-      name: s.name,
-      x: s.years,
-      y: s.central,
-      opacity: lineOpacity(s.id),
-      line: { color: s.color, width: lineWidth(s.id, 2.4), dash: s.dash || "solid" },
-      marker: { size: 4, color: s.color },
-      hovertemplate: `<b>${s.name}</b><br>%{x}: %{y:.2f}x (2040 orig ${s.orig_2040}x → sep ${s.sep_2040}x)<extra></extra>`,
-    }));
+    const traces = [];
+    // Faint dotted Figure 1 baselines behind the 3 handout curves that shift
+    DATA.turchin_separated.forEach((s) => {
+      if (s.changed && s.orig) {
+        traces.push({
+          type: "scatter",
+          mode: "lines",
+          name: `${s.name} (orig)`,
+          x: s.years,
+          y: s.orig,
+          opacity: lineOpacity(s.id) * 0.35,
+          line: { color: s.color, width: 1.4, dash: "dot" },
+          hoverinfo: "skip",
+          showlegend: false,
+        });
+      }
+      traces.push({
+        type: "scatter",
+        mode: "lines+markers",
+        name: s.name,
+        legendgroup: s.id,
+        x: s.years,
+        y: s.central,
+        opacity: lineOpacity(s.id),
+        line: { color: s.color, width: lineWidth(s.id, 2.5), dash: dashStyle(s.dash) },
+        marker: { size: 5.5, color: s.color, symbol: s.id === "non_us_resources" ? "diamond" : "circle" },
+        hovertemplate: s.changed
+          ? `<b>${s.name}</b><br>%{x}: <b>%{y:.2f}x</b> (2040: ${s.orig_2040}x → ${s.sep_2040}x)<extra></extra>`
+          : `<b>${s.name}</b><br>%{x}: <b>%{y:.2f}x</b> (unchanged, no handouts)<extra></extra>`,
+      });
+    });
+
+    const race = DATA.turchin_separated.find((s) => s.id === "us_race");
+    if (race) {
+      traces.push({
+        type: "scatter",
+        mode: "lines",
+        name: "Plan D (Race): US (2032 break)",
+        x: [race.years[race.years.length - 1], 2031.42],
+        y: [race.central[race.central.length - 1], 6.65],
+        opacity: lineOpacity("us_race"),
+        line: { color: race.color, width: lineWidth("us_race", 2.2), dash: "dot" },
+        hoverinfo: "skip",
+        showlegend: false,
+      });
+    }
 
     const eras = DATA.benchmarks.us_era_psi_x2025;
+    const sepCapNotes = [
+      { x: 2034.35, y: 6.42, text: "<b>↑ 147x</b>", color: "#b91c1c" },
+      { x: 2036.45, y: 6.42, text: "<b>↑ 83x</b>", color: "#7c3aed" },
+      { x: 2037.35, y: 6.42, text: "<b>↑ 37x</b>", color: "#0f766e" },
+    ].map((c) => ({
+      x: c.x, y: c.y, text: c.text, showarrow: false, xanchor: "left",
+      font: { size: 10, color: c.color },
+    }));
+
     const layout = {
       paper_bgcolor: "#ffffff",
       plot_bgcolor: "#ffffff",
       font: { family: SANS, color: "#14202e", size: 11.5 },
-      margin: { l: 62, r: 16, t: 18, b: 84 },
-      height: 490,
+      margin: { l: 62, r: 16, t: 18, b: 68 },
+      height: 520,
       hovermode: "x unified",
-      legend: { orientation: "h", y: -0.16, x: 0, font: { size: 10.5 } },
+      legend: { orientation: "h", y: -0.12, x: 0, font: { size: 11 } },
       shapes: [
         { type: "line", x0: 2025, x1: 2040, y0: 1.0, y1: 1.0, line: { color: "#d0d0d0", width: 1 } },
         { type: "line", x0: 2025, x1: 2040, y0: eras["2020"], y1: eras["2020"], line: { color: "#dcdcdc", width: 1, dash: "dot" } },
+        { type: "line", x0: 2025, x1: 2040, y0: eras["2010"], y1: eras["2010"], line: { color: "#dcdcdc", width: 1, dash: "dot" } },
         { type: "rect", x0: 2025, x1: 2040, y0: 2.9, y1: 4.3, layer: "below", fillcolor: "rgba(156,163,175,0.11)", line: { width: 0 } },
         { type: "line", x0: 2025, x1: 2040, y0: 2.9, y1: 2.9, line: { color: "#d4d4d4", width: 0.9, dash: "dot" } },
         { type: "line", x0: 2025, x1: 2040, y0: 4.3, y1: 4.3, line: { color: "#d4d4d4", width: 0.9, dash: "dot" } },
@@ -379,9 +424,12 @@
       ],
       annotations: [
         refNote({ x: 2025.2, y: eras["2020"] - 0.16, text: "US 2020 (0.67x) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us2020),
+        refNote({ x: 2025.2, y: eras["2010"] - 0.15, text: "US 2010 (0.28x) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us2010),
         refNote({ x: 2025.2, y: 4.48, text: "US 1860 Civil War (2.9x–4.3x) ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.us1860),
         refNote({ x: 2025.2, y: 2.52, text: "England 1640 / France 1789 (~2.7x) ⓘ", xanchor: "left", font: { size: 9.5, color: "#737373" } }, TIPS.earlyModern),
+        refNote({ x: 2031.2, y: 5.55, text: "<b>Plan D (Race) breaks 2032 ⓘ</b>", xanchor: "right", font: { size: 10, color: "#b45309" } }, TIPS.raceBreak),
         refNote({ x: 2032.15, y: 0.35, text: "2032 permits ⓘ", xanchor: "left", font: { size: 10, color: "#737373" } }, TIPS.permits2032),
+        ...sepCapNotes,
       ],
       xaxis: { range: [2024.8, 2040.5], tickvals: [2025, 2028, 2031, 2034, 2037, 2040], showgrid: false },
       yaxis: {
@@ -483,21 +531,21 @@
         type: "bar", orientation: "h", name: "Earned human wages",
         y: labels, x: rows.map((r) => r.wages), text: fmtText(rows.map((r) => r.wages)),
         textposition: "inside", insidetextanchor: "middle", textfont: { color: "#ffffff", size: 11.5 },
-        marker: { color: "#0f766e", opacity: opacities },
+        marker: { color: "#1e293b", opacity: opacities },
         hovertemplate: "<b>%{y}</b><br>Earned human wages: <b>%{x:.1f}%</b> of GDP<extra></extra>",
       },
       {
         type: "bar", orientation: "h", name: "State / aid handouts",
         y: labels, x: rows.map((r) => r.handouts), text: fmtText(rows.map((r) => r.handouts)),
         textposition: "inside", insidetextanchor: "middle", textfont: { color: "#ffffff", size: 11.5 },
-        marker: { color: "#2563eb", opacity: opacities },
+        marker: { color: "#b8654b", opacity: opacities },
         hovertemplate: "<b>%{y}</b><br>State / aid handouts: <b>%{x:.1f}%</b> of GDP<extra></extra>",
       },
       {
         type: "bar", orientation: "h", name: "Private AI & capital rents",
         y: labels, x: rows.map((r) => r.private), text: fmtText(rows.map((r) => r.private)),
         textposition: "inside", insidetextanchor: "middle", textfont: { color: "#ffffff", size: 11.5 },
-        marker: { color: "#b91c1c", opacity: opacities },
+        marker: { color: "#64748b", opacity: opacities },
         hovertemplate: "<b>%{y}</b><br>Unshared AI & capital rents: <b>%{x:.1f}%</b> of GDP<extra></extra>",
       },
     ];

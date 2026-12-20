@@ -4,7 +4,7 @@ Michael J. Clark 2026-12-20
 
 <!-- Generated from docs/index.qmd by `just docs`; edit docs/index.qmd, not this file. -->
 
-*Interactive HTML site with linked scenario filters, hoverable charts, sortable table, and full BibTeX citations: [wassname.github.io/instability-2040](https://wassname.github.io/instability-2040/)*
+*Interactive HTML site with linked scenario filters, hoverable charts, sortable table, and BibTeX citation: [wassname.github.io/instability-2040](https://wassname.github.io/instability-2040/) · Animated dashboard: [wassname.github.io/instability-2040/dashboard](https://wassname.github.io/instability-2040/dashboard/)*
 
 What happens to political stability and citizen power if fast AI turns workers from taxpayers into dependents ([P(Orwell)](https://wassname.com/agenda-character.html)), using *AI 2040* ([Larsen *et al.*, 2026](<https://ai-2040.com/AI-2040.pdf>)) and *AI 2027* ([Kokotajlo *et al.*, 2025](<https://ai-2027.com/>)) forecasts?
 
@@ -80,9 +80,9 @@ Extreme power concentration here is not a US domestic problem. The *AI 2040* aut
 
 ## Appendix: Turchin with wages and handouts separated
 
-In Turchin and Korotayev's original `PSI2020.R`, one relative-wage series drives both mass living standards and elite crowding, because between 1945 and 2020 ordinary households lived on earned wages rather than mass dividends. Under *AI 2040*, dividends and foreign aid buy food and pay rent, but they do not restore earned careers or stop displaced knowledge workers from competing for elite power and status.
+What changes here is one rule: handouts still feed ordinary households, but they no longer stop displaced professionals from crowding into elite competition. In Turchin and Korotayev's original `PSI2020.R`, one relative-wage series drives both mass living standards and elite crowding, because between 1945 and 2020 ordinary households lived on earned wages rather than mass dividends. Under *AI 2040*, dividends and foreign aid buy food and pay rent, yet they do not restore earned careers or status.
 
-To test that distinction without altering our exact reproduction in Section 1, [turchin.py](https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/turchin.py) adds an optional `elite_rel_wage` argument that changes one line of `simulate_psi`:
+To test that distinction without altering our exact reproduction in Section 1, [turchin.py](https://github.com/wassname/instability-2040/blob/main/src/ai_2040_turchin/turchin.py) adds an optional `elite_rel_wage` argument that replaces total income with earned wages on one line of `simulate_psi`:
 
 ``` python
 # Mass living standards (MMP) and post-transfer elite surplus still include handouts:
@@ -93,13 +93,18 @@ surplus_share = np.maximum(0.05, 1.0 - 0.5 * w_total)
 de = 0.1 * (1.0 - w_earned[t - 1]) / w_earned[t - 1]
 ```
 
-Everything else in `PSI2020.R` stays identical, and all inputs stay above the `w = 0.05` domain floor through 2040. We keep this variant in the appendix because no past United States period had mass dividends to calibrate a separate elite-growth parameter.
+Everything else in `PSI2020.R` stays identical, and all inputs remain above the `w = 0.05` domain floor through 2040. We keep this variant in the appendix because no past United States period had mass dividends to calibrate a separate elite-growth parameter.
 
-<img src="docs/figures/turchin_separated.png" data-fig-alt="Linear-scale line chart comparing separated-elite Turchin PSI paths from 2025 to 2040. Plan A Non-US full UBI climbs from 0.44x to 6.1x past the Civil War band, fixed-debt US Plan A climbs from 1.0x to 7.8x, Non-US resources climbs from 7.4x to 37x, Non-US services climbs from 12x to 83x, and debt-falling US Plan A rises eightfold from 0.08x to 0.64x." alt="Appendix chart of Turchin PSI from 2025 to 2040 when earned wages drive elite crowding while handouts only calm mass living standards." />
+<img src="docs/figures/turchin_separated.png" data-fig-alt="Linear-scale 1-to-1 twin of Figure 1 with the exact same six scenarios, colors, and axes. No-handout paths (US Race, US no dividend at 147x, Plan S pause at 3.8x) stay unchanged; Non-US services climbs from 12x to 83x, Non-US resources climbs from 7.4x to 37x (leaving 6x two years earlier in 2037), and Plan A US rises eightfold from 0.08x to 0.64x." alt="Appendix 1-to-1 twin of Figure 1 showing the same six scenarios and colors when earned wages drive elite crowding while handouts only calm mass living standards." />
 
-\| Transfer path (2040 vs. own 2025) \| Original `PSI2020.R` \| Wages ≠ handouts \| Damped elite (`|de/dt| <= 0.15`) \| Wages ≠ handouts + 2025 debt \| \|:---\|:---\|---:\|---:\|---:\| \| Plan A: US (debt falls with permits) \| 0.08x \| 0.64x \| 0.18x \| 7.8x \| \| Plan A: Non-US (full domestic UBI) \| 0.44x \| 6.1x \| 0.93x \| — \| \| Plan A: Non-US (resources, e.g. Australia) \| 7.4x \| 37x \| 5.6x \| — \| \| Plan A: Non-US (services, aid-only) \| 12x \| 83x \| 13x \| — \|
+| Transfer path (2040 vs. own 2025) | Exact (`orig → sep`) | Damped elite (`orig → sep`) | Fixed 2025 debt (`orig → sep`) |
+|:---|:---|:---|:---|
+| Plan A: US (debt falls with permits) | 0.08x → 0.64x | 0.08x → 0.18x | 1.0x → 7.8x |
+| Plan A: Non-US (full domestic UBI) | 0.44x → 6.1x | 0.44x → 0.93x | — |
+| Plan A: Non-US (resources, e.g. Australia) | 7.4x → 37x | 5.0x → 5.6x | — |
+| Plan A: Non-US (services, aid-only) | 12x → 83x | 12x → 13x | — |
 
-Separating handouts out of elite crowding multiplies 2040 stress five- to fourteenfold across every transfer path. Even **Plan A: Non-US (full domestic UBI)** flips from calm (0.44x) past the Civil War band (6.1x), and **Plan A: US** stays below 1x (0.64x, eight times higher than 0.08x) only because compute permits cut federal debt twelvefold; holding 2025 debt and distrust fixed pushes United States Plan A to 7.8x. Under damped elite growth (`|de/dt| <= 0.15/yr`), overseas resources still reach 5.6x and fixed-debt United States reaches 1.5x (full tables in [results.md](https://github.com/wassname/instability-2040/blob/main/results.md)).
+Separating handouts out of elite crowding pushes every transfer path higher under both exact and damped elite growth. On the chart above, **Plan A: Non-US (resources)** shoots off the 6x top two years earlier (in 2037 on its way from 7.4x to 37x) and **Plan A: Non-US (services)** jumps from 12x to 83x. Even **Plan A: Non-US (full domestic UBI)** flips from calm (0.44x) past the Civil War band (6.1x), while **Plan A: US** stays below 1x (0.64x, eight times higher than 0.08x) only because compute permits cut federal debt twelvefold; holding 2025 debt fixed flips it from 1.0x to 7.8x (full tables in [results.md](https://github.com/wassname/instability-2040/blob/main/results.md)).
 
 ## See related work
 
