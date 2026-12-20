@@ -1,4 +1,4 @@
-| Plan | Who controls the strongest AI | P(doom): AI takeover | P(Orwell): extreme power concentration | Power spread (1-5) |
+| Plan | Who controls the strongest AI | P(doom): AI takeover | P(Orwell, US): extreme power concentration | Power spread (1-5, US) |
 |:--|:--|--:|--:|--:|
 | Plan A: deal | Many companies in many countries | 28% | not stated | 5 |
 | **Plan B: sabotage** | One US project, nationalised or picked by the government | **50%** | **17.5%** | 1 |

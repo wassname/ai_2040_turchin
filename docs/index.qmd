@@ -67,12 +67,12 @@ How do the plans in [*AI 2040*](https://ai-2040.com/) affect political instabili
 <div id="chart-agreement" class="plotly-host">
 <img class="chart-fallback" src="./figures/model_agreement.png" alt="Two side-by-side linear time charts from 2025 to 2040 (all up = worse, US 2025 baseline pinned to one height) comparing Street unrest (PSI, Turchin 2020) and Lost human economic power (Non-labor GDP, Ross 2001)." />
 </div>
-<div class="chart-caption">Left: handouts calm US unrest (blue). Right: worker power still collapses past Venezuela.</div>
+<div class="chart-caption">Left: US Plan A dividends (blue) calm unrest. Right: worker bargaining power still collapses past petrostates.</div>
 :::
 :::
 
 ::: {.content-visible when-format="gfm"}
-![Left: handouts calm US unrest (blue). Right: worker power still collapses past Venezuela.](figures/model_agreement.png){fig-alt="Two-panel linear small-multiple time chart from 2025 to 2040 with US 2025 aligned horizontally across both panels: Street unrest (PSI, Turchin 2020) and Lost human economic power (Non-labor GDP, Ross 2001)."}
+![Left: US Plan A dividends (blue) calm unrest. Right: worker bargaining power still collapses past petrostates.](figures/model_agreement.png){fig-alt="Two-panel linear small-multiple time chart from 2025 to 2040 with US 2025 aligned horizontally across both panels: Street unrest (PSI, Turchin 2020) and Lost human economic power (Non-labor GDP, Ross 2001)."}
 :::
 
 ## Key findings
@@ -112,12 +112,12 @@ Turchin and Korotayev's score rises when typical adult income falls behind the e
 <div id="chart-turchin" class="plotly-host">
 <img class="chart-fallback" src="./figures/psi_instability.png" alt="Turchin PSI unrest pressure from 2025 to 2040 (linear scale, up = worse), anchored to US 2010, US 2020, and the rescaled US 1860 Civil War band." />
 </div>
-<div class="chart-caption">Blue stays calm with dividends; every other fast-AI line crosses Civil War stress.</div>
+<div class="chart-caption">US Plan A with dividends (blue) stays calm, while every other fast-AI path reaches Civil War-level unrest.</div>
 :::
 :::
 
 ::: {.content-visible when-format="gfm"}
-![Blue stays calm with dividends; every other fast-AI line crosses Civil War stress.](figures/psi_instability.png){fig-alt="Linear-scale line chart of Turchin PSI from 2025 to 2040 (up = worse, capped at 6x). US Race breaks in 2032, US no dividend climbs off scale to 147x, Non-US (services) to 12x, Non-US (resources) to 7x by 2040, Plan S pause reaches 3.8x, and US Plan A stays at 0.08x if debt drops."}
+![US Plan A with dividends (blue) stays calm, while every other fast-AI path reaches Civil War-level unrest.](figures/psi_instability.png){fig-alt="Linear-scale line chart of Turchin PSI from 2025 to 2040 (up = worse, capped at 6x). US Race breaks in 2032, US no dividend climbs off scale to 147x, Non-US (services) to 12x, Non-US (resources) to 7x by 2040, Plan S pause reaches 3.8x, and US Plan A stays at 0.08x if debt drops."}
 :::
 
 <details class="tech-note">
@@ -142,12 +142,12 @@ When states fund themselves from concentrated AI or resource rents instead of wo
 <div id="chart-rentier" class="plotly-host">
 <img class="chart-fallback" src="./figures/citizen_leverage.png" alt="Non-human share of GDP from 2025 to 2040 (up = worse), anchored to ILOSTAT data for Australia, Norway, UAE, Qatar, and Venezuela." />
 </div>
-<div class="chart-caption">Every fast-AI line climbs past Qatar and Venezuela; only Pause stays near Norway.</div>
+<div class="chart-caption">Every fast-AI path drops worker leverage past oil petrostates (Qatar, Venezuela); only Pause keeps Norway-style taxpayer democracy.</div>
 :::
 :::
 
 ::: {.content-visible when-format="gfm"}
-![Every fast-AI line climbs past Qatar and Venezuela; only Pause stays near Norway.](figures/citizen_leverage.png){fig-alt="Line chart of non-human share of GDP from 2025 to 2040 (up = worse). Plan S pause stays near Norway at 57%, US Plan A reaches 95% past Venezuela, Non-US overtakes the US in 2037 to reach 97%, and US Race hits 100% in 2032."}
+![Every fast-AI path drops worker leverage past oil petrostates (Qatar, Venezuela); only Pause keeps Norway-style taxpayer democracy.](figures/citizen_leverage.png){fig-alt="Line chart of non-human share of GDP from 2025 to 2040 (up = worse). Plan S pause stays near Norway at 57%, US Plan A reaches 95% past Venezuela, Non-US overtakes the US in 2037 to reach 97%, and US Race hits 100% in 2032."}
 :::
 
 <details class="tech-note">
@@ -170,12 +170,12 @@ Selectorate theory [@bdm2010; @morrison2009] asks whether rulers still need work
 <div id="chart-statedep" class="plotly-host">
 <img class="chart-fallback" src="./figures/state_dependence.png" alt="Horizontal stacked bar chart splitting 100% of available output into Earned human wages, State/aid handouts, and Private AI & capital rents through 2040." />
 </div>
-<div class="chart-caption">Watch the dark wage bar vanish: state checks or private AI take over.</div>
+<div class="chart-caption">As earned wages (dark) vanish, citizens depend on state checks or private AI owners instead of their own work.</div>
 :::
 :::
 
 ::: {.content-visible when-format="gfm"}
-![Watch the dark wage bar vanish: state checks or private AI take over.](figures/state_dependence.png){fig-alt="Horizontal stacked bar chart splitting 100% of GDP into Earned human wages, State/aid handouts, and Private AI & capital rents across US today, Plan S pause (2040), US Plan A (2035 peak), US Plan A (2040), Non-US services (2040), Non-US resources (2040), US no dividend (2040), and US Race (2032)."}
+![As earned wages (dark) vanish, citizens depend on state checks or private AI owners instead of their own work.](figures/state_dependence.png){fig-alt="Horizontal stacked bar chart splitting 100% of GDP into Earned human wages, State/aid handouts, and Private AI & capital rents across US today, Plan S pause (2040), US Plan A (2035 peak), US Plan A (2040), Non-US services (2040), Non-US resources (2040), US no dividend (2040), and US Race (2032)."}
 :::
 
 *AI 2040* notes this exact leverage trap on page 28 (citing *The Intelligence Curse* [@drago2025]):
@@ -192,7 +192,7 @@ What the *AI 2040* authors forecasted for P(doom) and P(Orwell) (see below for c
 <!-- provenance: data/raw/ai2040/plans_comparison.xlsx ("All info (for scraping)", median-implementation column) via scripts/data/03_build_processed.py and scripts/plot_psi.py; drafted by Claude Opus 5.5 -->
 {{< include data/plan_risks.md >}}
 
-Sabotaging China and nationalising one US project (**Plan B**) cuts P(doom) from 75% to 50%, while doubling P(Orwell) from 8.8% to 17.5%. For readers outside the United States, such as in Australia, the table still understates the problem: Plans B, C, and D leave the strongest AI inside a single US government or company that non-US citizens cannot vote for. Only **Plan A** spreads control across many countries.
+Sabotaging China and nationalising one US project (**Plan B**) cuts P(doom) from 75% to 50%, while doubling the authors' US P(Orwell) estimate from 8.8% to 17.5%. For readers outside the United States, such as in Australia, these US-only power numbers still understate the problem: Plans B, C, and D leave the strongest AI inside a single US government or company that non-US citizens cannot vote for. Only **Plan A** spreads control across many countries.
 
 <details class="tech-note">
 <summary>Calculation and source</summary>
@@ -255,12 +255,12 @@ de = 0.1 * (1.0 - w_earned[t - 1]) / w_earned[t - 1]
 <div id="chart-turchin-sep" class="plotly-host">
 <img class="chart-fallback" src="./figures/turchin_separated.png" alt="Appendix 1-to-1 twin of Figure 1 showing the same six scenarios and colors when earned wages drive elite crowding while handouts only calm mass living standards." />
 </div>
-<div class="chart-caption">Compare solid lines to dotted baselines: purple, teal, and blue all jump sharply.</div>
+<div class="chart-caption">Compare solid lines to dotted baselines: separating handouts from elite crowding pushes every transfer path sharply higher.</div>
 :::
 :::
 
 ::: {.content-visible when-format="gfm"}
-![Compare solid lines to dotted baselines: purple, teal, and blue all jump sharply.](figures/turchin_separated.png){fig-alt="Linear-scale 1-to-1 twin of Figure 1 with the exact same six scenarios, colors, and axes. No-handout paths (US Race, US no dividend at 147x, Plan S pause at 3.8x) stay unchanged; Non-US services climbs from 12x to 83x, Non-US resources climbs from 7.4x to 37x (leaving 6x two years earlier in 2037), and Plan A US rises eightfold from 0.08x to 0.64x."}
+![Compare solid lines to dotted baselines: separating handouts from elite crowding pushes every transfer path sharply higher.](figures/turchin_separated.png){fig-alt="Linear-scale 1-to-1 twin of Figure 1 with the exact same six scenarios, colors, and axes. No-handout paths (US Race, US no dividend at 147x, Plan S pause at 3.8x) stay unchanged; Non-US services climbs from 12x to 83x, Non-US resources climbs from 7.4x to 37x (leaving 6x two years earlier in 2037), and Plan A US rises eightfold from 0.08x to 0.64x."}
 :::
 
 | Transfer path (2040 vs. own 2025) | Exact (`orig → sep`) | Damped elite (`orig → sep`) | Fixed 2025 debt (`orig → sep`) |

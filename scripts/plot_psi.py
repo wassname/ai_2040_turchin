@@ -909,7 +909,7 @@ def write_plan_risks(csv_path: Path, out_md: Path) -> None:
     with csv_path.open(newline="") as f:
         rows = list(csv.DictReader(f))
     lines = [
-        "| Plan | Who controls the strongest AI | P(doom): AI takeover | P(Orwell): extreme power concentration | Power spread (1-5) |",
+        "| Plan | Who controls the strongest AI | P(doom): AI takeover | P(Orwell, US): extreme power concentration | Power spread (1-5, US) |",
         "|:--|:--|--:|--:|--:|",
     ]
     for r in rows:
