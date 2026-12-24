@@ -6,7 +6,7 @@ Michael J. Clark 2026-12-20
 
 *Interactive HTML site with scenario filters, hoverable charts, sortable table, and BibTeX citation: [wassname.github.io/instability-2040](https://wassname.github.io/instability-2040/) · Animated dashboard: [wassname.github.io/instability-2040/dashboard](https://wassname.github.io/instability-2040/dashboard/)*
 
-How do the plans in [*AI 2040*](https://ai-2040.com/) affect political instability and [P(Orwell)](https://wassname.com/agenda-character.html) when plugged straight into historical models of unrest?
+How do the plans in [*AI 2040*](https://ai-2040.com/) affect political instability and [P(Orwell)](https://wassname.com/agenda-character.html) when plugged straight into historical models of unrest? In these historical models we treat AI as a new class of workers replacing humans and concentrating power into a small slice of elites (or replacing the elites too, if misaligned). The results show challenges ahead, especially outside the USA.
 
 <img src="docs/figures/model_agreement.png" data-fig-alt="Two side-by-side linear charts from 2025 to 2040 (up = worse). Left (Turchin PSI vs 2025, US 1860 Civil War 2.9x-4.3x): Plan D Race breaks 2032, US no dividend 147x, Non-US services 12x, Non-US resources 7.4x, Plan S pause 3.8x, Plan A US with dividends 0.08x. Right (non-human GDP share vs Norway 54%, Qatar 73%, Venezuela 90%): Plan S 57%, Plan A US 95%, Plan A Non-US 97%, Race 100% in 2032." alt="Left: US Plan A dividends (blue) calm unrest. Right: worker bargaining power still collapses past petrostates." />
 
@@ -20,7 +20,7 @@ How do the plans in [*AI 2040*](https://ai-2040.com/) affect political instabili
 
 ## Framing
 
-The forecasts in [*AI 2027*](https://ai-2027.com/) tracked reality closely, and the authors' follow-up [*AI 2040*](https://ai-2040.com/) is strong, yet it leaves a big gap: we want actions that cut P(doom) without raising [P(Orwell)](https://wassname.com/agenda-character.html). Standard models of political stability generalize reasonably well to these scenarios, so I plugged the published *AI 2040* numbers straight into three of them. Essentially you treat AI as a new class of workers replacing humans and concentrating power into a small slice of elites, or replacing the elites too if misaligned.
+The forecasts in [*AI 2027*](https://ai-2027.com/) tracked reality closely, and the authors' follow-up [*AI 2040*](https://ai-2040.com/) is strong, yet it leaves a big gap: we want actions that cut P(doom) without raising [P(Orwell)](https://wassname.com/agenda-character.html). Standard models of political stability generalize reasonably well to these scenarios, assuming that AI is a new class of workers / elite. So I plugged the published *AI 2040* numbers into three of them.
 
 The core mechanism is simple: handouts can keep streets quiet, yet once wages are replaced by state checks, citizens cannot strike and rulers no longer depend on taxpayers. In *AI 2040*, foreign aid pays non-US adults **"\$1,200 per person per year... reaching \$10k by 2035"** against **\$1M** in the United States, setting up the rentier trap from *The Intelligence Curse*:
 
@@ -28,7 +28,6 @@ The core mechanism is simple: handouts can keep streets quiet, yet once wages ar
 
 Because resource and energy exporters will diverge sharply from service economies during an AI buildout, I split non-US countries into **Non-US (resources)** (such as Australia, Canada, and Chile) and **Non-US (services)** (such as New Zealand). With *AI 2040* projecting global primary energy climbing more than eightfold by 2040, resource exporters can fund far larger, steadier domestic transfers than service economies (a 4x boom could scale Australia's ~\$27k welfare baseline toward ~\$109k), though workers still lose wage-based leverage.
 
-<!-- Claude/Opus-5.6: paragraph drafted with wassname. -->
 These models also leave out character. Human workers can refuse an immoral order, as some officials and soldiers did in [South Korea's 2024 martial law crisis](https://en.wikipedia.org/wiki/2024_South_Korean_martial_law_crisis). AI replacements trained to obey might not. I see two solutions: make sure humans keep real leverage, and make sure the new AI workers have at least as good [moral character](https://wassname.com/agenda-character.html).
 
 ["All models are wrong, but some are useful"](https://en.wikipedia.org/wiki/All_models_are_wrong) (George Box). Plugging AI forecasts into historical models takes real leaps (see [Model assumptions and limits](#model-assumptions-and-limits)), yet an explicit model still beats guessing with hidden assumptions.
