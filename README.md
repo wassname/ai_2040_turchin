@@ -28,6 +28,9 @@ The core mechanism is simple: handouts can keep streets quiet, yet once wages ar
 
 Because resource and energy exporters will diverge sharply from service economies during an AI buildout, I split non-US countries into **Non-US (resources)** (such as Australia, Canada, and Chile) and **Non-US (services)** (such as New Zealand). With *AI 2040* projecting global primary energy climbing more than eightfold by 2040, resource exporters can fund far larger, steadier domestic transfers than service economies (a 4x boom could scale Australia's ~\$27k welfare baseline toward ~\$109k), though workers still lose wage-based leverage.
 
+<!-- Claude/Opus-5.6: paragraph drafted with wassname. -->
+These models also leave out character. Human workers can refuse an immoral order, as some officials and soldiers did in [South Korea's 2024 martial law crisis](https://en.wikipedia.org/wiki/2024_South_Korean_martial_law_crisis). AI replacements trained to obey might not. I see two solutions: make sure humans keep real leverage, and make sure the new AI workers have at least as good [moral character](https://wassname.com/agenda-character.html).
+
 ["All models are wrong, but some are useful"](https://en.wikipedia.org/wiki/All_models_are_wrong) (George Box). Plugging AI forecasts into historical models takes real leaps (see [Model assumptions and limits](#model-assumptions-and-limits)), yet an explicit model still beats guessing with hidden assumptions.
 
 ## 1. Street unrest (PSI, Turchin 2020)
